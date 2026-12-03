@@ -1,0 +1,102 @@
+package xyz.cocuylabs.nonno.callscreening
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import xyz.cocuylabs.nonno.R
+
+internal object CallWarningNotifier {
+    const val CHANNEL_ID = "call_warnings"
+    const val NOTIFICATION_ID = 1001
+    const val EXTRA_DIGITS = "digits"
+
+    fun show(
+        context: Context,
+        risk: CallRisk,
+        digits: String,
+    ) {
+        if (!risk.warns) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        ensureChannel(context)
+        val notification =
+            NotificationCompat
+                .Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_stat_shield)
+                .setContentTitle(context.getString(R.string.call_warning_title))
+                .setContentText(context.getString(messageRes(risk)))
+                .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(messageRes(risk))))
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_CALL)
+                .setAutoCancel(true)
+                .apply {
+                    if (risk.level != RiskLevel.GREEN) {
+                        addAction(
+                            R.drawable.ic_stat_shield,
+                            context.getString(R.string.call_action_delivery),
+                            action(context, digits, ACTION_DELIVERY),
+                        )
+                        addAction(
+                            R.drawable.ic_stat_shield,
+                            context.getString(R.string.call_action_unknown),
+                            action(context, digits, ACTION_UNKNOWN),
+                        )
+                    }
+                }.build()
+        NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+    }
+
+    private fun messageRes(risk: CallRisk): Int =
+        when {
+            risk.level == RiskLevel.GREEN && RiskReason.DELIVERY_WINDOW in risk.reasons -> R.string.call_warning_green
+            risk.level == RiskLevel.GREEN && RiskReason.MARKED_DELIVERY in risk.reasons -> R.string.call_warning_marked
+            risk.level == RiskLevel.ORANGE -> R.string.call_warning_orange
+            risk.level == RiskLevel.RED -> R.string.call_warning_red
+            else -> R.string.call_warning_yellow
+        }
+
+    private fun action(
+        context: Context,
+        digits: String,
+        actionName: String,
+    ): PendingIntent {
+        val intent =
+            Intent(context, CallWarningReceiver::class.java)
+                .setAction(actionName)
+                .putExtra(EXTRA_DIGITS, digits)
+        val requestCode = if (actionName == ACTION_DELIVERY) 1 else 2
+        return PendingIntent.getBroadcast(
+            context,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
+    private fun ensureChannel(context: Context) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        val channel =
+            NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.call_channel_name),
+                NotificationManager.IMPORTANCE_HIGH,
+            )
+        manager.createNotificationChannel(channel)
+    }
+
+    const val ACTION_DELIVERY = "xyz.cocuylabs.nonno.CALL_DELIVERY"
+    const val ACTION_UNKNOWN = "xyz.cocuylabs.nonno.CALL_UNKNOWN"
+}

@@ -43,5 +43,18 @@
     <string name="help_title">Help and settings</string>
     <string name="help_set_home">Make Nonno my home screen</string>
     <string name="help_calls_note">Nonno never blocks your calls. It only helps you spot risky ones.</string>
+    <string name="help_calls_hidden">Calls that hide their number never reach Nonno. Those still ring.</string>
+    <string name="help_check_calls">Check my calls</string>
+    <string name="help_check_calls_on">Nonno is checking calls. It never blocks them.</string>
+    <string name="help_check_calls_unavailable">This Android version cannot give Nonno the call-checking role.</string>
+    <string name="call_channel_name">Call warnings</string>
+    <string name="call_warning_title">Incoming call</string>
+    <string name="call_warning_yellow">A number you have not saved. It might be a delivery person. Never give out keys or codes.</string>
+    <string name="call_warning_orange">This call has warning signs. Never give out keys or codes.</string>
+    <string name="call_warning_red">This looks like a scam. Never give out keys, codes, or money.</string>
+    <string name="call_warning_green">Expected call. Your delivery window is open. A delivery person never asks for keys or codes.</string>
+    <string name="call_warning_marked">You said this number is a delivery person. A delivery person never asks for keys or codes.</string>
+    <string name="call_action_delivery">It is a delivery</string>
+    <string name="call_action_unknown">I don\'t know them</string>
     <string name="help_version">Version %1$s (%2$s)</string>
 </resources>

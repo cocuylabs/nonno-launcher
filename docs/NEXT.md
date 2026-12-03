@@ -42,13 +42,14 @@ Propuesta local, sin servidor. JC puede cambiarla:
 
 El ícono del launcher es el escudo en vector, dentro de la zona segura del ícono adaptativo: fondo navy, escudo crema, y la misma silueta en monocromo. Se revisó a 48 px y recortado en círculo: se lee como escudo. La wordmark con la «n» y el escudo teal sigue en `design/` como boceto; a 48 dp no se leería, y JC no quiere más ciclo de logo ahora. Una «n» cursiva queda para más adelante.
 
-### 4. Pedir el rol de filtro de llamadas y construir la UI de aviso
+### 4. Pedir el rol de filtro de llamadas y construir la UI de aviso — hecho (2026-12-03)
 
-- Pedir `ROLE_CALL_SCREENING` (hoy el servicio está en el manifiesto, pero la app no solicita el rol).
-- Implementar el puntaje de `PLAN.md` §6 (niveles verde / amarillo / naranja / rojo) y la notificación de alta prioridad: «no des claves ni códigos», botones «Es un repartidor» / «No lo conozco».
-- Reponer los strings de riesgo de llamada que se quitaron para que lint pasara (warnings as errors); agrégalos en `values/`, `values-es/` y `values-pt-rBR/` y úsalos.
-- Seguir sin `setRejectCall`. Sin `setSilenceCall` hasta que exista el opt-in del familiar (eso puede ir en v1.1 o detrás de un flag apagado).
-- No afirmar que se cubren números ocultos: no llegan al servicio.
+- Ayuda tiene «Revisar mis llamadas». Pide `ROLE_CALL_SCREENING` en Android 10 o más, y el permiso de notificaciones para poder avisar. En versiones anteriores el texto dice que ese rol no existe.
+- La llamada siempre se permite: `setRejectCall(false)` y `setSilenceCall(false)`. Silenciar sigue apagado hasta un opt-in explícito del familiar.
+- El puntaje sigue la tabla de `PLAN.md` §6. País distinto +2 (libphonenumber), el mismo número 3 veces en 30 minutos +2, varios números con los mismos 7 primeros dígitos en una hora +2, entre las 22:00 y las 08:00 +1, verificación fallida +3, «Es un repartidor» −3 durante 24 horas. La lista de sospechosos es v1.1: no se embarca, pero un número de esa lista no recibiría el descuento de la ventana.
+- Verde si hay ventana de entrega y no hay señales graves. Amarillo si no hay señales, o si solo es de noche (1 punto). Naranja con 2 o 3, o si falló la verificación. Rojo con 4 o más. La ventana en sí (el botón de 1, 2 o 4 horas) es el punto 7; el puntaje ya la acepta.
+- Notificación de alta prioridad, sin mostrar el número. Botones «Es un repartidor» y «No lo conozco». «No lo conozco» solo cierra el aviso: avisar al familiar espera al emparejamiento.
+- Los números ocultos no se puntúan. Ayuda lo dice en los tres idiomas.
 
 ### 5. Emparejamiento presencial con el familiar
 

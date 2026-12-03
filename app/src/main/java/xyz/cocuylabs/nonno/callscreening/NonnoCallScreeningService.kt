@@ -5,28 +5,43 @@ import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.telecom.Connection
 import android.util.Log
+import java.time.LocalTime
 
 /**
- * Classifies incoming calls and logs the risk tier only (never the number).
+ * Classifies a visible incoming call, always lets it ring, then shows a warning.
  *
- * PRODUCT RULE: this service must ALWAYS answer with an allow-everything response.
- * Never reject, never disallow, never silence. Silencing will only exist later behind an
- * explicit opt-in from the family helper. Hidden numbers never reach this service.
+ * PRODUCT RULE: never [CallResponse.Builder.setRejectCall], and never silence.
+ * Silencing waits for an explicit opt-in from the family helper, which is off.
+ * Hidden numbers are not delivered to this service, so they are not scored.
  */
 class NonnoCallScreeningService : CallScreeningService() {
     private val scorer = CallRiskScorer()
 
     override fun onScreenCall(callDetails: Call.Details) {
-        val risk = runCatching { scorer.score(callDetails.toSignal()) }.getOrNull()
-        if (risk != null) Log.i(TAG, "incoming call risk=${risk.level} reasons=${risk.reasons}")
+        // Answer first. The phone does not ring until this returns, and it must stay under 5 seconds.
         respondToCall(callDetails, allowEverything())
+        val number = callDetails.handle?.schemeSpecificPart
+        val digits = number.orEmpty().filter { it.isDigit() }
+        val risk =
+            runCatching {
+                val now = System.currentTimeMillis()
+                val log = ScreenedCallLog(this)
+                val (repeated, cluster) = if (digits.isEmpty()) false to false else log.observe(digits, now)
+                scorer.score(
+                    CallSignal(
+                        number = number,
+                        verification = callDetails.verification(),
+                        markedDelivery = digits.isNotEmpty() && log.isMarkedDelivery(digits, now),
+                        repeatedNumber = repeated,
+                        prefixCluster = cluster,
+                        time = LocalTime.now(),
+                    ),
+                )
+            }.getOrNull()
+        if (risk == null) return
+        Log.i(TAG, "incoming call risk=${risk.level} score=${risk.score}")
+        CallWarningNotifier.show(this, risk, digits)
     }
-
-    private fun Call.Details.toSignal(): CallSignal =
-        CallSignal(
-            number = handle?.schemeSpecificPart,
-            verification = verification(),
-        )
 
     private fun Call.Details.verification(): CallerVerification =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

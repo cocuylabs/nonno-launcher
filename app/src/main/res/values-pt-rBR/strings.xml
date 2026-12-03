@@ -41,5 +41,18 @@
     <string name="help_title">Ajuda e configurações</string>
     <string name="help_set_home">Usar o Nonno como minha tela inicial</string>
     <string name="help_calls_note">O Nonno nunca bloqueia suas ligações. Ele só ajuda a perceber as arriscadas.</string>
+    <string name="help_calls_hidden">Ligações que escondem o número não chegam ao Nonno. Elas continuam tocando.</string>
+    <string name="help_check_calls">Verificar minhas ligações</string>
+    <string name="help_check_calls_on">O Nonno está verificando as ligações. Ele nunca as bloqueia.</string>
+    <string name="help_check_calls_unavailable">Esta versão do Android não pode dar ao Nonno o papel de verificar ligações.</string>
+    <string name="call_channel_name">Avisos de ligações</string>
+    <string name="call_warning_title">Ligação recebida</string>
+    <string name="call_warning_yellow">Um número que você não salvou. Pode ser um entregador. Nunca dê senhas nem códigos.</string>
+    <string name="call_warning_orange">Esta ligação tem sinais de golpe. Nunca dê senhas nem códigos.</string>
+    <string name="call_warning_red">Isto parece um golpe. Nunca dê senhas, códigos nem dinheiro.</string>
+    <string name="call_warning_green">Ligação esperada. Sua janela de entrega está aberta. Um entregador nunca pede senhas nem códigos.</string>
+    <string name="call_warning_marked">Você disse que este número é um entregador. Um entregador nunca pede senhas nem códigos.</string>
+    <string name="call_action_delivery">É um entregador</string>
+    <string name="call_action_unknown">Não conheço</string>
     <string name="help_version">Versão %1$s (%2$s)</string>
 </resources>

@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.callscreening.CallCheckSection
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
 @Composable
@@ -64,7 +65,13 @@ fun HelpScreen(
             ) {
                 Text(stringResource(R.string.pin_change), style = MaterialTheme.typography.labelLarge)
             }
+            CallCheckSection()
             Text(stringResource(R.string.help_calls_note), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = stringResource(R.string.help_calls_hidden),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(
                 text = stringResource(R.string.help_version, BuildConfig.VERSION_NAME, BuildConfig.DISTRIBUTION),
                 style = MaterialTheme.typography.bodyMedium,

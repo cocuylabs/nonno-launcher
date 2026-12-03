@@ -41,5 +41,18 @@
     <string name="help_title">Ayuda y ajustes</string>
     <string name="help_set_home">Usar Nonno como mi pantalla de inicio</string>
     <string name="help_calls_note">Nonno nunca bloquea tus llamadas. Solo te ayuda a detectar las riesgosas.</string>
+    <string name="help_calls_hidden">Las llamadas que ocultan el número no llegan a Nonno. Esas igual suenan.</string>
+    <string name="help_check_calls">Revisar mis llamadas</string>
+    <string name="help_check_calls_on">Nonno está revisando las llamadas. Nunca las bloquea.</string>
+    <string name="help_check_calls_unavailable">Esta versión de Android no puede darle a Nonno el rol de revisar llamadas.</string>
+    <string name="call_channel_name">Avisos de llamadas</string>
+    <string name="call_warning_title">Llamada entrante</string>
+    <string name="call_warning_yellow">Número que no tienes guardado. Puede ser un repartidor. Nunca des claves ni códigos.</string>
+    <string name="call_warning_orange">Esta llamada tiene señales de estafa. Nunca des claves ni códigos.</string>
+    <string name="call_warning_red">Esto parece una estafa. Nunca des claves, códigos ni dinero.</string>
+    <string name="call_warning_green">Llamada esperada. Tu ventana de entrega está abierta. Un repartidor nunca pide claves ni códigos.</string>
+    <string name="call_warning_marked">Dijiste que este número es un repartidor. Un repartidor nunca pide claves ni códigos.</string>
+    <string name="call_action_delivery">Es un repartidor</string>
+    <string name="call_action_unknown">No lo conozco</string>
     <string name="help_version">Versión %1$s (%2$s)</string>
 </resources>

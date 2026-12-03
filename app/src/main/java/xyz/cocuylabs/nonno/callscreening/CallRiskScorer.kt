@@ -1,71 +1,103 @@
 package xyz.cocuylabs.nonno.callscreening
 
+import com.google.i18n.phonenumbers.NumberParseException
+import com.google.i18n.phonenumbers.PhoneNumberUtil
+import java.time.LocalTime
+
 /**
- * Pure risk scoring for incoming calls. It only produces a risk level for warnings.
- * It never decides to reject a call; see [NonnoCallScreeningService].
+ * Scores one visible incoming call using the point table in docs/PLAN.md.
+ * The result is only a warning level. It never means "reject" or "silence".
  *
- * @param homeCallingCode country calling code (without "+") of the person's own country.
+ * A score of 1 (night only) uses the yellow warning: orange starts at 2.
+ * Failed verification and the suspect list stay at least orange, even inside a delivery window.
+ * The suspect list itself is not shipped in this version.
  */
 class CallRiskScorer(
     private val homeCallingCode: String = "1",
 ) {
     fun score(signal: CallSignal): CallRisk {
         if (signal.inContacts == true) {
-            return CallRisk(RiskLevel.GREEN, listOf(RiskReason.IN_CONTACTS))
+            return CallRisk(RiskLevel.GREEN, listOf(RiskReason.IN_CONTACTS), score = 0, warns = false)
         }
-
         val digits = signal.number.orEmpty().filter { it.isDigit() }
-        val reasons = mutableListOf<RiskReason>()
-
         if (digits.isEmpty()) {
-            reasons += RiskReason.NO_NUMBER
-        } else {
-            if (digits.length < MIN_PLAUSIBLE_DIGITS) reasons += RiskReason.SHORT_OR_MALFORMED_NUMBER
-            if (isPremiumRate(digits)) reasons += RiskReason.PREMIUM_RATE_NUMBER
-            if (isInternational(signal.number.orEmpty(), digits)) reasons += RiskReason.INTERNATIONAL_NUMBER
+            return CallRisk(RiskLevel.GREEN, listOf(RiskReason.NO_NUMBER), score = 0, warns = false)
         }
-        if (signal.verification == CallerVerification.FAILED) reasons += RiskReason.CALLER_VERIFICATION_FAILED
 
+        val reasons = mutableListOf<RiskReason>()
+        var points = 0
+
+        if (isForeign(signal.number.orEmpty())) {
+            reasons += RiskReason.INTERNATIONAL_NUMBER
+            points += 2
+        }
+        if (signal.repeatedNumber) {
+            reasons += RiskReason.REPEATED_NUMBER
+            points += 2
+        }
+        if (signal.prefixCluster) {
+            reasons += RiskReason.PREFIX_CLUSTER
+            points += 2
+        }
+        if (isNight(signal.time)) {
+            reasons += RiskReason.LATE_NIGHT
+            points += 1
+        }
+        if (signal.onSuspectList) {
+            reasons += RiskReason.SUSPECT_LIST
+            points += 3
+        }
+        if (signal.verification == CallerVerification.FAILED) {
+            reasons += RiskReason.CALLER_VERIFICATION_FAILED
+            points += 3
+        }
+        if (signal.markedDelivery) {
+            reasons += RiskReason.MARKED_DELIVERY
+            points -= 3
+        }
+        if (signal.deliveryWindowActive && !signal.onSuspectList) {
+            reasons += RiskReason.DELIVERY_WINDOW
+            points -= 2
+        }
+
+        val grave = signal.onSuspectList || signal.verification == CallerVerification.FAILED
         val level =
             when {
-                RiskReason.CALLER_VERIFICATION_FAILED in reasons && RiskReason.PREMIUM_RATE_NUMBER in reasons -> {
-                    RiskLevel.RED
-                }
-
-                RiskReason.CALLER_VERIFICATION_FAILED in reasons || RiskReason.PREMIUM_RATE_NUMBER in reasons -> {
-                    RiskLevel.ORANGE
-                }
-
-                reasons.isNotEmpty() -> {
-                    RiskLevel.YELLOW
-                }
-
-                else -> {
-                    RiskLevel.GREEN
-                }
+                signal.deliveryWindowActive && !grave && points < 2 -> RiskLevel.GREEN
+                points >= 4 -> RiskLevel.RED
+                points >= 2 || grave -> RiskLevel.ORANGE
+                signal.markedDelivery -> RiskLevel.GREEN
+                else -> RiskLevel.YELLOW
             }
-        return CallRisk(level, reasons)
+        return CallRisk(level, reasons, points, warns = true)
     }
 
-    private fun isPremiumRate(digits: String): Boolean =
-        PREMIUM_PREFIXES.any { digits.startsWith(it) } && (digits.length >= MIN_PLAUSIBLE_DIGITS)
-
-    private fun isInternational(
-        raw: String,
-        digits: String,
-    ): Boolean {
-        val trimmed = raw.trim()
-        val hasPlus = trimmed.startsWith("+")
-        val hasIdd = trimmed.startsWith("00")
-        if (!hasPlus && !hasIdd) return false
-        val national = if (hasIdd) digits.removePrefix("00") else digits
-        return !national.startsWith(homeCallingCode)
+    private fun isForeign(raw: String): Boolean {
+        val country = internationalCallingCode(raw) ?: return false
+        return country.toString() != homeCallingCode
     }
+
+    private fun isNight(time: LocalTime): Boolean = !time.isBefore(NIGHT_START) || time.isBefore(MORNING)
 
     private companion object {
-        const val MIN_PLAUSIBLE_DIGITS = 7
+        val NIGHT_START: LocalTime = LocalTime.of(22, 0)
+        val MORNING: LocalTime = LocalTime.of(8, 0)
+    }
+}
 
-        // US/CA premium-rate style prefixes (1-900, 1-976) as a first, conservative list.
-        val PREMIUM_PREFIXES = listOf("1900", "1976")
+/** Country calling code for a number written with + or 00. National numbers return null. */
+internal fun internationalCallingCode(raw: String): Int? {
+    val trimmed = raw.trim()
+    val e164 =
+        when {
+            trimmed.startsWith("+") -> trimmed
+            trimmed.startsWith("00") -> "+" + trimmed.drop(2)
+            else -> return null
+        }
+    return try {
+        val code = PhoneNumberUtil.getInstance().parse(e164, "US").countryCode
+        code.takeIf { it > 0 }
+    } catch (_: NumberParseException) {
+        null
     }
 }

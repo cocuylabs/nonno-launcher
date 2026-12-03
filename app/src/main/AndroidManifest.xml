@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- No INTERNET permission on purpose: nothing leaves the phone in the MVP. -->
+    <!-- Lets the call warning show on Android 13+. The call still rings if this is denied. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>
@@ -61,5 +63,9 @@
                 <action android:name="android.telecom.CallScreeningService" />
             </intent-filter>
         </service>
+
+        <receiver
+            android:name=".callscreening.CallWarningReceiver"
+            android:exported="false" />
     </application>
 </manifest>
