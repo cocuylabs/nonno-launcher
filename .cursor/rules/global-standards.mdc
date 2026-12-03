@@ -1,0 +1,10 @@
+---
+description: Global standards for Nonno Launcher
+alwaysApply: true
+---
+- Native Android, Kotlin, Jetpack Compose. Strict null-safety, no `!!`.
+- Never reject a call by default; warn only unless the family helper opted in to silencing.
+- No hardcoded strings; English source, `es` and `pt-BR` translations.
+- Senior-friendly UI: one action per screen, 20 sp text minimum, 56 dp touch targets, high contrast.
+- No backend in the MVP; no data leaves the phone without consent.
+- Conventional commits, DCO sign-off.
