@@ -37,17 +37,21 @@ import xyz.cocuylabs.nonno.delivery.DeliveryLinkResultScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryOffScreen
 import xyz.cocuylabs.nonno.delivery.DeliverySendScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryStatusScreen
+import xyz.cocuylabs.nonno.family.AlwaysRingScreen
 import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
+import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.family.HomeMode
 import xyz.cocuylabs.nonno.family.OptionsScreen
 import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.family.PairMode
 import xyz.cocuylabs.nonno.family.PairScreen
 import xyz.cocuylabs.nonno.family.PairViewModel
+import xyz.cocuylabs.nonno.family.QuietLogScreen
 import xyz.cocuylabs.nonno.family.RemovePairScreen
 import xyz.cocuylabs.nonno.family.SendMessageScreen
 import xyz.cocuylabs.nonno.family.SilenceAddScreen
+import xyz.cocuylabs.nonno.family.SilenceConfirmScreen
 import xyz.cocuylabs.nonno.family.SilenceListScreen
 import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.help.HelpScreen
@@ -97,6 +101,20 @@ data object SilenceListKey : NavKey
 
 @Serializable
 data object SilenceAddKey : NavKey
+
+@Serializable
+data class SilenceConfirmKey(
+    val e164: String,
+) : NavKey
+
+@Serializable
+data object AlwaysRingKey : NavKey
+
+@Serializable
+data object AlwaysRingAddKey : NavKey
+
+@Serializable
+data object QuietLogKey : NavKey
 
 @Serializable
 data object FamilyKey : NavKey
@@ -256,6 +274,8 @@ fun NonnoNavHost(container: AppContainer) {
                         onCheckCode = { backStack.add(PairCheckKey) },
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
+                        onAlwaysRing = { backStack.add(AlwaysRingKey) },
+                        onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
@@ -299,20 +319,63 @@ fun NonnoNavHost(container: AppContainer) {
                     val viewModel = optionsViewModel(container)
                     val state by viewModel.state.collectAsState()
                     SilenceListScreen(
-                        numbers = state.numbers,
+                        bans = state.bans,
                         onBack = { backStack.removeLastOrNull() },
                         onAdd = { backStack.add(SilenceAddKey) },
-                        onRemove = viewModel::removeNumber,
+                        onRemove = viewModel::removeBan,
+                        onRefresh = viewModel::refresh,
                     )
                 }
                 entry<SilenceAddKey> {
-                    val viewModel = optionsViewModel(container)
                     SilenceAddScreen(
+                        title = stringResource(R.string.options_numbers_added_title),
                         onBack = { backStack.removeLastOrNull() },
-                        onSave = { number ->
-                            viewModel.addNumber(number)
+                        onSave = { number -> backStack.add(SilenceConfirmKey(number)) },
+                    )
+                }
+                entry<SilenceConfirmKey> { key ->
+                    val viewModel = optionsViewModel(container)
+                    val state by viewModel.state.collectAsState()
+                    SilenceConfirmScreen(
+                        e164 = key.e164,
+                        onAllowList = state.alwaysRing.any { HelperNumbers.sameDigits(it, key.e164) },
+                        onBack = { backStack.removeLastOrNull() },
+                        onSave = { span ->
+                            viewModel.addBan(key.e164, span)
+                            backStack.removeLastOrNull()
                             backStack.removeLastOrNull()
                         },
+                    )
+                }
+                entry<AlwaysRingKey> {
+                    val viewModel = optionsViewModel(container)
+                    val state by viewModel.state.collectAsState()
+                    AlwaysRingScreen(
+                        numbers = state.alwaysRing,
+                        onBack = { backStack.removeLastOrNull() },
+                        onAdd = { backStack.add(AlwaysRingAddKey) },
+                        onRemove = viewModel::removeAlwaysRing,
+                        onRefresh = viewModel::refresh,
+                    )
+                }
+                entry<AlwaysRingAddKey> {
+                    val viewModel = optionsViewModel(container)
+                    SilenceAddScreen(
+                        title = stringResource(R.string.whitelist_add_title),
+                        onBack = { backStack.removeLastOrNull() },
+                        onSave = { number ->
+                            viewModel.addAlwaysRing(number)
+                            backStack.removeLastOrNull()
+                        },
+                    )
+                }
+                entry<QuietLogKey> {
+                    val viewModel = optionsViewModel(container)
+                    val state by viewModel.state.collectAsState()
+                    QuietLogScreen(
+                        calls = state.quieted,
+                        onBack = { backStack.removeLastOrNull() },
+                        onRefresh = viewModel::refresh,
                     )
                 }
                 entry<FamilyKey> {
@@ -496,6 +559,8 @@ private fun OptionsRoute(
     onCheckCode: () -> Unit,
     onRemovePairing: () -> Unit,
     onNumbers: () -> Unit,
+    onAlwaysRing: () -> Unit,
+    onQuieted: () -> Unit,
     onSendDelivery: () -> Unit,
     onAllowed: () -> Unit,
     onHomeTiles: () -> Unit,
@@ -529,6 +594,8 @@ private fun OptionsRoute(
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,
         onNumbers = onNumbers,
+        onAlwaysRing = onAlwaysRing,
+        onQuieted = onQuieted,
         onAllowed = onAllowed,
         onHomeTiles = onHomeTiles,
         onHomeMode = viewModel::setHomeMode,

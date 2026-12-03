@@ -2,6 +2,7 @@ package xyz.cocuylabs.nonno.family
 
 import com.google.i18n.phonenumbers.NumberParseException
 import com.google.i18n.phonenumbers.PhoneNumberUtil
+import com.google.i18n.phonenumbers.ShortNumberInfo
 
 /** Turns what the helper typed into E.164. A national number uses the US region (JC's parents). */
 internal object HelperNumbers {
@@ -44,4 +45,17 @@ internal object HelperNumbers {
         val shortText = if (left.length <= right.length) left else right
         return longer.endsWith(shortText)
     }
+
+    /** Emergency numbers always ring, even if someone put them on the quiet list. */
+    fun isEmergency(
+        digits: String,
+        region: String = DEFAULT_REGION,
+    ): Boolean {
+        val only = digits.filter { it.isDigit() }
+        if (only.isEmpty()) return false
+        if (only in ALWAYS_RING) return true
+        return runCatching { ShortNumberInfo.getInstance().isEmergencyNumber(only, region) }.getOrDefault(false)
+    }
+
+    private val ALWAYS_RING = setOf("911", "112", "988", "999")
 }

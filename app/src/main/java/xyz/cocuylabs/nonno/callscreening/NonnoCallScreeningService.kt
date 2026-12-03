@@ -6,20 +6,30 @@ import android.telecom.CallScreeningService
 import android.telecom.Connection
 import android.util.Log
 import xyz.cocuylabs.nonno.NonnoApp
-import xyz.cocuylabs.nonno.family.PrefsCallPolicy
-import xyz.cocuylabs.nonno.family.shouldSilenceCall
+import xyz.cocuylabs.nonno.family.BanPrefs
+import xyz.cocuylabs.nonno.family.CallQuiet
+import xyz.cocuylabs.nonno.family.ContactBook
+import xyz.cocuylabs.nonno.family.ContactMatch
+import xyz.cocuylabs.nonno.family.HelperNumbers
+import xyz.cocuylabs.nonno.family.quietCall
 import java.time.LocalTime
 
 /**
- * Classifies a visible incoming call, always lets it ring, then shows a warning.
+ * Classifies a visible incoming call, always lets it through, then shows a warning.
  *
  * PRODUCT RULE: never [CallResponse.Builder.setRejectCall].
- * [CallResponse.Builder.setSilenceCall] stays false unless the family helper opted in.
- * Contacts are not looked up yet, so a saved contact can be silenced by that opt-in.
+ * [CallResponse.Builder.setSilenceCall] is used only for a number the helper quieted,
+ * or for orange and red after the helper opts in. A saved contact, an emergency number,
+ * a whitelist number, or a call we cannot check against contacts always rings.
  * Hidden numbers are not delivered to this service, so they are not scored.
  */
 class NonnoCallScreeningService : CallScreeningService() {
     private val scorer = CallRiskScorer()
+
+    private data class QuietChoice(
+        val quiet: CallQuiet,
+        val savedContact: Boolean,
+    )
 
     override fun onScreenCall(callDetails: Call.Details) {
         // The phone does not ring until this returns, and it must stay under 5 seconds.
@@ -46,18 +56,63 @@ class NonnoCallScreeningService : CallScreeningService() {
                 scoredRisk to deliveryUntil
             }.getOrNull()
         val scored = risk?.first
-        val silence =
-            scored != null &&
-                shouldSilenceCall(
-                    policy = PrefsCallPolicy(this),
-                    level = scored.level,
-                    digits = digits,
-                    inContacts = false,
-                )
-        respondToCall(callDetails, response(silence))
+        val now = System.currentTimeMillis()
+        val prefs = BanPrefs(this)
+        val choice =
+            if (scored == null) {
+                QuietChoice(CallQuiet.RING, savedContact = false)
+            } else {
+                decide(prefs, scored.level, digits, now)
+            }
+        respondToCall(callDetails, response(choice.quiet != CallQuiet.RING))
+        if (choice.quiet == CallQuiet.QUIET_BAN && scored != null) {
+            val levelName = scored.level.name
+            val saved = runCatching { prefs.recordBanSilence(digits, levelName, System.currentTimeMillis()) }
+            if (saved.isFailure) Log.i(TAG, "quiet log was not saved")
+        }
         val shown = risk ?: return
         Log.i(TAG, "incoming call risk=${shown.first.level} score=${shown.first.score}")
-        CallWarningNotifier.show(this, shown.first, digits, shown.second)
+        if (!choice.savedContact) CallWarningNotifier.show(this, shown.first, digits, shown.second)
+    }
+
+    /**
+     * Contacts are read only when a ban or the risky opt-in would otherwise quiet the call.
+     * A failed lookup rings. The call is answered before the quiet log is written.
+     */
+    private fun decide(
+        prefs: BanPrefs,
+        level: RiskLevel,
+        digits: String,
+        now: Long,
+    ): QuietChoice {
+        val emergency = HelperNumbers.isEmergency(digits)
+        val preview =
+            quietCall(
+                risky = prefs.silenceRisky(),
+                bans = prefs.bans(),
+                whitelist = prefs.whitelist(),
+                contactsKnown = true,
+                inContacts = false,
+                emergency = emergency,
+                level = level,
+                digits = digits,
+                now = now,
+            )
+        if (preview == CallQuiet.RING) return QuietChoice(CallQuiet.RING, savedContact = false)
+        val match = ContactBook.lookup(this, digits)
+        val quiet =
+            quietCall(
+                risky = prefs.silenceRisky(),
+                bans = prefs.bans(),
+                whitelist = prefs.whitelist(),
+                contactsKnown = match != ContactMatch.Unknown,
+                inContacts = match is ContactMatch.Named,
+                emergency = emergency,
+                level = level,
+                digits = digits,
+                now = now,
+            )
+        return QuietChoice(quiet, savedContact = match is ContactMatch.Named)
     }
 
     private fun Call.Details.verification(): CallerVerification =

@@ -11,7 +11,9 @@ internal data class OptionsUiState(
     val theme: ThemeChoice,
     val homeMode: HomeMode,
     val deliveryStart: DeliveryStart,
-    val numbers: List<String>,
+    val bans: List<NumberBan>,
+    val alwaysRing: List<String>,
+    val quieted: List<SilencedCall>,
     val generation: Int = 0,
 )
 
@@ -23,6 +25,7 @@ internal class OptionsViewModel(
     val state: StateFlow<OptionsUiState> = _state.asStateFlow()
 
     fun refresh() {
+        settings.reloadBans()
         _state.value = read(_state.value.generation + 1)
     }
 
@@ -46,13 +49,26 @@ internal class OptionsViewModel(
         refresh()
     }
 
-    fun addNumber(e164: String) {
-        settings.addSilenced(e164)
+    fun addBan(
+        e164: String,
+        span: BanSpan,
+    ) {
+        settings.addBan(e164, span)
         refresh()
     }
 
-    fun removeNumber(e164: String) {
-        settings.removeSilenced(e164)
+    fun removeBan(e164: String) {
+        settings.removeBan(e164)
+        refresh()
+    }
+
+    fun addAlwaysRing(e164: String) {
+        settings.addAlwaysRing(e164)
+        refresh()
+    }
+
+    fun removeAlwaysRing(e164: String) {
+        settings.removeAlwaysRing(e164)
         refresh()
     }
 
@@ -70,7 +86,9 @@ internal class OptionsViewModel(
             theme = settings.theme.value,
             homeMode = settings.homeMode.value,
             deliveryStart = settings.deliveryStart.value,
-            numbers = settings.silencedNumbers.value,
+            bans = settings.bans.value,
+            alwaysRing = settings.alwaysRing.value,
+            quieted = settings.quieted.value,
             generation = generation,
         )
 }

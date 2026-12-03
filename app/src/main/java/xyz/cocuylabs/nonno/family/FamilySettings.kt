@@ -21,16 +21,21 @@ class FamilySettings(
     context: Context,
 ) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private val banPrefs = BanPrefs(context)
     private val _theme = MutableStateFlow(readTheme())
     private val _silenceRisky = MutableStateFlow(prefs.getBoolean(KEY_SILENCE, false))
-    private val _silencedNumbers = MutableStateFlow(readNumbers())
+    private val _bans = MutableStateFlow(banPrefs.bans())
+    private val _alwaysRing = MutableStateFlow(banPrefs.whitelist().toList().sorted())
+    private val _quieted = MutableStateFlow(banPrefs.log())
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
     private val _homeTiles = MutableStateFlow(readHomeTiles())
     private val _homeMode = MutableStateFlow(readHomeMode())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
-    val silencedNumbers: StateFlow<List<String>> = _silencedNumbers.asStateFlow()
+    val bans: StateFlow<List<NumberBan>> = _bans.asStateFlow()
+    val alwaysRing: StateFlow<List<String>> = _alwaysRing.asStateFlow()
+    val quieted: StateFlow<List<SilencedCall>> = _quieted.asStateFlow()
     val deliveryStart: StateFlow<DeliveryStart> = _deliveryStart.asStateFlow()
     val homeTiles: StateFlow<StoredHomeTiles> = _homeTiles.asStateFlow()
     val homeMode: StateFlow<HomeMode> = _homeMode.asStateFlow()
@@ -55,12 +60,34 @@ class FamilySettings(
         _deliveryStart.value = start
     }
 
-    fun addSilenced(e164: String) {
-        writeNumbers(_silencedNumbers.value.toSet() + e164)
+    fun addBan(
+        e164: String,
+        span: BanSpan,
+        now: Long = System.currentTimeMillis(),
+    ) {
+        banPrefs.addBan(e164, span, now)
+        reloadBans()
     }
 
-    fun removeSilenced(e164: String) {
-        writeNumbers(_silencedNumbers.value.toSet() - e164)
+    fun removeBan(e164: String) {
+        banPrefs.removeBan(e164)
+        reloadBans()
+    }
+
+    fun addAlwaysRing(e164: String) {
+        banPrefs.addAllow(e164)
+        reloadBans()
+    }
+
+    fun removeAlwaysRing(e164: String) {
+        banPrefs.removeAllow(e164)
+        reloadBans()
+    }
+
+    fun reloadBans() {
+        _bans.value = banPrefs.bans()
+        _alwaysRing.value = banPrefs.whitelist().toList().sorted()
+        _quieted.value = banPrefs.log()
     }
 
     fun moveHomeTile(
@@ -93,11 +120,6 @@ class FamilySettings(
         editHomeTiles(extraPackages) { layout -> HomeTiles.drop(layout, id) }
     }
 
-    private fun writeNumbers(numbers: Set<String>) {
-        prefs.edit { putStringSet(KEY_NUMBERS, numbers.toSet()) }
-        _silencedNumbers.value = numbers.toList().sorted()
-    }
-
     private fun readDeliveryStart(): DeliveryStart =
         runCatching { DeliveryStart.valueOf(prefs.getString(KEY_DELIVERY, null) ?: DeliveryStart.HOME.name) }
             .getOrDefault(DeliveryStart.HOME)
@@ -109,13 +131,6 @@ class FamilySettings(
     private fun readTheme(): ThemeChoice =
         runCatching { ThemeChoice.valueOf(prefs.getString(KEY_THEME, null) ?: ThemeChoice.SYSTEM.name) }
             .getOrDefault(ThemeChoice.SYSTEM)
-
-    private fun readNumbers(): List<String> =
-        prefs
-            .getStringSet(KEY_NUMBERS, emptySet())
-            .orEmpty()
-            .toList()
-            .sorted()
 
     private fun readHomeTiles(): StoredHomeTiles {
         val order =
@@ -144,21 +159,11 @@ class FamilySettings(
     companion object {
         const val PREFS = "nonno_family"
         const val KEY_SILENCE = "silence_risky"
-        const val KEY_NUMBERS = "silenced_numbers"
+        const val KEY_NUMBERS = "silenced_numbers" // read once, then stored as number_bans
         private const val KEY_THEME = "theme"
         private const val KEY_HOME_MODE = "home_mode"
         private const val KEY_DELIVERY = "delivery_start"
         private const val KEY_TILE_ORDER = "home_tile_order"
         private const val KEY_TILE_HIDDEN = "home_tile_hidden"
     }
-}
-
-internal class PrefsCallPolicy(
-    context: Context,
-) : CallPolicy {
-    private val prefs = context.applicationContext.getSharedPreferences(FamilySettings.PREFS, Context.MODE_PRIVATE)
-
-    override fun silenceRiskyLevels(): Boolean = prefs.getBoolean(FamilySettings.KEY_SILENCE, false)
-
-    override fun silencedNumbers(): Set<String> = prefs.getStringSet(FamilySettings.KEY_NUMBERS, emptySet()).orEmpty()
 }

@@ -111,28 +111,80 @@ class HelperNumbersTest {
 }
 
 class CallPolicyTest {
+    private val now = 1_700_000_000_000L
+
     @Test
-    fun silenceFollowsTheHelperChoiceAndNeverAContact() {
-        val listed = policy(risky = false, numbers = setOf("+16502530000"))
-        assertTrue(shouldSilenceCall(listed, RiskLevel.YELLOW, "6502530000", inContacts = false))
-        assertFalse(shouldSilenceCall(listed, RiskLevel.RED, "6502530000", inContacts = true))
-        assertFalse(shouldSilenceCall(listed, RiskLevel.RED, "", inContacts = false))
-
-        val off = policy(risky = false, numbers = emptySet())
-        assertFalse(shouldSilenceCall(off, RiskLevel.ORANGE, "6502530000", inContacts = false))
-
-        val on = policy(risky = true, numbers = emptySet())
-        assertTrue(shouldSilenceCall(on, RiskLevel.ORANGE, "6502530000", inContacts = false))
-        assertTrue(shouldSilenceCall(on, RiskLevel.RED, "6502530000", inContacts = false))
-        assertFalse(shouldSilenceCall(on, RiskLevel.YELLOW, "6502530000", inContacts = false))
+    fun anActiveBanQuietsAndAContactNeverDoes() {
+        val bans = listOf(ban("+16502530000"))
+        assertEquals(CallQuiet.QUIET_BAN, quiet(bans = bans, level = RiskLevel.YELLOW, digits = "6502530000"))
+        assertEquals(
+            CallQuiet.RING,
+            quiet(bans = bans, level = RiskLevel.RED, digits = "6502530000", inContacts = true),
+        )
+        assertEquals(CallQuiet.RING, quiet(bans = bans, level = RiskLevel.RED, digits = ""))
     }
 
-    private fun policy(
-        risky: Boolean,
-        numbers: Set<String>,
-    ) = object : CallPolicy {
-        override fun silenceRiskyLevels(): Boolean = risky
-
-        override fun silencedNumbers(): Set<String> = numbers
+    @Test
+    fun riskyOptInQuietsOnlyOrangeAndRed() {
+        assertEquals(CallQuiet.RING, quiet(level = RiskLevel.ORANGE))
+        assertEquals(CallQuiet.QUIET_RISKY, quiet(risky = true, level = RiskLevel.ORANGE))
+        assertEquals(CallQuiet.QUIET_RISKY, quiet(risky = true, level = RiskLevel.RED))
+        assertEquals(CallQuiet.RING, quiet(risky = true, level = RiskLevel.YELLOW))
     }
+
+    @Test
+    fun safeguardsRing() {
+        val bans = listOf(ban("+16502530000"))
+        assertEquals(CallQuiet.RING, quiet(bans = bans, contactsKnown = false))
+        assertEquals(CallQuiet.RING, quiet(risky = true, level = RiskLevel.RED, contactsKnown = false))
+        assertEquals(CallQuiet.RING, quiet(bans = bans, whitelist = setOf("+16502530000")))
+        assertEquals(CallQuiet.RING, quiet(bans = bans, emergency = true, digits = "911"))
+        val expired = listOf(ban("+16502530000", until = now - 1))
+        assertEquals(CallQuiet.RING, quiet(bans = expired))
+    }
+
+    @Test
+    fun durationAndLogStayLocal() {
+        assertEquals(0L, BanList.untilMillis(now, BanSpan.FOREVER))
+        assertEquals(now + 30 * BanList.DAY_MILLIS, BanList.untilMillis(now, BanSpan.MONTH))
+        val stored = ban("+16502530000", until = now + BanList.DAY_MILLIS).copy(silencedCount = 2)
+        assertEquals(stored, BanList.decode(BanList.encode(stored)))
+        assertNull(BanList.decode("nope"))
+        val migrated = BanList.migrate(setOf("+16502530000", "not-a-number"))
+        assertEquals(listOf(NumberBan("+16502530000", 0L, 0L, 0)), migrated)
+
+        val (next, matched) = BanList.noteSilence(listOf(stored, ban("+19995550100")), "6502530000", now)
+        assertEquals("+16502530000", matched)
+        assertEquals(3, next.first { it.e164 == "+16502530000" }.silencedCount)
+        assertEquals(0, next.first { it.e164 == "+19995550100" }.silencedCount)
+
+        val calls = (1..BanList.LOG_CAP + 5).map { SilencedCall("+$it", it.toLong(), "RED") }
+        val capped = calls.fold(emptyList<SilencedCall>()) { log, call -> BanList.prependLog(log, call) }
+        assertEquals(BanList.LOG_CAP, capped.size)
+    }
+
+    @Test
+    fun emergencyShortNumbersAlwaysRing() {
+        assertTrue(HelperNumbers.isEmergency("911"))
+        assertTrue(HelperNumbers.isEmergency("112"))
+        assertTrue(HelperNumbers.isEmergency("988"))
+        assertFalse(HelperNumbers.isEmergency("6502530000"))
+        assertFalse(HelperNumbers.isEmergency(""))
+    }
+
+    private fun ban(
+        e164: String,
+        until: Long = 0L,
+    ) = NumberBan(e164, bannedAtMillis = now, untilMillis = until, silencedCount = 0)
+
+    private fun quiet(
+        risky: Boolean = false,
+        bans: List<NumberBan> = emptyList(),
+        whitelist: Set<String> = emptySet(),
+        contactsKnown: Boolean = true,
+        inContacts: Boolean = false,
+        emergency: Boolean = false,
+        level: RiskLevel = RiskLevel.YELLOW,
+        digits: String = "6502530000",
+    ) = quietCall(risky, bans, whitelist, contactsKnown, inContacts, emergency, level, digits, now)
 }

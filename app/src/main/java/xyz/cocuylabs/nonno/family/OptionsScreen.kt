@@ -1,9 +1,11 @@
 package xyz.cocuylabs.nonno.family
 
 import android.Manifest
+import android.app.Activity
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -39,6 +41,10 @@ import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 @Composable
 internal fun OptionsScreen(
@@ -55,6 +61,8 @@ internal fun OptionsScreen(
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
     onNumbers: () -> Unit,
+    onAlwaysRing: () -> Unit,
+    onQuieted: () -> Unit,
     onAllowed: () -> Unit,
     onHomeTiles: () -> Unit,
     onHomeMode: (HomeMode) -> Unit,
@@ -80,9 +88,23 @@ internal fun OptionsScreen(
     val locationOn =
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
+    val contactsOn =
+        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
+            PackageManager.PERMISSION_GRANTED
     val snapshot = remember(state.generation, locationOn) { deviceSnapshot(context, locationOn) }
     val roleLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { onRefresh() }
+    val contactsLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val activity = context.activity()
+            val deniedForGood =
+                activity != null &&
+                    !activity.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS)
+            if (!granted && deniedForGood) {
+                context.openSafely(appDetails(context))
+            }
+            onRefresh()
+        }
     NonnoScreen(modifier) {
         BackButton(onBack)
         ScreenTitle(stringResource(R.string.options_title))
@@ -140,6 +162,8 @@ internal fun OptionsScreen(
             WideButton(stringResource(R.string.delivery_send), onSendDelivery, filled = false)
         }
         WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
+        WideButton(stringResource(R.string.ban_always), onAlwaysRing, filled = false)
+        WideButton(stringResource(R.string.ban_log_open), onQuieted, filled = false)
         WideButton(stringResource(R.string.allowed_open), onAllowed)
         Text(stringResource(R.string.home_mode), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.home_mode_body), style = MaterialTheme.typography.bodyLarge)
@@ -194,6 +218,17 @@ internal fun OptionsScreen(
         WideButton(
             stringResource(R.string.options_perm_location, onOff(snapshot.locationOn)),
             onClick = { context.openSafely(appDetails(context)) },
+            filled = false,
+        )
+        WideButton(
+            stringResource(R.string.options_perm_contacts, onOff(contactsOn)),
+            onClick = {
+                if (contactsOn) {
+                    context.openSafely(appDetails(context))
+                } else {
+                    contactsLauncher.launch(Manifest.permission.READ_CONTACTS)
+                }
+            },
             filled = false,
         )
         Text(stringResource(R.string.options_defaults), style = MaterialTheme.typography.titleLarge)
@@ -303,21 +338,28 @@ internal fun RemovePairScreen(
 
 @Composable
 internal fun SilenceListScreen(
-    numbers: List<String>,
+    bans: List<NumberBan>,
     onBack: () -> Unit,
     onAdd: () -> Unit,
     onRemove: (String) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    RefreshOnResume(onRefresh)
+    val now = System.currentTimeMillis()
     NonnoScreen(modifier) {
         BackButton(onBack)
         ScreenTitle(stringResource(R.string.options_numbers))
         Text(stringResource(R.string.options_numbers_body), style = MaterialTheme.typography.bodyLarge)
-        if (numbers.isEmpty()) {
+        if (bans.isEmpty()) {
             Text(stringResource(R.string.options_numbers_empty), style = MaterialTheme.typography.bodyLarge)
         }
-        numbers.forEach { number ->
-            WideButton(stringResource(R.string.options_numbers_remove, number), { onRemove(number) }, filled = false)
+        bans.forEach { ban ->
+            Text(ban.e164, style = MaterialTheme.typography.titleLarge)
+            Text(banSince(ban.bannedAtMillis), style = MaterialTheme.typography.bodyLarge)
+            Text(banUntil(ban, now), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.ban_count, ban.silencedCount), style = MaterialTheme.typography.bodyLarge)
+            WideButton(stringResource(R.string.ban_remove), { onRemove(ban.e164) }, filled = false)
         }
         WideButton(stringResource(R.string.options_numbers_add), onAdd)
     }
@@ -325,6 +367,7 @@ internal fun SilenceListScreen(
 
 @Composable
 internal fun SilenceAddScreen(
+    title: String,
     onBack: () -> Unit,
     onSave: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -341,7 +384,7 @@ internal fun SilenceAddScreen(
         },
     ) {
         BackButton(onBack)
-        ScreenTitle(stringResource(R.string.options_numbers_added_title))
+        ScreenTitle(title)
         Text(stringResource(R.string.pair_number_hint), style = MaterialTheme.typography.bodyLarge)
         OutlinedTextField(
             value = raw,
@@ -364,6 +407,193 @@ internal fun SilenceAddScreen(
         }
     }
 }
+
+@Composable
+internal fun SilenceConfirmScreen(
+    e164: String,
+    onAllowList: Boolean,
+    onBack: () -> Unit,
+    onSave: (BanSpan) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    var contactsGranted by remember { mutableStateOf(context.hasContacts()) }
+    val contactsLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            contactsGranted = granted || context.hasContacts()
+            val activity = context.activity()
+            val deniedForGood =
+                activity != null &&
+                    !activity.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS)
+            if (!granted && deniedForGood) {
+                context.openSafely(appDetails(context))
+            }
+        }
+    RefreshOnResume { contactsGranted = context.hasContacts() }
+    val emergency = remember(e164) { HelperNumbers.isEmergency(e164) }
+    val match =
+        if (emergency || !contactsGranted) {
+            null
+        } else {
+            ContactBook.lookup(context, e164)
+        }
+    var span by remember { mutableStateOf(BanSpan.MONTH) }
+    NonnoScreen(modifier) {
+        BackButton(onBack)
+        ScreenTitle(stringResource(R.string.ban_confirm_title))
+        Text(e164, style = MaterialTheme.typography.headlineMedium)
+        when {
+            emergency -> {
+                Text(stringResource(R.string.ban_emergency), style = MaterialTheme.typography.bodyLarge)
+            }
+
+            match is ContactMatch.Named -> {
+                Text(stringResource(R.string.ban_contact, match.name), style = MaterialTheme.typography.bodyLarge)
+            }
+
+            !contactsGranted || match is ContactMatch.Unknown -> {
+                Text(stringResource(R.string.ban_need_contacts), style = MaterialTheme.typography.bodyLarge)
+                if (!contactsGranted) {
+                    WideButton(stringResource(R.string.ban_allow_contacts), {
+                        contactsLauncher.launch(Manifest.permission.READ_CONTACTS)
+                    })
+                }
+            }
+
+            else -> {
+                if (onAllowList) {
+                    Text(stringResource(R.string.ban_leaves_allow), style = MaterialTheme.typography.bodyLarge)
+                }
+                WideButton(
+                    stringResource(R.string.ban_days_7),
+                    { span = BanSpan.WEEK },
+                    filled = span == BanSpan.WEEK,
+                )
+                WideButton(
+                    stringResource(R.string.ban_days_30),
+                    { span = BanSpan.MONTH },
+                    filled = span == BanSpan.MONTH,
+                )
+                WideButton(
+                    stringResource(R.string.ban_days_90),
+                    { span = BanSpan.QUARTER },
+                    filled = span == BanSpan.QUARTER,
+                )
+                WideButton(
+                    stringResource(R.string.ban_forever),
+                    { span = BanSpan.FOREVER },
+                    filled = span == BanSpan.FOREVER,
+                )
+                WideButton(stringResource(R.string.ban_save), { onSave(span) })
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AlwaysRingScreen(
+    numbers: List<String>,
+    onBack: () -> Unit,
+    onAdd: () -> Unit,
+    onRemove: (String) -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    RefreshOnResume(onRefresh)
+    NonnoScreen(modifier) {
+        BackButton(onBack)
+        ScreenTitle(stringResource(R.string.whitelist_title))
+        Text(stringResource(R.string.whitelist_body), style = MaterialTheme.typography.bodyLarge)
+        if (numbers.isEmpty()) {
+            Text(stringResource(R.string.options_numbers_empty), style = MaterialTheme.typography.bodyLarge)
+        }
+        numbers.forEach { number ->
+            Text(number, style = MaterialTheme.typography.titleLarge)
+            WideButton(stringResource(R.string.ban_remove), { onRemove(number) }, filled = false)
+        }
+        WideButton(stringResource(R.string.options_numbers_add), onAdd)
+    }
+}
+
+@Composable
+internal fun QuietLogScreen(
+    calls: List<SilencedCall>,
+    onBack: () -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    RefreshOnResume(onRefresh)
+    NonnoScreen(modifier) {
+        BackButton(onBack)
+        ScreenTitle(stringResource(R.string.log_title))
+        Text(stringResource(R.string.log_body), style = MaterialTheme.typography.bodyLarge)
+        if (calls.isEmpty()) {
+            Text(stringResource(R.string.log_empty), style = MaterialTheme.typography.bodyLarge)
+        }
+        calls.forEach { call ->
+            Text(call.e164, style = MaterialTheme.typography.titleLarge)
+            Text(formatDay(call.atMillis), style = MaterialTheme.typography.bodyLarge)
+            levelLabel(call.level)?.let { label ->
+                Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RefreshOnResume(onRefresh: () -> Unit) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, onRefresh) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) onRefresh()
+            }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+}
+
+@Composable
+private fun banSince(bannedAtMillis: Long): String =
+    if (bannedAtMillis <= 0L) {
+        stringResource(R.string.ban_since_unknown)
+    } else {
+        stringResource(R.string.ban_since, formatDay(bannedAtMillis))
+    }
+
+@Composable
+private fun banUntil(
+    ban: NumberBan,
+    now: Long,
+): String =
+    when {
+        ban.untilMillis == 0L -> stringResource(R.string.ban_forever_label)
+        now < ban.untilMillis -> stringResource(R.string.ban_until, formatDay(ban.untilMillis))
+        else -> stringResource(R.string.ban_ended)
+    }
+
+private fun formatDay(millis: Long): String =
+    DateTimeFormatter
+        .ofLocalizedDate(FormatStyle.MEDIUM)
+        .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
+
+private fun levelLabel(level: String): Int? =
+    when (level) {
+        "YELLOW" -> R.string.ban_level_yellow
+        "ORANGE" -> R.string.ban_level_orange
+        "RED" -> R.string.ban_level_red
+        else -> null
+    }
+
+private fun Context.hasContacts(): Boolean =
+    ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+
+private tailrec fun Context.activity(): Activity? =
+    when (this) {
+        is Activity -> this
+        is ContextWrapper -> baseContext.activity()
+        else -> null
+    }
 
 @Composable
 private fun onOff(on: Boolean?): String =
