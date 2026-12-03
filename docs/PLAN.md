@@ -245,7 +245,7 @@ Tono: cercano, frases de unas doce palabras o menos, tuteo por defecto y «usted
 | Límite | Qué dice la fuente | Qué hacemos |
 | --- | --- | --- |
 | Números ocultos | Las llamadas con presentación restringida, desconocida, no disponible o de teléfono público **no se entregan** al `CallScreeningService` | No se pueden puntuar. En v1.1, modo calma opcional con No molestar; en la fase 2, ser la app de teléfono |
-| Contactos | Solo se pasan al servicio las llamadas de números que no están en contactos, salvo que se conceda `READ_CONTACTS` | Para este fin no hace falta pedir ese permiso |
+| Contactos | Sin `READ_CONTACTS`, el sistema puede no entregar al servicio las llamadas de contactos | Nonno pide ese permiso solo para no silenciar a alguien guardado. Si se niega, la llamada igual suena y no se silencia a nadie |
 | Cinco segundos | El servicio debe responder en 5 s; el teléfono no suena hasta que lo hace | Solo consultas locales, sin red |
 | Pantalla de aviso | Quien da identificación de llamadas debe lanzar una actividad desde `onScreenCall`. En Android 14 o más, la pantalla completa se concede sola solo a apps de llamadas o alarmas | Notificación de alta prioridad; la pantalla completa solo si la persona concede el permiso. No pedir `SYSTEM_ALERT_WINDOW` |
 | Una sola app | Telecom se vincula a una única app elegida por el usuario | No está verificado qué pasa con la identificación de spam que ya trae el teléfono; probarlo en equipos reales (Google Phone y Samsung Phone) |
@@ -494,8 +494,8 @@ Actualizado el 3 de diciembre de 2026 (America/Santiago). Las fechas son **estim
 
 | Fase | Fechas estimadas | Entregable |
 | --- | --- | --- |
-| 0. Fundamentos | Listo en local | Nombre, licencia, dueño `cocuylabs` elegido, `TRADEMARK.md`, `CONTRIBUTING.md`. El push espera el okay de JC |
-| 1. Launcher base | Listo | Rol HOME, inicio en una columna, PIN con hash y código de recuperación, ícono adaptativo, tipografía y paleta |
+| 0. Fundamentos | Listo | Nombre, licencia, repo público en `github.com/cocuylabs/nonno-launcher`, `TRADEMARK.md`, `CONTRIBUTING.md`. Cada push siguiente espera el okay de JC |
+| 1. Launcher base | Listo | Rol HOME, inicio Básico en dos columnas con logo (el familiar puede reordenar y ocultar botones), PIN con hash y código de recuperación, ícono adaptativo, tipografía y paleta |
 | 2. Anti-estafa y familiar local | Listo en su primera versión (3 dic) | Aviso de llamadas sin rechazar, ventana «espero una entrega», emparejamiento presencial, cuarentena de apps, pantalla de almacenamiento real, textos de la ficha de Play en en/es/pt-BR |
 | 3. Personalización y Opciones del familiar | 4 al 20 dic | Pantalla de Opciones detrás del PIN: lista de apps permitidas con interruptor, mosaicos del modo Básico configurables, modo Clásico con íconos, foto de fondo fija, tema Sistema/Claro/Oscuro, estado de permisos, números que se avisan o silencian, apps por defecto. Todo sin gestos y en en/es/pt-BR |
 | 4. Pruebas y cierre de pendientes | 21 dic al 15 ene | Probar el filtro y la convivencia con Google Phone y Samsung Phone en los teléfonos de los papás y en 3 marcas más; `PRIVACY.md` y `SECURITY.md`; marca y conflicto con ButApps resueltos; push de la versión final de textos; verificación de desarrollador de Google (vence en enero de 2027) |
@@ -512,11 +512,11 @@ Actualizado el 3 de diciembre de 2026 (America/Santiago). Las fechas son **estim
 
 ### Estado al 3 de diciembre de 2026
 
-Hecho: los puntos 1 a 8 de [`NEXT.md`](NEXT.md) (layout, PIN con hash, ícono adaptativo, rol de filtro y aviso, emparejamiento, cuarentena, ventana de entrega, textos de la ficha). Falta el punto 9 (push) y el 10 (opcional).
+Hecho: los puntos 1 a 8 de [`NEXT.md`](NEXT.md) (layout, PIN con hash, ícono adaptativo, rol de filtro y aviso, emparejamiento, cuarentena, ventana de entrega, textos de la ficha). El repo ya está en `cocuylabs` y el primer push se hizo; del punto 9 quedan los push siguientes (solo con okay de JC), las alertas de dependencias, `SECURITY.md` y `PRIVACY.md`. El punto 10 (bajar `targetSdk`) sigue opcional.
 
 Pendiente:
 
-- [ ] Fase 3 restante: el máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están el modo Clásico, la foto de fondo fija, la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar, los permisos y las apps por defecto.
+- [ ] Fase 3 restante: el máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están el modo Clásico, la foto de fondo fija, la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar con duración y salvaguardas, los permisos y las apps por defecto.
 - [ ] Revisar TMview, TSDR y el buscador oficial de INAPI; aclarar el conflicto con ButApps.
 - [ ] `PRIVACY.md` y `SECURITY.md`.
 - [ ] Probar `CallScreeningService` en los teléfonos de los papás (Google Phone y Samsung Phone), incluida una llamada oculta, y en 3 marcas más.

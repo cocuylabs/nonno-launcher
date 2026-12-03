@@ -4,20 +4,17 @@ Brief para retomar hoy en Cursor o Claude. Antes de escribir código, lee tambi�
 
 Trabajo en `/Users/jcmujica/Code/jc/nonno-launcher`, rama `main`, commits con Conventional Commits y `git commit -s`. El repo es de `cocuylabs`. **No hagas push** hasta que JC lo pida para ese push.
 
-## Estado actual del esqueleto (commit `a13dd3e` y docs de este export)
+## Estado actual (2026-12-03, último commit `ca281cf`)
 
-Ya está y compila (tests unitarios, lint, APK debug y release con R8 para `play` y `foss`):
+Ya está y compila (tests unitarios, lint, APK debug y release con R8 para `play` y `foss`). El repo público es `github.com/cocuylabs/nonno-launcher` (`origin`, rama `main`). **No hagas push** hasta que JC lo pida para ese push.
 
 - Módulo único `:app`, Kotlin + Jetpack Compose (Material 3), Navigation 3, ViewModel + StateFlow, `AppContainer` (DI manual). Sin permiso de Internet.
-- Pantalla de inicio en **una columna a lo ancho**: reloj + «Necesito ayuda» + mosaicos Teléfono, Mensajes, Cámara, Fotos y Familia. Familia abre el familiar emparejado, o explica que el emparejamiento está en Ayuda. El botón Ayuda pide un PIN.
-- `CallScreeningService` declarado; `CallRiskScorer` puro con tests; el servicio **siempre permite** la llamada (nunca la rechaza). Silenciar solo si el familiar lo activó en Opciones. El aviso no muestra el número.
+- Pantalla de inicio en **modo Básico**: dos botones por fila, con el logo de la app o una marca de Nonno, y el texto en líneas enteras (commit `35eff5e`). El reloj sigue a lo ancho. El familiar puede reordenar y ocultar botones en Opciones (Teléfono no se oculta; Ayuda sigue abajo). Familia abre el familiar emparejado, o explica que el emparejamiento está en Ayuda. El botón Ayuda pide un PIN.
+- `CallScreeningService` con el rol `ROLE_CALL_SCREENING`; `CallRiskScorer` sigue la tabla de `PLAN.md` §6 (libphonenumber, repeticiones, ventana de entrega) y tiene tests. El servicio **siempre permite** la llamada (nunca la rechaza). Silenciar solo si el familiar lo activó en Opciones. El aviso no muestra el número. La lista de sospechosos queda para v1.1. El código de país por defecto es `1` (EE. UU.), coherente con los papás de JC.
 - Sabores `play` y `foss`, CI en GitHub Actions, strings en `values/` (inglés), `values-es/` y `values-pt-rBR/`.
-- Tipografía Atkinson Hyperlegible Next y la paleta de marca. El ícono es un escudo placeholder.
+- Tipografía Atkinson Hyperlegible Next y la paleta de marca. El ícono es el escudo en vector, adaptativo (fondo navy, escudo crema, más una versión monocromo).
 - **PIN:** lo elige quien abre Ayuda por primera vez y se guarda solo como hash en el teléfono. Ya no existe el placeholder `0000`.
-
-El `CallRiskScorer` actual es más simple que la tabla de puntaje de `PLAN.md` (aún no hay libphonenumber, historial de repeticiones, ventana de entrega ni lista de sospechosos). Al implementar el filtro de verdad, sigue el plan, no tomes el stub como diseño final. El código de país por defecto es `1` (EE. UU.), coherente con los papás de JC.
-
-Una versión anterior de la cuadrícula en dos columnas cortaba las palabras a la mitad; se pasó a una columna. Esa corrección **compila, pero no se volvió a abrir en el emulador**.
+- En commits de este mismo día también están el emparejamiento presencial, la cuarentena de apps, la ventana de entrega y los borradores de la ficha de Play (puntos 5 a 8). El modo Clásico (lista con el nombre al lado del ícono) y la foto de fondo fija están en el commit `ca281cf` y se describen en «Añadido el 2026-12-03».
 
 ## Orden de trabajo sugerido
 
@@ -59,7 +56,7 @@ Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están l
 - El secreto es de 128 bits. El modo familiar muestra un código de 6 dígitos, válido 10 minutos (el anterior también), calculado con HMAC. Nonno no lo envía. En el otro teléfono se puede comprobar.
 - El mosaico Familia deja de decir «próximamente». Si hay familiar, abre un mensaje prellenado. «Necesito ayuda» pide la ubicación solo al pulsar; si se niega, el mensaje sale igual, sin mapa. WhatsApp (`wa.me`) o SMS (`ACTION_SENDTO`); la persona pulsa Enviar. Sin `SEND_SMS`.
 - «No lo conozco» abre ese mismo borrador. La notificación sigue sin mostrar el número.
-- Silenciar llamadas naranja y rojas, o números elegidos, está en Opciones y apagado. Nunca se rechaza una llamada. Todavía no se leen los contactos, así que esa opción puede silenciar un número guardado. El tema puede ser el del teléfono, claro u oscuro.
+- Silenciar llamadas naranja y rojas, o números elegidos, está en Opciones y apagado. Nunca se rechaza una llamada. Un contacto guardado no se silencia: hace falta el permiso de contactos y, si se niega, esa opción no silencia a nadie. El tema puede ser el del teléfono, claro u oscuro.
 - El texto del consentimiento es un borrador, no asesoría legal.
 
 ### 6. Cuarentena de instalaciones y scareware — hecho (2026-12-03)
@@ -84,9 +81,9 @@ Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están l
 
 Borradores en `store-listing/en-US/listing.md`, `store-listing/es-419/listing.md` y `store-listing/pt-BR/listing.md`. Eslogan: «Nonno says no.» / «Nonno dice que no.» / «O Nonno diz não.» La descripción breve cabe en 80 caracteres y la completa en 4000. Dicen que las llamadas suenan, que una app nueva queda fuera del inicio, que no hay servidor y que Nonno no lee Facebook ni los mensajes. No es asesoría legal. El consentimiento de la app y la pantalla educativa conviene que los revise un abogado antes de publicar. Falta el dueño de la cuenta de Play y la revisión del nombre frente a ButApps.
 
-### 9. Crear el repo en GitHub y hacer push
+### 9. Push, alertas de dependencias, SECURITY.md y PRIVACY.md
 
-Solo cuando JC elija cuenta personal u org `cocuylabs`. El repo local ya tiene historial en `main`; no reescribir commits publicados. Tras el primer push: alertas de dependencias, y más adelante `SECURITY.md` y `PRIVACY.md` (aún no existen).
+El repo ya está en `github.com/cocuylabs/nonno-launcher` (público, organización `cocuylabs`). El primer push ya se hizo. **No hagas push** hasta que JC lo pida para ese push. No reescribir commits publicados. Después: alertas de dependencias, y más adelante `SECURITY.md` y `PRIVACY.md` (aún no existen).
 
 ### 10. Opcional: bajar `targetSdk` de 37 a 36
 
@@ -95,7 +92,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 ## Preguntas abiertas para JC (no las resuelvas tú en silencio)
 
 - ¿Revisamos el posible conflicto de nombre con ButApps («Nonno Launcher Tablet DEMO») antes de publicar?
-- ¿GitHub personal o `cocuylabs`?
+- El repo ya está en `cocuylabs` (decidido el 2026-12-03). Cada push sigue necesitando el okay de JC.
 - PIN: propuesta local ya implementada (punto 2). JC puede pedir otro modo de recupero.
 - Layout de una columna: lo revisó el agente en el emulador el 2026-12-03 (ver el punto 1).
 - ¿Canal principal de avisos y SOS: WhatsApp, SMS o ambos? (Chile vs EE. UU.)
@@ -115,9 +112,9 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Sin gestos al contestar llamadas** (ver `DECISIONS.md`): revisar que todo lo de Nonno (PIN, aviso de llamada) funcione solo con toques. La pantalla de llamada entrante es del sistema; cambiarla exige `ROLE_DIALER` (fase 2). Pendiente que JC decida si se adelanta. No implementar `ROLE_DIALER` sin su okay.
 
-- **Modo oscuro según el sistema** (ver `DECISIONS.md`): `Theme.kt` ya usa `isSystemInDarkTheme()` con `darkColorScheme`. Falta revisarlo en emulador en inglés, español y portugués, con fuente al 200 %, en todas las pantallas (inicio, Ayuda, PIN, aviso de llamada, y el modo Clásico cuando exista), y comprobar el contraste.
+- **Modo oscuro según el sistema** (ver `DECISIONS.md`): `Theme.kt` ya usa `isSystemInDarkTheme()` con `darkColorScheme`. Falta revisarlo en emulador en inglés, español y portugués, con fuente al 200 %, en todas las pantallas (inicio, Ayuda, PIN, aviso de llamada y el modo Clásico), y comprobar el contraste.
 
-- **Pantalla de Opciones del familiar** (ver `DECISIONS.md`): detrás del PIN. Modo Simple/Clásico, números que se avisan o silencian (nunca rechazar por defecto), tema Sistema/Claro/Oscuro, permisos con su estado, apps por defecto (teléfono, filtro de llamadas, launcher). Va junto con el emparejamiento familiar (punto 5). Textos en en/es/pt-BR, solo toques, nada de gestos.
+- **Pantalla de Opciones del familiar** (ver `DECISIONS.md`): detrás del PIN. Modo Simple/Clásico, números que se avisan o silencian (nunca rechazar por defecto), tema Sistema/Claro/Oscuro, permisos con su estado, apps por defecto (teléfono, filtro de llamadas, launcher). El emparejamiento (punto 5) ya está hecho; estas opciones viven en esa misma pantalla. Textos en en/es/pt-BR, solo toques, nada de gestos.
 
 - **Respaldo sin backend** (ver `DECISIONS.md`, propuesto): exportar/importar archivo de configuración cifrado sin el hash del PIN; excluir `nonno_pin.xml` de Auto Backup (`backup_rules` / `data_extraction_rules`). **Decidido: v1.1.** No implementar para el 1.0.
 
@@ -129,16 +126,16 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Foto de fondo fija** — hecha (2026-12-03). En Opciones, «Elegir una foto» usa el selector de Android, sin permiso de almacenamiento. Nonno guarda una copia JPEG reducida (lado largo de 1080) en su carpeta privada. El reloj y los botones siguen sobre color sólido; la foto solo se ve en los huecos. Sin foto, el inicio queda como ahora. «Quitar la foto» la borra. La rotación sigue en v1.1.
 
-- **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: Subir, Bajar, Ocultar y Mostrar. Sin arrastrar. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. Una app permitida entra al final; si se apaga el interruptor, sale. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos esperan, porque Nonno todavía no lee contactos.
+- **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: Subir, Bajar, Ocultar y Mostrar. Sin arrastrar. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. Una app permitida entra al final; si se apaga el interruptor, sale. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos como botones siguen pendientes. Nonno lee contactos solo para no silenciar a alguien guardado.
 
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
 
 - **Rechazar un número** que el familiar marque sigue pendiente de JC (`DECISIONS.md`). Hoy solo se silencia. No usar `setRejectCall` hasta que lo decida.
 
-- **Salvaguardas de baneo** (ver `DECISIONS.md`): confirmar con número completo, lista de baneados con «Quitar», registro local de llamadas silenciadas, contactos y lista blanca nunca silenciados, caducidad opcional. Solo silenciar por defecto.
+- **Salvaguardas de baneo y duración** — hecho (2026-12-03). Detrás del PIN: el número completo, 7, 30 (elegido), 90 días o para siempre, y un botón para quitar. La llamada queda en perdidas. Un contacto, un número de «Siempre suenan», una emergencia (911, 112, 988, 999) o un permiso de contactos negado sigue sonando. Sin ese permiso no se puede guardar un silencio. El registro local guarda número, fecha y nivel, como máximo 100. No se usa `setRejectCall`.
 
-- **Corrección a distancia sin backend** (ver `DECISIONS.md`): en el 1.0, baneos con caducidad por defecto (a confirmar). El paquete de cambios firmado queda propuesto para v1.1, no implementar aún.
-
-- **Baneos con duración** (ver `DECISIONS.md`): por defecto 30 días; al banear, el familiar puede elegir «Para siempre» u otra duración. Paquete de cambios firmado confirmado para v1.1.
+- **Corrección a distancia sin backend** (ver `DECISIONS.md`): el paquete de cambios firmado queda para v1.1. No implementar aún.
 
 - **Riesgo de llamadas con el familiar lejos** (ver `DECISIONS.md`): el puntaje es 100 % local. Instalar con silenciar apagado. Resumen semanal por mensaje prellenado: propuesto para v1.1, no implementar aún.
+
+- **Reglas críticas** (`CRITICAL.md`): leerlas antes de cada función y recorrerlas antes de cada versión. El enlace desde `CLAUDE.md` ya está (confirmado por JC en `DECISIONS.md`).

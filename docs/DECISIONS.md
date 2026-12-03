@@ -38,10 +38,10 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Decisión:** por ahora, la variante del **escudo** (la segunda «n» de Nonno lleva un escudo; juego «no-no»). JC podría más adelante probar una «n» cursiva con forma de escudo, incluso como ícono, pero **no hay que gastar más esfuerzo en el logo ahora**.
 - **Razón:** es la wordmark que mejor se lee «Nonno» a primera vista y aguanta mejor a 48 dp que la mano. Los bocetos raster están en `design/`; no son arte final.
 
-## 2026-12-03 — Dónde va el repo en GitHub (pendiente)
+## 2026-12-03 — Dónde va el repo en GitHub (reemplazada)
 
-- **Decisión parcial:** el repo se publicará en GitHub, en la cuenta personal de JC o en la organización `cocuylabs` (ya existe). **Reemplazada el mismo día** por «El repo va en la organización `cocuylabs`», más abajo. Cada push sigue necesitando el okay de JC.
-- **Razón:** el paquete `xyz.cocuylabs.nonno` está atado al dominio, no al usuario de GitHub, así se puede transferir el repo después sin cambiar el id.
+- **Decisión parcial (ya no rige):** el repo se publicaría en GitHub, en la cuenta personal de JC o en la organización `cocuylabs`. **Reemplazada el mismo día** por la entrada «El repo va en la organización `cocuylabs`», más abajo.
+- **Razón de entonces:** el paquete `xyz.cocuylabs.nonno` está atado al dominio, no al usuario de GitHub, así se puede transferir el repo después sin cambiar el id.
 
 ## 2026-12-03 — Licencia, marca y builds
 
@@ -72,7 +72,7 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 
 ## 2026-12-03 — El repo va en la organización `cocuylabs`
 
-- **Decisión:** el repositorio vive en GitHub en `github.com/cocuylabs/nonno-launcher` (organización `cocuylabs`), no en la cuenta personal de JC. Reemplaza la decisión parcial pendiente de más arriba.
+- **Decisión:** el repositorio vive en GitHub en `github.com/cocuylabs/nonno-launcher` (organización `cocuylabs`, público), no en la cuenta personal de JC. Reemplaza la decisión parcial de más arriba. El primer push ya se hizo; cada push siguiente sigue necesitando el okay de JC.
 - **Razón:** la marca y el paquete `xyz.cocuylabs.nonno` ya son de Cocuy Labs; así el proyecto no depende de una cuenta personal.
 
 ## 2026-12-03 — Sin gestos tampoco al contestar llamadas (aporte de JC, alcance por decidir)
@@ -177,3 +177,8 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 
 - **Decisión (JC):** el modo Básico muestra dos botones por fila, con el logo de la app (Teléfono, Mensajes, Cámara, Fotos y las apps permitidas) o una marca de Nonno (ayuda, entrega, familia, espacio, apps nuevas). El texto se parte en líneas enteras, sin cortar una palabra a la mitad. El reloj sigue a lo ancho.
 - **Razón:** una sola columna alargaba el inicio. La cuadrícula anterior cortaba las palabras; esta deja el rótulo completo debajo del logo.
+
+## 2026-12-03 — Reglas críticas de la app
+
+- **Decisión (JC):** existe una lista de reglas críticas que ninguna función puede romper, empezando por «priorizar la seguridad de la persona» y «nunca quedar en un callejón sin salida». Quedó en [`CRITICAL.md`](CRITICAL.md) con 14 reglas y su forma de comprobarlas; el PM agregó las que faltaban (falla abierta, emergencias, reversibilidad, actualizaciones, idiomas).
+- **Confirmado por JC:** la lista y el enlace desde `CLAUDE.md`.

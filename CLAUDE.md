@@ -4,7 +4,7 @@ Open-source Android launcher for older adults (anti-scam, anti-malicious apps, a
 
 ## Before you start
 
-Read `docs/NEXT.md` first, then `docs/DECISIONS.md` and `docs/PLAN.md`. Those files are the source of truth from the planning chat. Do not contradict them.
+Read `docs/NEXT.md` first, then `docs/DECISIONS.md` and `docs/PLAN.md`. Those files are the source of truth from the planning chat. Do not contradict them. Also read `docs/CRITICAL.md`: 14 critical rules (user safety first, never a dead end, fail open, emergency calls always reachable) that no feature may break.
 
 ## Differences from the other projects
 
@@ -25,7 +25,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 
 - Solo dev: no PR flow, committing straight to `main` is fine.
 - Conventional commits (`feat:` / `fix:` / `chore:` / `docs:` ...). Sign off with `-s` (DCO).
-- Do not push until JC chooses the GitHub owner (personal account or the `cocuylabs` org).
+- The repo is [github.com/cocuylabs/nonno-launcher](https://github.com/cocuylabs/nonno-launcher) (public, `cocuylabs` org). Do not push until JC asks for that push.
 - Ship fast; tests only for tricky logic (call-risk scoring, pairing/QR, approval flow, PIN).
 - Strict Kotlin, no hardcoded strings (English source in `values/`, plus `values-es/` and `values-pt-rBR/`).
 
