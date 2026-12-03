@@ -32,6 +32,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.HomeApp
+import xyz.cocuylabs.nonno.delivery.DeliveryLinks
+import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
+import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -55,6 +58,7 @@ fun HomeScreen(
     onSos: () -> Unit,
     onNewApps: () -> Unit,
     onStorage: () -> Unit,
+    onDelivery: () -> Unit,
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onDialogDismissed: () -> Unit,
@@ -74,6 +78,7 @@ fun HomeScreen(
                 Tile(R.string.apps_banner, onClick = onNewApps, warning = true)
             }
             Tile(R.string.tile_sos, onClick = onSos, danger = true)
+            DeliveryTile(state, onDelivery)
             Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
             Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
             Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
@@ -188,6 +193,35 @@ private fun Tile(
         colors = colors,
     ) {
         Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun DeliveryTile(
+    state: HomeUiState,
+    onDelivery: () -> Unit,
+) {
+    val open = state.deliveryUntilMillis > System.currentTimeMillis()
+    if (!open && state.deliveryStart == DeliveryStart.OFF) return
+    if (!open) {
+        Tile(R.string.delivery_home, onClick = onDelivery, warning = true)
+        return
+    }
+    val locale = LocalConfiguration.current.locales[0]
+    val time = formatDeliveryTime(state.deliveryUntilMillis, locale)
+    val soon = state.deliveryUntilMillis - System.currentTimeMillis() <= DeliveryLinks.WARN_BEFORE_MILLIS
+    val label = stringResource(if (soon) R.string.delivery_home_ending else R.string.delivery_home_until, time)
+    Button(
+        onClick = onDelivery,
+        modifier = Modifier.fillMaxWidth().heightIn(min = TileMinHeight),
+        shape = RoundedCornerShape(24.dp),
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.tertiary,
+                contentColor = MaterialTheme.colorScheme.onTertiary,
+            ),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 

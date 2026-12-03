@@ -4,6 +4,8 @@
     <!-- No INTERNET permission on purpose: nothing leaves the phone in the MVP. -->
     <!-- Lets the call warning show on Android 13+. The call still rings if this is denied. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Restarts the delivery-window reminder if the phone reboots before the window ends. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Used only after the person taps "I need help", to add a map link. The message still works if this is denied. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
@@ -107,5 +109,25 @@
             android:name=".apps.NewAppActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".delivery.DeliveryLinkActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="nonno" android:host="delivery" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".delivery.DeliveryAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

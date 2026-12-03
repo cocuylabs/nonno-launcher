@@ -49,7 +49,7 @@
     <string name="call_warning_yellow">Um número que você não salvou. Pode ser um entregador. Nunca dê senhas nem códigos.</string>
     <string name="call_warning_orange">Esta ligação tem sinais de golpe. Nunca dê senhas nem códigos.</string>
     <string name="call_warning_red">Isto parece um golpe. Nunca dê senhas, códigos nem dinheiro.</string>
-    <string name="call_warning_green">Ligação esperada. Sua janela de entrega está aberta. Um entregador nunca pede senhas nem códigos.</string>
+    <string name="call_warning_green">Ligação esperada. Sua janela de entrega termina às %1$s. Um entregador nunca pede senhas nem códigos.</string>
     <string name="call_warning_marked">Você disse que este número é um entregador. Um entregador nunca pede senhas nem códigos.</string>
     <string name="call_action_delivery">É um entregador</string>
     <string name="call_action_unknown">Não conheço</string>
@@ -206,4 +206,38 @@
     <string name="allowed_off">Fora da tela inicial</string>
     <string name="allowed_factory">Sempre na tela inicial</string>
     <string name="allowed_asks_pin">Ao abrir, pede o PIN</string>
+
+    <string name="delivery_home">Espero uma entrega</string>
+    <string name="delivery_home_until">Entrega até %1$s</string>
+    <string name="delivery_home_ending">Termina às %1$s</string>
+    <string name="delivery_pick_title">Por quanto tempo?</string>
+    <string name="delivery_pick_body">O telefone continua tocando. Um entregador nunca pede senhas nem códigos.</string>
+    <string name="delivery_hour_one">1 hora</string>
+    <string name="delivery_hour_two">2 horas</string>
+    <string name="delivery_hour_four">4 horas</string>
+    <string name="delivery_status_title">Janela de entrega</string>
+    <string name="delivery_status_until">Termina às %1$s. As ligações continuam tocando.</string>
+    <string name="delivery_status_body">Um entregador nunca pede senhas nem códigos.</string>
+    <string name="delivery_end">Encerrar agora</string>
+    <string name="delivery_end_needs_pin">Ela termina sozinha. Para encerrar antes, escolha um PIN na Ajuda.</string>
+    <string name="delivery_needs_pin">Escolha um PIN na Ajuda antes de abrir uma janela de entrega.</string>
+    <string name="delivery_off_title">A janela de entrega está desligada</string>
+    <string name="delivery_off_body">Seu familiar desligou isso em Opções.</string>
+    <string name="delivery_link_ok">A janela de entrega está aberta até %1$s.</string>
+    <string name="delivery_link_bad">Este link não é válido. Peça ao seu familiar um novo.</string>
+    <string name="delivery_link_off">Seu familiar desligou as janelas de entrega.</string>
+    <string name="delivery_link_close">OK</string>
+    <string name="delivery_warn_title">Janela de entrega</string>
+    <string name="delivery_warn_body">Termina às %1$s. Um entregador nunca pede senhas nem códigos.</string>
+    <string name="delivery_channel_name">Janela de entrega</string>
+    <string name="delivery_options_title">Janela de entrega</string>
+    <string name="delivery_options_body">A tela inicial pode abrir, ou só depois do PIN. Desligada esconde o botão. Um link assinado do telefone do familiar continua funcionando, salvo se estiver desligada.</string>
+    <string name="delivery_options_home">Qualquer um pode abrir</string>
+    <string name="delivery_options_pin">Pedir o PIN</string>
+    <string name="delivery_options_off">Desligada</string>
+    <string name="delivery_send">Enviar uma janela para o telefone inicial</string>
+    <string name="delivery_send_title">Enviar uma janela de entrega</string>
+    <string name="delivery_send_body">Isto escreve uma mensagem. Você ainda aperta Enviar. O link só funciona no telefone inicial emparelhado.</string>
+    <string name="delivery_send_unpaired">Emparelhe este telefone como familiar antes de enviar uma janela.</string>
+    <string name="delivery_share_body">Janela de entrega até %1$s. Abra isto no telefone inicial: %2$s Um entregador nunca pede senhas nem códigos.</string>
 </resources>

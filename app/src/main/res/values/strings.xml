@@ -51,7 +51,7 @@
     <string name="call_warning_yellow">A number you have not saved. It might be a delivery person. Never give out keys or codes.</string>
     <string name="call_warning_orange">This call has warning signs. Never give out keys or codes.</string>
     <string name="call_warning_red">This looks like a scam. Never give out keys, codes, or money.</string>
-    <string name="call_warning_green">Expected call. Your delivery window is open. A delivery person never asks for keys or codes.</string>
+    <string name="call_warning_green">Expected call. Your delivery window ends at %1$s. A delivery person never asks for keys or codes.</string>
     <string name="call_warning_marked">You said this number is a delivery person. A delivery person never asks for keys or codes.</string>
     <string name="call_action_delivery">It is a delivery</string>
     <string name="call_action_unknown">I don\'t know them</string>
@@ -207,4 +207,38 @@
     <string name="allowed_off">Not on the home screen</string>
     <string name="allowed_factory">Always on the home screen</string>
     <string name="allowed_asks_pin">Opening it asks for the PIN</string>
+
+    <string name="delivery_home">I expect a delivery</string>
+    <string name="delivery_home_until">Delivery until %1$s</string>
+    <string name="delivery_home_ending">Ends at %1$s</string>
+    <string name="delivery_pick_title">How long?</string>
+    <string name="delivery_pick_body">The phone still rings. A delivery person never asks for keys or codes.</string>
+    <string name="delivery_hour_one">1 hour</string>
+    <string name="delivery_hour_two">2 hours</string>
+    <string name="delivery_hour_four">4 hours</string>
+    <string name="delivery_status_title">Delivery window</string>
+    <string name="delivery_status_until">It ends at %1$s. Calls still ring.</string>
+    <string name="delivery_status_body">A delivery person never asks for keys or codes.</string>
+    <string name="delivery_end">End it now</string>
+    <string name="delivery_end_needs_pin">It ends by itself. To end it sooner, set a PIN in Help.</string>
+    <string name="delivery_needs_pin">Set a PIN in Help before starting a delivery window.</string>
+    <string name="delivery_off_title">Delivery window is off</string>
+    <string name="delivery_off_body">Your helper turned this off in Options.</string>
+    <string name="delivery_link_ok">The delivery window is on until %1$s.</string>
+    <string name="delivery_link_bad">This link is not valid. Ask your helper to send a new one.</string>
+    <string name="delivery_link_off">Your helper turned delivery windows off.</string>
+    <string name="delivery_link_close">OK</string>
+    <string name="delivery_warn_title">Delivery window</string>
+    <string name="delivery_warn_body">It ends at %1$s. A delivery person never asks for keys or codes.</string>
+    <string name="delivery_channel_name">Delivery window</string>
+    <string name="delivery_options_title">Delivery window</string>
+    <string name="delivery_options_body">The home screen can start it, or only after the PIN. Off hides the button. A signed link from the helper phone still works unless this is off.</string>
+    <string name="delivery_options_home">Anyone can start it</string>
+    <string name="delivery_options_pin">Ask for the PIN</string>
+    <string name="delivery_options_off">Off</string>
+    <string name="delivery_send">Send a window to the home phone</string>
+    <string name="delivery_send_title">Send a delivery window</string>
+    <string name="delivery_send_body">This writes a message. You still press Send. The link only works on the paired home phone.</string>
+    <string name="delivery_send_unpaired">Pair this phone as the helper before sending a window.</string>
+    <string name="delivery_share_body">Delivery window until %1$s. Open this on the home phone: %2$s A delivery person never asks for keys or codes.</string>
 </resources>

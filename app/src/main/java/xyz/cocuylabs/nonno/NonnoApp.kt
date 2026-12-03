@@ -11,5 +11,6 @@ class NonnoApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         container.appWatch.start()
+        container.deliveryWindows.ensureScheduled()
     }
 }

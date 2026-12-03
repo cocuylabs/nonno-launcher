@@ -8,6 +8,9 @@ import kotlinx.coroutines.flow.asStateFlow
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 
+/** Who may start a delivery window from the home screen. A signed helper link still works unless it is off. */
+enum class DeliveryStart { HOME, PIN, OFF }
+
 /** Options the family helper sets behind the PIN. Silence stays off until they turn it on. */
 class FamilySettings(
     context: Context,
@@ -16,10 +19,12 @@ class FamilySettings(
     private val _theme = MutableStateFlow(readTheme())
     private val _silenceRisky = MutableStateFlow(prefs.getBoolean(KEY_SILENCE, false))
     private val _silencedNumbers = MutableStateFlow(readNumbers())
+    private val _deliveryStart = MutableStateFlow(readDeliveryStart())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
     val silencedNumbers: StateFlow<List<String>> = _silencedNumbers.asStateFlow()
+    val deliveryStart: StateFlow<DeliveryStart> = _deliveryStart.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
@@ -29,6 +34,11 @@ class FamilySettings(
     fun setSilenceRisky(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_SILENCE, enabled) }
         _silenceRisky.value = enabled
+    }
+
+    fun setDeliveryStart(start: DeliveryStart) {
+        prefs.edit { putString(KEY_DELIVERY, start.name) }
+        _deliveryStart.value = start
     }
 
     fun addSilenced(e164: String) {
@@ -43,6 +53,10 @@ class FamilySettings(
         prefs.edit { putStringSet(KEY_NUMBERS, numbers.toSet()) }
         _silencedNumbers.value = numbers.toList().sorted()
     }
+
+    private fun readDeliveryStart(): DeliveryStart =
+        runCatching { DeliveryStart.valueOf(prefs.getString(KEY_DELIVERY, null) ?: DeliveryStart.HOME.name) }
+            .getOrDefault(DeliveryStart.HOME)
 
     private fun readTheme(): ThemeChoice =
         runCatching { ThemeChoice.valueOf(prefs.getString(KEY_THEME, null) ?: ThemeChoice.SYSTEM.name) }
@@ -60,6 +74,7 @@ class FamilySettings(
         const val KEY_SILENCE = "silence_risky"
         const val KEY_NUMBERS = "silenced_numbers"
         private const val KEY_THEME = "theme"
+        private const val KEY_DELIVERY = "delivery_start"
     }
 }
 

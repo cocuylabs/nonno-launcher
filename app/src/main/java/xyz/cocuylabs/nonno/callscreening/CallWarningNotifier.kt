@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.FamilyAlertActivity
 
 internal object CallWarningNotifier {
@@ -23,6 +24,7 @@ internal object CallWarningNotifier {
         context: Context,
         risk: CallRisk,
         digits: String,
+        deliveryUntilMillis: Long,
     ) {
         if (!risk.warns) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -33,13 +35,14 @@ internal object CallWarningNotifier {
         }
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         ensureChannel(context)
+        val message = message(context, risk, deliveryUntilMillis)
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_shield)
                 .setContentTitle(context.getString(R.string.call_warning_title))
-                .setContentText(context.getString(messageRes(risk)))
-                .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(messageRes(risk))))
+                .setContentText(message)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(message))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setAutoCancel(true)
@@ -60,9 +63,20 @@ internal object CallWarningNotifier {
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
     }
 
+    private fun message(
+        context: Context,
+        risk: CallRisk,
+        deliveryUntilMillis: Long,
+    ): String {
+        if (risk.level == RiskLevel.GREEN && RiskReason.DELIVERY_WINDOW in risk.reasons && deliveryUntilMillis > 0L) {
+            val locale = context.resources.configuration.locales[0]
+            return context.getString(R.string.call_warning_green, formatDeliveryTime(deliveryUntilMillis, locale))
+        }
+        return context.getString(messageRes(risk))
+    }
+
     private fun messageRes(risk: CallRisk): Int =
         when {
-            risk.level == RiskLevel.GREEN && RiskReason.DELIVERY_WINDOW in risk.reasons -> R.string.call_warning_green
             risk.level == RiskLevel.GREEN && RiskReason.MARKED_DELIVERY in risk.reasons -> R.string.call_warning_marked
             risk.level == RiskLevel.ORANGE -> R.string.call_warning_orange
             risk.level == RiskLevel.RED -> R.string.call_warning_red

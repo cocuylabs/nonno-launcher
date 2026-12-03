@@ -49,7 +49,7 @@
     <string name="call_warning_yellow">Número que no tienes guardado. Puede ser un repartidor. Nunca des claves ni códigos.</string>
     <string name="call_warning_orange">Esta llamada tiene señales de estafa. Nunca des claves ni códigos.</string>
     <string name="call_warning_red">Esto parece una estafa. Nunca des claves, códigos ni dinero.</string>
-    <string name="call_warning_green">Llamada esperada. Tu ventana de entrega está abierta. Un repartidor nunca pide claves ni códigos.</string>
+    <string name="call_warning_green">Llamada esperada. Tu ventana de entrega termina a las %1$s. Un repartidor nunca pide claves ni códigos.</string>
     <string name="call_warning_marked">Dijiste que este número es un repartidor. Un repartidor nunca pide claves ni códigos.</string>
     <string name="call_action_delivery">Es un repartidor</string>
     <string name="call_action_unknown">No lo conozco</string>
@@ -206,4 +206,38 @@
     <string name="allowed_off">Fuera de la pantalla de inicio</string>
     <string name="allowed_factory">Siempre en la pantalla de inicio</string>
     <string name="allowed_asks_pin">Al abrirla pide el PIN</string>
+
+    <string name="delivery_home">Espero una entrega</string>
+    <string name="delivery_home_until">Entrega hasta las %1$s</string>
+    <string name="delivery_home_ending">Termina a las %1$s</string>
+    <string name="delivery_pick_title">¿Por cuánto tiempo?</string>
+    <string name="delivery_pick_body">El teléfono sigue sonando. Un repartidor nunca pide claves ni códigos.</string>
+    <string name="delivery_hour_one">1 hora</string>
+    <string name="delivery_hour_two">2 horas</string>
+    <string name="delivery_hour_four">4 horas</string>
+    <string name="delivery_status_title">Ventana de entrega</string>
+    <string name="delivery_status_until">Termina a las %1$s. Las llamadas siguen sonando.</string>
+    <string name="delivery_status_body">Un repartidor nunca pide claves ni códigos.</string>
+    <string name="delivery_end">Terminarla ahora</string>
+    <string name="delivery_end_needs_pin">Termina sola. Para terminarla antes, elige un PIN en Ayuda.</string>
+    <string name="delivery_needs_pin">Elige un PIN en Ayuda antes de abrir una ventana de entrega.</string>
+    <string name="delivery_off_title">La ventana de entrega está apagada</string>
+    <string name="delivery_off_body">Tu familiar la apagó en Opciones.</string>
+    <string name="delivery_link_ok">La ventana de entrega está abierta hasta las %1$s.</string>
+    <string name="delivery_link_bad">Este enlace no es válido. Pide a tu familiar que envíe uno nuevo.</string>
+    <string name="delivery_link_off">Tu familiar apagó las ventanas de entrega.</string>
+    <string name="delivery_link_close">Listo</string>
+    <string name="delivery_warn_title">Ventana de entrega</string>
+    <string name="delivery_warn_body">Termina a las %1$s. Un repartidor nunca pide claves ni códigos.</string>
+    <string name="delivery_channel_name">Ventana de entrega</string>
+    <string name="delivery_options_title">Ventana de entrega</string>
+    <string name="delivery_options_body">La pantalla de inicio puede abrirla, o solo después del PIN. Apagada oculta el botón. Un enlace firmado del teléfono del familiar sigue funcionando, salvo que esté apagada.</string>
+    <string name="delivery_options_home">Cualquiera puede abrirla</string>
+    <string name="delivery_options_pin">Pedir el PIN</string>
+    <string name="delivery_options_off">Apagada</string>
+    <string name="delivery_send">Enviar una ventana al teléfono de inicio</string>
+    <string name="delivery_send_title">Enviar una ventana de entrega</string>
+    <string name="delivery_send_body">Esto escribe un mensaje. Tú pulsas Enviar. El enlace solo funciona en el teléfono de inicio emparejado.</string>
+    <string name="delivery_send_unpaired">Empareja este teléfono como familiar antes de enviar una ventana.</string>
+    <string name="delivery_share_body">Ventana de entrega hasta las %1$s. Ábrelo en el teléfono de inicio: %2$s Un repartidor nunca pide claves ni códigos.</string>
 </resources>

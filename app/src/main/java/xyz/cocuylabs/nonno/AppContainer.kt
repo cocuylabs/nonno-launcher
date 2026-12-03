@@ -8,6 +8,7 @@ import xyz.cocuylabs.nonno.apps.PackageManagerAppLauncher
 import xyz.cocuylabs.nonno.apps.QuarantineStore
 import xyz.cocuylabs.nonno.clock.ClockSource
 import xyz.cocuylabs.nonno.clock.SystemClockSource
+import xyz.cocuylabs.nonno.delivery.DeliveryWindowStore
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.SharedPrefsPairingStore
@@ -26,6 +27,7 @@ class AppContainer(
     val pinStore: PinStore = HashedPinStore(SharedPrefsPinRecordStore(appContext))
     val pairingStore: PairingStore = SharedPrefsPairingStore(appContext)
     val familySettings: FamilySettings = FamilySettings(appContext)
+    val deliveryWindows: DeliveryWindowStore = DeliveryWindowStore(appContext)
     val quarantineStore: QuarantineStore = QuarantineStore(appContext)
     internal val appDirectory: AppDirectory = AppDirectory(appContext)
     internal val appWatch: AppWatch = AppWatch(appContext, quarantineStore, appDirectory)

@@ -72,9 +72,13 @@ Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están l
 - El texto del aviso es un borrador. Conviene que lo revise un abogado antes de publicar (punto 8).
 - Revisado en el emulador Pixel API 34: espacio real (4,5 GB libres de 5,8 GB), lista con Chrome marcado «pide el PIN», Calendar encendido aparece en el inicio y se abre, y al apagarlo sale. Play no está en esa imagen: el aviso lo dice y no abre nada.
 
-### 7. Ventana «espero una entrega»
+### 7. Ventana «espero una entrega» — hecho (2026-12-03)
 
-Botón grande en el inicio: 1, 2 o 4 horas. Baja el puntaje; no hace falta para que la llamada suene. El familiar puede activarla a distancia con un enlace firmado con el secreto del QR (descartar firmas inválidas o vencidas). Aviso 10 minutos antes de que termine. El texto sigue recordando que un repartidor nunca pide claves.
+- Botón grande en el inicio: 1, 2 o 4 horas. La llamada sigue sonando. El puntaje baja 2, salvo señales graves. El aviso verde dice la hora en que termina y que un repartidor nunca pide claves.
+- En Opciones el familiar elige: cualquiera puede abrirla, solo con PIN, o apagada. Apagada también rechaza el enlace. Terminarla antes pide el PIN. Si no hay PIN, termina sola.
+- El teléfono del familiar arma un enlace `nonno://delivery` firmado con el secreto del QR (duración y vencimiento). Una firma mala, vencida o más larga que las horas elegidas no cambia nada. El familiar pulsa Enviar. WhatsApp puede no volver tocable un enlace `nonno://`; eso no se probó en un chat real.
+- Diez minutos antes avisa. Si el teléfono se reinicia, la alarma se vuelve a programar. Sin permiso de notificaciones, el botón del inicio sigue mostrando la hora.
+- Revisado en el emulador Pixel API 34: 1 hora mostró «Delivery until 5:00 PM», el PIN la cerró, un enlace firmado la abrió hasta las 5:01 PM y un enlace malo no la reemplazó.
 
 ### 8. Textos de la ficha de Play
 

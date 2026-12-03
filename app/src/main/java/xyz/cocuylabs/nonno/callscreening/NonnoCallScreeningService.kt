@@ -5,6 +5,7 @@ import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.telecom.Connection
 import android.util.Log
+import xyz.cocuylabs.nonno.NonnoApp
 import xyz.cocuylabs.nonno.family.PrefsCallPolicy
 import xyz.cocuylabs.nonno.family.shouldSilenceCall
 import java.time.LocalTime
@@ -28,30 +29,35 @@ class NonnoCallScreeningService : CallScreeningService() {
             runCatching {
                 val now = System.currentTimeMillis()
                 val log = ScreenedCallLog(this)
+                val deliveryUntil = (application as NonnoApp).container.deliveryWindows.currentUntil(now)
                 val (repeated, cluster) = if (digits.isEmpty()) false to false else log.observe(digits, now)
-                scorer.score(
-                    CallSignal(
-                        number = number,
-                        verification = callDetails.verification(),
-                        markedDelivery = digits.isNotEmpty() && log.isMarkedDelivery(digits, now),
-                        repeatedNumber = repeated,
-                        prefixCluster = cluster,
-                        time = LocalTime.now(),
-                    ),
-                )
+                val scoredRisk =
+                    scorer.score(
+                        CallSignal(
+                            number = number,
+                            verification = callDetails.verification(),
+                            markedDelivery = digits.isNotEmpty() && log.isMarkedDelivery(digits, now),
+                            deliveryWindowActive = deliveryUntil != 0L,
+                            repeatedNumber = repeated,
+                            prefixCluster = cluster,
+                            time = LocalTime.now(),
+                        ),
+                    )
+                scoredRisk to deliveryUntil
             }.getOrNull()
+        val scored = risk?.first
         val silence =
-            risk != null &&
+            scored != null &&
                 shouldSilenceCall(
                     policy = PrefsCallPolicy(this),
-                    level = risk.level,
+                    level = scored.level,
                     digits = digits,
                     inContacts = false,
                 )
         respondToCall(callDetails, response(silence))
-        if (risk == null) return
-        Log.i(TAG, "incoming call risk=${risk.level} score=${risk.score}")
-        CallWarningNotifier.show(this, risk, digits)
+        val shown = risk ?: return
+        Log.i(TAG, "incoming call risk=${shown.first.level} score=${shown.first.score}")
+        CallWarningNotifier.show(this, shown.first, digits, shown.second)
     }
 
     private fun Call.Details.verification(): CallerVerification =

@@ -9,6 +9,7 @@ internal data class OptionsUiState(
     val record: PairingRecord?,
     val silenceRisky: Boolean,
     val theme: ThemeChoice,
+    val deliveryStart: DeliveryStart,
     val numbers: List<String>,
     val generation: Int = 0,
 )
@@ -26,6 +27,11 @@ internal class OptionsViewModel(
 
     fun setTheme(choice: ThemeChoice) {
         settings.setTheme(choice)
+        refresh()
+    }
+
+    fun setDeliveryStart(start: DeliveryStart) {
+        settings.setDeliveryStart(start)
         refresh()
     }
 
@@ -56,6 +62,7 @@ internal class OptionsViewModel(
             record = pairing.record(),
             silenceRisky = settings.silenceRisky.value,
             theme = settings.theme.value,
+            deliveryStart = settings.deliveryStart.value,
             numbers = settings.silencedNumbers.value,
             generation = generation,
         )

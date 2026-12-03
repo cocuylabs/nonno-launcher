@@ -51,6 +51,8 @@ internal fun OptionsScreen(
     onRemovePairing: () -> Unit,
     onToggleSilence: () -> Unit,
     onTheme: (ThemeChoice) -> Unit,
+    onDeliveryStart: (DeliveryStart) -> Unit,
+    onSendDelivery: () -> Unit,
     onNumbers: () -> Unit,
     onAllowed: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
@@ -111,6 +113,26 @@ internal fun OptionsScreen(
             filled =
                 state.theme == ThemeChoice.DARK,
         )
+        Text(stringResource(R.string.delivery_options_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.delivery_options_body), style = MaterialTheme.typography.bodyLarge)
+        WideButton(
+            stringResource(R.string.delivery_options_home),
+            { onDeliveryStart(DeliveryStart.HOME) },
+            filled = state.deliveryStart == DeliveryStart.HOME,
+        )
+        WideButton(
+            stringResource(R.string.delivery_options_pin),
+            { onDeliveryStart(DeliveryStart.PIN) },
+            filled = state.deliveryStart == DeliveryStart.PIN,
+        )
+        WideButton(
+            stringResource(R.string.delivery_options_off),
+            { onDeliveryStart(DeliveryStart.OFF) },
+            filled = state.deliveryStart == DeliveryStart.OFF,
+        )
+        if (state.record?.role == PhoneRole.HELPER) {
+            WideButton(stringResource(R.string.delivery_send), onSendDelivery, filled = false)
+        }
         WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
         WideButton(stringResource(R.string.allowed_open), onAllowed)
         Text(stringResource(R.string.options_apps_title), style = MaterialTheme.typography.titleLarge)

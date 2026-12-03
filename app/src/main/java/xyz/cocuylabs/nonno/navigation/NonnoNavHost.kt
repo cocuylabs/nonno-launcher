@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -31,6 +32,12 @@ import xyz.cocuylabs.nonno.apps.FACEBOOK_PACKAGES
 import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
 import xyz.cocuylabs.nonno.apps.NewAppsScreen
 import xyz.cocuylabs.nonno.apps.StorageScreen
+import xyz.cocuylabs.nonno.delivery.DeliveryHoursScreen
+import xyz.cocuylabs.nonno.delivery.DeliveryLinkResultScreen
+import xyz.cocuylabs.nonno.delivery.DeliveryOffScreen
+import xyz.cocuylabs.nonno.delivery.DeliverySendScreen
+import xyz.cocuylabs.nonno.delivery.DeliveryStatusScreen
+import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
 import xyz.cocuylabs.nonno.family.OptionsScreen
 import xyz.cocuylabs.nonno.family.OptionsViewModel
@@ -109,6 +116,21 @@ data object NewAppsKey : NavKey
 data object StorageKey : NavKey
 
 @Serializable
+data object DeliveryKey : NavKey
+
+@Serializable
+data object DeliveryHoursKey : NavKey
+
+@Serializable
+data object DeliveryUnlockKey : NavKey
+
+@Serializable
+data object DeliveryEndKey : NavKey
+
+@Serializable
+data object DeliverySendKey : NavKey
+
+@Serializable
 data class CarefulKey(
     val app: String,
 ) : NavKey
@@ -138,6 +160,8 @@ fun NonnoNavHost(container: AppContainer) {
                                             container.clockSource,
                                             container.appLauncher,
                                             container.quarantineStore.pending,
+                                            container.deliveryWindows,
+                                            container.familySettings.deliveryStart,
                                         )
                                     }
                                 },
@@ -163,6 +187,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onSos = { backStack.add(SosKey) },
                         onNewApps = { backStack.add(NewAppsKey) },
                         onStorage = { backStack.add(StorageKey) },
+                        onDelivery = { backStack.add(DeliveryKey) },
                         onExtraApp = { packageName ->
                             val kind = container.appDirectory.carefulKind(packageName)
                             if (kind != null) {
@@ -212,6 +237,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onCheckCode = { backStack.add(PairCheckKey) },
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
+                        onSendDelivery = { backStack.add(DeliverySendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
                         onUnknownSource = { packageName ->
@@ -309,6 +335,83 @@ fun NonnoNavHost(container: AppContainer) {
                 entry<StorageKey> {
                     StorageScreen(onBack = { backStack.removeLastOrNull() })
                 }
+                entry<DeliveryKey> {
+                    val until by container.deliveryWindows.until.collectAsState()
+                    val start by container.familySettings.deliveryStart.collectAsState()
+                    val open = until > System.currentTimeMillis()
+                    when {
+                        open -> {
+                            DeliveryStatusScreen(
+                                untilMillis = until,
+                                canEnd = container.pinStore.hasPin(),
+                                onEnd = { backStack.add(DeliveryEndKey) },
+                                onBack = { backStack.removeLastOrNull() },
+                            )
+                        }
+
+                        start == DeliveryStart.OFF -> {
+                            DeliveryOffScreen(onBack = { backStack.removeLastOrNull() })
+                        }
+
+                        start == DeliveryStart.PIN && container.pinStore.hasPin() -> {
+                            LaunchedEffect(Unit) {
+                                backStack.removeLastOrNull()
+                                backStack.add(DeliveryUnlockKey)
+                            }
+                        }
+
+                        start == DeliveryStart.PIN -> {
+                            DeliveryLinkResultScreen(
+                                message = stringResource(R.string.delivery_needs_pin),
+                                onClose = { backStack.removeLastOrNull() },
+                            )
+                        }
+
+                        else -> {
+                            LaunchedEffect(Unit) {
+                                backStack.removeLastOrNull()
+                                backStack.add(DeliveryHoursKey)
+                            }
+                        }
+                    }
+                }
+                entry<DeliveryHoursKey> {
+                    DeliveryHoursScreen(
+                        store = container.deliveryWindows,
+                        onDone = {
+                            while (backStack.size > 1) backStack.removeLastOrNull()
+                        },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<DeliveryUnlockKey> {
+                    PinRoute(
+                        container = container,
+                        replacing = false,
+                        onLeave = { backStack.removeLastOrNull() },
+                        onDone = {
+                            backStack.removeLastOrNull()
+                            backStack.add(DeliveryHoursKey)
+                        },
+                    )
+                }
+                entry<DeliveryEndKey> {
+                    PinRoute(
+                        container = container,
+                        replacing = false,
+                        onLeave = { backStack.removeLastOrNull() },
+                        onDone = {
+                            container.deliveryWindows.clear()
+                            while (backStack.size > 1) backStack.removeLastOrNull()
+                        },
+                    )
+                }
+                entry<DeliverySendKey> {
+                    DeliverySendScreen(
+                        pairing = container.pairingStore,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
                 entry<CarefulKey> { key ->
                     val app = remember(key.app) { runCatching { CarefulApp.valueOf(key.app) }.getOrNull() }
                     if (app == null) {
@@ -364,6 +467,7 @@ private fun OptionsRoute(
     onCheckCode: () -> Unit,
     onRemovePairing: () -> Unit,
     onNumbers: () -> Unit,
+    onSendDelivery: () -> Unit,
     onAllowed: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     onUnknownSource: (String) -> Unit,
@@ -390,6 +494,8 @@ private fun OptionsRoute(
         onRemovePairing = onRemovePairing,
         onToggleSilence = viewModel::toggleSilence,
         onTheme = viewModel::setTheme,
+        onDeliveryStart = viewModel::setDeliveryStart,
+        onSendDelivery = onSendDelivery,
         onNumbers = onNumbers,
         onAllowed = onAllowed,
         onCareful = onCareful,
