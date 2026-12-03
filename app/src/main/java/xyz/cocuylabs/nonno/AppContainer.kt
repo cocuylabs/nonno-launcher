@@ -1,8 +1,11 @@
 package xyz.cocuylabs.nonno
 
 import android.content.Context
+import xyz.cocuylabs.nonno.apps.AppDirectory
 import xyz.cocuylabs.nonno.apps.AppLauncher
+import xyz.cocuylabs.nonno.apps.AppWatch
 import xyz.cocuylabs.nonno.apps.PackageManagerAppLauncher
+import xyz.cocuylabs.nonno.apps.QuarantineStore
 import xyz.cocuylabs.nonno.clock.ClockSource
 import xyz.cocuylabs.nonno.clock.SystemClockSource
 import xyz.cocuylabs.nonno.family.FamilySettings
@@ -23,4 +26,7 @@ class AppContainer(
     val pinStore: PinStore = HashedPinStore(SharedPrefsPinRecordStore(appContext))
     val pairingStore: PairingStore = SharedPrefsPairingStore(appContext)
     val familySettings: FamilySettings = FamilySettings(appContext)
+    val quarantineStore: QuarantineStore = QuarantineStore(appContext)
+    internal val appDirectory: AppDirectory = AppDirectory(appContext)
+    internal val appWatch: AppWatch = AppWatch(appContext, quarantineStore, appDirectory)
 }

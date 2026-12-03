@@ -114,3 +114,9 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 ## 2026-12-03 — Foto de fondo fija entra en el 1.0
 
 - **Decisión:** la foto de fondo fija (propuesta anterior) va en el **1.0**. La rotación de fotos queda para v1.1. Las reglas de accesibilidad y privacidad de la propuesta siguen valiendo.
+
+## 2026-12-03 — Lista de apps permitidas en Opciones
+
+- **Decisión:** en Opciones (detrás del PIN) hay una lista de todas las apps instaladas con un interruptor «Permitida» por app. Permitida significa que aparece en la pantalla de inicio (y en el modo Clásico). Es la cara visible de la cuarentena: toda app nueva entra apagada hasta que el familiar la enciende.
+- **Diseño:** las apps nuevas o sin aprobar salen primero, con la fuente de instalación (Play u otra) cuando `InstallSourceInfo` la dé. Teléfono, Mensajes, Cámara y Fotos vienen permitidas de fábrica. Play Store, Facebook, navegador, Archivos y Ajustes siguen detrás del PIN aunque estén permitidas (marca «Pide PIN»). Interruptores de al menos 56 dp, etiqueta de texto, búsqueda por nombre, sin gestos. El estado se guarda solo en el teléfono; se incluirá en el respaldo de v1.1.
+- **Límite que hay que decir con honestidad:** un launcher solo oculta la app de su propia pantalla. No impide que se abra desde una notificación, un enlace u otra app, ni impide instalar. El bloqueo duro necesita Device Owner (fase 2).

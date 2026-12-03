@@ -62,13 +62,15 @@ Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están l
 - Silenciar llamadas naranja y rojas, o números elegidos, está en Opciones y apagado. Nunca se rechaza una llamada. Todavía no se leen los contactos, así que esa opción puede silenciar un número guardado. El tema puede ser el del teléfono, claro u oscuro.
 - El texto del consentimiento es un borrador, no asesoría legal.
 
-### 6. Cuarentena de instalaciones y scareware
+### 6. Cuarentena de instalaciones y scareware — hecho (2026-12-03)
 
-- Al instalarse una app nueva (`LauncherApps.Callback` + `InstallSourceInfo`), no mostrarla en el inicio, decir de dónde vino, pedir aprobación y ofrecer desinstalar.
-- Poner Play Store y Facebook (también navegador, Archivos y Ajustes) detrás del PIN.
-- Pantalla educativa al abrirlos desde el launcher: si un anuncio dice que el teléfono se va a llenar en minutos, es una estafa.
-- Pantalla honesta de almacenamiento (espacio real, p. ej. `StatFs`, y un enlace a Ajustes). Nada de «limpiador de RAM».
-- Guía para que el familiar apague «instalar apps desconocidas» en Chrome, Facebook y Archivos.
+- La primera lectura, cuando Nonno es la pantalla de inicio, solo recuerda lo ya instalado. No pone el teléfono en cuarentena. Después, una app nueva (también de Play) queda fuera del inicio hasta que el familiar la enciende. Si Nonno no es la pantalla de inicio, la lista está incompleta a propósito: no se usa `QUERY_ALL_PACKAGES`. Una app sin ícono de inicio puede no verse.
+- En Opciones, «Apps en la pantalla de inicio»: interruptor por app, nuevas primero, búsqueda por nombre. Teléfono, Mensajes, Cámara y Fotos siguen siempre en el inicio. Play, Facebook, navegador, Archivos y Ajustes dicen «pide el PIN» y, cada vez que se abren desde Nonno, muestran el aviso del anuncio que llena el teléfono.
+- El aviso del inicio y la notificación (si hay permiso) llevan a la ficha: de dónde vino, quitar con el desinstalador del sistema, o avisar al familiar con un borrador. Permitir pide el PIN o el código de 6 dígitos. El código de recupero no sirve. Cinco fallos bloquean un minuto.
+- Nonno no puede cerrar otras apps ni impedir la instalación. El interruptor de orígenes desconocidos lo toca el familiar; Nonno solo abre el ajuste de Chrome, Facebook o Archivos si esa app está instalada.
+- «Espacio del teléfono» usa `StatFs` y abre el almacenamiento del sistema. No hay limpiador de memoria.
+- El texto del aviso es un borrador. Conviene que lo revise un abogado antes de publicar (punto 8).
+- Revisado en el emulador Pixel API 34: espacio real (4,5 GB libres de 5,8 GB), lista con Chrome marcado «pide el PIN», Calendar encendido aparece en el inicio y se abre, y al apagarlo sale. Play no está en esa imagen: el aviso lo dice y no abre nada.
 
 ### 7. Ventana «espero una entrega»
 
@@ -116,3 +118,5 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 - **Respaldo sin backend** (ver `DECISIONS.md`, propuesto): exportar/importar archivo de configuración cifrado sin el hash del PIN; excluir `nonno_pin.xml` de Auto Backup (`backup_rules` / `data_extraction_rules`). **Decidido: v1.1.** No implementar para el 1.0.
 
 - **Foto de fondo** (ver `DECISIONS.md`, propuesto): selector de fotos de Android, copia reducida en carpeta privada, mosaicos y reloj sólidos sobre la foto. **Decidido: foto fija en el 1.0**, rotación en v1.1.
+
+- **Lista de apps permitidas** (ver `DECISIONS.md`): hecha en el punto 6. Interruptor en Opciones, nuevas apagadas, marca «pide el PIN» en Play, Facebook, navegador, Archivos y Ajustes.

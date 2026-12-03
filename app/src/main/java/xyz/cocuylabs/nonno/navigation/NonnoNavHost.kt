@@ -1,11 +1,16 @@
 package xyz.cocuylabs.nonno.navigation
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -18,6 +23,14 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.serialization.Serializable
 import xyz.cocuylabs.nonno.AppContainer
+import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.AllowedAppsScreen
+import xyz.cocuylabs.nonno.apps.CarefulApp
+import xyz.cocuylabs.nonno.apps.EducationScreen
+import xyz.cocuylabs.nonno.apps.FACEBOOK_PACKAGES
+import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
+import xyz.cocuylabs.nonno.apps.NewAppsScreen
+import xyz.cocuylabs.nonno.apps.StorageScreen
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
 import xyz.cocuylabs.nonno.family.OptionsScreen
 import xyz.cocuylabs.nonno.family.OptionsViewModel
@@ -32,6 +45,7 @@ import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.help.HelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
+import xyz.cocuylabs.nonno.home.HomeExtra
 import xyz.cocuylabs.nonno.home.HomeScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 
@@ -85,6 +99,20 @@ data class SendKey(
     val body: String,
 ) : NavKey
 
+@Serializable
+data object AllowedAppsKey : NavKey
+
+@Serializable
+data object NewAppsKey : NavKey
+
+@Serializable
+data object StorageKey : NavKey
+
+@Serializable
+data class CarefulKey(
+    val app: String,
+) : NavKey
+
 @Composable
 fun NonnoNavHost(container: AppContainer) {
     val backStack = rememberNavBackStack(HomeKey)
@@ -105,15 +133,44 @@ fun NonnoNavHost(container: AppContainer) {
                         viewModel(
                             factory =
                                 viewModelFactory {
-                                    initializer { HomeViewModel(container.clockSource, container.appLauncher) }
+                                    initializer {
+                                        HomeViewModel(
+                                            container.clockSource,
+                                            container.appLauncher,
+                                            container.quarantineStore.pending,
+                                        )
+                                    }
                                 },
                         )
                     val state by viewModel.state.collectAsState()
+                    val watch by container.quarantineStore.watch.collectAsState()
+                    val factory = remember { container.appDirectory.factoryPackages() }
+                    val extraApps =
+                        remember(watch.approved, factory) {
+                            watch.approved
+                                .filter { it !in factory }
+                                .mapNotNull { packageName ->
+                                    container.appDirectory.describe(packageName)?.let { described ->
+                                        HomeExtra(packageName, described.label)
+                                    }
+                                }.sortedBy { it.label.lowercase() }
+                        }
                     HomeScreen(
                         state = state,
+                        extraApps = extraApps,
                         onAppTile = viewModel::onAppTile,
                         onFamilyTile = { backStack.add(FamilyKey) },
                         onSos = { backStack.add(SosKey) },
+                        onNewApps = { backStack.add(NewAppsKey) },
+                        onStorage = { backStack.add(StorageKey) },
+                        onExtraApp = { packageName ->
+                            val kind = container.appDirectory.carefulKind(packageName)
+                            if (kind != null) {
+                                backStack.add(CarefulKey(kind.name))
+                            } else if (!container.appDirectory.launchPackage(packageName)) {
+                                viewModel.showMissing()
+                            }
+                        },
                         onHelp = { backStack.add(PinKey) },
                         onDialogDismissed = viewModel::onDialogDismissed,
                     )
@@ -145,6 +202,7 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<OptionsKey> {
+                    val context = LocalContext.current
                     OptionsRoute(
                         container = container,
                         onPairHome = { backStack.add(PairHomeKey) },
@@ -154,6 +212,15 @@ fun NonnoNavHost(container: AppContainer) {
                         onCheckCode = { backStack.add(PairCheckKey) },
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
+                        onAllowed = { backStack.add(AllowedAppsKey) },
+                        onCareful = { app -> backStack.add(CarefulKey(app.name)) },
+                        onUnknownSource = { packageName ->
+                            try {
+                                context.startActivity(container.appDirectory.unknownSourceIntent(packageName))
+                            } catch (_: ActivityNotFoundException) {
+                                // The settings screen is missing on this phone. The button stays.
+                            }
+                        },
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
@@ -223,6 +290,39 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
+                entry<AllowedAppsKey> {
+                    AllowedAppsScreen(
+                        store = container.quarantineStore,
+                        directory = container.appDirectory,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<NewAppsKey> {
+                    NewAppsScreen(
+                        store = container.quarantineStore,
+                        directory = container.appDirectory,
+                        pinStore = container.pinStore,
+                        pairing = container.pairingStore,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<StorageKey> {
+                    StorageScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<CarefulKey> { key ->
+                    val app = remember(key.app) { runCatching { CarefulApp.valueOf(key.app) }.getOrNull() }
+                    if (app == null) {
+                        LaunchedEffect(key.app) { backStack.removeLastOrNull() }
+                    } else {
+                        var missing by remember { mutableStateOf(false) }
+                        EducationScreen(
+                            app = app,
+                            failed = missing,
+                            onBack = { backStack.removeLastOrNull() },
+                            onOpen = { missing = !container.appDirectory.launch(app) },
+                        )
+                    }
+                }
             },
     )
 }
@@ -264,8 +364,19 @@ private fun OptionsRoute(
     onCheckCode: () -> Unit,
     onRemovePairing: () -> Unit,
     onNumbers: () -> Unit,
+    onAllowed: () -> Unit,
+    onCareful: (CarefulApp) -> Unit,
+    onUnknownSource: (String) -> Unit,
     onBack: () -> Unit,
 ) {
+    val sources =
+        listOf(
+            R.string.options_source_chrome to listOf("com.android.chrome"),
+            R.string.options_source_facebook to FACEBOOK_PACKAGES,
+            R.string.options_source_files to FILES_PACKAGES,
+        ).mapNotNull { (label, packages) ->
+            container.appDirectory.firstInstalled(packages)?.let { label to it }
+        }
     val viewModel = optionsViewModel(container)
     val state by viewModel.state.collectAsState()
     OptionsScreen(
@@ -280,6 +391,10 @@ private fun OptionsRoute(
         onToggleSilence = viewModel::toggleSilence,
         onTheme = viewModel::setTheme,
         onNumbers = onNumbers,
+        onAllowed = onAllowed,
+        onCareful = onCareful,
+        sources = sources,
+        onUnknownSource = onUnknownSource,
         onBack = onBack,
     )
 }

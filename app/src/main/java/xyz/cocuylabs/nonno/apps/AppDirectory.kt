@@ -1,0 +1,190 @@
+package xyz.cocuylabs.nonno.apps
+
+import android.app.role.RoleManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInstaller
+import android.net.Uri
+import android.os.Build
+import android.os.Process
+import android.provider.MediaStore
+import android.provider.Settings
+import androidx.annotation.RequiresApi
+import androidx.core.net.toUri
+
+data class AppDescription(
+    val packageName: String,
+    val label: String,
+    val origin: InstallOrigin,
+    val installerLabel: String?,
+)
+
+/** What Nonno can see without QUERY_ALL_PACKAGES. Apps with no home-screen icon may be missing. */
+internal class AppDirectory(
+    private val context: Context,
+) {
+    fun launchablePackages(): Set<String>? =
+        runCatching {
+            val launcher = context.getSystemService(android.content.pm.LauncherApps::class.java) ?: return emptySet()
+            launcher
+                .getActivityList(null, Process.myUserHandle())
+                .map { it.componentName.packageName }
+                .toSet()
+        }.getOrNull()
+
+    fun describe(packageName: String): AppDescription? {
+        val label = appLabel(packageName) ?: return null
+        val installer = installerPackage(packageName)
+        return AppDescription(
+            packageName = packageName,
+            label = label,
+            origin = classifyInstall(installer, sourceKind(packageName)),
+            installerLabel = installer?.let { appLabel(it) },
+        )
+    }
+
+    fun seesEveryApp(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return true
+        return holdsHomeRole()
+    }
+
+    fun factoryPackages(): Set<String> =
+        setOfNotNull(
+            resolvedPackage(Intent(Intent.ACTION_DIAL)),
+            resolvedPackage(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MESSAGING)),
+            resolvedPackage(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)),
+            resolvedPackage(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)),
+        )
+
+    fun carefulKind(packageName: String): CarefulApp? =
+        when {
+            packageName == PLAY_STORE_PACKAGE || packageName == "com.google.android.feedback" -> CarefulApp.PLAY_STORE
+            packageName in FACEBOOK_PACKAGES -> CarefulApp.FACEBOOK
+            packageName in FILES_PACKAGES || packageName == resolvedFilesPackage() -> CarefulApp.FILES
+            packageName == "com.android.settings" -> CarefulApp.SETTINGS
+            packageName in BROWSER_PACKAGES || packageName == resolvedBrowserPackage() -> CarefulApp.BROWSER
+            else -> null
+        }
+
+    fun listedApps(state: AppWatchState): List<ListedApp> {
+        val installed = launchablePackages() ?: return emptyList()
+        val factory = factoryPackages()
+        return sortListedApps(
+            installed.map { packageName ->
+                val described = describe(packageName)
+                ListedApp(
+                    packageName = packageName,
+                    label = described?.label ?: packageName,
+                    origin = described?.origin ?: InstallOrigin.UNKNOWN,
+                    installerLabel = described?.installerLabel,
+                    allowed = packageName in state.approved || packageName in factory,
+                    asksPin = carefulKind(packageName) != null,
+                    factory = packageName in factory,
+                )
+            },
+        )
+    }
+
+    fun launchPackage(packageName: String): Boolean {
+        val intent = packageIntent(packageName) ?: return false
+        return start(intent)
+    }
+
+    fun launch(app: CarefulApp): Boolean {
+        val intent =
+            when (app) {
+                CarefulApp.PLAY_STORE -> packageIntent(PLAY_STORE_PACKAGE)
+                CarefulApp.FACEBOOK -> FACEBOOK_PACKAGES.firstNotNullOfOrNull { packageIntent(it) }
+                CarefulApp.BROWSER -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)
+                CarefulApp.FILES -> filesIntent()
+                CarefulApp.SETTINGS -> Intent(Settings.ACTION_SETTINGS)
+            } ?: return false
+        return start(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    fun uninstall(packageName: String) {
+        val intent =
+            Intent(Intent.ACTION_DELETE)
+                .setData("package:$packageName".toUri())
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        start(intent)
+    }
+
+    fun firstInstalled(packages: List<String>): String? =
+        packages.firstOrNull { packageName ->
+            runCatching { context.packageManager.getPackageInfo(packageName, 0) }.isSuccess
+        }
+
+    fun unknownSourceIntent(packageName: String): Intent =
+        Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)
+            .setData(Uri.fromParts("package", packageName, null))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    private fun filesIntent(): Intent? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val selector = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_FILES)
+            if (selector.resolveActivity(context.packageManager) != null) return selector
+        }
+        return FILES_PACKAGES.firstNotNullOfOrNull { packageIntent(it) }
+    }
+
+    private fun packageIntent(packageName: String): Intent? =
+        context.packageManager.getLaunchIntentForPackage(packageName)?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    private fun installerPackage(packageName: String): String? =
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                context.packageManager.getInstallSourceInfo(packageName).installingPackageName
+            } else {
+                @Suppress("DEPRECATION")
+                context.packageManager.getInstallerPackageName(packageName)
+            }
+        }.getOrNull()
+
+    private fun sourceKind(packageName: String): PackageSourceKind {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return PackageSourceKind.UNKNOWN_API
+        return sourceKindAt33(packageName)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun sourceKindAt33(packageName: String): PackageSourceKind =
+        runCatching {
+            when (context.packageManager.getInstallSourceInfo(packageName).packageSource) {
+                PackageInstaller.PACKAGE_SOURCE_STORE -> PackageSourceKind.STORE
+                PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE -> PackageSourceKind.LOCAL_FILE
+                PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE -> PackageSourceKind.DOWNLOADED_FILE
+                PackageInstaller.PACKAGE_SOURCE_OTHER -> PackageSourceKind.OTHER
+                else -> PackageSourceKind.UNSPECIFIED
+            }
+        }.getOrDefault(PackageSourceKind.UNSPECIFIED)
+
+    private fun appLabel(packageName: String): String? =
+        runCatching {
+            val info: ApplicationInfo = context.packageManager.getApplicationInfo(packageName, 0)
+            context.packageManager.getApplicationLabel(info).toString()
+        }.getOrNull()
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun holdsHomeRole(): Boolean {
+        val roles = context.getSystemService(RoleManager::class.java) ?: return false
+        return roles.isRoleHeld(RoleManager.ROLE_HOME)
+    }
+
+    private fun resolvedBrowserPackage(): String? =
+        resolvedPackage(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER))
+
+    private fun resolvedFilesPackage(): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+        return resolvedPackage(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_FILES))
+    }
+
+    private fun resolvedPackage(intent: Intent): String? =
+        runCatching { intent.resolveActivity(context.packageManager)?.packageName }.getOrNull()
+
+    private fun start(intent: Intent): Boolean =
+        runCatching {
+            context.startActivity(intent)
+            true
+        }.getOrDefault(false)
+}

@@ -18,4 +18,9 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        (application as NonnoApp).container.appWatch.refresh(announce = true)
+    }
 }

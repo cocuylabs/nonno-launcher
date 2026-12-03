@@ -41,12 +41,21 @@ import java.util.Locale
 
 private val TileMinHeight = 88.dp
 
+data class HomeExtra(
+    val packageName: String,
+    val label: String,
+)
+
 @Composable
 fun HomeScreen(
     state: HomeUiState,
+    extraApps: List<HomeExtra>,
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
     onSos: () -> Unit,
+    onNewApps: () -> Unit,
+    onStorage: () -> Unit,
+    onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onDialogDismissed: () -> Unit,
     modifier: Modifier = Modifier,
@@ -61,12 +70,19 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             ClockHeader(now = state.now)
+            if (state.pendingApps > 0) {
+                Tile(R.string.apps_banner, onClick = onNewApps, warning = true)
+            }
             Tile(R.string.tile_sos, onClick = onSos, danger = true)
             Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
             Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
             Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
             Tile(R.string.tile_photos, onClick = { onAppTile(HomeApp.PHOTOS) })
+            extraApps.forEach { extra ->
+                ExtraTile(extra.label, onClick = { onExtraApp(extra.packageName) })
+            }
             Tile(R.string.tile_family, onClick = onFamilyTile)
+            Tile(R.string.tile_storage, onClick = onStorage)
             Spacer(Modifier.height(8.dp))
             OutlinedButton(
                 onClick = onHelp,
@@ -140,18 +156,30 @@ private fun Tile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     danger: Boolean = false,
+    warning: Boolean = false,
 ) {
     val colors =
-        if (danger) {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError,
-            )
-        } else {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            )
+        when {
+            danger -> {
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                )
+            }
+
+            warning -> {
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary,
+                )
+            }
+
+            else -> {
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
         }
     Button(
         onClick = onClick,
@@ -160,6 +188,25 @@ private fun Tile(
         colors = colors,
     ) {
         Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun ExtraTile(
+    label: String,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = TileMinHeight),
+        shape = RoundedCornerShape(24.dp),
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            ),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 

@@ -55,4 +55,5 @@ Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, sec
 
 - The PIN is chosen on the phone and stored as a salted hash (`HashedPinStore`). There is no default PIN.
 - The family tile opens a paired helper, or explains that pairing is in Help. Call warnings are notifications. The service always allows the call, and silences only after an explicit opt-in.
+- A new app stays off the home screen until the helper allows it in Options. Nonno cannot block the install or close other apps. Phone, Messages, Camera, and Photos stay on the home screen.
 - Launcher icon is the vector shield (navy field, cream shield, plus a monochrome version). The wordmark is still a sketch in `design/`.

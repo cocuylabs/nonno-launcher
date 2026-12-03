@@ -19,17 +19,20 @@ enum class HomeDialog { MISSING_APP }
 data class HomeUiState(
     val now: LocalDateTime? = null,
     val dialog: HomeDialog? = null,
+    val pendingApps: Int = 0,
 )
 
 class HomeViewModel(
     clockSource: ClockSource,
     private val appLauncher: AppLauncher,
+    pending: StateFlow<List<String>>,
 ) : ViewModel() {
     private val dialog = MutableStateFlow<HomeDialog?>(null)
 
     val state: StateFlow<HomeUiState> =
-        combine(clockSource.minuteTicks(), dialog) { now, dialog -> HomeUiState(now, dialog) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
+        combine(clockSource.minuteTicks(), dialog, pending) { now, dialog, waiting ->
+            HomeUiState(now, dialog, waiting.size)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
 
     fun onAppTile(app: HomeApp) {
         if (!appLauncher.launch(app)) dialog.update { HomeDialog.MISSING_APP }
@@ -37,6 +40,10 @@ class HomeViewModel(
 
     fun onDialogDismissed() {
         dialog.update { null }
+    }
+
+    fun showMissing() {
+        dialog.update { HomeDialog.MISSING_APP }
     }
 
     private companion object {

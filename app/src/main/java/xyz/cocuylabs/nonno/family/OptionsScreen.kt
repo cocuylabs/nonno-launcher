@@ -32,6 +32,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.CarefulApp
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
@@ -51,6 +52,10 @@ internal fun OptionsScreen(
     onToggleSilence: () -> Unit,
     onTheme: (ThemeChoice) -> Unit,
     onNumbers: () -> Unit,
+    onAllowed: () -> Unit,
+    onCareful: (CarefulApp) -> Unit,
+    sources: List<Pair<Int, String>>,
+    onUnknownSource: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -107,6 +112,27 @@ internal fun OptionsScreen(
                 state.theme == ThemeChoice.DARK,
         )
         WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
+        WideButton(stringResource(R.string.allowed_open), onAllowed)
+        Text(stringResource(R.string.options_apps_title), style = MaterialTheme.typography.titleLarge)
+        Text(
+            stringResource(R.string.options_apps_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        WideButton(stringResource(R.string.careful_play), { onCareful(CarefulApp.PLAY_STORE) }, filled = false)
+        WideButton(stringResource(R.string.careful_facebook), { onCareful(CarefulApp.FACEBOOK) }, filled = false)
+        WideButton(stringResource(R.string.careful_browser), { onCareful(CarefulApp.BROWSER) }, filled = false)
+        WideButton(stringResource(R.string.careful_files), { onCareful(CarefulApp.FILES) }, filled = false)
+        WideButton(stringResource(R.string.careful_settings), { onCareful(CarefulApp.SETTINGS) }, filled = false)
+        Text(stringResource(R.string.options_sources_title), style = MaterialTheme.typography.titleLarge)
+        Text(
+            stringResource(R.string.options_sources_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        sources.forEach { (label, packageName) ->
+            WideButton(stringResource(label), { onUnknownSource(packageName) }, filled = false)
+        }
         Text(stringResource(R.string.options_permissions), style = MaterialTheme.typography.titleLarge)
         Text(
             stringResource(R.string.options_open_settings),

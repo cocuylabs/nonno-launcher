@@ -1,0 +1,96 @@
+package xyz.cocuylabs.nonno.apps
+
+import android.app.role.RoleManager
+import android.content.Context
+import android.content.pm.LauncherApps
+import android.os.Build
+import android.os.UserHandle
+import androidx.annotation.RequiresApi
+import xyz.cocuylabs.nonno.R
+
+/** Notices installs while Nonno is running, and catches up the next time it starts. */
+internal class AppWatch(
+    private val context: Context,
+    private val store: QuarantineStore,
+    private val directory: AppDirectory,
+) {
+    private var started = false
+
+    fun start() {
+        if (started) return
+        started = true
+        refresh(announce = true)
+        val launcher = context.getSystemService(LauncherApps::class.java) ?: return
+        launcher.registerCallback(callback)
+    }
+
+    fun refresh(announce: Boolean) {
+        // Before Android 11 every app is visible. After that, only the home app sees the full list.
+        // A partial list must not be saved, or the rest of the phone would look newly installed.
+        if (!canSeeInstalledApps()) return
+        val installed = directory.launchablePackages() ?: return
+        val before = store.state().pending
+        store.apply(reconcileApps(store.state(), installed, context.packageName))
+        val pending = store.state().pending
+        if (pending.isEmpty()) {
+            NewAppNotifier.cancel(context)
+            return
+        }
+        val arrived = pending - before
+        if (announce && arrived.isNotEmpty()) {
+            val name = directory.describe(arrived.first())?.label ?: context.getString(R.string.apps_unknown_name)
+            val text =
+                if (arrived.size == 1) {
+                    context.getString(R.string.apps_notice_one, name)
+                } else {
+                    context.resources.getQuantityString(R.plurals.apps_notice_many, arrived.size, arrived.size)
+                }
+            NewAppNotifier.show(context, context.getString(R.string.apps_notice_title), text)
+        }
+    }
+
+    private val callback =
+        object : LauncherApps.Callback() {
+            override fun onPackageRemoved(
+                packageName: String?,
+                user: UserHandle?,
+            ) {
+                refresh(announce = false)
+            }
+
+            override fun onPackageAdded(
+                packageName: String?,
+                user: UserHandle?,
+            ) {
+                refresh(announce = true)
+            }
+
+            override fun onPackageChanged(
+                packageName: String?,
+                user: UserHandle?,
+            ) = Unit
+
+            override fun onPackagesAvailable(
+                packageNames: Array<out String>?,
+                user: UserHandle?,
+                replacing: Boolean,
+            ) = Unit
+
+            override fun onPackagesUnavailable(
+                packageNames: Array<out String>?,
+                user: UserHandle?,
+                replacing: Boolean,
+            ) = Unit
+        }
+
+    private fun canSeeInstalledApps(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return true
+        return holdsHomeRole()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun holdsHomeRole(): Boolean {
+        val roles = context.getSystemService(RoleManager::class.java) ?: return false
+        return roles.isRoleHeld(RoleManager.ROLE_HOME)
+    }
+}
