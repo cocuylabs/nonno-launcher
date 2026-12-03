@@ -53,6 +53,6 @@ Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, sec
 
 ## Known placeholders (must not ship)
 
-- PIN is a placeholder (`PlaceholderPinVerifier`, `"0000"`); replace with a user-chosen hashed PIN before release.
+- The PIN is chosen on the phone and stored as a salted hash (`HashedPinStore`). There is no default PIN.
 - Family tile and call warning UI are stubs. The call service only logs the risk tier and always allows the call.
 - Launcher icon is a placeholder shield.

@@ -19,6 +19,22 @@
     <string name="pin_digit_label">Dígito %1$s</string>
     <string name="pin_delete">Borrar</string>
     <string name="pin_confirm">Continuar</string>
+    <string name="pin_choose_title">Elige un PIN</string>
+    <string name="pin_choose_hint">Elígelo con tu familiar. Lo necesitas para abrir Ayuda.</string>
+    <string name="pin_change_title">Elige un PIN nuevo</string>
+    <string name="pin_change_hint">Elige un PIN nuevo con tu familiar.</string>
+    <string name="pin_confirm_title">Escribe el PIN otra vez</string>
+    <string name="pin_confirm_hint">Escribe el mismo PIN una vez más.</string>
+    <string name="pin_mismatch">Esos PIN no coinciden. Empieza de nuevo.</string>
+    <string name="pin_recovery_title">Anota este código</string>
+    <string name="pin_recovery_hint">Si olvidas el PIN, este código permite elegir otro. Guárdalo con tu familiar.</string>
+    <string name="pin_recovery_ack">Ya lo anoté</string>
+    <string name="pin_forgot">Olvidé mi PIN</string>
+    <string name="pin_recovery_entry_title">Escribe el código de recuperación</string>
+    <string name="pin_recovery_entry_hint">Escribe el código de %1$d dígitos que anotaste.</string>
+    <string name="pin_recovery_entry_lost">Si también lo perdiste, abre los ajustes de Android, luego Aplicaciones, luego Nonno, luego Almacenamiento, y borra el almacenamiento. Eso elimina los datos de Nonno en este teléfono.</string>
+    <string name="pin_recovery_wrong">Ese código no es correcto. Inténtalo de nuevo.</string>
+    <string name="pin_change">Cambiar el PIN</string>
     <string name="pin_digits_entered">Dígitos ingresados: %1$d de %2$d</string>
     <string name="back">Volver</string>
 

@@ -13,7 +13,7 @@ Ya está y compila (tests unitarios, lint, APK debug y release con R8 para `play
 - `CallScreeningService` declarado; `CallRiskScorer` puro con tests; el servicio **siempre permite** la llamada (nunca rechaza ni silencia) y solo registra el nivel de riesgo, no el número.
 - Sabores `play` y `foss`, CI en GitHub Actions, strings en `values/` (inglés), `values-es/` y `values-pt-rBR/`.
 - Tipografía Atkinson Hyperlegible Next y la paleta de marca. El ícono es un escudo placeholder.
-- **PIN placeholder `0000`** (`PlaceholderPinVerifier`). **No debe salir a producción.**
+- **PIN:** lo elige quien abre Ayuda por primera vez y se guarda solo como hash en el teléfono. Ya no existe el placeholder `0000`.
 
 El `CallRiskScorer` actual es más simple que la tabla de puntaje de `PLAN.md` (aún no hay libphonenumber, historial de repeticiones, ventana de entrega ni lista de sospechosos). Al implementar el filtro de verdad, sigue el plan, no tomes el stub como diseño final. El código de país por defecto es `1` (EE. UU.), coherente con los papás de JC.
 
@@ -25,9 +25,18 @@ Una versión anterior de la cuadrícula en dos columnas cortaba las palabras a l
 
 Revisado en el emulador Pixel 9 (API 36) con `assemblePlayDebug`, en inglés, español y portugués, a escala de fuente 100 % y 200 %, y también en una ventana más baja (1080×1920). El reloj y los mosaicos se leen enteros; los botones siguen por encima de 56 dp. A 200 % la fecha en una sola línea dejaba el número del día solo. Quedó en dos líneas: día de la semana y fecha. En la ventana baja con fuente grande hay que desplazar para ver Familia y Ayuda; el desplazamiento muestra las palabras completas.
 
-### 2. Reemplazar el PIN placeholder `0000`
+### 2. Reemplazar el PIN placeholder `0000` — hecho (2026-12-03)
 
-Es el único candado actual (Ayuda / ajustes) y **no puede publicarse**. Hace falta un PIN elegido por el familiar (o por la persona), guardado con hash en el teléfono, con un flujo de alta y de cambio. El esquema exacto (quién lo elige, cómo se recupera si se olvida) está en las preguntas abiertas: si no está claro, propone uno simple y local, sin servidor, y déjalo documentado. Actualiza los tests de `PinViewModel`.
+Propuesta local, sin servidor. JC puede cambiarla:
+
+- Quien abre Ayuda por primera vez elige un PIN de 4 dígitos y lo escribe otra vez. El texto pide hacerlo con el familiar. No hay PIN por defecto: `0000` no abre nada.
+- Solo se guarda un hash PBKDF2-HMAC-SHA256 con sal (120.000 iteraciones), en preferencias privadas. El PIN no queda en claro ni sale del teléfono.
+- Tras confirmar, se muestra una sola vez un código de 8 dígitos. No se guarda nada hasta pulsar «Ya lo anoté». «Olvidé mi PIN» pide ese código y deja elegir otro, con un código nuevo.
+- Si se pierden el PIN y el código, la única salida es borrar el almacenamiento de Nonno en los ajustes de Android. No hay un botón en la pantalla del PIN que lo borre.
+- Cambiar el PIN está en Ayuda, que ya pidió el PIN.
+- Probado en el emulador Pixel API 34: alta, PIN que no coincide, `0000` rechazado y el PIN elegido abre Ayuda. A escala de fuente 200 % el botón Continuar queda fijo abajo.
+
+`PlaceholderPinVerifier` ya no está en el código.
 
 ### 3. Ícono adaptativo de verdad
 
@@ -77,7 +86,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - ¿Revisamos el posible conflicto de nombre con ButApps («Nonno Launcher Tablet DEMO») antes de publicar?
 - ¿GitHub personal o `cocuylabs`?
-- ¿Esquema real del PIN (alta, recupero, quién lo elige)?
+- PIN: propuesta local ya implementada (punto 2). JC puede pedir otro modo de recupero.
 - Layout de una columna: lo revisó el agente en el emulador el 2026-12-03 (ver el punto 1).
 - ¿Canal principal de avisos y SOS: WhatsApp, SMS o ambos? (Chile vs EE. UU.)
 - ¿La cuenta de Play y la marca van a nombre de Cocuy Labs o de JC?

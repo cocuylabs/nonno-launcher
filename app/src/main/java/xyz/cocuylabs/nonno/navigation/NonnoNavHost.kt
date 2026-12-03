@@ -27,6 +27,9 @@ data object HomeKey : NavKey
 data object PinKey : NavKey
 
 @Serializable
+data object ChangePinKey : NavKey
+
+@Serializable
 data object HelpKey : NavKey
 
 @Composable
@@ -62,27 +65,58 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<PinKey> {
-                    val viewModel: PinViewModel =
-                        viewModel(
-                            factory = viewModelFactory { initializer { PinViewModel(container.pinVerifier) } },
-                        )
-                    val state by viewModel.state.collectAsState()
-                    PinScreen(
-                        state = state,
-                        onDigit = viewModel::onDigit,
-                        onDelete = viewModel::onDelete,
-                        onConfirm = viewModel::onConfirm,
-                        onUnlocked = {
-                            viewModel.onUnlockHandled()
+                    PinRoute(
+                        container = container,
+                        replacing = false,
+                        onLeave = { backStack.removeLastOrNull() },
+                        onDone = {
                             backStack.removeLastOrNull()
                             backStack.add(HelpKey)
                         },
-                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<ChangePinKey> {
+                    PinRoute(
+                        container = container,
+                        replacing = true,
+                        onLeave = { backStack.removeLastOrNull() },
+                        onDone = { backStack.removeLastOrNull() },
                     )
                 }
                 entry<HelpKey> {
-                    HelpScreen(onBack = { backStack.removeLastOrNull() })
+                    HelpScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onChangePin = { backStack.add(ChangePinKey) },
+                    )
                 }
             },
+    )
+}
+
+@Composable
+private fun PinRoute(
+    container: AppContainer,
+    replacing: Boolean,
+    onLeave: () -> Unit,
+    onDone: () -> Unit,
+) {
+    val viewModel: PinViewModel =
+        viewModel(
+            key = if (replacing) "change-pin" else "unlock-pin",
+            factory = viewModelFactory { initializer { PinViewModel(container.pinStore, replacing) } },
+        )
+    val state by viewModel.state.collectAsState()
+    PinScreen(
+        state = state,
+        onDigit = viewModel::onDigit,
+        onDelete = viewModel::onDelete,
+        onConfirm = viewModel::onConfirm,
+        onForgot = viewModel::onForgot,
+        onRecoveryAcknowledged = viewModel::onRecoveryAcknowledged,
+        onDone = {
+            viewModel.onDoneHandled()
+            onDone()
+        },
+        onBack = { if (!viewModel.onBack()) onLeave() },
     )
 }

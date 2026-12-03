@@ -29,6 +29,7 @@ import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 @Composable
 fun HelpScreen(
     onBack: () -> Unit,
+    onChangePin: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -56,6 +57,12 @@ fun HelpScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
             ) {
                 Text(stringResource(R.string.help_set_home), style = MaterialTheme.typography.labelLarge)
+            }
+            OutlinedButton(
+                onClick = onChangePin,
+                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.pin_change), style = MaterialTheme.typography.labelLarge)
             }
             Text(stringResource(R.string.help_calls_note), style = MaterialTheme.typography.bodyLarge)
             Text(
