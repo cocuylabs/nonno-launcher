@@ -74,6 +74,9 @@ internal fun OptionsScreen(
     onQuieted: () -> Unit,
     onAllowed: () -> Unit,
     onHomeTiles: () -> Unit,
+    pendingApps: List<Pair<String, String>>,
+    onApproveApp: (String) -> Unit,
+    onRemoveApp: (String) -> Unit,
     onHomeMode: (HomeMode) -> Unit,
     hasPhoto: Boolean,
     onPickPhoto: (Uri) -> Boolean,
@@ -137,6 +140,20 @@ internal fun OptionsScreen(
             filled = state.homeMode == HomeMode.CLASSIC,
         )
         WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
+        if (pendingApps.isNotEmpty()) {
+            SectionTitle(stringResource(R.string.apps_list_title))
+            Text(stringResource(R.string.apps_settings_body), style = MaterialTheme.typography.bodyLarge)
+            pendingApps.forEach { (packageName, label) ->
+                Text(label, style = MaterialTheme.typography.titleLarge)
+                WideButton(stringResource(R.string.apps_allow), { onApproveApp(packageName) })
+                WideButton(
+                    stringResource(R.string.apps_remove),
+                    { onRemoveApp(packageName) },
+                    filled = false,
+                    danger = true,
+                )
+            }
+        }
         WideButton(stringResource(R.string.allowed_open), onAllowed, filled = false)
         HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
         Text(stringResource(R.string.options_theme), style = MaterialTheme.typography.titleLarge)

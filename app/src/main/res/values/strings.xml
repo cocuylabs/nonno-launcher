@@ -178,7 +178,6 @@
     <string name="alert_close">Close</string>
 
     <string name="tile_storage">Phone space</string>
-    <string name="apps_banner">A new app needs a look</string>
     <string name="apps_list_title">New apps</string>
     <string name="apps_list_body">These apps are not on the home screen. Look at one at a time.</string>
     <string name="apps_none">There are no new apps waiting.</string>
@@ -200,7 +199,8 @@
     <string name="apps_locked">Too many tries. Wait one minute, then try again.</string>
     <string name="apps_need_pin">Set a PIN in Help before allowing an app. A helper code also works after pairing.</string>
     <string name="apps_notice_title">New app</string>
-    <string name="apps_notice_one">%1$s was installed. It is not on the home screen. Look at it in Nonno.</string>
+    <string name="apps_settings_body">These apps are off the home screen. Allow adds one to Basic and Classic. Remove opens the phone uninstaller. Nonno cannot close an app that opens by itself.</string>
+    <string name="apps_notice_one">%1$s was installed. It is not on the home screen. The helper allows it or removes it in Options.</string>
     <plurals name="apps_notice_many">
         <item quantity="one">%1$d new app was installed. It is not on the home screen.</item>
         <item quantity="other">%1$d new apps were installed. They are not on the home screen.</item>
@@ -235,18 +235,23 @@
     <string name="allowed_off">Not allowed</string>
     <string name="allowed_factory">Always allowed</string>
     <string name="allowed_asks_pin">Opening it asks for the PIN</string>
-    <string name="home_mode_body">Basic shows two big buttons on each row. Classic shows a list, with the name beside the icon.</string>
+    <string name="home_mode_body">Basic shows two big buttons on each row. Classic shows app icons, larger than a normal phone, with the name under each icon.</string>
     <string name="home_mode_basic">Basic</string>
     <string name="home_mode_classic">Classic</string>
     <string name="tiles_open">Home buttons</string>
     <string name="tiles_title">Home buttons</string>
-    <string name="tiles_body">Choose which buttons show and their order. Phone and Help stay. Up and Down move a button. There is no maximum yet.</string>
+    <string name="tiles_body">Drag a row to change the order. Phone and Help stay. There is no maximum yet.</string>
     <string name="tiles_up">Move up</string>
     <string name="tiles_down">Move down</string>
     <string name="tiles_hide">Hide</string>
     <string name="tiles_show">Show</string>
     <string name="tiles_hidden_title">Not on the home screen</string>
     <string name="tiles_hidden_none">Every button is on the home screen.</string>
+    <string name="tiles_add_title">Add an app</string>
+    <string name="tiles_add_body">New apps stay off the home screen until you add them. They show on Basic and Classic.</string>
+    <string name="tiles_add_none">There are no more apps to add.</string>
+    <string name="tiles_add">Add</string>
+    <string name="tiles_drag">Drag to move</string>
     <string name="photo_title">Home photo</string>
     <string name="photo_body">The photo stays on this phone. The clock and the buttons stay on solid colors so they stay easy to read.</string>
     <string name="photo_choose">Choose a photo</string>

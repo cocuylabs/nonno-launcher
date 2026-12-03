@@ -176,7 +176,6 @@
     <string name="alert_close">Fechar</string>
 
     <string name="tile_storage">Espaço do telefone</string>
-    <string name="apps_banner">Há um app novo para ver</string>
     <string name="apps_list_title">Apps novos</string>
     <string name="apps_list_body">Estes apps não estão na tela inicial. Veja um de cada vez.</string>
     <string name="apps_none">Não há apps novos esperando.</string>
@@ -198,7 +197,8 @@
     <string name="apps_locked">Tentativas demais. Espere um minuto e tente de novo.</string>
     <string name="apps_need_pin">Escolha um PIN na Ajuda antes de permitir um app. O código do familiar também serve depois do emparelhamento.</string>
     <string name="apps_notice_title">App novo</string>
-    <string name="apps_notice_one">%1$s foi instalado. Ele não está na tela inicial. Veja isso no Nonno.</string>
+    <string name="apps_settings_body">Estes apps ficam fora da tela inicial. Permitir adiciona um no Básico e no Clássico. Remover abre o desinstalador do telefone. O Nonno não consegue fechar um app que abre sozinho.</string>
+    <string name="apps_notice_one">%1$s foi instalado. Ele não está na tela inicial. O familiar permite ou remove em Opções.</string>
     <plurals name="apps_notice_many">
         <item quantity="one">%1$d app novo foi instalado. Ele não está na tela inicial.</item>
         <item quantity="many">%1$d apps novos foram instalados. Eles não estão na tela inicial.</item>
@@ -234,18 +234,23 @@
     <string name="allowed_off">Não permitida</string>
     <string name="allowed_factory">Sempre permitida</string>
     <string name="allowed_asks_pin">Ao abrir, pede o PIN</string>
-    <string name="home_mode_body">Básico mostra dois botões grandes por linha. Clássico mostra uma lista, com o nome ao lado do ícone.</string>
+    <string name="home_mode_body">Básico mostra dois botões grandes por linha. Clássico mostra ícones de apps, maiores que em um telefone normal, com o nome embaixo de cada ícone.</string>
     <string name="home_mode_basic">Básico</string>
     <string name="home_mode_classic">Clássico</string>
     <string name="tiles_open">Botões da tela inicial</string>
     <string name="tiles_title">Botões da tela inicial</string>
-    <string name="tiles_body">Escolha quais botões aparecem e a ordem. Telefone e Ajuda ficam. Subir e Descer movem um botão. Ainda não há um máximo.</string>
+    <string name="tiles_body">Arraste uma linha para mudar a ordem. Telefone e Ajuda continuam. Ainda não há um máximo.</string>
     <string name="tiles_up">Subir</string>
     <string name="tiles_down">Descer</string>
     <string name="tiles_hide">Ocultar</string>
     <string name="tiles_show">Mostrar</string>
     <string name="tiles_hidden_title">Fora da tela inicial</string>
     <string name="tiles_hidden_none">Todos os botões estão na tela inicial.</string>
+    <string name="tiles_add_title">Adicionar um app</string>
+    <string name="tiles_add_body">Apps novos ficam fora da tela inicial até você adicioná-los. Eles entram no Básico e no Clássico.</string>
+    <string name="tiles_add_none">Não há mais apps para adicionar.</string>
+    <string name="tiles_add">Adicionar</string>
+    <string name="tiles_drag">Arrastar para mover</string>
     <string name="photo_title">Foto da tela inicial</string>
     <string name="photo_body">A foto fica neste telefone. O relógio e os botões continuam sobre cores sólidas para continuar fáceis de ler.</string>
     <string name="photo_choose">Escolher uma foto</string>

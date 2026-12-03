@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.text.format.DateFormat
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -41,6 +43,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,8 +53,6 @@ import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
-import xyz.cocuylabs.nonno.ui.ButtonContentPadding
-import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.Navy
@@ -72,7 +73,6 @@ fun HomeScreen(
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
     onSos: () -> Unit,
-    onNewApps: () -> Unit,
     onStorage: () -> Unit,
     onDelivery: () -> Unit,
     onExtraApp: (String) -> Unit,
@@ -101,14 +101,13 @@ fun HomeScreen(
                     onAppTile,
                     onFamilyTile,
                     onSos,
-                    onNewApps,
                     onStorage,
                     onDelivery,
                     onExtraApp,
                     onHelp,
                 )
             if (classic) {
-                ClassicList(cells)
+                ClassicHome(cells, onPhoto = background != null)
             } else {
                 TileGrid(cells)
             }
@@ -219,11 +218,14 @@ private sealed interface TileMark {
     ) : TileMark
 }
 
+private enum class CellPlace { GRID, DOCK }
+
 private data class HomeCell(
     val label: String,
     val onClick: () -> Unit,
     val mark: TileMark,
     val tone: TileTone,
+    val place: CellPlace = CellPlace.GRID,
 )
 
 @Composable
@@ -234,7 +236,6 @@ private fun homeCells(
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
     onSos: () -> Unit,
-    onNewApps: () -> Unit,
     onStorage: () -> Unit,
     onDelivery: () -> Unit,
     onExtraApp: (String) -> Unit,
@@ -242,21 +243,13 @@ private fun homeCells(
 ): List<HomeCell> {
     val context = LocalContext.current
     val cells = mutableListOf<HomeCell>()
-    if (state.pendingApps > 0) {
-        cells +=
-            HomeCell(
-                stringResource(R.string.apps_banner),
-                onNewApps,
-                TileMark.Drawn(R.drawable.ic_tile_new),
-                TileTone.WARNING,
-            )
-    }
     cells +=
         HomeCell(
             stringResource(R.string.tile_sos),
             onSos,
             TileMark.Drawn(R.drawable.ic_tile_sos),
             TileTone.DANGER,
+            CellPlace.DOCK,
         )
     deliveryCell(state, onDelivery)?.let { cells += it }
     tiles.forEach { tile ->
@@ -305,6 +298,7 @@ private fun homeCells(
             onStorage,
             TileMark.Drawn(R.drawable.ic_tile_storage),
             TileTone.NORMAL,
+            CellPlace.DOCK,
         )
     cells +=
         HomeCell(
@@ -312,6 +306,7 @@ private fun homeCells(
             onHelp,
             TileMark.Drawn(R.drawable.ic_tile_help),
             TileTone.HELP,
+            CellPlace.DOCK,
         )
     return cells
 }
@@ -351,6 +346,7 @@ private fun deliveryCell(
         onDelivery,
         TileMark.Drawn(R.drawable.ic_tile_delivery),
         TileTone.WARNING,
+        CellPlace.DOCK,
     )
 }
 
@@ -404,27 +400,115 @@ private fun tileColors(tone: TileTone) =
     }
 
 @Composable
-private fun ClassicList(cells: List<HomeCell>) {
+private fun ClassicHome(
+    cells: List<HomeCell>,
+    onPhoto: Boolean,
+) {
+    ClassicGrid(cells.filter { it.place == CellPlace.GRID }, columns = 3, onPhoto = onPhoto)
+    ClassicGrid(cells.filter { it.place == CellPlace.DOCK }, columns = 2, onPhoto = onPhoto)
+}
+
+@Composable
+private fun ClassicGrid(
+    cells: List<HomeCell>,
+    columns: Int,
+    onPhoto: Boolean,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        cells.forEach { cell ->
-            Button(
-                onClick = cell.onClick,
-                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-                shape = RoundedCornerShape(24.dp),
-                colors = tileColors(cell.tone),
-                contentPadding = ButtonContentPadding,
+        cells.chunked(columns).forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Logo(cell.mark, cell.label)
-                    ButtonLabel(cell.label, textAlign = TextAlign.Start)
+                row.forEach { cell ->
+                    ClassicCell(cell, onPhoto, Modifier.weight(1f).fillMaxHeight())
                 }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f).fillMaxHeight()) }
             }
         }
     }
+}
+
+@Composable
+private fun ClassicCell(
+    cell: HomeCell,
+    onPhoto: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier =
+            modifier
+                .heightIn(min = MinTouchTarget)
+                .clickable(onClick = cell.onClick, role = Role.Button)
+                .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        ClassicMark(cell)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            cell.label,
+            modifier =
+                if (onPhoto) {
+                    Modifier
+                        .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                } else {
+                    Modifier
+                },
+            style = MaterialTheme.typography.bodyMedium.copy(hyphens = Hyphens.None),
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun ClassicMark(cell: HomeCell) {
+    val context = LocalContext.current
+    val bitmap =
+        when (val mark = cell.mark) {
+            is TileMark.App -> remember(mark.packageName) { mark.packageName?.let { HomeLogos.bitmap(context, it) } }
+            is TileMark.Drawn -> null
+        }
+    if (bitmap != null) {
+        Image(
+            bitmap,
+            contentDescription = null,
+            modifier = Modifier.size(64.dp),
+            contentScale = ContentScale.Fit,
+        )
+        return
+    }
+    val mark = cell.mark
+    if (mark is TileMark.Drawn) {
+        val (background, tint) =
+            when (cell.tone) {
+                TileTone.DANGER -> MaterialTheme.colorScheme.error to MaterialTheme.colorScheme.onError
+                TileTone.WARNING -> MaterialTheme.colorScheme.tertiary to MaterialTheme.colorScheme.onTertiary
+                TileTone.HELP -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurface
+                TileTone.NORMAL -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
+            }
+        Box(
+            modifier = Modifier.size(64.dp).background(background, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(mark.res),
+                contentDescription = null,
+                modifier = Modifier.size(36.dp),
+                tint = tint,
+            )
+        }
+        return
+    }
+    Text(
+        cell.label.take(1).uppercase(),
+        color = MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.titleLarge,
+    )
 }
 
 @Composable

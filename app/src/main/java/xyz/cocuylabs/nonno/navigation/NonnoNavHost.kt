@@ -220,7 +220,6 @@ fun NonnoNavHost(container: AppContainer) {
                         onAppTile = viewModel::onAppTile,
                         onFamilyTile = { backStack.add(FamilyKey) },
                         onSos = { backStack.add(SosKey) },
-                        onNewApps = { backStack.add(NewAppsKey) },
                         onStorage = { backStack.add(StorageKey) },
                         onDelivery = { backStack.add(DeliveryKey) },
                         onExtraApp = { packageName ->
@@ -578,6 +577,13 @@ private fun OptionsRoute(
         }
     val context = LocalContext.current
     val background by container.homeBackground.photo.collectAsState()
+    val watch by container.quarantineStore.watch.collectAsState()
+    val pendingApps =
+        watch.pending
+            .sorted()
+            .map { packageName ->
+                packageName to (container.appDirectory.describe(packageName)?.label ?: packageName)
+            }
     val viewModel = optionsViewModel(container)
     val state by viewModel.state.collectAsState()
     OptionsScreen(
@@ -598,6 +604,19 @@ private fun OptionsRoute(
         onQuieted = onQuieted,
         onAllowed = onAllowed,
         onHomeTiles = onHomeTiles,
+        pendingApps = pendingApps,
+        onApproveApp = { packageName ->
+            container.quarantineStore.approve(packageName)
+            val factory = container.appDirectory.factoryPackages()
+            val extras =
+                container.quarantineStore
+                    .state()
+                    .approved
+                    .filter { it !in factory }
+                    .toSet()
+            container.familySettings.showHomeTile(HomeTiles.appId(packageName), extras)
+        },
+        onRemoveApp = { packageName -> container.appDirectory.uninstall(packageName) },
         onHomeMode = viewModel::setHomeMode,
         hasPhoto = background != null,
         onPickPhoto = { uri -> container.homeBackground.save(context.contentResolver, uri) },

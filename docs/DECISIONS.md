@@ -178,6 +178,14 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Decisión (JC):** el modo Básico muestra dos botones por fila, con el logo de la app (Teléfono, Mensajes, Cámara, Fotos y las apps permitidas) o una marca de Nonno (ayuda, entrega, familia, espacio, apps nuevas). El texto se parte en líneas enteras, sin cortar una palabra a la mitad. El reloj sigue a lo ancho.
 - **Razón:** una sola columna alargaba el inicio. La cuadrícula anterior cortaba las palabras; esta deja el rótulo completo debajo del logo.
 
+## 2026-12-03 — El hijo elige las apps, y una instalación accidental queda fuera
+
+- **Decisión (JC):** el hijo (el familiar, detrás del PIN) decide qué apps entran al inicio, en Básico y en Clásico. Facebook y las demás apps que los padres ya usan se agregan desde «Botones del inicio». Una app que el padre instala después no aparece en el inicio: queda en Opciones, en «Apps nuevas», para permitirla o quitarla. Permitir la pone en los dos modos. Quitar abre el desinstalador del teléfono.
+- **Dentro de lo posible:** Nonno no la muestra ni la abre. No puede cerrarla ni impedir que se abra desde una notificación o desde otra app. Eso sigue dicho en la lista.
+- **Reordenar el Básico:** en «Botones del inicio» se arrastra la fila. El inicio que usa el padre no se arrastra. TalkBack puede subir y bajar esa fila. Teléfono no se oculta. Ayuda sigue abajo.
+- **Clásico:** cuadrícula de íconos reales de las apps, más grandes que en un teléfono normal, con el nombre debajo. SOS, la entrega, el espacio y Ayuda quedan abajo, con texto. El color no es la única señal.
+- **Sigue valiendo:** abrir Play, Facebook, el navegador, Archivos o Ajustes desde Nonno pide el PIN y muestra el aviso.
+
 ## 2026-12-03 — Reglas críticas de la app
 
 - **Decisión (JC):** existe una lista de reglas críticas que ninguna función puede romper, empezando por «priorizar la seguridad de la persona» y «nunca quedar en un callejón sin salida». Quedó en [`CRITICAL.md`](CRITICAL.md) con 14 reglas y su forma de comprobarlas; el PM agregó las que faltaban (falla abierta, emergencias, reversibilidad, actualizaciones, idiomas).

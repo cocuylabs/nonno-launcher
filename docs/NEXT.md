@@ -107,7 +107,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 ## Añadido el 2026-12-03
 
-- **Modo de pantalla de inicio Simple / Clásico** — hecho (2026-12-03). Básico por defecto: dos botones por fila. Clásico: una lista con el nombre al lado del ícono. El familiar lo cambia en Opciones, detrás del PIN. Mismas apps, mismos avisos y el mismo PIN.
+- **Modo de pantalla de inicio Simple / Clásico** — hecho (2026-12-03). Básico por defecto: dos botones por fila. Clásico: íconos reales de las apps, más grandes que en un teléfono normal, con el nombre debajo. SOS, la entrega, el espacio y Ayuda quedan abajo, con texto. El familiar lo cambia en Opciones, detrás del PIN. Mismas apps, mismos avisos y el mismo PIN.
 - El repo ya está en `cocuylabs`: el punto 9 (crear repo y push) solo requiere el okay de JC para cada push.
 
 - **Sin gestos al contestar llamadas** (ver `DECISIONS.md`): revisar que todo lo de Nonno (PIN, aviso de llamada) funcione solo con toques. La pantalla de llamada entrante es del sistema; cambiarla exige `ROLE_DIALER` (fase 2). Pendiente que JC decida si se adelanta. No implementar `ROLE_DIALER` sin su okay.
@@ -128,7 +128,9 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Foto de fondo fija** — hecha (2026-12-03). En Opciones, el interruptor «Foto del inicio» abre el selector de Android, sin permiso de almacenamiento. Nonno guarda una copia JPEG reducida (lado largo de 1080) en su carpeta privada. El reloj y los botones siguen sobre color sólido; la foto solo se ve en los huecos. Sin foto, el inicio queda como ahora. Apagar el interruptor la borra; si ya hay foto, «Elegir una foto» la cambia. La rotación sigue en v1.1.
 
-- **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: Subir, Bajar, Ocultar y Mostrar. Sin arrastrar. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. Una app permitida entra al final; si se apaga el interruptor, sale. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos como botones siguen pendientes. Nonno lee contactos solo para no silenciar a alguien guardado.
+- **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: se arrastra la fila para cambiar el orden. El inicio del padre no se arrastra. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. El hijo agrega las apps que los padres usan (Facebook y las demás) y quedan en Básico y en Clásico. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos como botones siguen pendientes. Nonno lee contactos solo para no silenciar a alguien guardado.
+
+- **App instalada por accidente** — hecho (2026-12-03). No entra al inicio. En Opciones, «Apps nuevas»: Permitir la pone en los dos modos, o Quitar abre el desinstalador del teléfono. Nonno no puede cerrarla si otra cosa la abre. El aviso se lo dice al familiar.
 
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
 
