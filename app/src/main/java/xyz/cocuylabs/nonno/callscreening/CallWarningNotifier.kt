@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.family.FamilyAlertActivity
 
 internal object CallWarningNotifier {
     const val CHANNEL_ID = "call_warnings"
@@ -52,7 +53,7 @@ internal object CallWarningNotifier {
                         addAction(
                             R.drawable.ic_stat_shield,
                             context.getString(R.string.call_action_unknown),
-                            action(context, digits, ACTION_UNKNOWN),
+                            unknownAction(context, digits),
                         )
                     }
                 }.build()
@@ -81,6 +82,22 @@ internal object CallWarningNotifier {
         return PendingIntent.getBroadcast(
             context,
             requestCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
+    private fun unknownAction(
+        context: Context,
+        digits: String,
+    ): PendingIntent {
+        val intent =
+            Intent(context, FamilyAlertActivity::class.java)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra(EXTRA_DIGITS, digits)
+        return PendingIntent.getActivity(
+            context,
+            2,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

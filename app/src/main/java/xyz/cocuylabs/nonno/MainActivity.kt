@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import xyz.cocuylabs.nonno.navigation.NonnoNavHost
-import xyz.cocuylabs.nonno.ui.theme.NonnoTheme
+import xyz.cocuylabs.nonno.ui.theme.NonnoThemeFrom
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val container = (application as NonnoApp).container
         setContent {
-            NonnoTheme {
+            NonnoThemeFrom(container.familySettings) {
                 NonnoNavHost(container = container)
             }
         }

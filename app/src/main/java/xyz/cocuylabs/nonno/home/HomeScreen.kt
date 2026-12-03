@@ -46,6 +46,7 @@ fun HomeScreen(
     state: HomeUiState,
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
+    onSos: () -> Unit,
     onHelp: () -> Unit,
     onDialogDismissed: () -> Unit,
     modifier: Modifier = Modifier,
@@ -60,6 +61,7 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             ClockHeader(now = state.now)
+            Tile(R.string.tile_sos, onClick = onSos, danger = true)
             Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
             Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
             Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
@@ -79,7 +81,6 @@ fun HomeScreen(
         val (titleRes, messageRes) =
             when (dialog) {
                 HomeDialog.MISSING_APP -> R.string.dialog_missing_app_title to R.string.dialog_missing_app_message
-                HomeDialog.FAMILY_PLACEHOLDER -> R.string.dialog_family_title to R.string.dialog_family_message
             }
         InfoDialog(titleRes, messageRes, onDialogDismissed)
     }
@@ -138,16 +139,25 @@ private fun Tile(
     labelRes: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    danger: Boolean = false,
 ) {
+    val colors =
+        if (danger) {
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError,
+            )
+        } else {
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            )
+        }
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = TileMinHeight),
         shape = RoundedCornerShape(24.dp),
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
+        colors = colors,
     ) {
         Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }

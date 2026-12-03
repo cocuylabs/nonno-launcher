@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
 
-/** Records "this is a delivery person" for 24 hours, or just closes the warning. */
+/** Records "this is a delivery person" for 24 hours, then closes the warning. */
 class CallWarningReceiver : BroadcastReceiver() {
     override fun onReceive(
         context: Context,

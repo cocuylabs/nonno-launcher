@@ -31,6 +31,7 @@ import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 fun HelpScreen(
     onBack: () -> Unit,
     onChangePin: () -> Unit,
+    onOptions: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -64,6 +65,12 @@ fun HelpScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
             ) {
                 Text(stringResource(R.string.pin_change), style = MaterialTheme.typography.labelLarge)
+            }
+            Button(
+                onClick = onOptions,
+                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.help_options), style = MaterialTheme.typography.labelLarge)
             }
             CallCheckSection()
             Text(stringResource(R.string.help_calls_note), style = MaterialTheme.typography.bodyLarge)

@@ -5,7 +5,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
+import xyz.cocuylabs.nonno.family.FamilySettings
+import xyz.cocuylabs.nonno.family.ThemeChoice
 
 /** Minimum touch target size for every interactive element (product rule). */
 val MinTouchTarget = 56.dp
@@ -60,4 +64,20 @@ fun NonnoTheme(
         typography = NonnoTypography,
         content = content,
     )
+}
+
+/** System theme unless the family helper chose light or dark in Options. */
+@Composable
+internal fun NonnoThemeFrom(
+    settings: FamilySettings,
+    content: @Composable () -> Unit,
+) {
+    val choice by settings.theme.collectAsState()
+    val dark =
+        when (choice) {
+            ThemeChoice.SYSTEM -> isSystemInDarkTheme()
+            ThemeChoice.LIGHT -> false
+            ThemeChoice.DARK -> true
+        }
+    NonnoTheme(darkTheme = dark, content = content)
 }

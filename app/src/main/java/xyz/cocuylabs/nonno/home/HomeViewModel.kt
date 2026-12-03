@@ -14,7 +14,7 @@ import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.clock.ClockSource
 import java.time.LocalDateTime
 
-enum class HomeDialog { MISSING_APP, FAMILY_PLACEHOLDER }
+enum class HomeDialog { MISSING_APP }
 
 data class HomeUiState(
     val now: LocalDateTime? = null,
@@ -33,10 +33,6 @@ class HomeViewModel(
 
     fun onAppTile(app: HomeApp) {
         if (!appLauncher.launch(app)) dialog.update { HomeDialog.MISSING_APP }
-    }
-
-    fun onFamilyTile() {
-        dialog.update { HomeDialog.FAMILY_PLACEHOLDER }
     }
 
     fun onDialogDismissed() {

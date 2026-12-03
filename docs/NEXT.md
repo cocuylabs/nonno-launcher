@@ -9,8 +9,8 @@ Trabajo en `/Users/jcmujica/Code/jc/nonno-launcher`, rama `main`, commits con Co
 Ya está y compila (tests unitarios, lint, APK debug y release con R8 para `play` y `foss`):
 
 - Módulo único `:app`, Kotlin + Jetpack Compose (Material 3), Navigation 3, ViewModel + StateFlow, `AppContainer` (DI manual). Sin permiso de Internet.
-- Pantalla de inicio en **una columna a lo ancho**: reloj + mosaicos Teléfono, Mensajes, Cámara, Fotos y Familia. Familia muestra un diálogo de «próximamente». El botón Ayuda pide un PIN y abre una pantalla con un botón para poner Nonno como inicio, más la nota de que Nonno no bloquea llamadas.
-- `CallScreeningService` declarado; `CallRiskScorer` puro con tests; el servicio **siempre permite** la llamada (nunca rechaza ni silencia) y solo registra el nivel de riesgo, no el número.
+- Pantalla de inicio en **una columna a lo ancho**: reloj + «Necesito ayuda» + mosaicos Teléfono, Mensajes, Cámara, Fotos y Familia. Familia abre el familiar emparejado, o explica que el emparejamiento está en Ayuda. El botón Ayuda pide un PIN.
+- `CallScreeningService` declarado; `CallRiskScorer` puro con tests; el servicio **siempre permite** la llamada (nunca la rechaza). Silenciar solo si el familiar lo activó en Opciones. El aviso no muestra el número.
 - Sabores `play` y `foss`, CI en GitHub Actions, strings en `values/` (inglés), `values-es/` y `values-pt-rBR/`.
 - Tipografía Atkinson Hyperlegible Next y la paleta de marca. El ícono es un escudo placeholder.
 - **PIN:** lo elige quien abre Ayuda por primera vez y se guarda solo como hash en el teléfono. Ya no existe el placeholder `0000`.
@@ -51,11 +51,16 @@ El ícono del launcher es el escudo en vector, dentro de la zona segura del íco
 - Notificación de alta prioridad, sin mostrar el número. Botones «Es un repartidor» y «No lo conozco». «No lo conozco» solo cierra el aviso: avisar al familiar espera al emparejamiento.
 - Los números ocultos no se puntúan. Ayuda lo dice en los tres idiomas.
 
-### 5. Emparejamiento presencial con el familiar
+### 5. Emparejamiento presencial con el familiar — hecho (2026-12-03)
 
-QR en persona, secreto compartido, consentimiento en el teléfono del adulto mayor. Aprobación por PIN o por un código que genera la misma app en «modo familiar». Avisos y SOS con WhatsApp (`wa.me`) o SMS (`ACTION_SENDTO`) prellenados; la persona pulsa Enviar. Sin servidor y sin `SEND_SMS` / `RECEIVE_SMS`.
+Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están los dos.
 
-El mosaico Familia deja de ser un placeholder cuando este flujo exista.
+- En Opciones (detrás del PIN): consentimiento en el teléfono del adulto mayor, luego el número del familiar y un QR con el mismo código escrito en letras grandes. El familiar lo escribe en «Soy el familiar». No hay permiso de cámara. Un número de 10 dígitos se guarda como de Estados Unidos (`+1`).
+- El secreto es de 128 bits. El modo familiar muestra un código de 6 dígitos, válido 10 minutos (el anterior también), calculado con HMAC. Nonno no lo envía. En el otro teléfono se puede comprobar.
+- El mosaico Familia deja de decir «próximamente». Si hay familiar, abre un mensaje prellenado. «Necesito ayuda» pide la ubicación solo al pulsar; si se niega, el mensaje sale igual, sin mapa. WhatsApp (`wa.me`) o SMS (`ACTION_SENDTO`); la persona pulsa Enviar. Sin `SEND_SMS`.
+- «No lo conozco» abre ese mismo borrador. La notificación sigue sin mostrar el número.
+- Silenciar llamadas naranja y rojas, o números elegidos, está en Opciones y apagado. Nunca se rechaza una llamada. Todavía no se leen los contactos, así que esa opción puede silenciar un número guardado. El tema puede ser el del teléfono, claro u oscuro.
+- El texto del consentimiento es un borrador, no asesoría legal.
 
 ### 6. Cuarentena de instalaciones y scareware
 
@@ -96,3 +101,18 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 - Tests sobre lógica delicada (puntaje de llamadas, emparejamiento/QR, aprobación, PIN).
 - Lint y el compilador van con warnings as errors; `./gradlew testPlayDebugUnitTest` y `./gradlew lintPlayDebug`.
 - No agregues permiso de Internet, analítica, `AccessibilityService`, `READ_CALL_LOG` ni `SEND_SMS` en el MVP.
+
+## Añadido el 2026-12-03
+
+- **Modo de pantalla de inicio Simple / Clásico** (ver `DECISIONS.md`): Simple por defecto, Clásico con íconos, elegible en Ajustes tras el PIN. Después del PIN real. Pendiente decidir si entra antes del 1.0 o en v1.1.
+- El repo ya está en `cocuylabs`: el punto 9 (crear repo y push) solo requiere el okay de JC para cada push.
+
+- **Sin gestos al contestar llamadas** (ver `DECISIONS.md`): revisar que todo lo de Nonno (PIN, aviso de llamada) funcione solo con toques. La pantalla de llamada entrante es del sistema; cambiarla exige `ROLE_DIALER` (fase 2). Pendiente que JC decida si se adelanta. No implementar `ROLE_DIALER` sin su okay.
+
+- **Modo oscuro según el sistema** (ver `DECISIONS.md`): `Theme.kt` ya usa `isSystemInDarkTheme()` con `darkColorScheme`. Falta revisarlo en emulador en inglés, español y portugués, con fuente al 200 %, en todas las pantallas (inicio, Ayuda, PIN, aviso de llamada, y el modo Clásico cuando exista), y comprobar el contraste.
+
+- **Pantalla de Opciones del familiar** (ver `DECISIONS.md`): detrás del PIN. Modo Simple/Clásico, números que se avisan o silencian (nunca rechazar por defecto), tema Sistema/Claro/Oscuro, permisos con su estado, apps por defecto (teléfono, filtro de llamadas, launcher). Va junto con el emparejamiento familiar (punto 5). Textos en en/es/pt-BR, solo toques, nada de gestos.
+
+- **Respaldo sin backend** (ver `DECISIONS.md`, propuesto): exportar/importar archivo de configuración cifrado sin el hash del PIN; excluir `nonno_pin.xml` de Auto Backup (`backup_rules` / `data_extraction_rules`). **Decidido: v1.1.** No implementar para el 1.0.
+
+- **Foto de fondo** (ver `DECISIONS.md`, propuesto): selector de fotos de Android, copia reducida en carpeta privada, mosaicos y reloj sólidos sobre la foto. **Decidido: foto fija en el 1.0**, rotación en v1.1.

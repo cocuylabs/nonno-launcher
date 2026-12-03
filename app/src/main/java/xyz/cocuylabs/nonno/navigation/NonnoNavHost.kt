@@ -1,8 +1,12 @@
 package xyz.cocuylabs.nonno.navigation
 
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -14,6 +18,17 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.serialization.Serializable
 import xyz.cocuylabs.nonno.AppContainer
+import xyz.cocuylabs.nonno.family.FamilyHomeScreen
+import xyz.cocuylabs.nonno.family.OptionsScreen
+import xyz.cocuylabs.nonno.family.OptionsViewModel
+import xyz.cocuylabs.nonno.family.PairMode
+import xyz.cocuylabs.nonno.family.PairScreen
+import xyz.cocuylabs.nonno.family.PairViewModel
+import xyz.cocuylabs.nonno.family.RemovePairScreen
+import xyz.cocuylabs.nonno.family.SendMessageScreen
+import xyz.cocuylabs.nonno.family.SilenceAddScreen
+import xyz.cocuylabs.nonno.family.SilenceListScreen
+import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.help.HelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
@@ -31,6 +46,44 @@ data object ChangePinKey : NavKey
 
 @Serializable
 data object HelpKey : NavKey
+
+@Serializable
+data object OptionsKey : NavKey
+
+@Serializable
+data object PairHomeKey : NavKey
+
+@Serializable
+data object PairHelperKey : NavKey
+
+@Serializable
+data object PairShowKey : NavKey
+
+@Serializable
+data object PairApprovalKey : NavKey
+
+@Serializable
+data object PairCheckKey : NavKey
+
+@Serializable
+data object RemovePairKey : NavKey
+
+@Serializable
+data object SilenceListKey : NavKey
+
+@Serializable
+data object SilenceAddKey : NavKey
+
+@Serializable
+data object FamilyKey : NavKey
+
+@Serializable
+data object SosKey : NavKey
+
+@Serializable
+data class SendKey(
+    val body: String,
+) : NavKey
 
 @Composable
 fun NonnoNavHost(container: AppContainer) {
@@ -59,7 +112,8 @@ fun NonnoNavHost(container: AppContainer) {
                     HomeScreen(
                         state = state,
                         onAppTile = viewModel::onAppTile,
-                        onFamilyTile = viewModel::onFamilyTile,
+                        onFamilyTile = { backStack.add(FamilyKey) },
+                        onSos = { backStack.add(SosKey) },
                         onHelp = { backStack.add(PinKey) },
                         onDialogDismissed = viewModel::onDialogDismissed,
                     )
@@ -87,9 +141,174 @@ fun NonnoNavHost(container: AppContainer) {
                     HelpScreen(
                         onBack = { backStack.removeLastOrNull() },
                         onChangePin = { backStack.add(ChangePinKey) },
+                        onOptions = { backStack.add(OptionsKey) },
+                    )
+                }
+                entry<OptionsKey> {
+                    OptionsRoute(
+                        container = container,
+                        onPairHome = { backStack.add(PairHomeKey) },
+                        onPairHelper = { backStack.add(PairHelperKey) },
+                        onShowCode = { backStack.add(PairShowKey) },
+                        onMakeCode = { backStack.add(PairApprovalKey) },
+                        onCheckCode = { backStack.add(PairCheckKey) },
+                        onRemovePairing = { backStack.add(RemovePairKey) },
+                        onNumbers = { backStack.add(SilenceListKey) },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<PairHomeKey> {
+                    PairRoute(container, PairMode.HOME, onLeave = { backStack.removeLastOrNull() })
+                }
+                entry<PairHelperKey> {
+                    PairRoute(container, PairMode.HELPER, onLeave = { backStack.removeLastOrNull() })
+                }
+                entry<PairShowKey> {
+                    PairRoute(container, PairMode.SHOW, onLeave = { backStack.removeLastOrNull() })
+                }
+                entry<PairApprovalKey> {
+                    PairRoute(container, PairMode.APPROVAL, onLeave = { backStack.removeLastOrNull() })
+                }
+                entry<PairCheckKey> {
+                    PairRoute(container, PairMode.CHECK, onLeave = { backStack.removeLastOrNull() })
+                }
+                entry<RemovePairKey> {
+                    val viewModel = optionsViewModel(container)
+                    RemovePairScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onRemove = {
+                            viewModel.clearPairing()
+                            backStack.removeLastOrNull()
+                        },
+                    )
+                }
+                entry<SilenceListKey> {
+                    val viewModel = optionsViewModel(container)
+                    val state by viewModel.state.collectAsState()
+                    SilenceListScreen(
+                        numbers = state.numbers,
+                        onBack = { backStack.removeLastOrNull() },
+                        onAdd = { backStack.add(SilenceAddKey) },
+                        onRemove = viewModel::removeNumber,
+                    )
+                }
+                entry<SilenceAddKey> {
+                    val viewModel = optionsViewModel(container)
+                    SilenceAddScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onSave = { number ->
+                            viewModel.addNumber(number)
+                            backStack.removeLastOrNull()
+                        },
+                    )
+                }
+                entry<FamilyKey> {
+                    FamilyHomeScreen(
+                        pairing = container.pairingStore,
+                        onBack = { backStack.removeLastOrNull() },
+                        onMessage = { body -> backStack.add(SendKey(body)) },
+                    )
+                }
+                entry<SosKey> {
+                    SosScreen(
+                        pairing = container.pairingStore,
+                        onBack = { backStack.removeLastOrNull() },
+                        onWrite = { body -> backStack.add(SendKey(body)) },
+                    )
+                }
+                entry<SendKey> { key ->
+                    SendMessageScreen(
+                        pairing = container.pairingStore,
+                        body = key.body,
+                        onBack = { backStack.removeLastOrNull() },
                     )
                 }
             },
+    )
+}
+
+@Composable
+private fun optionsViewModel(container: AppContainer): OptionsViewModel {
+    val activity = LocalContext.current.findActivity()
+    return viewModel(
+        viewModelStoreOwner = activity,
+        key = "family-options",
+        factory =
+            viewModelFactory {
+                initializer {
+                    OptionsViewModel(
+                        container.familySettings,
+                        container.pairingStore,
+                    )
+                }
+            },
+    )
+}
+
+private fun Context.findActivity(): ComponentActivity {
+    var current = this
+    while (current is ContextWrapper) {
+        if (current is ComponentActivity) return current
+        current = current.baseContext
+    }
+    error("Options needs an activity")
+}
+
+@Composable
+private fun OptionsRoute(
+    container: AppContainer,
+    onPairHome: () -> Unit,
+    onPairHelper: () -> Unit,
+    onShowCode: () -> Unit,
+    onMakeCode: () -> Unit,
+    onCheckCode: () -> Unit,
+    onRemovePairing: () -> Unit,
+    onNumbers: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val viewModel = optionsViewModel(container)
+    val state by viewModel.state.collectAsState()
+    OptionsScreen(
+        state = state,
+        onRefresh = viewModel::refresh,
+        onPairHome = onPairHome,
+        onPairHelper = onPairHelper,
+        onShowCode = onShowCode,
+        onMakeCode = onMakeCode,
+        onCheckCode = onCheckCode,
+        onRemovePairing = onRemovePairing,
+        onToggleSilence = viewModel::toggleSilence,
+        onTheme = viewModel::setTheme,
+        onNumbers = onNumbers,
+        onBack = onBack,
+    )
+}
+
+@Composable
+private fun PairRoute(
+    container: AppContainer,
+    mode: PairMode,
+    onLeave: () -> Unit,
+) {
+    val viewModel: PairViewModel =
+        viewModel(
+            key = "pair-$mode",
+            factory = viewModelFactory { initializer { PairViewModel(container.pairingStore, mode) } },
+        )
+    val state by viewModel.state.collectAsState()
+    PairScreen(
+        state = state,
+        onAgree = viewModel::onAgree,
+        onNumberChange = viewModel::onNumberChange,
+        onNumberContinue = viewModel::onNumberContinue,
+        onFinishedShowing = viewModel::onFinishedShowing,
+        onEnterChange = viewModel::onEnterChange,
+        onEnterContinue = viewModel::onEnterContinue,
+        onNewApprovalCode = viewModel::onNewApprovalCode,
+        onCheckChange = viewModel::onCheckChange,
+        onCheck = viewModel::onCheck,
+        onDone = onLeave,
+        onBack = { if (!viewModel.onBack()) onLeave() },
     )
 }
 

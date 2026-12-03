@@ -5,21 +5,23 @@ import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.telecom.Connection
 import android.util.Log
+import xyz.cocuylabs.nonno.family.PrefsCallPolicy
+import xyz.cocuylabs.nonno.family.shouldSilenceCall
 import java.time.LocalTime
 
 /**
  * Classifies a visible incoming call, always lets it ring, then shows a warning.
  *
- * PRODUCT RULE: never [CallResponse.Builder.setRejectCall], and never silence.
- * Silencing waits for an explicit opt-in from the family helper, which is off.
+ * PRODUCT RULE: never [CallResponse.Builder.setRejectCall].
+ * [CallResponse.Builder.setSilenceCall] stays false unless the family helper opted in.
+ * Contacts are not looked up yet, so a saved contact can be silenced by that opt-in.
  * Hidden numbers are not delivered to this service, so they are not scored.
  */
 class NonnoCallScreeningService : CallScreeningService() {
     private val scorer = CallRiskScorer()
 
     override fun onScreenCall(callDetails: Call.Details) {
-        // Answer first. The phone does not ring until this returns, and it must stay under 5 seconds.
-        respondToCall(callDetails, allowEverything())
+        // The phone does not ring until this returns, and it must stay under 5 seconds.
         val number = callDetails.handle?.schemeSpecificPart
         val digits = number.orEmpty().filter { it.isDigit() }
         val risk =
@@ -38,6 +40,15 @@ class NonnoCallScreeningService : CallScreeningService() {
                     ),
                 )
             }.getOrNull()
+        val silence =
+            risk != null &&
+                shouldSilenceCall(
+                    policy = PrefsCallPolicy(this),
+                    level = risk.level,
+                    digits = digits,
+                    inContacts = false,
+                )
+        respondToCall(callDetails, response(silence))
         if (risk == null) return
         Log.i(TAG, "incoming call risk=${risk.level} score=${risk.score}")
         CallWarningNotifier.show(this, risk, digits)
@@ -57,7 +68,7 @@ class NonnoCallScreeningService : CallScreeningService() {
     private companion object {
         const val TAG = "NonnoCallScreening"
 
-        fun allowEverything(): CallResponse {
+        fun response(silence: Boolean): CallResponse {
             val builder =
                 CallResponse
                     .Builder()
@@ -65,7 +76,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                     .setRejectCall(false)
                     .setSkipCallLog(false)
                     .setSkipNotification(false)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setSilenceCall(false)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setSilenceCall(silence)
             return builder.build()
         }
     }

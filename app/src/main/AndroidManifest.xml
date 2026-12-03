@@ -4,6 +4,8 @@
     <!-- No INTERNET permission on purpose: nothing leaves the phone in the MVP. -->
     <!-- Lets the call warning show on Android 13+. The call still rings if this is denied. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Used only after the person taps "I need help", to add a map link. The message still works if this is denied. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>
@@ -21,6 +23,16 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.APP_GALLERY" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:host="wa.me" />
+        </intent>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
     </queries>
 
     <application
@@ -54,7 +66,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Only classifies and logs. It always allows the call (never reject, never silence). -->
+        <!-- Always allows the call. Silence only after the family helper opts in. Never rejects. -->
         <service
             android:name=".callscreening.NonnoCallScreeningService"
             android:exported="true"
@@ -67,5 +79,10 @@
         <receiver
             android:name=".callscreening.CallWarningReceiver"
             android:exported="false" />
+
+        <activity
+            android:name=".family.FamilyAlertActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>

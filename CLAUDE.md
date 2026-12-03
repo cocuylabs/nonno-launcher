@@ -54,5 +54,5 @@ Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, sec
 ## Known placeholders (must not ship)
 
 - The PIN is chosen on the phone and stored as a salted hash (`HashedPinStore`). There is no default PIN.
-- Family tile and call warning UI are stubs. The call service only logs the risk tier and always allows the call.
+- The family tile opens a paired helper, or explains that pairing is in Help. Call warnings are notifications. The service always allows the call, and silences only after an explicit opt-in.
 - Launcher icon is the vector shield (navy field, cream shield, plus a monochrome version). The wordmark is still a sketch in `design/`.

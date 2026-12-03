@@ -62,3 +62,55 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 
 - **Decisión:** no usar `AccessibilityService` ni pedir permisos de SMS o de registro de llamadas en el MVP.
 - **Razón:** Google Play los restringe de forma dura. El filtro de llamadas va con `CallScreeningService`; los avisos, con intents prellenados (`ACTION_SENDTO`, `wa.me`).
+
+## 2026-12-03 — Dos modos de pantalla de inicio (propuesto por JC)
+
+- **Decisión:** la pantalla de inicio tendrá dos modos, elegibles por configuración (detrás del PIN): **Simple** (el actual: una columna de mosaicos grandes con texto) y **Clásico** (más parecido a un launcher normal y más bonito, con íconos). **Simple es el modo por defecto.**
+- **Reglas que valen en los dos modos:** botones de al menos 56 dp, cuerpo de al menos 20 sp, etiqueta de texto siempre visible junto al ícono (nunca solo ícono), contraste WCAG AA, sin gestos ocultos. La cuarentena de apps nuevas y el PIN para Play Store, Facebook, navegador, Archivos y Ajustes aplican igual en Clásico.
+- **Razón:** el modo Simple es el ideal para los papás de JC, pero un launcher más reconocible con íconos sirve a adultos mayores con más soltura y hace el producto más atractivo en la ficha de Play. Un solo código de base, solo cambia la presentación.
+- **Pendiente:** definir quién cambia el modo (familiar con PIN, según `NEXT.md`) y cuántos íconos/apps muestra Clásico (¿solo las aprobadas?). Prioridad: después del PIN real.
+
+## 2026-12-03 — El repo va en la organización `cocuylabs`
+
+- **Decisión:** el repositorio vive en GitHub en `github.com/cocuylabs/nonno-launcher` (organización `cocuylabs`), no en la cuenta personal de JC. Reemplaza la decisión parcial pendiente de más arriba.
+- **Razón:** la marca y el paquete `xyz.cocuylabs.nonno` ya son de Cocuy Labs; así el proyecto no depende de una cuenta personal.
+
+## 2026-12-03 — Sin gestos tampoco al contestar llamadas (aporte de JC, alcance por decidir)
+
+- **Observación de JC:** a muchos adultos mayores les cuestan los gestos, por ejemplo deslizar para contestar una llamada.
+- **Decisión:** la regla «sin gestos» se extiende a todo lo que Nonno dibuja: nada depende de deslizar, arrastrar, pellizcar ni mantener pulsado, incluido el PIN y el aviso de llamada riesgosa (solo toques sobre botones grandes).
+- **Límite técnico:** la pantalla de llamada entrante la dibuja la app de teléfono del sistema (Google Phone o Samsung Phone), no Nonno. Con solo `ROLE_CALL_SCREENING` no se puede cambiar ese deslizar. Hacerlo exige ser la app de teléfono (`ROLE_DIALER` + `InCallService`), hoy fase 2 en `PLAN.md`.
+- **Pendiente (JC decide):** (a) si `ROLE_DIALER` con botones grandes de Contestar y Colgar sube de la fase 2 a v1.1 o antes del 1.0; (b) mientras tanto, una guía en Ayuda para activar opciones del sistema que evitan el gesto (por ejemplo contestar con una tecla). **No verificado** en el Pixel ni en el Galaxy de los papás qué opciones existen en cada uno.
+
+## 2026-12-03 — Modo oscuro según el ajuste del teléfono
+
+- **Decisión:** Nonno sigue el tema claro u oscuro del sistema (sin interruptor propio en el MVP). Fondo oscuro `#0F1B2E`; mismas reglas de contraste WCAG AA, tamaños y texto en ambos temas.
+- **Razón:** pedido de JC; menos configuración para la persona mayor y es lo que ya espera de otras apps.
+
+## 2026-12-03 — Pantalla de Opciones del familiar, detrás del PIN
+
+- **Decisión:** Nonno tendrá una pantalla de Opciones, pensada para el familiar (el hijo), y **todo entra detrás del PIN**. Contenido propuesto por JC: (1) modo de inicio Simple / Clásico; (2) lista de números que maneja el familiar; (3) tema Sistema / Claro / Oscuro; (4) permisos que Nonno necesita y el estado de cada uno, con acceso directo al ajuste del sistema; (5) apps por defecto (qué app de teléfono, filtro de llamadas y launcher están activos: Nonno, Google o Samsung); (6) otros ajustes por definir.
+- **Ajuste a lo pedido sobre la lista de números:** se llama «números que Nonno avisa o silencia», no «bloqueados». Por la regla de producto, por defecto ningún número se rechaza; marcar un número como silenciado es opción explícita del familiar y nunca usa `setRejectCall`. Los números de contactos y los de la lista blanca siempre suenan.
+- **Cambia una decisión previa:** el tema deja de ser solo «según el sistema»: la opción por defecto sigue siendo Sistema, pero el familiar puede forzar Claro u Oscuro.
+- **Límite técnico:** mientras Nonno no sea la app de teléfono (`ROLE_DIALER`, fase 2), la fila de «app de teléfono» solo muestra cuál es la actual y abre el ajuste del sistema; no puede cambiarla sola.
+- **Pendiente (JC decide):** si el familiar y la persona mayor usan el mismo PIN o uno distinto; cómo se recupera si se pierde (ya hay un código de recuperación en el PIN actual).
+
+## 2026-12-03 — Respaldo y recuperación sin backend (propuesto, JC por confirmar)
+
+- **Propuesta:** (1) código de recuperación del PIN, ya implementado; (2) exportar e importar un archivo de configuración cifrado, compartido por el familiar con el menú de compartir de Android, sin permisos ni servidor; (3) Android Auto Backup solo para ajustes, si JC lo aprueba, con aviso en `PRIVACY.md`.
+- **Regla:** el hash del PIN y el código de recuperación **nunca** van en una copia (exportada ni automática); en el teléfono nuevo se elige un PIN nuevo. Razón: un PIN corto se descubre por fuerza bruta offline a partir del hash.
+- **Límite:** la recuperación por mail con enlace de verificación requiere un servidor y queda para la fase 2.
+
+## 2026-12-03 — Respaldo y recuperación: se difiere a v1.1
+
+- **Decisión:** el respaldo (archivo de configuración cifrado y Auto Backup de ajustes) pasa a **v1.1**. Para el 1.0 queda solo el código de recuperación del PIN. Las reglas de la propuesta anterior siguen valiendo para cuando se haga: el hash del PIN y el código de recuperación nunca van en una copia.
+
+## 2026-12-03 — Foto de fondo personalizada (propuesto, JC por decidir la versión)
+
+- **Propuesta:** el familiar puede poner una foto (nietos, mascota, flores) como fondo de la pantalla de inicio, desde Opciones (detrás del PIN), con el selector de fotos de Android (sin permisos de almacenamiento). Nonno guarda una copia reducida en su carpeta privada; nada sale del teléfono.
+- **Regla de accesibilidad:** el texto nunca se apoya directamente sobre la foto. Reloj y mosaicos van sobre superficies sólidas del tema (claro u oscuro) para mantener contraste WCAG AA con cualquier foto. Sin foto, queda el fondo liso actual.
+- **Alcance sugerido:** foto fija en 1.0 si el costo es bajo; rotación (por ejemplo una por semana) en v1.1.
+
+## 2026-12-03 — Foto de fondo fija entra en el 1.0
+
+- **Decisión:** la foto de fondo fija (propuesta anterior) va en el **1.0**. La rotación de fotos queda para v1.1. Las reglas de accesibilidad y privacidad de la propuesta siguen valiendo.
