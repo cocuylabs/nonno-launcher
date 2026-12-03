@@ -1,0 +1,8 @@
+---
+description: Product context — read the docs before starting
+alwaysApply: true
+---
+
+Before starting work, read `docs/NEXT.md`, then `docs/DECISIONS.md` and `docs/PLAN.md`. They are the source of truth for Nonno Launcher (name, no backend in the MVP, never reject calls by default, Play policy limits, pricing, US context for JC's parents).
+
+Do not ship the placeholder PIN `0000`. Do not add a backend, `AccessibilityService`, or SMS/call-log permissions in the MVP. The official paid build is Play-only; the code stays free.

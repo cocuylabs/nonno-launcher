@@ -2,9 +2,12 @@
 description: Global standards for Nonno Launcher
 alwaysApply: true
 ---
+
+- Before starting work, read `docs/NEXT.md`, then `docs/DECISIONS.md` and `docs/PLAN.md`. Do not contradict those decisions.
 - Native Android, Kotlin, Jetpack Compose. Strict null-safety, no `!!`.
-- Never reject a call by default; warn only unless the family helper opted in to silencing.
+- Never reject a call by default; warn only unless the family helper opted in to silencing. Hidden numbers never reach `CallScreeningService`.
 - No hardcoded strings; English source, `es` and `pt-BR` translations.
 - Senior-friendly UI: one action per screen, 20 sp text minimum, 56 dp touch targets, high contrast.
-- No backend in the MVP; no data leaves the phone without consent.
-- Conventional commits, DCO sign-off.
+- No backend in the MVP; no data leaves the phone without consent. No `AccessibilityService`, SMS, or call-log permissions in the MVP.
+- Do not ship the placeholder PIN `0000` (`PlaceholderPinVerifier`).
+- Conventional commits, DCO sign-off (`git commit -s`). Do not push until JC chooses the GitHub owner.
