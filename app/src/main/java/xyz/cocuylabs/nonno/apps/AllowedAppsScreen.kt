@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.home.HomeTiles
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
@@ -48,8 +47,7 @@ internal fun AllowedAppsScreen(
         apps.filter { app ->
             query.isBlank() || app.label.contains(query.trim(), ignoreCase = true)
         }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.allowed_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.allowed_body), style = MaterialTheme.typography.bodyLarge)
         if (!directory.seesEveryApp()) {

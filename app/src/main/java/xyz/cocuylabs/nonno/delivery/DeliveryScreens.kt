@@ -13,7 +13,6 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.help.PinStore
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 
@@ -24,8 +23,7 @@ internal fun DeliveryHoursScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.delivery_pick_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.delivery_pick_body), style = MaterialTheme.typography.bodyLarge)
         listOf(
@@ -51,8 +49,7 @@ internal fun DeliveryStatusScreen(
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val time = formatDeliveryTime(untilMillis, locale)
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.delivery_status_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.delivery_status_until, time), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.delivery_status_body), style = MaterialTheme.typography.bodyLarge)
@@ -69,8 +66,7 @@ internal fun DeliveryOffScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.delivery_off_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.delivery_off_body), style = MaterialTheme.typography.bodyLarge)
     }
@@ -87,8 +83,7 @@ internal fun DeliverySendScreen(
     val locale = LocalConfiguration.current.locales[0]
     val chooserTitle = stringResource(R.string.delivery_send_title)
     val secret = pairing.record()?.takeIf { it.role == PhoneRole.HELPER }?.secret
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.delivery_send_title), style = MaterialTheme.typography.headlineMedium)
         if (secret == null) {
             Text(stringResource(R.string.delivery_send_unpaired), style = MaterialTheme.typography.bodyLarge)

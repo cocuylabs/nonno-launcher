@@ -30,24 +30,35 @@ import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 @Composable
 fun NonnoScreen(
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier =
                 Modifier
+                    .fillMaxSize()
                     .safeDrawingPadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            content = content,
-        )
+                    .padding(horizontal = 20.dp),
+        ) {
+            if (onBack != null) BackButton(onBack, Modifier.padding(top = 16.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(top = 16.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                content = content,
+            )
+        }
     }
 }
 
 @Composable
 fun NonnoForm(
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
     bottom: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -59,6 +70,7 @@ fun NonnoForm(
                     .safeDrawingPadding()
                     .padding(horizontal = 20.dp),
         ) {
+            if (onBack != null) BackButton(onBack, Modifier.padding(top = 16.dp))
             Column(
                 modifier =
                     Modifier

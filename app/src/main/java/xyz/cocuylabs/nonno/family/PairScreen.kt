@@ -22,7 +22,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -88,8 +87,7 @@ private fun ConsentStep(
     onBack: () -> Unit,
     modifier: Modifier,
 ) {
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.pair_consent_title))
         Text(stringResource(R.string.pair_consent_body), style = MaterialTheme.typography.bodyLarge)
         WideButton(stringResource(R.string.pair_consent_agree), onAgree)
@@ -108,9 +106,9 @@ private fun NumberStep(
 ) {
     NonnoForm(
         modifier = modifier,
+        onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pin_confirm), onContinue) },
     ) {
-        BackButton(onBack)
         ScreenTitle(stringResource(titleRes))
         Text(stringResource(hintRes), style = MaterialTheme.typography.bodyLarge)
         OutlinedTextField(
@@ -143,9 +141,9 @@ private fun ShowStep(
     val qr = remember(step.payload) { pairingQr(step.payload) }
     NonnoForm(
         modifier = modifier,
+        onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pair_show_done), onDone) },
     ) {
-        BackButton(onBack)
         ScreenTitle(stringResource(R.string.pair_show_title))
         Text(stringResource(R.string.pair_show_hint), style = MaterialTheme.typography.bodyLarge)
         Image(
@@ -181,9 +179,9 @@ private fun EnterStep(
 ) {
     NonnoForm(
         modifier = modifier,
+        onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pair_enter_button), onContinue) },
     ) {
-        BackButton(onBack)
         ScreenTitle(stringResource(R.string.pair_enter_title))
         Text(stringResource(R.string.pair_enter_hint), style = MaterialTheme.typography.bodyLarge)
         OutlinedTextField(
@@ -216,8 +214,7 @@ private fun ApprovalStep(
     modifier: Modifier,
 ) {
     val spoken = stringResource(R.string.pair_approval_code, step.code)
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.pair_approval_title))
         Text(stringResource(R.string.pair_approval_hint), style = MaterialTheme.typography.bodyLarge)
         Text(
@@ -243,9 +240,9 @@ private fun CheckStep(
 ) {
     NonnoForm(
         modifier = modifier,
+        onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pair_check_button), onCheck) },
     ) {
-        BackButton(onBack)
         ScreenTitle(stringResource(R.string.pair_check_title))
         Text(stringResource(R.string.pair_check_hint), style = MaterialTheme.typography.bodyLarge)
         OutlinedTextField(

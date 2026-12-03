@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 
@@ -20,8 +19,7 @@ internal fun FamilyHomeScreen(
     val record = pairing.record()
     val helper = record?.helperE164
     val message = stringResource(R.string.family_message_body)
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.family_screen_title))
         if (record?.role == PhoneRole.HOME && helper != null) {
             Text(stringResource(R.string.family_paired, helper), style = MaterialTheme.typography.bodyLarge)

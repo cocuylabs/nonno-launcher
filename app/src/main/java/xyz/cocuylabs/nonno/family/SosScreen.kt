@@ -12,7 +12,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 
@@ -33,8 +32,7 @@ internal fun SosScreen(
             val link = if (granted) coarseMapLink(context) else null
             onWrite(if (link == null) plain else withPlace.format(link))
         }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.sos_title))
         if (!ready) {
             Text(stringResource(R.string.sos_no_helper), style = MaterialTheme.typography.bodyLarge)

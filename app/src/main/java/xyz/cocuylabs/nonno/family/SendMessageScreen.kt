@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 
@@ -25,8 +24,7 @@ internal fun SendMessageScreen(
     val record = pairing.record()
     val helper = record?.helperE164
     if (record?.role != PhoneRole.HOME || helper == null) {
-        NonnoScreen(modifier) {
-            BackButton(onBack)
+        NonnoScreen(modifier, onBack = onBack) {
             ScreenTitle(stringResource(R.string.send_title))
             Text(stringResource(R.string.sos_no_helper), style = MaterialTheme.typography.bodyLarge)
         }
@@ -34,8 +32,7 @@ internal fun SendMessageScreen(
     }
     val context = LocalContext.current
     var missing by rememberSaveable { mutableStateOf(false) }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.send_title))
         Text(stringResource(R.string.send_body), style = MaterialTheme.typography.bodyLarge)
         Text(body, style = MaterialTheme.typography.bodyLarge)

@@ -95,14 +95,16 @@
     <string name="options_remove_title">Remove pairing?</string>
     <string name="options_remove_body">Approval codes from this pairing will stop working.</string>
     <string name="options_remove_confirm">Remove pairing</string>
-    <string name="options_silence_off">Silence risky calls: off</string>
-    <string name="options_silence_on">Silence risky calls: on</string>
+    <string name="options_silence">Silence risky calls</string>
     <string name="options_silence_warning">Off by default. When it is on, orange and red calls are quiet, but they are not rejected. This can hide a doctor or a delivery person. Hidden numbers still ring.</string>
     <string name="options_theme">Theme</string>
     <string name="options_theme_system">Use the phone theme</string>
     <string name="options_theme_light">Light</string>
     <string name="options_theme_dark">Dark</string>
-    <string name="options_theme_current">Current theme: %1$s</string>
+    <string name="options_now">Now: %1$s</string>
+    <string name="options_section_home">Home</string>
+    <string name="options_section_calls">Calls</string>
+    <string name="options_section_family">Family</string>
     <string name="options_theme_name_system">the phone theme</string>
     <string name="options_theme_name_light">light</string>
     <string name="options_theme_name_dark">dark</string>
@@ -140,21 +142,18 @@
     <string name="log_title">Quieted calls</string>
     <string name="log_body">Only the number, the date, and the warning level stay on this phone.</string>
     <string name="log_empty">No quieted calls yet.</string>
-    <string name="options_perm_contacts">Contacts: %1$s</string>
+    <string name="options_perm_contacts">Contacts</string>
     <string name="options_permissions">Permissions</string>
-    <string name="options_perm_notifications">Alerts: %1$s</string>
-    <string name="options_perm_calls">Call check: %1$s</string>
-    <string name="options_perm_location">Location: %1$s</string>
-    <string name="options_perm_on">on</string>
-    <string name="options_perm_off">off</string>
+    <string name="options_perm_notifications">Alerts</string>
+    <string name="options_perm_calls">Call check</string>
+    <string name="options_perm_location">Location</string>
     <string name="options_perm_unavailable">unavailable</string>
     <string name="options_defaults">Default apps</string>
-    <string name="options_default_home">Home: %1$s</string>
-    <string name="options_default_calls">Calls: %1$s</string>
-    <string name="options_default_dialer">App: %1$s</string>
+    <string name="options_switch_home">Nonno as home</string>
+    <string name="options_phone_app">Phone app</string>
     <string name="options_default_unknown">not set</string>
     <string name="options_default_nonno">Nonno</string>
-    <string name="options_open_settings">Opens the phone settings.</string>
+    <string name="options_open_settings">The switch turns it on here. Turning it off opens the phone settings.</string>
 
     <string name="family_screen_title">Family</string>
     <string name="family_unpaired">No helper is paired yet. Open Help with your helper beside you and pair there.</string>
@@ -222,7 +221,7 @@
     <string name="options_apps_title">Apps that can install things</string>
     <string name="options_apps_body">Nonno shows a warning every time these open from here. They are not on the home screen.</string>
     <string name="options_sources_title">Unknown apps</string>
-    <string name="options_sources_body">Nonno cannot turn this switch off. You do it in the phone settings for each app.</string>
+    <string name="options_sources_body">The switch opens the phone setting. Nonno cannot change it by itself.</string>
     <string name="options_source_chrome">Chrome installs</string>
     <string name="options_source_facebook">Facebook installs</string>
     <string name="options_source_files">Files installs</string>
@@ -236,7 +235,6 @@
     <string name="allowed_off">Not allowed</string>
     <string name="allowed_factory">Always allowed</string>
     <string name="allowed_asks_pin">Opening it asks for the PIN</string>
-    <string name="home_mode">Home layout</string>
     <string name="home_mode_body">Basic shows two big buttons on each row. Classic shows a list, with the name beside the icon.</string>
     <string name="home_mode_basic">Basic</string>
     <string name="home_mode_classic">Classic</string>
@@ -252,7 +250,6 @@
     <string name="photo_title">Home photo</string>
     <string name="photo_body">The photo stays on this phone. The clock and the buttons stay on solid colors so they stay easy to read.</string>
     <string name="photo_choose">Choose a photo</string>
-    <string name="photo_remove">Remove the photo</string>
     <string name="photo_failed">That photo could not be saved. Try another one.</string>
 
     <string name="delivery_home">I expect a delivery</string>

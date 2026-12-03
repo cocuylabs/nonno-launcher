@@ -1,5 +1,6 @@
 package xyz.cocuylabs.nonno.family
 
+import android.app.AppOpsManager
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
@@ -84,6 +85,29 @@ private fun dialerPackage(context: Context): String {
     if (pkg.isNullOrEmpty()) return ""
     return appLabel(context, pkg)
 }
+
+/** True when that app may install unknown packages. Null when this phone will not say. */
+internal fun installsFrom(
+    context: Context,
+    packageName: String,
+): Boolean? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+    return runCatching {
+        val appOps = context.getSystemService(AppOpsManager::class.java) ?: return null
+        val uid = context.packageManager.getApplicationInfo(packageName, 0).uid
+        unknownInstallAllowed(appOps, uid, packageName)
+    }.getOrNull()
+}
+
+@RequiresApi(Build.VERSION_CODES.Q)
+@Suppress("DEPRECATION")
+private fun unknownInstallAllowed(
+    appOps: AppOpsManager,
+    uid: Int,
+    packageName: String,
+): Boolean = appOps.unsafeCheckOpNoThrow(OP_REQUEST_INSTALL_PACKAGES, uid, packageName) == AppOpsManager.MODE_ALLOWED
+
+private const val OP_REQUEST_INSTALL_PACKAGES = "android:request_install_packages"
 
 private fun appLabel(
     context: Context,

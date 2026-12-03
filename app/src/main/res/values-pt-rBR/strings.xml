@@ -93,14 +93,16 @@
     <string name="options_remove_title">Remover o emparelhamento?</string>
     <string name="options_remove_body">Os códigos de aprovação deste emparelhamento deixam de valer.</string>
     <string name="options_remove_confirm">Desemparelhar</string>
-    <string name="options_silence_off">Silenciar risco: não</string>
-    <string name="options_silence_on">Silenciar risco: sim</string>
+    <string name="options_silence">Silenciar risco</string>
     <string name="options_silence_warning">Desligado por padrão. Se você ligar, as ligações laranja e vermelhas ficam em silêncio, mas não são recusadas. Isso pode esconder um médico ou um entregador. Números ocultos continuam tocando.</string>
     <string name="options_theme">Tema</string>
     <string name="options_theme_system">Usar o tema do telefone</string>
     <string name="options_theme_light">Claro</string>
     <string name="options_theme_dark">Escuro</string>
-    <string name="options_theme_current">Tema atual: %1$s</string>
+    <string name="options_now">Agora: %1$s</string>
+    <string name="options_section_home">Início</string>
+    <string name="options_section_calls">Ligações</string>
+    <string name="options_section_family">Familiar</string>
     <string name="options_theme_name_system">o do telefone</string>
     <string name="options_theme_name_light">claro</string>
     <string name="options_theme_name_dark">escuro</string>
@@ -138,21 +140,18 @@
     <string name="log_title">Ligações quietas</string>
     <string name="log_body">Só o número, a data e o nível. Nada sai do telefone.</string>
     <string name="log_empty">Ainda não há ligações em silêncio.</string>
-    <string name="options_perm_contacts">Contatos: %1$s</string>
+    <string name="options_perm_contacts">Contatos</string>
     <string name="options_permissions">Permissões</string>
-    <string name="options_perm_notifications">Avisos: %1$s</string>
-    <string name="options_perm_calls">Filtro: %1$s</string>
-    <string name="options_perm_location">Local: %1$s</string>
-    <string name="options_perm_on">sim</string>
-    <string name="options_perm_off">não</string>
+    <string name="options_perm_notifications">Avisos</string>
+    <string name="options_perm_calls">Filtro</string>
+    <string name="options_perm_location">Local</string>
     <string name="options_perm_unavailable">indisponível</string>
     <string name="options_defaults">Aplicativos padrão</string>
-    <string name="options_default_home">Início: %1$s</string>
-    <string name="options_default_calls">Filtro: %1$s</string>
-    <string name="options_default_dialer">App: %1$s</string>
+    <string name="options_switch_home">Nonno como início</string>
+    <string name="options_phone_app">App de telefone</string>
     <string name="options_default_unknown">não definido</string>
     <string name="options_default_nonno">Nonno</string>
-    <string name="options_open_settings">Abre os ajustes do telefone.</string>
+    <string name="options_open_settings">O interruptor liga aqui. Para desligar, abrem os ajustes do telefone.</string>
 
     <string name="family_screen_title">Família</string>
     <string name="family_unpaired">Ainda não há um familiar emparelhado. Abra a Ajuda, com o familiar ao lado, e emparelhem lá.</string>
@@ -221,8 +220,8 @@
     <string name="options_apps_title">Apps que podem instalar coisas</string>
     <string name="options_apps_body">O Nonno mostra um aviso toda vez que eles abrem daqui. Eles não estão na tela inicial.</string>
     <string name="options_sources_title">Apps desconhecidos</string>
-    <string name="options_sources_body">O Nonno não consegue desligar essa chave. Você faz isso nos ajustes do telefone, app por app.</string>
-    <string name="options_source_chrome">Instalações do Chrome</string>
+    <string name="options_sources_body">O interruptor abre o ajuste do telefone. O Nonno não consegue mudar sozinho.</string>
+    <string name="options_source_chrome">Instala Chrome</string>
     <string name="options_source_facebook">Instala Facebook</string>
     <string name="options_source_files">Instala Arquivos</string>
     <string name="allowed_open">Apps do início</string>
@@ -235,7 +234,6 @@
     <string name="allowed_off">Não permitida</string>
     <string name="allowed_factory">Sempre permitida</string>
     <string name="allowed_asks_pin">Ao abrir, pede o PIN</string>
-    <string name="home_mode">Modo da tela inicial</string>
     <string name="home_mode_body">Básico mostra dois botões grandes por linha. Clássico mostra uma lista, com o nome ao lado do ícone.</string>
     <string name="home_mode_basic">Básico</string>
     <string name="home_mode_classic">Clássico</string>
@@ -251,7 +249,6 @@
     <string name="photo_title">Foto da tela inicial</string>
     <string name="photo_body">A foto fica neste telefone. O relógio e os botões continuam sobre cores sólidas para continuar fáceis de ler.</string>
     <string name="photo_choose">Escolher uma foto</string>
-    <string name="photo_remove">Tirar a foto</string>
     <string name="photo_failed">Não foi possível guardar essa foto. Tente outra.</string>
 
     <string name="delivery_home">Espero uma entrega</string>

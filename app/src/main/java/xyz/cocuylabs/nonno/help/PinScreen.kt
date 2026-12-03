@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
@@ -57,6 +58,7 @@ fun PinScreen(
                     .safeDrawingPadding()
                     .padding(horizontal = 20.dp),
         ) {
+            BackButton(onBack, Modifier.padding(top = 16.dp))
             Column(
                 modifier =
                     Modifier
@@ -65,13 +67,6 @@ fun PinScreen(
                         .padding(top = 16.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                OutlinedButton(
-                    onClick = onBack,
-                    modifier = Modifier.heightIn(min = MinTouchTarget),
-                    contentPadding = ButtonContentPadding,
-                ) {
-                    ButtonLabel(stringResource(R.string.back), fillWidth = false)
-                }
                 Text(
                     text = stringResource(titleRes),
                     style = MaterialTheme.typography.headlineMedium,

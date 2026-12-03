@@ -14,11 +14,18 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,17 +33,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.CarefulApp
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -94,55 +103,74 @@ internal fun OptionsScreen(
     val snapshot = remember(state.generation, locationOn) { deviceSnapshot(context, locationOn) }
     val roleLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { onRefresh() }
-    val contactsLauncher =
+    var askedPermission by remember { mutableStateOf<String?>(null) }
+    val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val permission = askedPermission
             val activity = context.activity()
             val deniedForGood =
-                activity != null &&
-                    !activity.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS)
-            if (!granted && deniedForGood) {
-                context.openSafely(appDetails(context))
-            }
+                permission != null &&
+                    activity != null &&
+                    !activity.shouldShowRequestPermissionRationale(permission)
+            if (!granted && deniedForGood) context.openSafely(appDetails(context))
             onRefresh()
         }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    val notificationsGranted =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+    val nonnoName = stringResource(R.string.options_default_nonno)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.options_title))
-        PairingSection(state.record, onPairHome, onPairHelper, onShowCode, onMakeCode, onCheckCode, onRemovePairing)
+
+        SectionTitle(stringResource(R.string.options_section_home))
+        Text(stringResource(R.string.home_mode_body), style = MaterialTheme.typography.bodyLarge)
+        StatusLine(stringResource(homeModeName(state.homeMode)))
         WideButton(
-            label =
-                stringResource(
-                    if (state.silenceRisky) R.string.options_silence_on else R.string.options_silence_off,
-                ),
-            onClick = onToggleSilence,
-            filled = state.silenceRisky,
+            stringResource(R.string.home_mode_basic),
+            { onHomeMode(HomeMode.BASIC) },
+            filled = state.homeMode == HomeMode.BASIC,
         )
-        Text(stringResource(R.string.options_silence_warning), style = MaterialTheme.typography.bodyLarge)
+        WideButton(
+            stringResource(R.string.home_mode_classic),
+            { onHomeMode(HomeMode.CLASSIC) },
+            filled = state.homeMode == HomeMode.CLASSIC,
+        )
+        WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
+        WideButton(stringResource(R.string.allowed_open), onAllowed, filled = false)
+        HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
         Text(stringResource(R.string.options_theme), style = MaterialTheme.typography.titleLarge)
-        Text(
-            stringResource(R.string.options_theme_current, stringResource(themeName(state.theme))),
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        StatusLine(stringResource(themeName(state.theme)))
         WideButton(
             stringResource(R.string.options_theme_system),
             { onTheme(ThemeChoice.SYSTEM) },
-            filled =
-                state.theme == ThemeChoice.SYSTEM,
+            filled = state.theme == ThemeChoice.SYSTEM,
         )
         WideButton(
             stringResource(R.string.options_theme_light),
             { onTheme(ThemeChoice.LIGHT) },
-            filled =
-                state.theme == ThemeChoice.LIGHT,
+            filled = state.theme == ThemeChoice.LIGHT,
         )
         WideButton(
             stringResource(R.string.options_theme_dark),
             { onTheme(ThemeChoice.DARK) },
-            filled =
-                state.theme == ThemeChoice.DARK,
+            filled = state.theme == ThemeChoice.DARK,
         )
-        Text(stringResource(R.string.delivery_options_title), style = MaterialTheme.typography.titleLarge)
+
+        SectionTitle(stringResource(R.string.options_section_calls))
+        OptionSwitch(
+            label = stringResource(R.string.options_silence),
+            checked = state.silenceRisky,
+            onCheckedChange = { onToggleSilence() },
+        )
+        Text(stringResource(R.string.options_silence_warning), style = MaterialTheme.typography.bodyLarge)
+        WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
+        WideButton(stringResource(R.string.ban_always), onAlwaysRing, filled = false)
+        WideButton(stringResource(R.string.ban_log_open), onQuieted, filled = false)
+
+        SectionTitle(stringResource(R.string.delivery_options_title))
         Text(stringResource(R.string.delivery_options_body), style = MaterialTheme.typography.bodyLarge)
+        StatusLine(stringResource(deliveryName(state.deliveryStart)))
         WideButton(
             stringResource(R.string.delivery_options_home),
             { onDeliveryStart(DeliveryStart.HOME) },
@@ -161,25 +189,11 @@ internal fun OptionsScreen(
         if (state.record?.role == PhoneRole.HELPER) {
             WideButton(stringResource(R.string.delivery_send), onSendDelivery, filled = false)
         }
-        WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
-        WideButton(stringResource(R.string.ban_always), onAlwaysRing, filled = false)
-        WideButton(stringResource(R.string.ban_log_open), onQuieted, filled = false)
-        WideButton(stringResource(R.string.allowed_open), onAllowed)
-        Text(stringResource(R.string.home_mode), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.home_mode_body), style = MaterialTheme.typography.bodyLarge)
-        WideButton(
-            stringResource(R.string.home_mode_basic),
-            { onHomeMode(HomeMode.BASIC) },
-            filled = state.homeMode == HomeMode.BASIC,
-        )
-        WideButton(
-            stringResource(R.string.home_mode_classic),
-            { onHomeMode(HomeMode.CLASSIC) },
-            filled = state.homeMode == HomeMode.CLASSIC,
-        )
-        WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
-        HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
-        Text(stringResource(R.string.options_apps_title), style = MaterialTheme.typography.titleLarge)
+
+        SectionTitle(stringResource(R.string.options_section_family))
+        PairingSection(state.record, onPairHome, onPairHelper, onShowCode, onMakeCode, onCheckCode, onRemovePairing)
+
+        SectionTitle(stringResource(R.string.options_apps_title))
         Text(
             stringResource(R.string.options_apps_body),
             style = MaterialTheme.typography.bodyLarge,
@@ -190,62 +204,86 @@ internal fun OptionsScreen(
         WideButton(stringResource(R.string.careful_browser), { onCareful(CarefulApp.BROWSER) }, filled = false)
         WideButton(stringResource(R.string.careful_files), { onCareful(CarefulApp.FILES) }, filled = false)
         WideButton(stringResource(R.string.careful_settings), { onCareful(CarefulApp.SETTINGS) }, filled = false)
-        Text(stringResource(R.string.options_sources_title), style = MaterialTheme.typography.titleLarge)
+
+        SectionTitle(stringResource(R.string.options_sources_title))
         Text(
             stringResource(R.string.options_sources_body),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         sources.forEach { (label, packageName) ->
-            WideButton(stringResource(label), { onUnknownSource(packageName) }, filled = false)
+            val allowed = installsFrom(context, packageName)
+            OptionSwitch(
+                label = stringResource(label),
+                checked = allowed == true,
+                enabled = allowed != null,
+                detail = if (allowed == null) stringResource(R.string.options_perm_unavailable) else null,
+                onCheckedChange = { onUnknownSource(packageName) },
+            )
         }
-        Text(stringResource(R.string.options_permissions), style = MaterialTheme.typography.titleLarge)
+
+        SectionTitle(stringResource(R.string.options_permissions))
         Text(
             stringResource(R.string.options_open_settings),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        WideButton(
-            stringResource(R.string.options_perm_notifications, onOff(snapshot.notificationsOn)),
-            onClick = { context.openSafely(notificationSettings(context)) },
-            filled = false,
-        )
-        WideButton(
-            stringResource(R.string.options_perm_calls, onOff(snapshot.callScreeningOn)),
-            onClick = { openCallRole(context, roleLauncher) },
-            filled = false,
-        )
-        WideButton(
-            stringResource(R.string.options_perm_location, onOff(snapshot.locationOn)),
-            onClick = { context.openSafely(appDetails(context)) },
-            filled = false,
-        )
-        WideButton(
-            stringResource(R.string.options_perm_contacts, onOff(contactsOn)),
-            onClick = {
-                if (contactsOn) {
-                    context.openSafely(appDetails(context))
+        OptionSwitch(
+            label = stringResource(R.string.options_perm_notifications),
+            checked = snapshot.notificationsOn,
+            onCheckedChange = { wantOn ->
+                if (wantOn && !notificationsGranted) {
+                    askedPermission = Manifest.permission.POST_NOTIFICATIONS
+                    permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                 } else {
-                    contactsLauncher.launch(Manifest.permission.READ_CONTACTS)
+                    context.openSafely(notificationSettings(context))
                 }
             },
-            filled = false,
         )
-        Text(stringResource(R.string.options_defaults), style = MaterialTheme.typography.titleLarge)
-        WideButton(
-            stringResource(R.string.options_default_home, appName(snapshot.homeApp)),
-            onClick = { context.openSafely(Intent(Settings.ACTION_HOME_SETTINGS)) },
-            filled = false,
+        OptionSwitch(
+            label = stringResource(R.string.options_perm_location),
+            checked = locationOn,
+            onCheckedChange = { wantOn ->
+                if (wantOn) {
+                    askedPermission = Manifest.permission.ACCESS_COARSE_LOCATION
+                    permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                } else {
+                    context.openSafely(appDetails(context))
+                }
+            },
         )
-        WideButton(
-            stringResource(R.string.options_default_calls, appName(snapshot.screeningApp)),
+        OptionSwitch(
+            label = stringResource(R.string.options_perm_contacts),
+            checked = contactsOn,
+            onCheckedChange = { wantOn ->
+                if (wantOn) {
+                    askedPermission = Manifest.permission.READ_CONTACTS
+                    permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                } else {
+                    context.openSafely(appDetails(context))
+                }
+            },
+        )
+        val callsOn = snapshot.callScreeningOn
+        OptionSwitch(
+            label = stringResource(R.string.options_perm_calls),
+            checked = callsOn == true,
+            enabled = callsOn != null,
+            detail = if (callsOn == null) stringResource(R.string.options_perm_unavailable) else null,
+            onCheckedChange = { openCallRole(context, roleLauncher) },
+        )
+
+        SectionTitle(stringResource(R.string.options_defaults))
+        OptionSwitch(
+            label = stringResource(R.string.options_switch_home),
+            checked = snapshot.homeApp == nonnoName,
+            detail = if (snapshot.homeApp == nonnoName) null else appName(snapshot.homeApp),
+            onCheckedChange = { openHomeRole(context, roleLauncher) },
+        )
+        OptionValue(
+            label = stringResource(R.string.options_phone_app),
+            value = appName(snapshot.dialerApp),
             onClick = { context.openSafely(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) },
-            filled = false,
-        )
-        WideButton(
-            stringResource(R.string.options_default_dialer, appName(snapshot.dialerApp)),
-            onClick = { context.openSafely(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) },
-            filled = false,
         )
     }
 }
@@ -261,20 +299,24 @@ private fun HomePhotoSection(
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) failed = !onPickPhoto(uri)
         }
-    Text(stringResource(R.string.photo_title), style = MaterialTheme.typography.titleLarge)
     Text(stringResource(R.string.photo_body), style = MaterialTheme.typography.bodyLarge)
-    WideButton(
-        stringResource(R.string.photo_choose),
-        {
-            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    OptionSwitch(
+        label = stringResource(R.string.photo_title),
+        checked = hasPhoto,
+        onCheckedChange = { turnOn ->
+            if (turnOn) {
+                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            } else {
+                failed = false
+                onRemovePhoto()
+            }
         },
     )
     if (hasPhoto) {
         WideButton(
-            stringResource(R.string.photo_remove),
+            stringResource(R.string.photo_choose),
             {
-                failed = false
-                onRemovePhoto()
+                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             },
             filled = false,
         )
@@ -328,8 +370,7 @@ internal fun RemovePairScreen(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.options_remove_title))
         Text(stringResource(R.string.options_remove_body), style = MaterialTheme.typography.bodyLarge)
         WideButton(stringResource(R.string.options_remove_confirm), onRemove, danger = true)
@@ -347,8 +388,7 @@ internal fun SilenceListScreen(
 ) {
     RefreshOnResume(onRefresh)
     val now = System.currentTimeMillis()
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.options_numbers))
         Text(stringResource(R.string.options_numbers_body), style = MaterialTheme.typography.bodyLarge)
         if (bans.isEmpty()) {
@@ -376,6 +416,7 @@ internal fun SilenceAddScreen(
     var invalid by remember { mutableStateOf(false) }
     NonnoForm(
         modifier = modifier,
+        onBack = onBack,
         bottom = {
             WideButton(stringResource(R.string.pin_confirm), onClick = {
                 val e164 = HelperNumbers.toE164(raw)
@@ -383,7 +424,6 @@ internal fun SilenceAddScreen(
             })
         },
     ) {
-        BackButton(onBack)
         ScreenTitle(title)
         Text(stringResource(R.string.pair_number_hint), style = MaterialTheme.typography.bodyLarge)
         OutlinedTextField(
@@ -438,8 +478,7 @@ internal fun SilenceConfirmScreen(
             ContactBook.lookup(context, e164)
         }
     var span by remember { mutableStateOf(BanSpan.MONTH) }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.ban_confirm_title))
         Text(e164, style = MaterialTheme.typography.headlineMedium)
         when {
@@ -500,8 +539,7 @@ internal fun AlwaysRingScreen(
     modifier: Modifier = Modifier,
 ) {
     RefreshOnResume(onRefresh)
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.whitelist_title))
         Text(stringResource(R.string.whitelist_body), style = MaterialTheme.typography.bodyLarge)
         if (numbers.isEmpty()) {
@@ -523,8 +561,7 @@ internal fun QuietLogScreen(
     modifier: Modifier = Modifier,
 ) {
     RefreshOnResume(onRefresh)
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.log_title))
         Text(stringResource(R.string.log_body), style = MaterialTheme.typography.bodyLarge)
         if (calls.isEmpty()) {
@@ -596,14 +633,77 @@ private tailrec fun Context.activity(): Activity? =
     }
 
 @Composable
-private fun onOff(on: Boolean?): String =
-    stringResource(
-        when (on) {
-            null -> R.string.options_perm_unavailable
-            true -> R.string.options_perm_on
-            false -> R.string.options_perm_off
-        },
+private fun OptionSwitch(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
+    detail: String? = null,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = MinTouchTarget)
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange,
+                ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(label, style = MaterialTheme.typography.titleLarge)
+            if (detail != null) {
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            enabled = enabled,
+            modifier = Modifier.heightIn(min = MinTouchTarget).widthIn(min = MinTouchTarget),
+        )
+    }
+}
+
+@Composable
+private fun OptionValue(
+    label: String,
+    value: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = MinTouchTarget)
+                .clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+        Text(value, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text,
+        modifier = Modifier.padding(top = 8.dp),
+        style = MaterialTheme.typography.titleLarge,
     )
+}
+
+@Composable
+private fun StatusLine(value: String) {
+    Text(stringResource(R.string.options_now, value), style = MaterialTheme.typography.bodyLarge)
+}
 
 @Composable
 private fun appName(label: String): String = label.ifBlank { stringResource(R.string.options_default_unknown) }
@@ -613,6 +713,19 @@ private fun themeName(choice: ThemeChoice): Int =
         ThemeChoice.SYSTEM -> R.string.options_theme_name_system
         ThemeChoice.LIGHT -> R.string.options_theme_name_light
         ThemeChoice.DARK -> R.string.options_theme_name_dark
+    }
+
+private fun homeModeName(mode: HomeMode): Int =
+    when (mode) {
+        HomeMode.BASIC -> R.string.home_mode_basic
+        HomeMode.CLASSIC -> R.string.home_mode_classic
+    }
+
+private fun deliveryName(start: DeliveryStart): Int =
+    when (start) {
+        DeliveryStart.HOME -> R.string.delivery_options_home
+        DeliveryStart.PIN -> R.string.delivery_options_pin
+        DeliveryStart.OFF -> R.string.delivery_options_off
     }
 
 private fun notificationSettings(context: Context): Intent =
@@ -640,4 +753,20 @@ private fun openCallRole(
     val roles = context.getSystemService(RoleManager::class.java) ?: return
     if (!roles.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING)) return
     launcher.launch(roles.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
+}
+
+private fun openHomeRole(
+    context: Context,
+    launcher: androidx.activity.result.ActivityResultLauncher<Intent>,
+) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+        context.openSafely(Intent(Settings.ACTION_HOME_SETTINGS))
+        return
+    }
+    val roles = context.getSystemService(RoleManager::class.java)
+    if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_HOME) && !roles.isRoleHeld(RoleManager.ROLE_HOME)) {
+        launcher.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
+    } else {
+        context.openSafely(Intent(Settings.ACTION_HOME_SETTINGS))
+    }
 }

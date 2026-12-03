@@ -24,7 +24,6 @@ import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.help.PIN_LENGTH
 import xyz.cocuylabs.nonno.help.PinStore
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -47,8 +46,7 @@ internal fun NewAppsScreen(
     var selected by remember { mutableStateOf<String?>(null) }
     val current = selected?.takeIf { it in pending } ?: pending.singleOrNull()
     if (current == null && pending.size > 1) {
-        NonnoScreen(modifier) {
-            BackButton(onBack)
+        NonnoScreen(modifier, onBack = onBack) {
             Text(stringResource(R.string.apps_list_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.apps_list_body), style = MaterialTheme.typography.bodyLarge)
             pending.forEach { packageName ->
@@ -59,8 +57,7 @@ internal fun NewAppsScreen(
         return
     }
     if (current == null) {
-        NonnoScreen(modifier) {
-            BackButton(onBack)
+        NonnoScreen(modifier, onBack = onBack) {
             Text(stringResource(R.string.apps_list_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.apps_none), style = MaterialTheme.typography.bodyLarge)
         }
@@ -129,6 +126,7 @@ private fun NewAppDetail(
     val tell = stringResource(R.string.apps_tell_body, label, origin)
     NonnoForm(
         modifier = modifier,
+        onBack = onBack,
         bottom = {
             WideButton(
                 label = stringResource(R.string.apps_allow),
@@ -153,7 +151,6 @@ private fun NewAppDetail(
             )
         },
     ) {
-        BackButton(onBack)
         Text(label, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
         Text(stringResource(R.string.apps_detail_body, origin), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.apps_detail_limit), style = MaterialTheme.typography.bodyLarge)

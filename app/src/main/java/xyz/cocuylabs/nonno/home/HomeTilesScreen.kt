@@ -18,7 +18,6 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.AppDirectory
 import xyz.cocuylabs.nonno.apps.QuarantineStore
 import xyz.cocuylabs.nonno.family.FamilySettings
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.NonnoScreen
@@ -40,8 +39,7 @@ internal fun HomeTilesScreen(
             watch.approved.filter { it !in factory }.toSet()
         }
     val layout = remember(stored, extras) { HomeTiles.reconcile(stored, extras) }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.tiles_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.tiles_body), style = MaterialTheme.typography.bodyLarge)
         layout.order.forEachIndexed { index, id ->

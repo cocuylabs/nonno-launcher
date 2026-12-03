@@ -14,7 +14,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 
@@ -30,8 +29,7 @@ internal fun StorageScreen(
             val stat = StatFs(Environment.getDataDirectory().absolutePath)
             StorageSnapshot(stat.availableBytes, stat.totalBytes)
         }
-    NonnoScreen(modifier) {
-        BackButton(onBack)
+    NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.storage_title), style = MaterialTheme.typography.headlineMedium)
         Text(
             stringResource(
