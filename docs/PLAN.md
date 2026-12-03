@@ -516,7 +516,7 @@ Hecho: los puntos 1 a 8 de [`NEXT.md`](NEXT.md) (layout, PIN con hash, ícono ad
 
 Pendiente:
 
-- [ ] Fase 3 restante: modo Clásico y foto de fondo fija. El máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar, los permisos y las apps por defecto.
+- [ ] Fase 3 restante: el máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están el modo Clásico, la foto de fondo fija, la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar, los permisos y las apps por defecto.
 - [ ] Revisar TMview, TSDR y el buscador oficial de INAPI; aclarar el conflicto con ButApps.
 - [ ] `PRIVACY.md` y `SECURITY.md`.
 - [ ] Probar `CallScreeningService` en los teléfonos de los papás (Google Phone y Samsung Phone), incluida una llamada oculta, y en 3 marcas más.

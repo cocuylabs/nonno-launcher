@@ -110,7 +110,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 ## Añadido el 2026-12-03
 
-- **Modo de pantalla de inicio Simple / Clásico** (ver `DECISIONS.md`): Simple por defecto, Clásico con íconos, elegible en Ajustes tras el PIN. Después del PIN real. **Decidido: entra en el 1.0.**
+- **Modo de pantalla de inicio Simple / Clásico** — hecho (2026-12-03). Básico por defecto: dos botones por fila. Clásico: una lista con el nombre al lado del ícono. El familiar lo cambia en Opciones, detrás del PIN. Mismas apps, mismos avisos y el mismo PIN.
 - El repo ya está en `cocuylabs`: el punto 9 (crear repo y push) solo requiere el okay de JC para cada push.
 
 - **Sin gestos al contestar llamadas** (ver `DECISIONS.md`): revisar que todo lo de Nonno (PIN, aviso de llamada) funcione solo con toques. La pantalla de llamada entrante es del sistema; cambiarla exige `ROLE_DIALER` (fase 2). Pendiente que JC decida si se adelanta. No implementar `ROLE_DIALER` sin su okay.
@@ -121,11 +121,13 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Respaldo sin backend** (ver `DECISIONS.md`, propuesto): exportar/importar archivo de configuración cifrado sin el hash del PIN; excluir `nonno_pin.xml` de Auto Backup (`backup_rules` / `data_extraction_rules`). **Decidido: v1.1.** No implementar para el 1.0.
 
-- **Foto de fondo** (ver `DECISIONS.md`, propuesto): selector de fotos de Android, copia reducida en carpeta privada, mosaicos y reloj sólidos sobre la foto. **Decidido: foto fija en el 1.0**, rotación en v1.1.
+- **Foto de fondo** (ver `DECISIONS.md`): foto fija hecha. Rotación en v1.1, no implementar.
 
 - **Lista de apps permitidas** (ver `DECISIONS.md`): hecha en el punto 6. Interruptor en Opciones, nuevas apagadas, marca «pide el PIN» en Play, Facebook, navegador, Archivos y Ajustes.
 
 - **Inicio básico en dos columnas con logo** (pedido de JC, 2026-12-03): cada fila lleva dos botones, con el ícono de la app o una marca de Nonno, y el texto se parte en líneas enteras. El reloj sigue a lo ancho. La cuadrícula vieja cortaba palabras; esta no usa guiones.
+
+- **Foto de fondo fija** — hecha (2026-12-03). En Opciones, «Elegir una foto» usa el selector de Android, sin permiso de almacenamiento. Nonno guarda una copia JPEG reducida (lado largo de 1080) en su carpeta privada. El reloj y los botones siguen sobre color sólido; la foto solo se ve en los huecos. Sin foto, el inicio queda como ahora. «Quitar la foto» la borra. La rotación sigue en v1.1.
 
 - **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: Subir, Bajar, Ocultar y Mostrar. Sin arrastrar. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. Una app permitida entra al final; si se apaga el interruptor, sale. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos esperan, porque Nonno todavía no lee contactos.
 

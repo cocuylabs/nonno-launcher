@@ -39,6 +39,7 @@ import xyz.cocuylabs.nonno.delivery.DeliverySendScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryStatusScreen
 import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
+import xyz.cocuylabs.nonno.family.HomeMode
 import xyz.cocuylabs.nonno.family.OptionsScreen
 import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.family.PairMode
@@ -174,6 +175,8 @@ fun NonnoNavHost(container: AppContainer) {
                     val state by viewModel.state.collectAsState()
                     val watch by container.quarantineStore.watch.collectAsState()
                     val storedTiles by container.familySettings.homeTiles.collectAsState()
+                    val background by container.homeBackground.photo.collectAsState()
+                    val homeMode by container.familySettings.homeMode.collectAsState()
                     val factory = remember { container.appDirectory.factoryPackages() }
                     val extras =
                         remember(watch.approved, factory) {
@@ -212,6 +215,8 @@ fun NonnoNavHost(container: AppContainer) {
                         },
                         onHelp = { backStack.add(PinKey) },
                         onDialogDismissed = viewModel::onDialogDismissed,
+                        background = background,
+                        classic = homeMode == HomeMode.CLASSIC,
                     )
                 }
                 entry<PinKey> {
@@ -506,6 +511,8 @@ private fun OptionsRoute(
         ).mapNotNull { (label, packages) ->
             container.appDirectory.firstInstalled(packages)?.let { label to it }
         }
+    val context = LocalContext.current
+    val background by container.homeBackground.photo.collectAsState()
     val viewModel = optionsViewModel(container)
     val state by viewModel.state.collectAsState()
     OptionsScreen(
@@ -524,6 +531,10 @@ private fun OptionsRoute(
         onNumbers = onNumbers,
         onAllowed = onAllowed,
         onHomeTiles = onHomeTiles,
+        onHomeMode = viewModel::setHomeMode,
+        hasPhoto = background != null,
+        onPickPhoto = { uri -> container.homeBackground.save(context.contentResolver, uri) },
+        onRemovePhoto = container.homeBackground::clear,
         onCareful = onCareful,
         sources = sources,
         onUnknownSource = onUnknownSource,

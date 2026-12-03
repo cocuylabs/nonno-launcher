@@ -6,15 +6,11 @@ import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +21,8 @@ import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.callscreening.CallCheckSection
-import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.BackButton
+import xyz.cocuylabs.nonno.ui.WideButton
 
 @Composable
 fun HelpScreen(
@@ -44,11 +41,10 @@ fun HelpScreen(
                     .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.heightIn(min = MinTouchTarget)) {
-                Text(stringResource(R.string.back), style = MaterialTheme.typography.labelLarge)
-            }
+            BackButton(onBack)
             Text(stringResource(R.string.help_title), style = MaterialTheme.typography.headlineMedium)
-            Button(
+            WideButton(
+                stringResource(R.string.help_set_home),
                 onClick = {
                     try {
                         context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
@@ -56,22 +52,9 @@ fun HelpScreen(
                         // No home settings screen on this device; nothing else to do.
                     }
                 },
-                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            ) {
-                Text(stringResource(R.string.help_set_home), style = MaterialTheme.typography.labelLarge)
-            }
-            OutlinedButton(
-                onClick = onChangePin,
-                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            ) {
-                Text(stringResource(R.string.pin_change), style = MaterialTheme.typography.labelLarge)
-            }
-            Button(
-                onClick = onOptions,
-                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            ) {
-                Text(stringResource(R.string.help_options), style = MaterialTheme.typography.labelLarge)
-            }
+            )
+            WideButton(stringResource(R.string.pin_change), onChangePin, filled = false)
+            WideButton(stringResource(R.string.help_options), onOptions)
             CallCheckSection()
             Text(stringResource(R.string.help_calls_note), style = MaterialTheme.typography.bodyLarge)
             Text(

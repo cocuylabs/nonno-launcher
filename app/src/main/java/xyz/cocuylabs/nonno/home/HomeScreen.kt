@@ -1,6 +1,7 @@
 package xyz.cocuylabs.nonno.home
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.text.format.DateFormat
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -34,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -48,6 +50,8 @@ import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.ui.ButtonContentPadding
+import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.Navy
@@ -75,8 +79,11 @@ fun HomeScreen(
     onHelp: () -> Unit,
     onDialogDismissed: () -> Unit,
     modifier: Modifier = Modifier,
+    background: Bitmap? = null,
+    classic: Boolean = false,
 ) {
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Box(modifier = modifier.fillMaxSize()) {
+        HomeBackdrop(background)
         Column(
             modifier =
                 Modifier
@@ -85,8 +92,8 @@ fun HomeScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            ClockHeader(now = state.now)
-            TileGrid(
+            HomeClock(now = state.now, onPhoto = background != null)
+            val cells =
                 homeCells(
                     state,
                     tiles,
@@ -99,8 +106,12 @@ fun HomeScreen(
                     onDelivery,
                     onExtraApp,
                     onHelp,
-                ),
-            )
+                )
+            if (classic) {
+                ClassicList(cells)
+            } else {
+                TileGrid(cells)
+            }
         }
     }
 
@@ -110,6 +121,41 @@ fun HomeScreen(
                 HomeDialog.MISSING_APP -> R.string.dialog_missing_app_title to R.string.dialog_missing_app_message
             }
         InfoDialog(titleRes, messageRes, onDialogDismissed)
+    }
+}
+
+@Composable
+private fun HomeBackdrop(background: Bitmap?) {
+    if (background == null) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+        return
+    }
+    val image = remember(background) { background.asImageBitmap() }
+    Image(
+        bitmap = image,
+        contentDescription = null,
+        modifier = Modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop,
+    )
+}
+
+@Composable
+private fun HomeClock(
+    now: LocalDateTime?,
+    onPhoto: Boolean,
+) {
+    if (!onPhoto) {
+        ClockHeader(now)
+        return
+    }
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        shape = RoundedCornerShape(24.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            ClockHeader(now)
+        }
     }
 }
 
@@ -326,45 +372,71 @@ private fun TileGrid(cells: List<HomeCell>) {
 }
 
 @Composable
+private fun tileColors(tone: TileTone) =
+    when (tone) {
+        TileTone.DANGER -> {
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError,
+            )
+        }
+
+        TileTone.WARNING -> {
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.tertiary,
+                contentColor = MaterialTheme.colorScheme.onTertiary,
+            )
+        }
+
+        TileTone.HELP -> {
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        TileTone.NORMAL -> {
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            )
+        }
+    }
+
+@Composable
+private fun ClassicList(cells: List<HomeCell>) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        cells.forEach { cell ->
+            Button(
+                onClick = cell.onClick,
+                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+                shape = RoundedCornerShape(24.dp),
+                colors = tileColors(cell.tone),
+                contentPadding = ButtonContentPadding,
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Logo(cell.mark, cell.label)
+                    ButtonLabel(cell.label, textAlign = TextAlign.Start)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun Tile(
     cell: HomeCell,
     modifier: Modifier = Modifier,
 ) {
-    val colors =
-        when (cell.tone) {
-            TileTone.DANGER -> {
-                ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                )
-            }
-
-            TileTone.WARNING -> {
-                ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiary,
-                    contentColor = MaterialTheme.colorScheme.onTertiary,
-                )
-            }
-
-            TileTone.HELP -> {
-                ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-
-            TileTone.NORMAL -> {
-                ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                )
-            }
-        }
     Button(
         onClick = cell.onClick,
         modifier = modifier.heightIn(min = TileMinHeight),
         shape = RoundedCornerShape(24.dp),
-        colors = colors,
+        colors = tileColors(cell.tone),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

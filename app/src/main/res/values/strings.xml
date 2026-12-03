@@ -40,7 +40,7 @@
     <string name="back">Back</string>
 
     <string name="help_title">Help and settings</string>
-    <string name="help_set_home">Make Nonno my home screen</string>
+    <string name="help_set_home">Use Nonno as home</string>
     <string name="help_calls_note">Nonno never blocks your calls. It only helps you spot risky ones.</string>
     <string name="help_calls_hidden">Calls that hide their number never reach Nonno. Those still ring.</string>
     <string name="help_check_calls">Check my calls</string>
@@ -113,16 +113,16 @@
     <string name="options_numbers_remove">Remove %1$s</string>
     <string name="options_numbers_added_title">Number to silence</string>
     <string name="options_permissions">Permissions</string>
-    <string name="options_perm_notifications">Notifications: %1$s</string>
-    <string name="options_perm_calls">Call checking: %1$s</string>
-    <string name="options_perm_location">Location for help messages: %1$s</string>
+    <string name="options_perm_notifications">Alerts: %1$s</string>
+    <string name="options_perm_calls">Call check: %1$s</string>
+    <string name="options_perm_location">Location: %1$s</string>
     <string name="options_perm_on">on</string>
     <string name="options_perm_off">off</string>
-    <string name="options_perm_unavailable">not available</string>
+    <string name="options_perm_unavailable">unavailable</string>
     <string name="options_defaults">Default apps</string>
-    <string name="options_default_home">Home screen: %1$s</string>
-    <string name="options_default_calls">Call checking: %1$s</string>
-    <string name="options_default_dialer">Phone app: %1$s</string>
+    <string name="options_default_home">Home: %1$s</string>
+    <string name="options_default_calls">Calls: %1$s</string>
+    <string name="options_default_dialer">App: %1$s</string>
     <string name="options_default_unknown">not set</string>
     <string name="options_default_nonno">Nonno</string>
     <string name="options_open_settings">Opens the phone settings.</string>
@@ -197,7 +197,7 @@
     <string name="options_source_chrome">Chrome installs</string>
     <string name="options_source_facebook">Facebook installs</string>
     <string name="options_source_files">Files installs</string>
-    <string name="allowed_open">Apps on the home screen</string>
+    <string name="allowed_open">Home apps</string>
     <string name="allowed_title">Apps on the home screen</string>
     <string name="allowed_body">A new app stays off until you allow it here. Allowed means it can show on the home screen. Home buttons is where you choose the order. Phone stays. Nonno only hides an app from this home screen. The app can still open from a notification or from another app. Nonno cannot stop an install. Remove this app opens the phone screen that asks before deleting it.</string>
     <string name="allowed_hidden_list">Make Nonno the home screen to see every app. Until then this list is incomplete.</string>
@@ -207,6 +207,10 @@
     <string name="allowed_off">Not allowed</string>
     <string name="allowed_factory">Always allowed</string>
     <string name="allowed_asks_pin">Opening it asks for the PIN</string>
+    <string name="home_mode">Home layout</string>
+    <string name="home_mode_body">Basic shows two big buttons on each row. Classic shows a list, with the name beside the icon.</string>
+    <string name="home_mode_basic">Basic</string>
+    <string name="home_mode_classic">Classic</string>
     <string name="tiles_open">Home buttons</string>
     <string name="tiles_title">Home buttons</string>
     <string name="tiles_body">Choose which buttons show and their order. Phone and Help stay. Up and Down move a button. There is no maximum yet.</string>
@@ -216,6 +220,11 @@
     <string name="tiles_show">Show</string>
     <string name="tiles_hidden_title">Not on the home screen</string>
     <string name="tiles_hidden_none">Every button is on the home screen.</string>
+    <string name="photo_title">Home photo</string>
+    <string name="photo_body">The photo stays on this phone. The clock and the buttons stay on solid colors so they stay easy to read.</string>
+    <string name="photo_choose">Choose a photo</string>
+    <string name="photo_remove">Remove the photo</string>
+    <string name="photo_failed">That photo could not be saved. Try another one.</string>
 
     <string name="delivery_home">I expect a delivery</string>
     <string name="delivery_home_until">Delivery until %1$s</string>
@@ -245,7 +254,7 @@
     <string name="delivery_options_home">Anyone can start it</string>
     <string name="delivery_options_pin">Ask for the PIN</string>
     <string name="delivery_options_off">Off</string>
-    <string name="delivery_send">Send a window to the home phone</string>
+    <string name="delivery_send">Send the window</string>
     <string name="delivery_send_title">Send a delivery window</string>
     <string name="delivery_send_body">This writes a message. You still press Send. The link only works on the paired home phone.</string>
     <string name="delivery_send_unpaired">Pair this phone as the helper before sending a window.</string>

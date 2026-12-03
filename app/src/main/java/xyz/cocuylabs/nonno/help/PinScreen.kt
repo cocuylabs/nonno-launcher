@@ -25,6 +25,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.ButtonContentPadding
+import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
 private val KeyHeight = 72.dp
@@ -63,8 +65,12 @@ fun PinScreen(
                         .padding(top = 16.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                OutlinedButton(onClick = onBack, modifier = Modifier.heightIn(min = MinTouchTarget)) {
-                    Text(stringResource(R.string.back), style = MaterialTheme.typography.labelLarge)
+                OutlinedButton(
+                    onClick = onBack,
+                    modifier = Modifier.heightIn(min = MinTouchTarget),
+                    contentPadding = ButtonContentPadding,
+                ) {
+                    ButtonLabel(stringResource(R.string.back), fillWidth = false)
                 }
                 Text(
                     text = stringResource(titleRes),
@@ -92,8 +98,9 @@ fun PinScreen(
                         OutlinedButton(
                             onClick = onForgot,
                             modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+                            contentPadding = ButtonContentPadding,
                         ) {
-                            Text(stringResource(R.string.pin_forgot), style = MaterialTheme.typography.labelLarge)
+                            ButtonLabel(stringResource(R.string.pin_forgot))
                         }
                     }
                     if (state.step == PinStep.EnterRecovery) {
@@ -115,11 +122,10 @@ fun PinScreen(
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
                         .heightIn(min = MinTouchTarget),
+                contentPadding = ButtonContentPadding,
             ) {
-                Text(
+                ButtonLabel(
                     stringResource(if (showRecovery) R.string.pin_recovery_ack else R.string.pin_confirm),
-                    style = MaterialTheme.typography.labelLarge,
-                    textAlign = TextAlign.Center,
                 )
             }
         }
@@ -161,12 +167,12 @@ private fun DigitEntry(
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onClick = onDelete, modifier = Modifier.weight(1f).heightIn(min = KeyHeight)) {
-            Text(
-                stringResource(R.string.pin_delete),
-                style = MaterialTheme.typography.labelLarge,
-                textAlign = TextAlign.Center,
-            )
+        OutlinedButton(
+            onClick = onDelete,
+            modifier = Modifier.weight(1f).heightIn(min = KeyHeight),
+            contentPadding = ButtonContentPadding,
+        ) {
+            ButtonLabel(stringResource(R.string.pin_delete))
         }
         DigitKey('0', onDigit, Modifier.weight(1f))
     }

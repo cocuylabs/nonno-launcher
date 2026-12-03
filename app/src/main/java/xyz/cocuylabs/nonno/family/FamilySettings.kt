@@ -10,6 +10,9 @@ import xyz.cocuylabs.nonno.home.StoredHomeTiles
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 
+/** Basic is the two-column home. Classic is a list with the name beside the icon. */
+enum class HomeMode { BASIC, CLASSIC }
+
 /** Who may start a delivery window from the home screen. A signed helper link still works unless it is off. */
 enum class DeliveryStart { HOME, PIN, OFF }
 
@@ -23,16 +26,23 @@ class FamilySettings(
     private val _silencedNumbers = MutableStateFlow(readNumbers())
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
     private val _homeTiles = MutableStateFlow(readHomeTiles())
+    private val _homeMode = MutableStateFlow(readHomeMode())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
     val silencedNumbers: StateFlow<List<String>> = _silencedNumbers.asStateFlow()
     val deliveryStart: StateFlow<DeliveryStart> = _deliveryStart.asStateFlow()
     val homeTiles: StateFlow<StoredHomeTiles> = _homeTiles.asStateFlow()
+    val homeMode: StateFlow<HomeMode> = _homeMode.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
         _theme.value = choice
+    }
+
+    fun setHomeMode(mode: HomeMode) {
+        prefs.edit { putString(KEY_HOME_MODE, mode.name) }
+        _homeMode.value = mode
     }
 
     fun setSilenceRisky(enabled: Boolean) {
@@ -92,6 +102,10 @@ class FamilySettings(
         runCatching { DeliveryStart.valueOf(prefs.getString(KEY_DELIVERY, null) ?: DeliveryStart.HOME.name) }
             .getOrDefault(DeliveryStart.HOME)
 
+    private fun readHomeMode(): HomeMode =
+        runCatching { HomeMode.valueOf(prefs.getString(KEY_HOME_MODE, null) ?: HomeMode.BASIC.name) }
+            .getOrDefault(HomeMode.BASIC)
+
     private fun readTheme(): ThemeChoice =
         runCatching { ThemeChoice.valueOf(prefs.getString(KEY_THEME, null) ?: ThemeChoice.SYSTEM.name) }
             .getOrDefault(ThemeChoice.SYSTEM)
@@ -132,6 +146,7 @@ class FamilySettings(
         const val KEY_SILENCE = "silence_risky"
         const val KEY_NUMBERS = "silenced_numbers"
         private const val KEY_THEME = "theme"
+        private const val KEY_HOME_MODE = "home_mode"
         private const val KEY_DELIVERY = "delivery_start"
         private const val KEY_TILE_ORDER = "home_tile_order"
         private const val KEY_TILE_HIDDEN = "home_tile_hidden"

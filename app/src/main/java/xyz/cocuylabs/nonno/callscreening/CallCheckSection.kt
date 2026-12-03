@@ -10,9 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.WideButton
 
 /** Asks for the call-screening role. Below Android 10 that role does not exist. */
 @Composable
@@ -56,7 +54,8 @@ fun CallCheckSection(modifier: Modifier = Modifier) {
         )
         return
     }
-    OutlinedButton(
+    WideButton(
+        stringResource(R.string.help_check_calls),
         onClick = {
             val needsNotification =
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -68,10 +67,9 @@ fun CallCheckSection(modifier: Modifier = Modifier) {
                 launchRoleRequest(context, roleLauncher)
             }
         },
-        modifier = modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-    ) {
-        Text(stringResource(R.string.help_check_calls), style = MaterialTheme.typography.labelLarge)
-    }
+        modifier = modifier,
+        filled = false,
+    )
 }
 
 private fun launchRoleRequest(

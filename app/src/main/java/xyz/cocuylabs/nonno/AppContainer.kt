@@ -15,6 +15,7 @@ import xyz.cocuylabs.nonno.family.SharedPrefsPairingStore
 import xyz.cocuylabs.nonno.help.HashedPinStore
 import xyz.cocuylabs.nonno.help.PinStore
 import xyz.cocuylabs.nonno.help.SharedPrefsPinRecordStore
+import xyz.cocuylabs.nonno.home.HomeBackground
 
 class AppContainer(
     context: Context,
@@ -27,6 +28,7 @@ class AppContainer(
     val pinStore: PinStore = HashedPinStore(SharedPrefsPinRecordStore(appContext))
     val pairingStore: PairingStore = SharedPrefsPairingStore(appContext)
     val familySettings: FamilySettings = FamilySettings(appContext)
+    val homeBackground: HomeBackground = HomeBackground(appContext)
     val deliveryWindows: DeliveryWindowStore = DeliveryWindowStore(appContext)
     val quarantineStore: QuarantineStore = QuarantineStore(appContext)
     internal val appDirectory: AppDirectory = AppDirectory(appContext)

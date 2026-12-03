@@ -19,6 +19,8 @@ import xyz.cocuylabs.nonno.apps.AppDirectory
 import xyz.cocuylabs.nonno.apps.QuarantineStore
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.ui.BackButton
+import xyz.cocuylabs.nonno.ui.ButtonContentPadding
+import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
@@ -98,8 +100,9 @@ private fun TileAction(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+        contentPadding = ButtonContentPadding,
     ) {
-        Text(label, style = MaterialTheme.typography.labelLarge)
+        ButtonLabel(label)
     }
 }
 

@@ -3,6 +3,7 @@ package xyz.cocuylabs.nonno.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -19,7 +20,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
@@ -75,10 +78,35 @@ fun BackButton(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    OutlinedButton(onClick = onBack, modifier = modifier.heightIn(min = MinTouchTarget)) {
-        Text(stringResource(R.string.back), style = MaterialTheme.typography.labelLarge)
+    OutlinedButton(
+        onClick = onBack,
+        modifier = modifier.heightIn(min = MinTouchTarget),
+        contentPadding = ButtonContentPadding,
+    ) {
+        ButtonLabel(stringResource(R.string.back), fillWidth = false)
     }
 }
+
+/** One line, centered. A label that wraps inside a button leaves the last word stranded. */
+@Composable
+fun ButtonLabel(
+    text: String,
+    modifier: Modifier = Modifier,
+    fillWidth: Boolean = true,
+    textAlign: TextAlign = TextAlign.Center,
+) {
+    Text(
+        text = text,
+        modifier = if (fillWidth) modifier.fillMaxWidth() else modifier,
+        style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.None),
+        textAlign = textAlign,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+val ButtonContentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
 @Composable
 fun WideButton(
@@ -99,12 +127,21 @@ fun WideButton(
         }
     val buttonModifier = modifier.fillMaxWidth().heightIn(min = MinTouchTarget)
     if (filled) {
-        Button(onClick = onClick, modifier = buttonModifier, colors = colors) {
-            Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        Button(
+            onClick = onClick,
+            modifier = buttonModifier,
+            colors = colors,
+            contentPadding = ButtonContentPadding,
+        ) {
+            ButtonLabel(label)
         }
     } else {
-        OutlinedButton(onClick = onClick, modifier = buttonModifier) {
-            Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        OutlinedButton(
+            onClick = onClick,
+            modifier = buttonModifier,
+            contentPadding = ButtonContentPadding,
+        ) {
+            ButtonLabel(label)
         }
     }
 }

@@ -105,6 +105,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.libphonenumber)
     implementation(libs.zxing)
+    implementation(libs.androidx.exifinterface)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

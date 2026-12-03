@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -56,6 +57,10 @@ internal fun OptionsScreen(
     onNumbers: () -> Unit,
     onAllowed: () -> Unit,
     onHomeTiles: () -> Unit,
+    onHomeMode: (HomeMode) -> Unit,
+    hasPhoto: Boolean,
+    onPickPhoto: (Uri) -> Boolean,
+    onRemovePhoto: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     sources: List<Pair<Int, String>>,
     onUnknownSource: (String) -> Unit,
@@ -136,7 +141,20 @@ internal fun OptionsScreen(
         }
         WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
         WideButton(stringResource(R.string.allowed_open), onAllowed)
+        Text(stringResource(R.string.home_mode), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.home_mode_body), style = MaterialTheme.typography.bodyLarge)
+        WideButton(
+            stringResource(R.string.home_mode_basic),
+            { onHomeMode(HomeMode.BASIC) },
+            filled = state.homeMode == HomeMode.BASIC,
+        )
+        WideButton(
+            stringResource(R.string.home_mode_classic),
+            { onHomeMode(HomeMode.CLASSIC) },
+            filled = state.homeMode == HomeMode.CLASSIC,
+        )
         WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
+        HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
         Text(stringResource(R.string.options_apps_title), style = MaterialTheme.typography.titleLarge)
         Text(
             stringResource(R.string.options_apps_body),
@@ -193,6 +211,44 @@ internal fun OptionsScreen(
             stringResource(R.string.options_default_dialer, appName(snapshot.dialerApp)),
             onClick = { context.openSafely(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) },
             filled = false,
+        )
+    }
+}
+
+@Composable
+private fun HomePhotoSection(
+    hasPhoto: Boolean,
+    onPickPhoto: (Uri) -> Boolean,
+    onRemovePhoto: () -> Unit,
+) {
+    var failed by remember { mutableStateOf(false) }
+    val picker =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) failed = !onPickPhoto(uri)
+        }
+    Text(stringResource(R.string.photo_title), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.photo_body), style = MaterialTheme.typography.bodyLarge)
+    WideButton(
+        stringResource(R.string.photo_choose),
+        {
+            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        },
+    )
+    if (hasPhoto) {
+        WideButton(
+            stringResource(R.string.photo_remove),
+            {
+                failed = false
+                onRemovePhoto()
+            },
+            filled = false,
+        )
+    }
+    if (failed) {
+        Text(
+            stringResource(R.string.photo_failed),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.error,
         )
     }
 }
