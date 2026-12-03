@@ -38,11 +38,9 @@ Propuesta local, sin servidor. JC puede cambiarla:
 
 `PlaceholderPinVerifier` ya no está en el código.
 
-### 3. Ícono adaptativo de verdad
+### 3. Ícono adaptativo de verdad — hecho (2026-12-03)
 
-El logo elegido por ahora es la wordmark con **escudo en la segunda n**. Los bocetos raster están en `design/` (ver `design/README.md`). Redibujar en vector y generar el ícono adaptativo (foreground / background / monochrome) a tamaños reales, sobre todo 48 dp. No gastes un ciclo largo en esto: JC dijo que el escudo basta por ahora y que una «n» cursiva con forma de escudo puede explorarse más adelante.
-
-Si `design/` estuviera vacío, los originales quedaron en la box del bot en `/workspace/launcher-name/logos/`.
+El ícono del launcher es el escudo en vector, dentro de la zona segura del ícono adaptativo: fondo navy, escudo crema, y la misma silueta en monocromo. Se revisó a 48 px y recortado en círculo: se lee como escudo. La wordmark con la «n» y el escudo teal sigue en `design/` como boceto; a 48 dp no se leería, y JC no quiere más ciclo de logo ahora. Una «n» cursiva queda para más adelante.
 
 ### 4. Pedir el rol de filtro de llamadas y construir la UI de aviso
 

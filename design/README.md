@@ -11,7 +11,7 @@ JC se quedó con la variante del **escudo** (la segunda «n» lleva un escudo en
 | `nonno-wordmark-n-escudo.jpg` | Wordmark elegida: escudo teal en el hueco de la segunda n |
 | `nonno-launcher.jpg` | Boceto de personaje: nonno con lentes ámbar y suéter teal, paleta de la app |
 
-El ícono del esqueleto (`app/src/main/res/`) sigue siendo un escudo placeholder.
+El ícono del launcher (`app/src/main/res/`) es el escudo en vector (fondo navy, escudo crema, más la versión monocroma). La wordmark no se usa como ícono: a 48 dp no se lee.
 
 ## Otras pruebas de wordmark (no elegidas)
 
