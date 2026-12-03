@@ -94,9 +94,15 @@ private fun ClockHeader(now: LocalDateTime?) {
         remember(locale, is24Hour) {
             DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm"), locale)
         }
+    // Weekday and calendar date are separate lines so a large font scale cannot
+    // leave the day number alone on the next line ("Thursday, December" / "3").
+    val weekdayFormatter =
+        remember(locale) {
+            DateTimeFormatter.ofPattern("EEEE", locale)
+        }
     val dateFormatter =
         remember(locale) {
-            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMMd"), locale)
         }
     val shown = now ?: remember { LocalDateTime.ofInstant(Date().toInstant(), ZoneId.systemDefault()) }
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -104,12 +110,22 @@ private fun ClockHeader(now: LocalDateTime?) {
             text = timeFormatter.format(shown),
             style = MaterialTheme.typography.displayMedium,
             color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            text = weekdayFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
         Text(
             text = dateFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

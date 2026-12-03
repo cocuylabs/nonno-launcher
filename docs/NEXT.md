@@ -21,9 +21,9 @@ Una versión anterior de la cuadrícula en dos columnas cortaba las palabras a l
 
 ## Orden de trabajo sugerido
 
-### 1. Revisar el layout de una columna en un emulador
+### 1. Revisar el layout de una columna en un emulador — hecho (2026-12-03)
 
-Abrir `assemblePlayDebug` (o Foss) en un emulador o dispositivo y comprobar que el reloj y los mosaicos se leen bien, también con escala de fuente grande. Si JC prefiere hacerlo él en Android Studio, saltar este paso y dejarle una nota.
+Revisado en el emulador Pixel 9 (API 36) con `assemblePlayDebug`, en inglés, español y portugués, a escala de fuente 100 % y 200 %, y también en una ventana más baja (1080×1920). El reloj y los mosaicos se leen enteros; los botones siguen por encima de 56 dp. A 200 % la fecha en una sola línea dejaba el número del día solo. Quedó en dos líneas: día de la semana y fecha. En la ventana baja con fuente grande hay que desplazar para ver Familia y Ayuda; el desplazamiento muestra las palabras completas.
 
 ### 2. Reemplazar el PIN placeholder `0000`
 
@@ -78,7 +78,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 - ¿Revisamos el posible conflicto de nombre con ButApps («Nonno Launcher Tablet DEMO») antes de publicar?
 - ¿GitHub personal o `cocuylabs`?
 - ¿Esquema real del PIN (alta, recupero, quién lo elige)?
-- ¿JC revisa el layout de una columna en Android Studio, o lo hace el agente en un emulador?
+- Layout de una columna: lo revisó el agente en el emulador el 2026-12-03 (ver el punto 1).
 - ¿Canal principal de avisos y SOS: WhatsApp, SMS o ambos? (Chile vs EE. UU.)
 - ¿La cuenta de Play y la marca van a nombre de Cocuy Labs o de JC?
 
