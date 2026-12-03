@@ -1,0 +1,37 @@
+# Nonno Launcher — ficha de Google Play (es-419)
+
+Borrador para Play Console. No es asesoría legal. Conviene que un abogado revise el consentimiento de la app y la pantalla educativa sobre estafas antes de publicar. No publicar hasta elegir el dueño de la cuenta de Play y revisar el nombre frente a ButApps.
+
+Límites: título 30 caracteres, descripción breve 80, descripción completa 4000. El conteo va debajo de cada campo.
+
+## Título
+
+Nonno Launcher
+
+14 caracteres.
+
+## Descripción breve
+
+Nonno dice que no. Una pantalla tranquila contra las estafas.
+
+61 caracteres.
+
+## Descripción completa
+
+Nonno dice que no.
+
+Nonno Launcher es una pantalla de inicio tranquila para un adulto mayor, con un familiar al lado. La letra es grande. Cada pantalla pide una sola acción clara. El teléfono sigue siendo un teléfono.
+
+Las llamadas siguen sonando. Nonno nunca rechaza una llamada. Puede aparecer un aviso si el número no está guardado. El familiar puede activar el silencio de las llamadas con señales de riesgo. Esa opción queda apagada hasta que la encienda. Las llamadas que ocultan el número no llegan a Nonno, así que siguen sonando sin un aviso de esta app.
+
+Teléfono, Mensajes, Cámara y Fotos se quedan en el inicio. Una app nueva, también si viene de Google Play, queda fuera hasta que el familiar la permita. Nonno no puede impedir una instalación ni cerrar otras apps. Un anuncio que dice que el teléfono se va a llenar en minutos es una estafa. Nonno muestra el espacio real para fotos y archivos. No limpia la memoria.
+
+El familiar se empareja en persona, con un código en la pantalla. No hay cuenta ni servidor. Un mensaje al familiar se abre en WhatsApp o en la app de textos, y la persona pulsa Enviar. «Necesito ayuda» puede agregar un enlace de mapa solo si permiten la ubicación. El mensaje se abre igual si dicen que no.
+
+«Espero una entrega» abre una ventana de 1, 2 o 4 horas. Las llamadas siguen sonando. El aviso sigue diciendo que un repartidor nunca pide claves ni códigos.
+
+Nonno no usa internet. No muestra anuncios. La lista de llamadas, el PIN y el código de emparejamiento se quedan en el teléfono.
+
+Nonno no lee Facebook, ni los mensajes, ni WhatsApp. No reemplaza a un banco, a un médico ni a la policía.
+
+1636 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.

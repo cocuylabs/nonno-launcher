@@ -1,0 +1,37 @@
+# Nonno Launcher — Google Play listing (en-US)
+
+Draft for Play Console. Not legal advice. A lawyer should review the in-app consent and the scam-education screen before release. Do not publish until the Play account owner is chosen and the ButApps name check is done.
+
+Limits: title 30 characters, short description 80, full description 4000. Counts are under each field.
+
+## Title
+
+Nonno Launcher
+
+14 characters.
+
+## Short description
+
+Nonno says no. A calm home screen that says no to scams.
+
+56 characters.
+
+## Full description
+
+Nonno says no.
+
+Nonno Launcher is a calm home screen for an older adult, with a family helper beside them. The type is large. Each screen asks for one clear action. The phone still works as a phone.
+
+Calls still ring. Nonno never rejects a call. A warning can show for a number that is not saved. The helper can turn on silence for risky calls. That choice stays off until they turn it on. Calls that hide their number never reach Nonno, so those still ring with no warning from this app.
+
+Phone, Messages, Camera, and Photos stay on the home screen. A new app, including one from Google Play, stays off until the helper allows it. Nonno cannot stop an install and cannot close other apps. An ad that says the phone will fill up in minutes is a scam. Nonno shows the real free space for photos and files. It does not clean memory.
+
+Pair the helper in person, with a code on the screen. There is no account and no server. A message to the helper opens in WhatsApp or the text app, and the person still presses Send. "I need help" can add a map link only after they allow location. The message still opens if they say no.
+
+"I expect a delivery" starts a window of 1, 2, or 4 hours. Calls still ring. The warning still says a delivery person never asks for keys or codes.
+
+Nonno does not use the internet. It does not show ads. The call list, the PIN, and the pairing code stay on the phone.
+
+Nonno does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
+
+1492 characters. Paste the paragraphs above this line. The count line stays out of Play Console.

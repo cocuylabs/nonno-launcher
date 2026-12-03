@@ -80,9 +80,9 @@ Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están l
 - Diez minutos antes avisa. Si el teléfono se reinicia, la alarma se vuelve a programar. Sin permiso de notificaciones, el botón del inicio sigue mostrando la hora.
 - Revisado en el emulador Pixel API 34: 1 hora mostró «Delivery until 5:00 PM», el PIN la cerró, un enlace firmado la abrió hasta las 5:01 PM y un enlace malo no la reemplazó.
 
-### 8. Textos de la ficha de Play
+### 8. Textos de la ficha de Play — hecho (2026-12-03)
 
-Borradores en `store-listing/en-US/`, `store-listing/es-419/` y `store-listing/pt-BR/` (hoy solo tienen `.gitkeep`). Eslogan y tono según `PLAN.md`. No es asesoría legal; el texto de consentimiento y el de la pantalla educativa conviene que los revise un abogado antes de publicar.
+Borradores en `store-listing/en-US/listing.md`, `store-listing/es-419/listing.md` y `store-listing/pt-BR/listing.md`. Eslogan: «Nonno says no.» / «Nonno dice que no.» / «O Nonno diz não.» La descripción breve cabe en 80 caracteres y la completa en 4000. Dicen que las llamadas suenan, que una app nueva queda fuera del inicio, que no hay servidor y que Nonno no lee Facebook ni los mensajes. No es asesoría legal. El consentimiento de la app y la pantalla educativa conviene que los revise un abogado antes de publicar. Falta el dueño de la cuenta de Play y la revisión del nombre frente a ButApps.
 
 ### 9. Crear el repo en GitHub y hacer push
 
