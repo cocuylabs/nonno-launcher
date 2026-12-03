@@ -2,7 +2,7 @@
 
 Brief para retomar hoy en Cursor o Claude. Antes de escribir código, lee también [`DECISIONS.md`](DECISIONS.md) y [`PLAN.md`](PLAN.md). No contradigas esas decisiones (sobre todo: nunca rechazar una llamada por defecto, sin backend en el MVP, sin `AccessibilityService` ni SMS/call-log en el MVP).
 
-Trabajo en `/Users/jcmujica/Code/jc/nonno-launcher`, rama `main`, commits con Conventional Commits y `git commit -s`. **No hagas push** hasta que JC elija si el repo de GitHub va a su cuenta personal o a la org `cocuylabs`.
+Trabajo en `/Users/jcmujica/Code/jc/nonno-launcher`, rama `main`, commits con Conventional Commits y `git commit -s`. El repo es de `cocuylabs`. **No hagas push** hasta que JC lo pida para ese push.
 
 ## Estado actual del esqueleto (commit `a13dd3e` y docs de este export)
 
@@ -110,7 +110,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 ## Añadido el 2026-12-03
 
-- **Modo de pantalla de inicio Simple / Clásico** (ver `DECISIONS.md`): Simple por defecto, Clásico con íconos, elegible en Ajustes tras el PIN. Después del PIN real. Pendiente decidir si entra antes del 1.0 o en v1.1.
+- **Modo de pantalla de inicio Simple / Clásico** (ver `DECISIONS.md`): Simple por defecto, Clásico con íconos, elegible en Ajustes tras el PIN. Después del PIN real. **Decidido: entra en el 1.0.**
 - El repo ya está en `cocuylabs`: el punto 9 (crear repo y push) solo requiere el okay de JC para cada push.
 
 - **Sin gestos al contestar llamadas** (ver `DECISIONS.md`): revisar que todo lo de Nonno (PIN, aviso de llamada) funcione solo con toques. La pantalla de llamada entrante es del sistema; cambiarla exige `ROLE_DIALER` (fase 2). Pendiente que JC decida si se adelanta. No implementar `ROLE_DIALER` sin su okay.
@@ -124,3 +124,9 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 - **Foto de fondo** (ver `DECISIONS.md`, propuesto): selector de fotos de Android, copia reducida en carpeta privada, mosaicos y reloj sólidos sobre la foto. **Decidido: foto fija en el 1.0**, rotación en v1.1.
 
 - **Lista de apps permitidas** (ver `DECISIONS.md`): hecha en el punto 6. Interruptor en Opciones, nuevas apagadas, marca «pide el PIN» en Play, Facebook, navegador, Archivos y Ajustes.
+
+- **Mosaicos del modo Básico configurables** (ver `DECISIONS.md`): el familiar elige y ordena mosaicos desde Opciones; reordenar con botones subir/bajar, sin arrastrar. Teléfono y Ayuda fijos. Las reglas de máximo (6 a 8) siguen como propuesta: confirmar con JC antes de inventar el tope.
+
+- **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
+
+- **Rechazar un número** que el familiar marque sigue pendiente de JC (`DECISIONS.md`). Hoy solo se silencia. No usar `setRejectCall` hasta que lo decida.

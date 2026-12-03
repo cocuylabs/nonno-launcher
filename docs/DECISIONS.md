@@ -40,7 +40,7 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 
 ## 2026-12-03 — Dónde va el repo en GitHub (pendiente)
 
-- **Decisión parcial:** el repo se publicará en GitHub, en la cuenta personal de JC o en la organización `cocuylabs` (ya existe). **JC todavía no eligió.** No hacer push hasta que lo decida.
+- **Decisión parcial:** el repo se publicará en GitHub, en la cuenta personal de JC o en la organización `cocuylabs` (ya existe). **Reemplazada el mismo día** por «El repo va en la organización `cocuylabs`», más abajo. Cada push sigue necesitando el okay de JC.
 - **Razón:** el paquete `xyz.cocuylabs.nonno` está atado al dominio, no al usuario de GitHub, así se puede transferir el repo después sin cambiar el id.
 
 ## 2026-12-03 — Licencia, marca y builds
@@ -120,3 +120,22 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Decisión:** en Opciones (detrás del PIN) hay una lista de todas las apps instaladas con un interruptor «Permitida» por app. Permitida significa que aparece en la pantalla de inicio (y en el modo Clásico). Es la cara visible de la cuarentena: toda app nueva entra apagada hasta que el familiar la enciende.
 - **Diseño:** las apps nuevas o sin aprobar salen primero, con la fuente de instalación (Play u otra) cuando `InstallSourceInfo` la dé. Teléfono, Mensajes, Cámara y Fotos vienen permitidas de fábrica. Play Store, Facebook, navegador, Archivos y Ajustes siguen detrás del PIN aunque estén permitidas (marca «Pide PIN»). Interruptores de al menos 56 dp, etiqueta de texto, búsqueda por nombre, sin gestos. El estado se guarda solo en el teléfono; se incluirá en el respaldo de v1.1.
 - **Límite que hay que decir con honestidad:** un launcher solo oculta la app de su propia pantalla. No impide que se abra desde una notificación, un enlace u otra app, ni impide instalar. El bloqueo duro necesita Device Owner (fase 2).
+
+## 2026-12-03 — Modo Clásico en el 1.0 y botones del modo Básico configurables
+
+- **Decisión:** el modo Clásico (con íconos) sale en el **1.0**, no en v1.1. Resuelve la pregunta abierta anterior. Aumenta el alcance del 1.0, así que hay que revisar los plazos de `PLAN.md` §13.
+- **Decisión:** los botones del modo Básico los elige el familiar en Opciones (detrás del PIN): qué mosaicos se muestran y en qué orden, tomados de las apps permitidas (ver la lista de apps permitidas) y, cuando existan, de contactos favoritos (un botón por persona, por ejemplo «Llamar a Ana»).
+- **Reglas propuestas (JC confirma):** Teléfono y Ayuda no se pueden quitar. Máximo de unos 6 a 8 mosaicos para no obligar a desplazar. Mismos tamaños (56 dp, 20 sp), texto visible y solo toques; al reordenar se usan botones «subir» y «bajar», no arrastrar, por la regla sin gestos. Por defecto: Teléfono, Mensajes, Cámara, Fotos, Familia, como hoy.
+
+## 2026-12-03 — Roadmap reordenado con el alcance nuevo
+
+- **Decisión:** `PLAN.md` §13 se reescribió con la fase 3 (Personalización y Opciones del familiar) y fechas estimadas: 1.0 entre fines de enero y principios de febrero de 2027, v1.1 entre febrero y abril. Las fechas son estimaciones, no compromisos.
+- **Razón:** Clásico en el 1.0, Opciones, apps permitidas, mosaicos configurables y foto de fondo ampliaron el alcance respecto de las 12 semanas originales.
+
+## 2026-12-03 — Posicionamiento: control del familiar, no un escudo que filtra todo
+
+- **Decisión (JC):** Nonno no promete filtrar todo. Promete que **el familiar tiene el control**: decide qué entra (apps permitidas, números) y puede quitar lo que ya entró. Es la base de la ficha de Play, la web y el tono de la app.
+- **Qué puede hacer Nonno de verdad:** apps nuevas entran apagadas hasta que el familiar las permite; el familiar puede ocultar una app ya instalada y pedir su desinstalación (Android muestra su propia confirmación, el launcher no desinstala solo); avisar sobre llamadas de riesgo y, solo si el familiar lo activa, silenciar números concretos.
+- **Qué no puede hacer (decirlo claro en la ficha y en la app):** no impide instalar, no cierra otras apps, no lee SMS ni WhatsApp, no cubre números ocultos, no rechaza llamadas por defecto, y no bloquea que una app oculta se abra desde un enlace o notificación. El bloqueo duro necesita Device Owner (fase 2).
+- **Regla de redacción:** en textos de marketing, nada de «protege», «bloquea todas las estafas» ni «100 %». Usar «tú decides qué entra» y «avisa». Evita también promesas que Play pueda marcar como engañosas.
+- **Pendiente (JC decide):** si un número que el familiar banea explícitamente se **rechaza** o solo se **silencia**. Propuesta: solo silenciar por defecto (queda en el registro de perdidas), y rechazar como opción aparte, apagada, con aviso de riesgo.

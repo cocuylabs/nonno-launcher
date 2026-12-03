@@ -12,19 +12,21 @@ Nonno Launcher
 
 ## Descrição curta
 
-O Nonno diz não. Uma tela inicial calma contra os golpes.
+O Nonno diz não. Você decide o que entra. O Nonno avisa.
 
-57 caracteres.
+56 caracteres.
 
 ## Descrição completa
 
 O Nonno diz não.
 
+O familiar decide quais apps aparecem na tela inicial e quais números acompanhar. O Nonno avisa. Ele não promete parar todos os golpes.
+
 O Nonno Launcher é uma tela inicial calma para uma pessoa mais velha, com um familiar ao lado. A letra é grande. Cada tela pede uma ação clara. O telefone continua sendo um telefone.
 
 As ligações continuam tocando. O Nonno nunca recusa uma ligação. Pode aparecer um aviso se o número não está salvo. O familiar pode ativar o silêncio das ligações com sinais de risco. Essa opção fica desligada até que ele a ligue. Ligações que escondem o número não chegam ao Nonno, então continuam tocando sem um aviso deste app.
 
-Telefone, Mensagens, Câmera e Fotos ficam na tela inicial. Um app novo, mesmo vindo do Google Play, fica de fora até o familiar permitir. O Nonno não consegue impedir uma instalação nem fechar outros apps. Um anúncio que diz que o telefone vai encher em minutos é um golpe. O Nonno mostra o espaço real para fotos e arquivos. Ele não limpa a memória.
+Telefone, Mensagens, Câmera e Fotos ficam na tela inicial. Um app novo, mesmo vindo do Google Play, fica de fora até o familiar permitir. O familiar pode ocultar um app já instalado e abrir a tela do telefone, que pergunta antes de apagar. O Nonno não consegue impedir uma instalação nem fechar outros apps. Um app oculto da tela inicial ainda pode abrir por uma notificação ou por outro app. Um anúncio que diz que o telefone vai encher em minutos é um golpe. O Nonno mostra o espaço real para fotos e arquivos. Ele não limpa a memória.
 
 O familiar é emparelhado pessoalmente, com um código na tela. Não há conta nem servidor. Uma mensagem para o familiar abre no WhatsApp ou no app de texto, e a pessoa aperta Enviar. «Preciso de ajuda» pode incluir um link de mapa só se a localização for permitida. A mensagem abre mesmo se disserem não.
 
@@ -34,4 +36,4 @@ O Nonno não usa a internet. Não mostra anúncios. A lista de ligações, o PIN
 
 O Nonno não lê o Facebook, nem as mensagens, nem o WhatsApp. Não substitui um banco, um médico nem a polícia.
 
-1587 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.
+1911 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.

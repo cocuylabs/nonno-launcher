@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
 @Composable
@@ -64,7 +65,11 @@ internal fun AllowedAppsScreen(
             Text(stringResource(R.string.allowed_none), style = MaterialTheme.typography.bodyLarge)
         }
         shown.forEach { app ->
-            AllowedAppRow(app, onToggle = { store.setAllowed(app.packageName, it) })
+            AllowedAppRow(
+                app,
+                onToggle = { store.setAllowed(app.packageName, it) },
+                onRemove = if (app.factory) null else ({ directory.uninstall(app.packageName) }),
+            )
         }
     }
 }
@@ -73,6 +78,7 @@ internal fun AllowedAppsScreen(
 private fun AllowedAppRow(
     app: ListedApp,
     onToggle: (Boolean) -> Unit,
+    onRemove: (() -> Unit)?,
 ) {
     val origin = originLabel(app.origin, app.installerLabel)
     val stateLabel =
@@ -81,30 +87,38 @@ private fun AllowedAppRow(
             app.allowed -> stringResource(R.string.allowed_on)
             else -> stringResource(R.string.allowed_off)
         }
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = MinTouchTarget)
-                .semantics { role = Role.Switch }
-                .clickable(enabled = !app.factory) { onToggle(!app.allowed) }
-                .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(app.label, style = MaterialTheme.typography.titleLarge)
-            Text(origin, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(stateLabel, style = MaterialTheme.typography.bodyLarge)
-            if (app.asksPin) {
-                Text(stringResource(R.string.allowed_asks_pin), style = MaterialTheme.typography.bodyLarge)
+    Column(modifier = Modifier.padding(vertical = 8.dp)) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = MinTouchTarget)
+                    .semantics { role = Role.Switch }
+                    .clickable(enabled = !app.factory) { onToggle(!app.allowed) },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(app.label, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    origin,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(stateLabel, style = MaterialTheme.typography.bodyLarge)
+                if (app.asksPin) {
+                    Text(stringResource(R.string.allowed_asks_pin), style = MaterialTheme.typography.bodyLarge)
+                }
             }
+            Switch(
+                checked = app.allowed,
+                onCheckedChange = if (app.factory) null else onToggle,
+                enabled = !app.factory,
+                modifier = Modifier.heightIn(min = MinTouchTarget),
+            )
         }
-        Switch(
-            checked = app.allowed,
-            onCheckedChange = if (app.factory) null else onToggle,
-            enabled = !app.factory,
-            modifier = Modifier.heightIn(min = MinTouchTarget),
-        )
+        if (onRemove != null) {
+            WideButton(stringResource(R.string.apps_remove), onRemove, filled = false)
+        }
     }
 }
 

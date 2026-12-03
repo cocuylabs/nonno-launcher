@@ -52,7 +52,7 @@ La Ley 21.719 entra en vigencia el 15 de octubre de 2027 (Ley 21.855, 23 de novi
 | Paquete | `xyz.cocuylabs.nonno` |
 | Repo (nombre) | `nonno-launcher` |
 | Eslogan | EN: «Nonno says no.» · ES: «Nonno dice que no.» · PT: «O Nonno diz não.» |
-| Subtítulo opcional | EN: «A calm home screen that says no to scams.» · ES: «Una pantalla de inicio tranquila que le dice no a las estafas.» · PT: «Uma tela inicial calma que diz não aos golpes.» |
+| Subtítulo opcional | EN: «You decide what comes in. Nonno warns.» · ES: «Tú decides qué entra. Nonno avisa.» · PT: «Você decide o que entra. O Nonno avisa.» El anterior («says no to scams») se suavizó el 2026-12-03: la ficha no promete frenar las estafas. |
 
 El eslogan corto aprovecha que «nonno/nono» ya suena a «no, no» en los tres idiomas y describe la función anti-estafa sin condescendencia. El paquete va atado al dominio de Cocuy Labs, no al usuario de GitHub, para poder transferir el repo después sin cambiar el id.
 
@@ -490,50 +490,52 @@ Esto es un resumen informativo y no reemplaza la asesoría de un abogado, sobre 
 
 ## 13. Roadmap
 
-| Fase | Semanas | Entregable |
+Actualizado el 3 de diciembre de 2026 (America/Santiago). Las fechas son **estimaciones** según el ritmo del primer día y dependen del tiempo de JC y de poder probar en los teléfonos de los papás (viven en EE. UU.). No son compromisos.
+
+| Fase | Fechas estimadas | Entregable |
 | --- | --- | --- |
-| 0. Fundamentos | 1 | Nombre elegido, búsqueda de marca, repo en GitHub, licencia, `TRADEMARK.md`, Play Console lista |
-| 1. Launcher base | 1 a 4 | Rol HOME, cuadrícula grande, contactos favoritos, modo bloqueado con PIN, texto grande, alto contraste, TalkBack, pantalla honesta de almacenamiento, paleta y tipografía |
-| 2. Anti-estafa y familiar local | 5 a 8 | Filtro de llamadas con puntaje local y ventana de entrega, lista blanca, detección de apps nuevas, aviso educativo, guía para apagar fuentes desconocidas, QR presencial, SOS y aprobaciones por WhatsApp o SMS |
-| 3. Pulido y lanzamiento | 9 a 12 | Pruebas en 3 marcas, prueba cerrada en Play, ficha, privacidad y seguridad de datos, variante `foss` |
-| v1.1 | Tras la 12 | Chequeo de salud del teléfono, palabra secreta, lista de números empaquetada, modo calma con No molestar, aviso «estoy bien» |
+| 0. Fundamentos | Listo en local | Nombre, licencia, dueño `cocuylabs` elegido, `TRADEMARK.md`, `CONTRIBUTING.md`. El push espera el okay de JC |
+| 1. Launcher base | Listo | Rol HOME, inicio en una columna, PIN con hash y código de recuperación, ícono adaptativo, tipografía y paleta |
+| 2. Anti-estafa y familiar local | Listo en su primera versión (3 dic) | Aviso de llamadas sin rechazar, ventana «espero una entrega», emparejamiento presencial, cuarentena de apps, pantalla de almacenamiento real, textos de la ficha de Play en en/es/pt-BR |
+| 3. Personalización y Opciones del familiar | 4 al 20 dic | Pantalla de Opciones detrás del PIN: lista de apps permitidas con interruptor, mosaicos del modo Básico configurables, modo Clásico con íconos, foto de fondo fija, tema Sistema/Claro/Oscuro, estado de permisos, números que se avisan o silencian, apps por defecto. Todo sin gestos y en en/es/pt-BR |
+| 4. Pruebas y cierre de pendientes | 21 dic al 15 ene | Probar el filtro y la convivencia con Google Phone y Samsung Phone en los teléfonos de los papás y en 3 marcas más; `PRIVACY.md` y `SECURITY.md`; marca y conflicto con ButApps resueltos; push de la versión final de textos; verificación de desarrollador de Google (vence en enero de 2027) |
+| 5. Prueba cerrada y lanzamiento 1.0 | 16 ene a fines de enero o principios de febrero | Prueba cerrada en Play (si la cuenta lo exige, ver abajo), ficha, datos de seguridad, precios, publicación del 1.0 de pago y variante `foss` en GitHub |
+| v1.1 | Febrero a abril | Rotación de fotos de fondo, respaldo y restauración de configuración sin backend, chequeo de salud del teléfono, palabra secreta, lista de números empaquetada, modo calma con No molestar, aviso «estoy bien», evaluar `ROLE_DIALER` con botones grandes de Contestar y Colgar |
 | Fase 2 | Después | Backend mínimo, asistencia remota en vivo, control remoto, Device Owner, números ocultos con `ROLE_DIALER` |
 
-### Estado al 3 de diciembre de 2026 (America/Santiago)
+### Lo que puede mover las fechas
 
-Hecho en este repo local (aún **sin push** a GitHub):
+- **Prueba cerrada de Play:** no verifiqué cuántos testers ni cuántos días exige tu cuenta. Depende de si la cuenta es personal u organización (pendiente: ¿a nombre de Cocuy Labs o de JC?). Hay que mirarlo en Play Console antes de fijar el lanzamiento.
+- **Teléfonos de los papás:** sin pruebas allí no se puede cerrar el filtro de llamadas. Hay que coordinar cuándo.
+- **Marca y ButApps:** si aparece un conflicto serio, cambiar el nombre después de publicar es mucho más caro que antes.
+- **Alcance:** el modo Clásico en el 1.0 y las Opciones agregaron trabajo respecto del plan original de 12 semanas.
 
-- Nombre y paquete elegidos; `LICENSE` (GPL-3.0-or-later), `TRADEMARK.md` (borrador), `CONTRIBUTING.md` (DCO).
-- Esqueleto Android: rol HOME, pantalla de inicio en una columna (reloj + mosaicos Teléfono, Mensajes, Cámara, Fotos, Familia), tipografía y paleta, filtro de llamadas que solo clasifica y **siempre permite**, sabores `play`/`foss`, CI, tests de `CallRiskScorer` y `PinViewModel`.
-- Este export del plan en `docs/`.
+### Estado al 3 de diciembre de 2026
 
-Pendiente (lista del plan original, actualizada):
+Hecho: los puntos 1 a 8 de [`NEXT.md`](NEXT.md) (layout, PIN con hash, ícono adaptativo, rol de filtro y aviso, emparejamiento, cuarentena, ventana de entrega, textos de la ficha). Falta el punto 9 (push) y el 10 (opcional).
 
-- [ ] Revisar TMview, TSDR y el buscador oficial de INAPI; aclarar el conflicto posible con ButApps.
-- [ ] Crear el repo en GitHub (cuenta personal o `cocuylabs`; JC aún elige) y hacer push.
-- [ ] Inscribirse en el tramo de comisión del 15%, cargar datos fiscales de Chile y fijar precios locales para un neto de US$2.
+Pendiente:
+
+- [ ] Fase 3 restante: mosaicos configurables (confirmar el máximo con JC), modo Clásico y foto de fondo fija. Ya están la lista de apps permitidas, el tema, los números a silenciar, los permisos y las apps por defecto.
+- [ ] Revisar TMview, TSDR y el buscador oficial de INAPI; aclarar el conflicto con ButApps.
 - [ ] `PRIVACY.md` y `SECURITY.md`.
-- [ ] Reemplazar el PIN placeholder `0000` (no debe salir a producción).
-- [ ] Pedir `ROLE_CALL_SCREENING` y construir la UI de aviso; implementar el puntaje del plan.
 - [ ] Probar `CallScreeningService` en los teléfonos de los papás (Google Phone y Samsung Phone), incluida una llamada oculta, y en 3 marcas más.
-- [ ] Prototipo completo: contactos favoritos, modo bloqueado, pantalla de almacenamiento real.
 - [ ] Probar `LauncherApps.Callback` e `InstallSourceInfo` instalando una app desde Play y otra desde un APK.
-- [ ] Flujo de aprobación por QR, PIN y WhatsApp entre dos teléfonos, sin servidor.
+- [ ] Inscribirse en el tramo de comisión del 15%, cargar datos fiscales de Chile y fijar precios locales para un neto de US$2.
 - [ ] Confirmar en una compra de prueba de Play cómo se desglosan comisión e IVA en Chile, EE. UU. y un país de la UE.
 - [ ] Consultar con un abogado el texto de consentimiento y el de la pantalla educativa.
-
-El detalle accionable de lo siguiente está en [`NEXT.md`](NEXT.md).
+- [ ] Verificación de desarrollador de Google (enero de 2027).
 
 ## 14. Preguntas abiertas
 
 Para JC:
 
 1. ¿Revisamos el «Nonno Launcher Tablet DEMO» de ButApps en Play / APKPure antes de fijar el nombre?
-2. ¿El repo de GitHub va a la cuenta personal o a la org `cocuylabs` (ya existe)?
+2. El repo va en `cocuylabs` (decidido el 2026-12-03). Cada push sigue necesitando el okay de JC.
 3. ¿El canal principal para el SOS y para pedir aprobación debe ser WhatsApp, SMS o ambos? En Chile casi todos usan WhatsApp; en EE. UU., donde viven los papás, el SMS suele ser más fiable. En los dos casos hay que pulsar Enviar.
 4. ¿La marca y la cuenta de Play irán a nombre de Cocuy Labs o de JC como persona?
 5. ¿Confirmas fijar precios locales para un neto de US$2 (unos US$2,35 en EE. UU. y unos US$2,80 en Chile si estás en IVA), y que el contador revise el IVA y la renta en Chile?
-6. Esquema real del PIN (quién lo elige, cómo se recupera, hash local) y si JC quiere revisar el layout de una columna en Android Studio / emulador.
+6. El PIN ya está: lo elige quien abre Ayuda, hash local y código de 8 dígitos. El layout de una columna se revisó el 2026-12-03. Si un número que el familiar marca se rechaza o solo se silencia sigue abierto: hoy solo se silencia.
 
 ## 15. Lo que no está verificado
 

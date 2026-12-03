@@ -199,7 +199,7 @@
     <string name="options_source_files">Files installs</string>
     <string name="allowed_open">Apps on the home screen</string>
     <string name="allowed_title">Apps on the home screen</string>
-    <string name="allowed_body">A new app stays off until you turn it on here. On means it shows on the home screen. Nonno only hides an app from this home screen. The app can still open from a notification or from another app. Nonno cannot stop an install.</string>
+    <string name="allowed_body">A new app stays off until you turn it on here. On means it shows on the home screen. Nonno only hides an app from this home screen. The app can still open from a notification or from another app. Nonno cannot stop an install. Remove this app opens the phone screen that asks before deleting it.</string>
     <string name="allowed_hidden_list">Make Nonno the home screen to see every app. Until then this list is incomplete.</string>
     <string name="allowed_search">Search by name</string>
     <string name="allowed_none">No app has that name.</string>

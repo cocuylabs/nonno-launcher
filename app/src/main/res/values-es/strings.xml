@@ -198,7 +198,7 @@
     <string name="options_source_files">Instalaciones de Archivos</string>
     <string name="allowed_open">Apps en la pantalla de inicio</string>
     <string name="allowed_title">Apps en la pantalla de inicio</string>
-    <string name="allowed_body">Una app nueva queda apagada hasta que la enciendas aquí. Encendida significa que aparece en la pantalla de inicio. Nonno solo la oculta de esta pantalla. La app puede abrirse desde una notificación o desde otra app. Nonno no puede impedir una instalación.</string>
+    <string name="allowed_body">Una app nueva queda apagada hasta que la enciendas aquí. Encendida significa que aparece en la pantalla de inicio. Nonno solo la oculta de esta pantalla. La app puede abrirse desde una notificación o desde otra app. Nonno no puede impedir una instalación. Quitar esta app abre la pantalla del teléfono, que pregunta antes de borrarla.</string>
     <string name="allowed_hidden_list">Pon Nonno como pantalla de inicio para ver todas las apps. Hasta entonces esta lista está incompleta.</string>
     <string name="allowed_search">Buscar por nombre</string>
     <string name="allowed_none">Ninguna app tiene ese nombre.</string>

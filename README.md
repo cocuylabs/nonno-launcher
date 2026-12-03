@@ -2,10 +2,10 @@
 
 > Nonno says no.
 
-An open-source Android launcher for older adults. It keeps the phone simple and helps protect against phone scams, scareware ("your phone will run out of memory in 2 minutes") and malicious apps, with a trusted family member able to help.
+An open-source Android launcher for older adults. The family helper decides which apps show on the home screen. Nonno warns about risky calls and about ads that say the phone will fill up in minutes. It does not reject calls, and it cannot stop an install.
 
 - **Native language:** English, with Spanish (es) and Portuguese (pt-BR) translations.
-- **Status:** early skeleton (home screen, call-screening stub, CI). No backend in the MVP: everything runs on the phone.
+- **Status:** home screen, hashed PIN, call warnings, in-person pairing, app quarantine, and a delivery window. No backend in the MVP: everything runs on the phone.
 - **License:** GPL-3.0-or-later. The name and logo are trademarks, see [TRADEMARK.md](TRADEMARK.md).
 - **Distribution:** source is free here; the official paid build is on Google Play (a `foss` build is available to compile).
 

@@ -198,7 +198,7 @@
     <string name="options_source_files">Instalações de Arquivos</string>
     <string name="allowed_open">Apps na tela inicial</string>
     <string name="allowed_title">Apps na tela inicial</string>
-    <string name="allowed_body">Um app novo fica desligado até você ligá-lo aqui. Ligado significa que ele aparece na tela inicial. O Nonno só o esconde desta tela. O app ainda pode abrir por uma notificação ou por outro app. O Nonno não consegue impedir uma instalação.</string>
+    <string name="allowed_body">Um app novo fica desligado até você ligá-lo aqui. Ligado significa que ele aparece na tela inicial. O Nonno só o esconde desta tela. O app ainda pode abrir por uma notificação ou por outro app. O Nonno não consegue impedir uma instalação. Remover este app abre a tela do telefone, que pergunta antes de apagar.</string>
     <string name="allowed_hidden_list">Deixe o Nonno como tela inicial para ver todos os apps. Até lá, esta lista está incompleta.</string>
     <string name="allowed_search">Buscar por nome</string>
     <string name="allowed_none">Nenhum app tem esse nome.</string>
