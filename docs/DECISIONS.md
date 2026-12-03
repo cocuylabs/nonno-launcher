@@ -172,3 +172,8 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Recomendación para los papás de JC:** instalar con silenciar **apagado**, para no perder llamadas de medicinas ni médicos mientras no hay datos reales, y revisar el registro en la siguiente visita o por videollamada.
 - **Propuesto para v1.1 («resumen semanal»):** el teléfono prepara un mensaje con conteos de la semana (cuántas llamadas amarillas, naranjas y rojas, cuántas se silenciaron) y la persona o el familiar guiado lo envía con un toque. Solo conteos por defecto, nunca números sin consentimiento. Con eso, y con el paquete de cambios firmado, el familiar puede ajustar a distancia sin servidor.
 - **Límite:** sin backend el familiar no ve nada en vivo ni cambia ajustes sin que la persona mayor toque algo.
+
+## 2026-12-03 — El modo Básico va en dos columnas, con logo
+
+- **Decisión (JC):** el modo Básico muestra dos botones por fila, con el logo de la app (Teléfono, Mensajes, Cámara, Fotos y las apps permitidas) o una marca de Nonno (ayuda, entrega, familia, espacio, apps nuevas). El texto se parte en líneas enteras, sin cortar una palabra a la mitad. El reloj sigue a lo ancho.
+- **Razón:** una sola columna alargaba el inicio. La cuadrícula anterior cortaba las palabras; esta deja el rótulo completo debajo del logo.

@@ -125,6 +125,8 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Lista de apps permitidas** (ver `DECISIONS.md`): hecha en el punto 6. Interruptor en Opciones, nuevas apagadas, marca «pide el PIN» en Play, Facebook, navegador, Archivos y Ajustes.
 
+- **Inicio básico en dos columnas con logo** (pedido de JC, 2026-12-03): cada fila lleva dos botones, con el ícono de la app o una marca de Nonno, y el texto se parte en líneas enteras. El reloj sigue a lo ancho. La cuadrícula vieja cortaba palabras; esta no usa guiones.
+
 - **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: Subir, Bajar, Ocultar y Mostrar. Sin arrastrar. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. Una app permitida entra al final; si se apaga el interruptor, sale. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos esperan, porque Nonno todavía no lee contactos.
 
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.

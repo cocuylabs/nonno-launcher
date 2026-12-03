@@ -1,23 +1,32 @@
 package xyz.cocuylabs.nonno.home
 
+import android.content.Context
 import android.text.format.DateFormat
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,24 +34,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.Navy
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
-private val TileMinHeight = 88.dp
+private val TileMinHeight = 112.dp
+private val LogoPlate = 48.dp
 
 @Composable
 fun HomeScreen(
@@ -66,51 +82,25 @@ fun HomeScreen(
                 Modifier
                     .safeDrawingPadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             ClockHeader(now = state.now)
-            if (state.pendingApps > 0) {
-                Tile(R.string.apps_banner, onClick = onNewApps, warning = true)
-            }
-            Tile(R.string.tile_sos, onClick = onSos, danger = true)
-            DeliveryTile(state, onDelivery)
-            tiles.forEach { tile ->
-                when (tile) {
-                    HomeTile.Phone -> {
-                        Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
-                    }
-
-                    HomeTile.Messages -> {
-                        Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
-                    }
-
-                    HomeTile.Camera -> {
-                        Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
-                    }
-
-                    HomeTile.Photos -> {
-                        Tile(R.string.tile_photos, onClick = { onAppTile(HomeApp.PHOTOS) })
-                    }
-
-                    HomeTile.Family -> {
-                        Tile(R.string.tile_family, onClick = onFamilyTile)
-                    }
-
-                    is HomeTile.App -> {
-                        val label = appLabels[tile.packageName]
-                        if (label != null) ExtraTile(label, onClick = { onExtraApp(tile.packageName) })
-                    }
-                }
-            }
-            Tile(R.string.tile_storage, onClick = onStorage)
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(
-                onClick = onHelp,
-                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            ) {
-                Text(stringResource(R.string.home_help_button), style = MaterialTheme.typography.labelLarge)
-            }
+            TileGrid(
+                homeCells(
+                    state,
+                    tiles,
+                    appLabels,
+                    onAppTile,
+                    onFamilyTile,
+                    onSos,
+                    onNewApps,
+                    onStorage,
+                    onDelivery,
+                    onExtraApp,
+                    onHelp,
+                ),
+            )
         }
     }
 
@@ -171,31 +161,199 @@ private fun ClockHeader(now: LocalDateTime?) {
 @Composable
 private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
+private enum class TileTone { NORMAL, DANGER, WARNING, HELP }
+
+private sealed interface TileMark {
+    data class App(
+        val packageName: String?,
+    ) : TileMark
+
+    data class Drawn(
+        val res: Int,
+    ) : TileMark
+}
+
+private data class HomeCell(
+    val label: String,
+    val onClick: () -> Unit,
+    val mark: TileMark,
+    val tone: TileTone,
+)
+
+@Composable
+private fun homeCells(
+    state: HomeUiState,
+    tiles: List<HomeTile>,
+    appLabels: Map<String, String>,
+    onAppTile: (HomeApp) -> Unit,
+    onFamilyTile: () -> Unit,
+    onSos: () -> Unit,
+    onNewApps: () -> Unit,
+    onStorage: () -> Unit,
+    onDelivery: () -> Unit,
+    onExtraApp: (String) -> Unit,
+    onHelp: () -> Unit,
+): List<HomeCell> {
+    val context = LocalContext.current
+    val cells = mutableListOf<HomeCell>()
+    if (state.pendingApps > 0) {
+        cells +=
+            HomeCell(
+                stringResource(R.string.apps_banner),
+                onNewApps,
+                TileMark.Drawn(R.drawable.ic_tile_new),
+                TileTone.WARNING,
+            )
+    }
+    cells +=
+        HomeCell(
+            stringResource(R.string.tile_sos),
+            onSos,
+            TileMark.Drawn(R.drawable.ic_tile_sos),
+            TileTone.DANGER,
+        )
+    deliveryCell(state, onDelivery)?.let { cells += it }
+    tiles.forEach { tile ->
+        when (tile) {
+            HomeTile.Phone -> {
+                cells += appCell(HomeApp.PHONE, R.string.tile_phone, context) { onAppTile(HomeApp.PHONE) }
+            }
+
+            HomeTile.Messages -> {
+                cells += appCell(HomeApp.MESSAGES, R.string.tile_messages, context) { onAppTile(HomeApp.MESSAGES) }
+            }
+
+            HomeTile.Camera -> {
+                cells += appCell(HomeApp.CAMERA, R.string.tile_camera, context) { onAppTile(HomeApp.CAMERA) }
+            }
+
+            HomeTile.Photos -> {
+                cells += appCell(HomeApp.PHOTOS, R.string.tile_photos, context) { onAppTile(HomeApp.PHOTOS) }
+            }
+
+            HomeTile.Family -> {
+                cells +=
+                    HomeCell(
+                        stringResource(R.string.tile_family),
+                        onFamilyTile,
+                        TileMark.Drawn(R.drawable.ic_tile_family),
+                        TileTone.NORMAL,
+                    )
+            }
+
+            is HomeTile.App -> {
+                val label = appLabels[tile.packageName] ?: return@forEach
+                cells +=
+                    HomeCell(
+                        label,
+                        { onExtraApp(tile.packageName) },
+                        TileMark.App(tile.packageName),
+                        TileTone.NORMAL,
+                    )
+            }
+        }
+    }
+    cells +=
+        HomeCell(
+            stringResource(R.string.tile_storage),
+            onStorage,
+            TileMark.Drawn(R.drawable.ic_tile_storage),
+            TileTone.NORMAL,
+        )
+    cells +=
+        HomeCell(
+            stringResource(R.string.home_help_button),
+            onHelp,
+            TileMark.Drawn(R.drawable.ic_tile_help),
+            TileTone.HELP,
+        )
+    return cells
+}
+
+@Composable
+private fun appCell(
+    app: HomeApp,
+    labelRes: Int,
+    context: Context,
+    onClick: () -> Unit,
+): HomeCell =
+    HomeCell(
+        stringResource(labelRes),
+        onClick,
+        TileMark.App(remember(app) { HomeLogos.packageName(context, app) }),
+        TileTone.NORMAL,
+    )
+
+@Composable
+private fun deliveryCell(
+    state: HomeUiState,
+    onDelivery: () -> Unit,
+): HomeCell? {
+    val open = state.deliveryUntilMillis > System.currentTimeMillis()
+    if (!open && state.deliveryStart == DeliveryStart.OFF) return null
+    val label =
+        if (!open) {
+            stringResource(R.string.delivery_home)
+        } else {
+            val locale = LocalConfiguration.current.locales[0]
+            val time = formatDeliveryTime(state.deliveryUntilMillis, locale)
+            val soon = state.deliveryUntilMillis - System.currentTimeMillis() <= DeliveryLinks.WARN_BEFORE_MILLIS
+            stringResource(if (soon) R.string.delivery_home_ending else R.string.delivery_home_until, time)
+        }
+    return HomeCell(
+        label,
+        onDelivery,
+        TileMark.Drawn(R.drawable.ic_tile_delivery),
+        TileTone.WARNING,
+    )
+}
+
+@Composable
+private fun TileGrid(cells: List<HomeCell>) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        cells.chunked(2).forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                row.forEach { cell ->
+                    Tile(cell, Modifier.weight(1f).fillMaxHeight())
+                }
+                if (row.size == 1) Spacer(Modifier.weight(1f).fillMaxHeight())
+            }
+        }
+    }
+}
+
 @Composable
 private fun Tile(
-    labelRes: Int,
-    onClick: () -> Unit,
+    cell: HomeCell,
     modifier: Modifier = Modifier,
-    danger: Boolean = false,
-    warning: Boolean = false,
 ) {
     val colors =
-        when {
-            danger -> {
+        when (cell.tone) {
+            TileTone.DANGER -> {
                 ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,
                 )
             }
 
-            warning -> {
+            TileTone.WARNING -> {
                 ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.tertiary,
                     contentColor = MaterialTheme.colorScheme.onTertiary,
                 )
             }
 
-            else -> {
+            TileTone.HELP -> {
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+
+            TileTone.NORMAL -> {
                 ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -203,60 +361,74 @@ private fun Tile(
             }
         }
     Button(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth().heightIn(min = TileMinHeight),
+        onClick = cell.onClick,
+        modifier = modifier.heightIn(min = TileMinHeight),
         shape = RoundedCornerShape(24.dp),
         colors = colors,
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
     ) {
-        Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Logo(cell.mark, cell.label)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                cell.label,
+                style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.None),
+                textAlign = TextAlign.Center,
+                softWrap = true,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
 @Composable
-private fun DeliveryTile(
-    state: HomeUiState,
-    onDelivery: () -> Unit,
-) {
-    val open = state.deliveryUntilMillis > System.currentTimeMillis()
-    if (!open && state.deliveryStart == DeliveryStart.OFF) return
-    if (!open) {
-        Tile(R.string.delivery_home, onClick = onDelivery, warning = true)
-        return
-    }
-    val locale = LocalConfiguration.current.locales[0]
-    val time = formatDeliveryTime(state.deliveryUntilMillis, locale)
-    val soon = state.deliveryUntilMillis - System.currentTimeMillis() <= DeliveryLinks.WARN_BEFORE_MILLIS
-    val label = stringResource(if (soon) R.string.delivery_home_ending else R.string.delivery_home_until, time)
-    Button(
-        onClick = onDelivery,
-        modifier = Modifier.fillMaxWidth().heightIn(min = TileMinHeight),
-        shape = RoundedCornerShape(24.dp),
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.tertiary,
-                contentColor = MaterialTheme.colorScheme.onTertiary,
-            ),
-    ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun ExtraTile(
+private fun Logo(
+    mark: TileMark,
     label: String,
-    onClick: () -> Unit,
 ) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = TileMinHeight),
-        shape = RoundedCornerShape(24.dp),
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
+    val context = LocalContext.current
+    val bitmap =
+        when (mark) {
+            is TileMark.App -> {
+                remember(mark.packageName) { mark.packageName?.let { HomeLogos.bitmap(context, it) } }
+            }
+
+            is TileMark.Drawn -> {
+                null
+            }
+        }
+    Box(
+        modifier = Modifier.size(LogoPlate).background(Cream, RoundedCornerShape(16.dp)),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        when {
+            bitmap != null -> {
+                Image(
+                    bitmap,
+                    contentDescription = null,
+                    modifier = Modifier.size(36.dp),
+                    contentScale = ContentScale.Fit,
+                )
+            }
+
+            mark is TileMark.Drawn -> {
+                Icon(
+                    painterResource(mark.res),
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp),
+                    tint = Navy,
+                )
+            }
+
+            else -> {
+                Text(
+                    label.take(1).uppercase(),
+                    color = Navy,
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            }
+        }
     }
 }
 
