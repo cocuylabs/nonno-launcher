@@ -1,0 +1,156 @@
+package xyz.cocuylabs.nonno.home
+
+import android.text.format.DateFormat
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.HomeApp
+import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Date
+import java.util.Locale
+
+private val TileMinHeight = 88.dp
+
+@Composable
+fun HomeScreen(
+    state: HomeUiState,
+    onAppTile: (HomeApp) -> Unit,
+    onFamilyTile: () -> Unit,
+    onHelp: () -> Unit,
+    onDialogDismissed: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(
+            modifier =
+                Modifier
+                    .safeDrawingPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            ClockHeader(now = state.now)
+            Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
+            Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
+            Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
+            Tile(R.string.tile_photos, onClick = { onAppTile(HomeApp.PHOTOS) })
+            Tile(R.string.tile_family, onClick = onFamilyTile)
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = onHelp,
+                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.home_help_button), style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
+
+    state.dialog?.let { dialog ->
+        val (titleRes, messageRes) =
+            when (dialog) {
+                HomeDialog.MISSING_APP -> R.string.dialog_missing_app_title to R.string.dialog_missing_app_message
+                HomeDialog.FAMILY_PLACEHOLDER -> R.string.dialog_family_title to R.string.dialog_family_message
+            }
+        InfoDialog(titleRes, messageRes, onDialogDismissed)
+    }
+}
+
+@Composable
+private fun ClockHeader(now: LocalDateTime?) {
+    val context = LocalContext.current
+    val locale = currentLocale()
+    val is24Hour = DateFormat.is24HourFormat(context)
+    val timeFormatter =
+        remember(locale, is24Hour) {
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm"), locale)
+        }
+    val dateFormatter =
+        remember(locale) {
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
+        }
+    val shown = now ?: remember { LocalDateTime.ofInstant(Date().toInstant(), ZoneId.systemDefault()) }
+    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = timeFormatter.format(shown),
+            style = MaterialTheme.typography.displayMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Text(
+            text = dateFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
+
+@Composable
+private fun Tile(
+    labelRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = TileMinHeight),
+        shape = RoundedCornerShape(24.dp),
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            ),
+    ) {
+        Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun InfoDialog(
+    titleRes: Int,
+    messageRes: Int,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(titleRes), style = MaterialTheme.typography.titleLarge) },
+        text = { Text(stringResource(messageRes), style = MaterialTheme.typography.bodyLarge) },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = MinTouchTarget)) {
+                Text(stringResource(R.string.dialog_close), style = MaterialTheme.typography.labelLarge)
+            }
+        },
+    )
+}

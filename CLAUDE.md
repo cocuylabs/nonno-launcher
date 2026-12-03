@@ -6,8 +6,13 @@ Open-source Android launcher for older adults (anti-scam, anti-malicious apps, a
 This is **native Android (Kotlin + Jetpack Compose)**, not Expo/Next.js: a launcher needs the HOME role and `CallScreeningService`. The usual stack defaults (Astro/Next/Supabase/Expo) do not apply. The MVP has **no backend**.
 
 ## Build & run
-- Open `app/` in Android Studio or use Gradle: `./gradlew assembleDebug`, `./gradlew test`, `./gradlew lint`.
-- Package: `xyz.cocuylabs.nonno`. Variants: `play` (official) and `foss`, same features, no paywalled functionality.
+Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.versions.toml`), single module `:app`. JDK 17+, Android SDK with platform `android-37.2`.
+- Debug build: `./gradlew assemblePlayDebug` (or `assembleFossDebug`).
+- Tests: `./gradlew testPlayDebugUnitTest`. Lint: `./gradlew lintPlayDebug` (warnings are errors).
+- Format: `./gradlew spotlessApply` (ktlint, config in `.editorconfig`); CI runs `spotlessCheck`.
+- Release (R8 on): `./gradlew assemblePlayRelease`. Signing reads git-ignored `keystore.properties` (see `keystore.properties.example`); without it the APK is unsigned.
+- Package: `xyz.cocuylabs.nonno`. Flavors (dimension `distribution`): `play` (official) and `foss`, same features, no paywalled functionality.
+- Stack: Compose Material 3, Navigation 3, ViewModel + StateFlow, manual DI (`AppContainer`). No network permission, no analytics.
 
 ## Workflow
 - Solo dev: no PR flow, committing straight to `main` is fine.
@@ -27,7 +32,14 @@ This is **native Android (Kotlin + Jetpack Compose)**, not Expo/Next.js: a launc
 Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, primary `#0B4F6C`, action `#0A6B3F`, danger `#A61B1B`, warning `#FFD166`. Logo: shield variant of the second "n" ("no-no").
 
 ## Where things are
-- `app/` Android project (to be created).
-- `docs/` decisions and plan exports.
-- `design/` logo sketches and brand assets.
-- `store-listing/` Google Play texts per locale (`en-US`, `es-419`, `pt-BR`).
+- `app/src/main/java/xyz/cocuylabs/nonno/` code: `home/` (launcher screen), `help/` (PIN gate + help), `callscreening/` (`NonnoCallScreeningService` + pure `CallRiskScorer`), `apps/` (launching real apps), `navigation/`, `ui/theme/`, `clock/`.
+- `app/src/main/res/` strings in `values/` (English source), `values-es/`, `values-pt-rBR/`; font in `font/`.
+- `app/src/test/` unit tests (risk scoring, PIN logic).
+- `.github/workflows/ci.yml` CI, `.github/dependabot.yml`.
+- `docs/` decisions and plan exports. `design/` logo and brand assets. `store-listing/` Google Play texts per locale (`en-US`, `es-419`, `pt-BR`).
+- `third_party/` licenses of bundled assets (Atkinson Hyperlegible Next, OFL).
+
+## Known placeholders
+- PIN is a placeholder (`PlaceholderPinVerifier`, "0000"); replace with a user-chosen hashed PIN before release.
+- Family tile and call warning UI are stubs. The call service only logs the risk tier and always allows the call.
+- Launcher icon is a placeholder shield.

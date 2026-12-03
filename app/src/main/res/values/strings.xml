@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Nonno</string>
+
+    <string name="tile_phone">Phone</string>
+    <string name="tile_messages">Messages</string>
+    <string name="tile_camera">Camera</string>
+    <string name="tile_photos">Photos</string>
+    <string name="tile_family">Family</string>
+    <string name="home_help_button">Help</string>
+
+    <string name="dialog_close">OK</string>
+    <string name="dialog_missing_app_title">App not found</string>
+    <string name="dialog_missing_app_message">This phone does not have an app for this yet. Ask your family helper.</string>
+    <string name="dialog_family_title">Family</string>
+    <string name="dialog_family_message">Your family contacts will appear here soon.</string>
+
+    <string name="pin_title">Enter your PIN</string>
+    <string name="pin_hint">Only you and your family helper should know it.</string>
+    <string name="pin_wrong">That PIN is not right. Try again.</string>
+    <string name="pin_digit_label">Digit %1$s</string>
+    <string name="pin_delete">Delete</string>
+    <string name="pin_confirm">Continue</string>
+    <string name="pin_digits_entered">Digits entered: %1$d of %2$d</string>
+    <string name="back">Back</string>
+
+    <string name="help_title">Help and settings</string>
+    <string name="help_set_home">Make Nonno my home screen</string>
+    <string name="help_calls_note">Nonno never blocks your calls. It only helps you spot risky ones.</string>
+    <string name="help_version">Version %1$s (%2$s)</string>
+</resources>

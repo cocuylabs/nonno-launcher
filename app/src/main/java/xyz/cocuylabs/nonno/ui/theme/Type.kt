@@ -1,0 +1,60 @@
+package xyz.cocuylabs.nonno.ui.theme
+
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import xyz.cocuylabs.nonno.R
+
+/** Atkinson Hyperlegible Next (SIL OFL), variable weight font. */
+@OptIn(ExperimentalTextApi::class)
+val AtkinsonHyperlegible =
+    FontFamily(
+        listOf(
+            FontWeight.Normal,
+            FontWeight.Medium,
+            FontWeight.SemiBold,
+            FontWeight.Bold,
+        ).map { weight ->
+            Font(
+                resId = R.font.atkinson_hyperlegible_next,
+                weight = weight,
+                variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
+            )
+        },
+    )
+
+private fun style(
+    size: Int,
+    lineHeight: Int,
+    weight: FontWeight = FontWeight.Normal,
+) = TextStyle(
+    fontFamily = AtkinsonHyperlegible,
+    fontSize = size.sp,
+    lineHeight = lineHeight.sp,
+    fontWeight = weight,
+)
+
+/** Body and label text never go below 20sp (product rule for older adults). */
+val NonnoTypography =
+    Typography(
+        displayLarge = style(72, 80, FontWeight.Bold),
+        displayMedium = style(56, 64, FontWeight.Bold),
+        displaySmall = style(48, 56, FontWeight.Bold),
+        headlineLarge = style(36, 44, FontWeight.Bold),
+        headlineMedium = style(32, 40, FontWeight.Bold),
+        headlineSmall = style(28, 36, FontWeight.SemiBold),
+        titleLarge = style(26, 34, FontWeight.SemiBold),
+        titleMedium = style(24, 32, FontWeight.SemiBold),
+        titleSmall = style(22, 30, FontWeight.SemiBold),
+        bodyLarge = style(22, 32),
+        bodyMedium = style(20, 30),
+        bodySmall = style(20, 28),
+        labelLarge = style(24, 30, FontWeight.Bold),
+        labelMedium = style(20, 26, FontWeight.Medium),
+        labelSmall = style(20, 26, FontWeight.Medium),
+    )

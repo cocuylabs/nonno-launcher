@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nonno_background">#FFFCF5</color>
+    <color name="nonno_background_dark">#0F1B2E</color>
+    <color name="nonno_icon_navy">#14213D</color>
+    <color name="nonno_icon_cream">#FFFCF5</color>
+</resources>
