@@ -81,35 +81,52 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     background: Bitmap? = null,
     classic: Boolean = false,
+    classicLayout: StoredHomeTiles = StoredHomeTiles(),
+    classicDragLocked: Boolean = true,
+    onClassicDrop: (String, ClassicDrop) -> Unit = { _, _ -> },
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         HomeBackdrop(background)
-        Column(
-            modifier =
-                Modifier
-                    .safeDrawingPadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            HomeClock(now = state.now, onPhoto = background != null)
-            val cells =
-                homeCells(
-                    state,
-                    tiles,
-                    appLabels,
-                    onAppTile,
-                    onFamilyTile,
-                    onSos,
-                    onStorage,
-                    onDelivery,
-                    onExtraApp,
-                    onHelp,
+        if (classic) {
+            ClassicColumn(
+                state = state,
+                layout = classicLayout,
+                appLabels = appLabels,
+                locked = classicDragLocked,
+                onPhoto = background != null,
+                onAppTile = onAppTile,
+                onFamilyTile = onFamilyTile,
+                onSos = onSos,
+                onStorage = onStorage,
+                onDelivery = onDelivery,
+                onExtraApp = onExtraApp,
+                onHelp = onHelp,
+                onDrop = onClassicDrop,
+            )
+        } else {
+            Column(
+                modifier =
+                    Modifier
+                        .safeDrawingPadding()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                HomeClock(now = state.now, onPhoto = background != null)
+                TileGrid(
+                    homeCells(
+                        state,
+                        tiles,
+                        appLabels,
+                        onAppTile,
+                        onFamilyTile,
+                        onSos,
+                        onStorage,
+                        onDelivery,
+                        onExtraApp,
+                        onHelp,
+                    ),
                 )
-            if (classic) {
-                ClassicHome(cells, onPhoto = background != null)
-            } else {
-                TileGrid(cells)
             }
         }
     }
@@ -206,9 +223,9 @@ private fun ClockHeader(now: LocalDateTime?) {
 @Composable
 private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
-private enum class TileTone { NORMAL, DANGER, WARNING, HELP }
+internal enum class TileTone { NORMAL, DANGER, WARNING, HELP }
 
-private sealed interface TileMark {
+internal sealed interface TileMark {
     data class App(
         val packageName: String?,
     ) : TileMark
@@ -218,9 +235,10 @@ private sealed interface TileMark {
     ) : TileMark
 }
 
-private enum class CellPlace { GRID, DOCK }
+internal enum class CellPlace { GRID, DOCK }
 
-private data class HomeCell(
+internal data class HomeCell(
+    val id: String,
     val label: String,
     val onClick: () -> Unit,
     val mark: TileMark,
@@ -245,6 +263,7 @@ private fun homeCells(
     val cells = mutableListOf<HomeCell>()
     cells +=
         HomeCell(
+            "dock:sos",
             stringResource(R.string.tile_sos),
             onSos,
             TileMark.Drawn(R.drawable.ic_tile_sos),
@@ -255,24 +274,41 @@ private fun homeCells(
     tiles.forEach { tile ->
         when (tile) {
             HomeTile.Phone -> {
-                cells += appCell(HomeApp.PHONE, R.string.tile_phone, context) { onAppTile(HomeApp.PHONE) }
+                cells +=
+                    appCell(HomeTiles.PHONE, HomeApp.PHONE, R.string.tile_phone, context) { onAppTile(HomeApp.PHONE) }
             }
 
             HomeTile.Messages -> {
-                cells += appCell(HomeApp.MESSAGES, R.string.tile_messages, context) { onAppTile(HomeApp.MESSAGES) }
+                cells +=
+                    appCell(HomeTiles.MESSAGES, HomeApp.MESSAGES, R.string.tile_messages, context) {
+                        onAppTile(HomeApp.MESSAGES)
+                    }
             }
 
             HomeTile.Camera -> {
-                cells += appCell(HomeApp.CAMERA, R.string.tile_camera, context) { onAppTile(HomeApp.CAMERA) }
+                cells +=
+                    appCell(
+                        HomeTiles.CAMERA,
+                        HomeApp.CAMERA,
+                        R.string.tile_camera,
+                        context,
+                    ) { onAppTile(HomeApp.CAMERA) }
             }
 
             HomeTile.Photos -> {
-                cells += appCell(HomeApp.PHOTOS, R.string.tile_photos, context) { onAppTile(HomeApp.PHOTOS) }
+                cells +=
+                    appCell(
+                        HomeTiles.PHOTOS,
+                        HomeApp.PHOTOS,
+                        R.string.tile_photos,
+                        context,
+                    ) { onAppTile(HomeApp.PHOTOS) }
             }
 
             HomeTile.Family -> {
                 cells +=
                     HomeCell(
+                        HomeTiles.FAMILY,
                         stringResource(R.string.tile_family),
                         onFamilyTile,
                         TileMark.Drawn(R.drawable.ic_tile_family),
@@ -284,6 +320,7 @@ private fun homeCells(
                 val label = appLabels[tile.packageName] ?: return@forEach
                 cells +=
                     HomeCell(
+                        HomeTiles.appId(tile.packageName),
                         label,
                         { onExtraApp(tile.packageName) },
                         TileMark.App(tile.packageName),
@@ -294,6 +331,7 @@ private fun homeCells(
     }
     cells +=
         HomeCell(
+            "dock:storage",
             stringResource(R.string.tile_storage),
             onStorage,
             TileMark.Drawn(R.drawable.ic_tile_storage),
@@ -302,6 +340,7 @@ private fun homeCells(
         )
     cells +=
         HomeCell(
+            "dock:help",
             stringResource(R.string.home_help_button),
             onHelp,
             TileMark.Drawn(R.drawable.ic_tile_help),
@@ -313,12 +352,14 @@ private fun homeCells(
 
 @Composable
 private fun appCell(
+    id: String,
     app: HomeApp,
     labelRes: Int,
     context: Context,
     onClick: () -> Unit,
 ): HomeCell =
     HomeCell(
+        id,
         stringResource(labelRes),
         onClick,
         TileMark.App(remember(app) { HomeLogos.packageName(context, app) }),
@@ -342,6 +383,7 @@ private fun deliveryCell(
             stringResource(if (soon) R.string.delivery_home_ending else R.string.delivery_home_until, time)
         }
     return HomeCell(
+        "dock:delivery",
         label,
         onDelivery,
         TileMark.Drawn(R.drawable.ic_tile_delivery),
@@ -349,6 +391,151 @@ private fun deliveryCell(
         CellPlace.DOCK,
     )
 }
+
+@Composable
+private fun ClassicColumn(
+    state: HomeUiState,
+    layout: StoredHomeTiles,
+    appLabels: Map<String, String>,
+    locked: Boolean,
+    onPhoto: Boolean,
+    onAppTile: (HomeApp) -> Unit,
+    onFamilyTile: () -> Unit,
+    onSos: () -> Unit,
+    onStorage: () -> Unit,
+    onDelivery: () -> Unit,
+    onExtraApp: (String) -> Unit,
+    onHelp: () -> Unit,
+    onDrop: (String, ClassicDrop) -> Unit,
+) {
+    val context = LocalContext.current
+    val dock =
+        listOfNotNull(
+            HomeCell(
+                "dock:sos",
+                stringResource(R.string.tile_sos),
+                onSos,
+                TileMark.Drawn(R.drawable.ic_tile_sos),
+                TileTone.DANGER,
+                CellPlace.DOCK,
+            ),
+            deliveryCell(state, onDelivery),
+            HomeCell(
+                "dock:storage",
+                stringResource(R.string.tile_storage),
+                onStorage,
+                TileMark.Drawn(R.drawable.ic_tile_storage),
+                TileTone.NORMAL,
+                CellPlace.DOCK,
+            ),
+            HomeCell(
+                "dock:help",
+                stringResource(R.string.home_help_button),
+                onHelp,
+                TileMark.Drawn(R.drawable.ic_tile_help),
+                TileTone.HELP,
+                CellPlace.DOCK,
+            ),
+        )
+    val pages =
+        layout.pages.map { page ->
+            page.mapNotNull { id ->
+                val tile = HomeTiles.toTile(id) ?: return@mapNotNull null
+                gridCell(tile, appLabels, context, onAppTile, onFamilyTile, onExtraApp)
+            }
+        }
+    val pinned =
+        layout.pinned.mapNotNull { id ->
+            val tile = HomeTiles.toTile(id) ?: return@mapNotNull null
+            gridCell(tile, appLabels, context, onAppTile, onFamilyTile, onExtraApp)
+        }
+    Column(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        HomeClock(now = state.now, onPhoto = onPhoto)
+        if (!locked) {
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    stringResource(R.string.classic_unlocked),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
+        ClassicBoard(
+            pages = pages.ifEmpty { listOf(emptyList()) },
+            pinned = pinned,
+            dock = dock,
+            locked = locked,
+            onPhoto = onPhoto,
+            onDrop = onDrop,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun gridCell(
+    tile: HomeTile,
+    appLabels: Map<String, String>,
+    context: Context,
+    onAppTile: (HomeApp) -> Unit,
+    onFamilyTile: () -> Unit,
+    onExtraApp: (String) -> Unit,
+): HomeCell? =
+    when (tile) {
+        HomeTile.Phone -> {
+            appCell(HomeTiles.PHONE, HomeApp.PHONE, R.string.tile_phone, context) { onAppTile(HomeApp.PHONE) }
+        }
+
+        HomeTile.Messages -> {
+            appCell(
+                HomeTiles.MESSAGES,
+                HomeApp.MESSAGES,
+                R.string.tile_messages,
+                context,
+            ) { onAppTile(HomeApp.MESSAGES) }
+        }
+
+        HomeTile.Camera -> {
+            appCell(HomeTiles.CAMERA, HomeApp.CAMERA, R.string.tile_camera, context) { onAppTile(HomeApp.CAMERA) }
+        }
+
+        HomeTile.Photos -> {
+            appCell(HomeTiles.PHOTOS, HomeApp.PHOTOS, R.string.tile_photos, context) { onAppTile(HomeApp.PHOTOS) }
+        }
+
+        HomeTile.Family -> {
+            HomeCell(
+                HomeTiles.FAMILY,
+                stringResource(R.string.tile_family),
+                onFamilyTile,
+                TileMark.Drawn(R.drawable.ic_tile_family),
+                TileTone.NORMAL,
+            )
+        }
+
+        is HomeTile.App -> {
+            val label = appLabels[tile.packageName] ?: return null
+            HomeCell(
+                HomeTiles.appId(tile.packageName),
+                label,
+                { onExtraApp(tile.packageName) },
+                TileMark.App(tile.packageName),
+                TileTone.NORMAL,
+            )
+        }
+    }
 
 @Composable
 private fun TileGrid(cells: List<HomeCell>) {
@@ -400,47 +587,23 @@ private fun tileColors(tone: TileTone) =
     }
 
 @Composable
-private fun ClassicHome(
-    cells: List<HomeCell>,
-    onPhoto: Boolean,
-) {
-    ClassicGrid(cells.filter { it.place == CellPlace.GRID }, columns = 3, onPhoto = onPhoto)
-    ClassicGrid(cells.filter { it.place == CellPlace.DOCK }, columns = 2, onPhoto = onPhoto)
-}
-
-@Composable
-private fun ClassicGrid(
-    cells: List<HomeCell>,
-    columns: Int,
-    onPhoto: Boolean,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        cells.chunked(columns).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                row.forEach { cell ->
-                    ClassicCell(cell, onPhoto, Modifier.weight(1f).fillMaxHeight())
-                }
-                repeat(columns - row.size) { Spacer(Modifier.weight(1f).fillMaxHeight()) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ClassicCell(
+internal fun ClassicCell(
     cell: HomeCell,
     onPhoto: Boolean,
     modifier: Modifier = Modifier,
+    clicks: Boolean = true,
 ) {
     Column(
         modifier =
             modifier
                 .heightIn(min = MinTouchTarget)
-                .clickable(onClick = cell.onClick, role = Role.Button)
-                .padding(vertical = 4.dp),
+                .then(
+                    if (clicks) {
+                        Modifier.clickable(onClick = cell.onClick, role = Role.Button)
+                    } else {
+                        Modifier
+                    },
+                ).padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {

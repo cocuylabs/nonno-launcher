@@ -78,6 +78,7 @@ internal fun OptionsScreen(
     onApproveApp: (String) -> Unit,
     onRemoveApp: (String) -> Unit,
     onHomeMode: (HomeMode) -> Unit,
+    onClassicDragLocked: (Boolean) -> Unit,
     hasPhoto: Boolean,
     onPickPhoto: (Uri) -> Boolean,
     onRemovePhoto: () -> Unit,
@@ -138,6 +139,12 @@ internal fun OptionsScreen(
             stringResource(R.string.home_mode_classic),
             { onHomeMode(HomeMode.CLASSIC) },
             filled = state.homeMode == HomeMode.CLASSIC,
+        )
+        OptionSwitch(
+            label = stringResource(R.string.classic_lock_title),
+            checked = state.classicDragLocked,
+            onCheckedChange = onClassicDragLocked,
+            detail = stringResource(R.string.classic_lock_body),
         )
         WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
         if (pendingApps.isNotEmpty()) {

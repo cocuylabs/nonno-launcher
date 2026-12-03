@@ -195,6 +195,7 @@ fun NonnoNavHost(container: AppContainer) {
                     val storedTiles by container.familySettings.homeTiles.collectAsState()
                     val background by container.homeBackground.photo.collectAsState()
                     val homeMode by container.familySettings.homeMode.collectAsState()
+                    val classicDragLocked by container.familySettings.classicDragLocked.collectAsState()
                     val factory = remember { container.appDirectory.factoryPackages() }
                     val extras =
                         remember(watch.approved, factory) {
@@ -234,6 +235,11 @@ fun NonnoNavHost(container: AppContainer) {
                         onDialogDismissed = viewModel::onDialogDismissed,
                         background = background,
                         classic = homeMode == HomeMode.CLASSIC,
+                        classicLayout = layout,
+                        classicDragLocked = classicDragLocked,
+                        onClassicDrop = { id, drop ->
+                            container.familySettings.applyClassicDrop(id, drop, extras)
+                        },
                     )
                 }
                 entry<PinKey> {
@@ -618,6 +624,7 @@ private fun OptionsRoute(
         },
         onRemoveApp = { packageName -> container.appDirectory.uninstall(packageName) },
         onHomeMode = viewModel::setHomeMode,
+        onClassicDragLocked = viewModel::setClassicDragLocked,
         hasPhoto = background != null,
         onPickPhoto = { uri -> container.homeBackground.save(context.contentResolver, uri) },
         onRemovePhoto = container.homeBackground::clear,

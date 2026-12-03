@@ -132,6 +132,8 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **App instalada por accidente** — hecho (2026-12-03). No entra al inicio. En Opciones, «Apps nuevas»: Permitir la pone en los dos modos, o Quitar abre el desinstalador del teléfono. Nonno no puede cerrarla si otra cosa la abre. El aviso se lo dice al familiar.
 
+- **Pantallas del clásico, apps fijas y bloqueo del arrastre** — hecho (2026-12-03). El familiar agrega hasta 5 pantallas y fija hasta 4 íconos, que se quedan en todas. Teléfono se queda en la primera salvo que esté fijo. Los íconos se arrastran solo con «Bloquear íconos del clásico» apagado. Ese bloqueo nace encendido. Anterior y Siguiente cambian de pantalla. El modo Básico no se arrastra.
+
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
 
 - **Rechazar un número** que el familiar marque sigue pendiente de JC (`DECISIONS.md`). Hoy solo se silencia. No usar `setRejectCall` hasta que lo decida.

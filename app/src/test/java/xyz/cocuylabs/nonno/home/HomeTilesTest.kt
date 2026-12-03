@@ -2,6 +2,7 @@ package xyz.cocuylabs.nonno.home
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class HomeTilesTest {
     @Test
@@ -64,5 +65,70 @@ class HomeTilesTest {
         val cleared = HomeTiles.reconcile(stored, emptySet())
         assertEquals(HomeTiles.DEFAULT, cleared.order)
         assertEquals(emptySet(), cleared.hidden)
+    }
+
+    @Test
+    fun anUntouchedClassicHomeIsOneScreenAndNothingIsFixed() {
+        val layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        assertEquals(1, layout.pageCount)
+        assertEquals(emptyList(), layout.pinned)
+        assertEquals(listOf(HomeTiles.DEFAULT), layout.pages)
+    }
+
+    @Test
+    fun screensCanBeAddedUntilTheMaximumAndTheLastOneKeepsItsIcons() {
+        var layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        repeat(HomeTiles.MAX_PAGES + 1) { layout = HomeTiles.addPage(layout) }
+        assertEquals(HomeTiles.MAX_PAGES, layout.pageCount)
+        layout = HomeTiles.applyDrop(layout, HomeTiles.CAMERA, ClassicDrop.End(2))
+        layout = HomeTiles.removeLastPage(layout)
+        assertEquals(HomeTiles.MAX_PAGES - 1, layout.pageCount)
+        assertEquals(listOf(HomeTiles.CAMERA), layout.pages[2])
+    }
+
+    @Test
+    fun aFixedAppLeavesTheScreenAndComesBackWhenItIsUnfixed() {
+        val layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        val pinned = HomeTiles.applyDrop(layout, HomeTiles.MESSAGES, ClassicDrop.Pin)
+        assertEquals(listOf(HomeTiles.MESSAGES), pinned.pinned)
+        assertEquals(false, pinned.pages.any { HomeTiles.MESSAGES in it })
+        val back = HomeTiles.applyDrop(pinned, HomeTiles.MESSAGES, ClassicDrop.End(0))
+        assertEquals(emptyList(), back.pinned)
+        assertEquals(HomeTiles.MESSAGES, back.pages[0].last())
+    }
+
+    @Test
+    fun theFixedRowStopsAtFourAndPhoneCannotLeaveTheFirstScreen() {
+        var layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY).forEach { id ->
+            layout = HomeTiles.applyDrop(layout, id, ClassicDrop.Pin)
+        }
+        assertEquals(HomeTiles.MAX_PINNED, layout.pinned.size)
+        val calendar = HomeTiles.appId("com.google.android.calendar")
+        layout =
+            HomeTiles.reconcile(
+                layout.copy(order = layout.order + calendar, pages = layout.pages),
+                setOf("com.google.android.calendar"),
+            )
+        val still = HomeTiles.applyDrop(layout, calendar, ClassicDrop.Pin)
+        assertEquals(false, calendar in still.pinned)
+        val added = HomeTiles.addPage(layout)
+        val stayed = HomeTiles.applyDrop(added, HomeTiles.PHONE, ClassicDrop.End(1))
+        assertEquals(listOf(HomeTiles.PHONE), stayed.pages[0].take(1))
+        assertEquals(false, stayed.pages.drop(1).any { HomeTiles.PHONE in it })
+    }
+
+    @Test
+    fun droppingOnTheSameIconDoesNotMoveIt() {
+        val slot =
+            ClassicSlot(
+                id = HomeTiles.PHONE,
+                left = 0f,
+                top = 0f,
+                right = 10f,
+                bottom = 10f,
+                pinned = false,
+            )
+        assertNull(HomeTiles.resolveDrop(5f, 5f, 0, HomeTiles.PHONE, listOf(slot), null))
     }
 }

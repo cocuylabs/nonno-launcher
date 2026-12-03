@@ -186,6 +186,14 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Clásico:** cuadrícula de íconos reales de las apps, más grandes que en un teléfono normal, con el nombre debajo. SOS, la entrega, el espacio y Ayuda quedan abajo, con texto. El color no es la única señal.
 - **Sigue valiendo:** abrir Play, Facebook, el navegador, Archivos o Ajustes desde Nonno pide el PIN y muestra el aviso.
 
+## 2026-12-03 — El clásico tiene pantallas, apps fijas y un bloqueo del arrastre
+
+- **Decisión (JC):** el modo Clásico puede tener varias pantallas, como un teléfono. El familiar las agrega o quita en «Botones del inicio», detrás del PIN. Hay hasta 5. Quitar la última mueve sus íconos a la anterior.
+- **Apps fijas:** el familiar elige hasta 4 íconos que se quedan en todas las pantallas. Teléfono se queda en la primera, salvo que esté fijo. Ayuda, SOS, la entrega y el espacio siguen abajo y no se arrastran.
+- **Arrastrar:** con el bloqueo apagado, los íconos del clásico se arrastran para cambiar el orden, fijarlos o soltarlos sobre Anterior o Siguiente. El modo Básico no se arrastra.
+- **Bloqueo:** en Opciones, «Bloquear íconos del clásico» queda encendido. Así un toque del padre no mueve nada. Apagarlo deja arrastrar. TalkBack puede fijar, quitar de fijas y cambiar de pantalla sin arrastrar.
+- **Sigue valiendo:** abrir Play, Facebook, el navegador, Archivos o Ajustes desde Nonno pide el PIN.
+
 ## 2026-12-03 — Reglas críticas de la app
 
 - **Decisión (JC):** existe una lista de reglas críticas que ninguna función puede romper, empezando por «priorizar la seguridad de la persona» y «nunca quedar en un callejón sin salida». Quedó en [`CRITICAL.md`](CRITICAL.md) con 14 reglas y su forma de comprobarlas; el PM agregó las que faltaban (falla abierta, emergencias, reversibilidad, actualizaciones, idiomas).

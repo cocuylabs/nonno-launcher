@@ -52,6 +52,7 @@ import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
+import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
 private val RowHeight = 72.dp
@@ -117,36 +118,67 @@ internal fun HomeTilesScreen(
                 item {
                     Text(stringResource(R.string.tiles_body), style = MaterialTheme.typography.bodyLarge)
                 }
+                item {
+                    Text(stringResource(R.string.classic_screens_title), style = MaterialTheme.typography.titleLarge)
+                }
+                item {
+                    Text(stringResource(R.string.classic_screens_body), style = MaterialTheme.typography.bodyLarge)
+                }
+                if (layout.pageCount < HomeTiles.MAX_PAGES) {
+                    item {
+                        WideButton(stringResource(R.string.classic_add_screen), { settings.addClassicPage(extras) })
+                    }
+                }
+                if (layout.pageCount > 1) {
+                    item {
+                        WideButton(
+                            stringResource(R.string.classic_remove_screen),
+                            { settings.removeClassicPage(extras) },
+                            filled = false,
+                        )
+                    }
+                }
                 items(layout.order, key = { it }) { id ->
                     val index = layout.order.indexOf(id)
-                    DraggableTile(
-                        label = tileLabel(id, directory),
-                        offset = if (draggingId == id) dragOffset else 0f,
-                        canHide = id != HomeTiles.PHONE,
-                        canMoveUp = index > 0,
-                        canMoveDown = index < layout.order.lastIndex,
-                        onMoveUp = { settings.moveHomeTile(id, up = true, extras) },
-                        onMoveDown = { settings.moveHomeTile(id, up = false, extras) },
-                        onHide = { settings.hideHomeTile(id, extras) },
-                        onDrag = { delta ->
-                            draggingId = id
-                            dragOffset += delta
-                            val current = orderState.value
-                            val from = current.indexOf(id)
-                            if (from < 0) return@DraggableTile
-                            if (dragOffset > rowHeightPx / 2 && from < current.lastIndex) {
-                                settings.moveHomeTile(id, up = false, extras)
-                                dragOffset -= rowHeightPx
-                            } else if (dragOffset < -rowHeightPx / 2 && from > 0) {
-                                settings.moveHomeTile(id, up = true, extras)
-                                dragOffset += rowHeightPx
-                            }
-                        },
-                        onDragEnd = {
-                            draggingId = null
-                            dragOffset = 0f
-                        },
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        DraggableTile(
+                            label = tileLabel(id, directory),
+                            offset = if (draggingId == id) dragOffset else 0f,
+                            canHide = id != HomeTiles.PHONE,
+                            canMoveUp = index > 0,
+                            canMoveDown = index < layout.order.lastIndex,
+                            onMoveUp = { settings.moveHomeTile(id, up = true, extras) },
+                            onMoveDown = { settings.moveHomeTile(id, up = false, extras) },
+                            onHide = { settings.hideHomeTile(id, extras) },
+                            onDrag = { delta ->
+                                draggingId = id
+                                dragOffset += delta
+                                val current = orderState.value
+                                val from = current.indexOf(id)
+                                if (from < 0) return@DraggableTile
+                                if (dragOffset > rowHeightPx / 2 && from < current.lastIndex) {
+                                    settings.moveHomeTile(id, up = false, extras)
+                                    dragOffset -= rowHeightPx
+                                } else if (dragOffset < -rowHeightPx / 2 && from > 0) {
+                                    settings.moveHomeTile(id, up = true, extras)
+                                    dragOffset += rowHeightPx
+                                }
+                            },
+                            onDragEnd = {
+                                draggingId = null
+                                dragOffset = 0f
+                            },
+                        )
+                        ClassicPlace(
+                            id = id,
+                            layout = layout,
+                            onPin = { settings.applyClassicDrop(id, ClassicDrop.Pin, extras) },
+                            onUnpin = { settings.applyClassicDrop(id, ClassicDrop.End(0), extras) },
+                            onPage = { target ->
+                                settings.applyClassicDrop(id, ClassicDrop.End(target), extras)
+                            },
+                        )
+                    }
                 }
                 item {
                     Text(stringResource(R.string.tiles_hidden_title), style = MaterialTheme.typography.titleLarge)
@@ -321,12 +353,64 @@ private fun AddTile(
 }
 
 @Composable
+private fun ClassicPlace(
+    id: String,
+    layout: StoredHomeTiles,
+    onPin: () -> Unit,
+    onUnpin: () -> Unit,
+    onPage: (Int) -> Unit,
+) {
+    val pinned = id in layout.pinned
+    val page = layout.pages.indexOfFirst { id in it }.coerceAtLeast(0)
+    Column(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text =
+                    if (pinned) {
+                        stringResource(R.string.classic_fixed)
+                    } else {
+                        stringResource(R.string.classic_screen, page + 1)
+                    },
+                modifier = Modifier.weight(1f).padding(end = 12.dp),
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (pinned) {
+                TileAction(stringResource(R.string.classic_unfix), onUnpin)
+            } else if (layout.pinned.size < HomeTiles.MAX_PINNED) {
+                TileAction(stringResource(R.string.classic_fix), onPin)
+            }
+        }
+        if (!pinned && id != HomeTiles.PHONE && layout.pageCount > 1) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TileAction(
+                    stringResource(R.string.classic_previous),
+                    { onPage(page - 1) },
+                    enabled = page > 0,
+                )
+                TileAction(
+                    stringResource(R.string.classic_next),
+                    { onPage(page + 1) },
+                    enabled = page < layout.pageCount - 1,
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun TileAction(
     label: String,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     OutlinedButton(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier.heightIn(min = MinTouchTarget),
         contentPadding = ButtonContentPadding,
     ) {

@@ -5,12 +5,13 @@ import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import xyz.cocuylabs.nonno.home.ClassicDrop
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 
-/** Basic is the two-column home. Classic is a list with the name beside the icon. */
+/** Basic is the two-column home. Classic is an icon grid that can have several screens. */
 enum class HomeMode { BASIC, CLASSIC }
 
 /** Who may start a delivery window from the home screen. A signed helper link still works unless it is off. */
@@ -30,6 +31,7 @@ class FamilySettings(
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
     private val _homeTiles = MutableStateFlow(readHomeTiles())
     private val _homeMode = MutableStateFlow(readHomeMode())
+    private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, true))
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
@@ -40,6 +42,9 @@ class FamilySettings(
     val homeTiles: StateFlow<StoredHomeTiles> = _homeTiles.asStateFlow()
     val homeMode: StateFlow<HomeMode> = _homeMode.asStateFlow()
 
+    /** On until the helper turns it off. Classic icons do not move while this is on. */
+    val classicDragLocked: StateFlow<Boolean> = _classicDragLocked.asStateFlow()
+
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
         _theme.value = choice
@@ -48,6 +53,11 @@ class FamilySettings(
     fun setHomeMode(mode: HomeMode) {
         prefs.edit { putString(KEY_HOME_MODE, mode.name) }
         _homeMode.value = mode
+    }
+
+    fun setClassicDragLocked(locked: Boolean) {
+        prefs.edit { putBoolean(KEY_CLASSIC_LOCK, locked) }
+        _classicDragLocked.value = locked
     }
 
     fun setSilenceRisky(enabled: Boolean) {
@@ -120,6 +130,22 @@ class FamilySettings(
         editHomeTiles(extraPackages) { layout -> HomeTiles.drop(layout, id) }
     }
 
+    fun addClassicPage(extraPackages: Set<String>) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.addPage(layout) }
+    }
+
+    fun removeClassicPage(extraPackages: Set<String>) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.removeLastPage(layout) }
+    }
+
+    fun applyClassicDrop(
+        id: String,
+        drop: ClassicDrop,
+        extraPackages: Set<String>,
+    ) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.applyDrop(layout, id, drop) }
+    }
+
     private fun readDeliveryStart(): DeliveryStart =
         runCatching { DeliveryStart.valueOf(prefs.getString(KEY_DELIVERY, null) ?: DeliveryStart.HOME.name) }
             .getOrDefault(DeliveryStart.HOME)
@@ -140,7 +166,15 @@ class FamilySettings(
                 ?.filter { it.isNotBlank() }
                 .orEmpty()
         val hidden = prefs.getStringSet(KEY_TILE_HIDDEN, emptySet()).orEmpty().toSet()
-        return StoredHomeTiles(order, hidden)
+        val pageCount = prefs.getInt(KEY_CLASSIC_PAGES, 1)
+        val pinned =
+            prefs
+                .getString(KEY_CLASSIC_PINNED, null)
+                ?.split('\n')
+                ?.filter { it.isNotBlank() }
+                .orEmpty()
+        val pages = decodePages(prefs.getString(KEY_CLASSIC_PAGE_OF, null), pageCount)
+        return StoredHomeTiles(order, hidden, pageCount, pinned, pages)
     }
 
     private fun editHomeTiles(
@@ -152,9 +186,39 @@ class FamilySettings(
         prefs.edit {
             putString(KEY_TILE_ORDER, next.order.joinToString("\n"))
             putStringSet(KEY_TILE_HIDDEN, next.hidden.toSet())
+            putInt(KEY_CLASSIC_PAGES, next.pageCount)
+            putString(KEY_CLASSIC_PINNED, next.pinned.joinToString("\n"))
+            putString(KEY_CLASSIC_PAGE_OF, encodePages(next.pages))
         }
         _homeTiles.value = next
     }
+
+    private fun decodePages(
+        raw: String?,
+        pageCount: Int,
+    ): List<List<String>> {
+        if (raw.isNullOrBlank()) return emptyList()
+        val count = pageCount.coerceIn(1, HomeTiles.MAX_PAGES)
+        val pages = List(count) { mutableListOf<String>() }
+        raw.lineSequence().forEach { line ->
+            val space = line.indexOf(' ')
+            if (space <= 0) return@forEach
+            val index = line.substring(0, space).toIntOrNull() ?: return@forEach
+            val id = line.substring(space + 1)
+            if (index in pages.indices && id.isNotBlank()) pages[index].add(id)
+        }
+        return pages.map { it.toList() }
+    }
+
+    private fun encodePages(pages: List<List<String>>): String =
+        pages
+            .mapIndexed { index, ids ->
+                if (ids.isEmpty()) {
+                    "$index "
+                } else {
+                    ids.joinToString("\n") { "$index $it" }
+                }
+            }.joinToString("\n")
 
     companion object {
         const val PREFS = "nonno_family"
@@ -165,5 +229,9 @@ class FamilySettings(
         private const val KEY_DELIVERY = "delivery_start"
         private const val KEY_TILE_ORDER = "home_tile_order"
         private const val KEY_TILE_HIDDEN = "home_tile_hidden"
+        private const val KEY_CLASSIC_PAGES = "classic_page_count"
+        private const val KEY_CLASSIC_PINNED = "classic_pinned"
+        private const val KEY_CLASSIC_PAGE_OF = "classic_page_of"
+        private const val KEY_CLASSIC_LOCK = "classic_drag_locked"
     }
 }

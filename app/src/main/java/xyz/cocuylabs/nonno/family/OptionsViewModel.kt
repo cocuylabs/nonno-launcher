@@ -10,6 +10,7 @@ internal data class OptionsUiState(
     val silenceRisky: Boolean,
     val theme: ThemeChoice,
     val homeMode: HomeMode,
+    val classicDragLocked: Boolean,
     val deliveryStart: DeliveryStart,
     val bans: List<NumberBan>,
     val alwaysRing: List<String>,
@@ -36,6 +37,11 @@ internal class OptionsViewModel(
 
     fun setHomeMode(mode: HomeMode) {
         settings.setHomeMode(mode)
+        refresh()
+    }
+
+    fun setClassicDragLocked(locked: Boolean) {
+        settings.setClassicDragLocked(locked)
         refresh()
     }
 
@@ -85,6 +91,7 @@ internal class OptionsViewModel(
             silenceRisky = settings.silenceRisky.value,
             theme = settings.theme.value,
             homeMode = settings.homeMode.value,
+            classicDragLocked = settings.classicDragLocked.value,
             deliveryStart = settings.deliveryStart.value,
             bans = settings.bans.value,
             alwaysRing = settings.alwaysRing.value,
