@@ -199,14 +199,23 @@
     <string name="options_source_files">Files installs</string>
     <string name="allowed_open">Apps on the home screen</string>
     <string name="allowed_title">Apps on the home screen</string>
-    <string name="allowed_body">A new app stays off until you turn it on here. On means it shows on the home screen. Nonno only hides an app from this home screen. The app can still open from a notification or from another app. Nonno cannot stop an install. Remove this app opens the phone screen that asks before deleting it.</string>
+    <string name="allowed_body">A new app stays off until you allow it here. Allowed means it can show on the home screen. Home buttons is where you choose the order. Phone stays. Nonno only hides an app from this home screen. The app can still open from a notification or from another app. Nonno cannot stop an install. Remove this app opens the phone screen that asks before deleting it.</string>
     <string name="allowed_hidden_list">Make Nonno the home screen to see every app. Until then this list is incomplete.</string>
     <string name="allowed_search">Search by name</string>
     <string name="allowed_none">No app has that name.</string>
-    <string name="allowed_on">On the home screen</string>
-    <string name="allowed_off">Not on the home screen</string>
-    <string name="allowed_factory">Always on the home screen</string>
+    <string name="allowed_on">Allowed</string>
+    <string name="allowed_off">Not allowed</string>
+    <string name="allowed_factory">Always allowed</string>
     <string name="allowed_asks_pin">Opening it asks for the PIN</string>
+    <string name="tiles_open">Home buttons</string>
+    <string name="tiles_title">Home buttons</string>
+    <string name="tiles_body">Choose which buttons show and their order. Phone and Help stay. Up and Down move a button. There is no maximum yet.</string>
+    <string name="tiles_up">Move up</string>
+    <string name="tiles_down">Move down</string>
+    <string name="tiles_hide">Hide</string>
+    <string name="tiles_show">Show</string>
+    <string name="tiles_hidden_title">Not on the home screen</string>
+    <string name="tiles_hidden_none">Every button is on the home screen.</string>
 
     <string name="delivery_home">I expect a delivery</string>
     <string name="delivery_home_until">Delivery until %1$s</string>

@@ -55,6 +55,7 @@ internal fun OptionsScreen(
     onSendDelivery: () -> Unit,
     onNumbers: () -> Unit,
     onAllowed: () -> Unit,
+    onHomeTiles: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     sources: List<Pair<Int, String>>,
     onUnknownSource: (String) -> Unit,
@@ -135,6 +136,7 @@ internal fun OptionsScreen(
         }
         WideButton(stringResource(R.string.options_numbers), onNumbers, filled = false)
         WideButton(stringResource(R.string.allowed_open), onAllowed)
+        WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
         Text(stringResource(R.string.options_apps_title), style = MaterialTheme.typography.titleLarge)
         Text(
             stringResource(R.string.options_apps_body),

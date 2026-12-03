@@ -26,6 +26,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.family.FamilySettings
+import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -35,6 +37,7 @@ import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 internal fun AllowedAppsScreen(
     store: QuarantineStore,
     directory: AppDirectory,
+    settings: FamilySettings,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -67,7 +70,15 @@ internal fun AllowedAppsScreen(
         shown.forEach { app ->
             AllowedAppRow(
                 app,
-                onToggle = { store.setAllowed(app.packageName, it) },
+                onToggle = { allowed ->
+                    store.setAllowed(app.packageName, allowed)
+                    val extras =
+                        store.watch.value.approved
+                            .filter { it !in directory.factoryPackages() }
+                            .toSet()
+                    val id = HomeTiles.appId(app.packageName)
+                    if (allowed) settings.showHomeTile(id, extras) else settings.dropHomeTile(id, extras)
+                },
                 onRemove = if (app.factory) null else ({ directory.uninstall(app.packageName) }),
             )
         }

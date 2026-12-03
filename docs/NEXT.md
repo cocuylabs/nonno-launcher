@@ -125,8 +125,16 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Lista de apps permitidas** (ver `DECISIONS.md`): hecha en el punto 6. Interruptor en Opciones, nuevas apagadas, marca «pide el PIN» en Play, Facebook, navegador, Archivos y Ajustes.
 
-- **Mosaicos del modo Básico configurables** (ver `DECISIONS.md`): el familiar elige y ordena mosaicos desde Opciones; reordenar con botones subir/bajar, sin arrastrar. Teléfono y Ayuda fijos. Las reglas de máximo (6 a 8) siguen como propuesta: confirmar con JC antes de inventar el tope.
+- **Mosaicos del modo Básico configurables** — hecho (2026-12-03). En Opciones, «Botones del inicio»: Subir, Bajar, Ocultar y Mostrar. Sin arrastrar. Teléfono no se puede ocultar. Ayuda sigue abajo, fuera de la lista. SOS, la entrega y el espacio del teléfono tampoco se mueven. Una app permitida entra al final; si se apaga el interruptor, sale. No hay máximo: la propuesta de 6 a 8 sigue pendiente de JC. Los contactos favoritos esperan, porque Nonno todavía no lee contactos.
 
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
 
 - **Rechazar un número** que el familiar marque sigue pendiente de JC (`DECISIONS.md`). Hoy solo se silencia. No usar `setRejectCall` hasta que lo decida.
+
+- **Salvaguardas de baneo** (ver `DECISIONS.md`): confirmar con número completo, lista de baneados con «Quitar», registro local de llamadas silenciadas, contactos y lista blanca nunca silenciados, caducidad opcional. Solo silenciar por defecto.
+
+- **Corrección a distancia sin backend** (ver `DECISIONS.md`): en el 1.0, baneos con caducidad por defecto (a confirmar). El paquete de cambios firmado queda propuesto para v1.1, no implementar aún.
+
+- **Baneos con duración** (ver `DECISIONS.md`): por defecto 30 días; al banear, el familiar puede elegir «Para siempre» u otra duración. Paquete de cambios firmado confirmado para v1.1.
+
+- **Riesgo de llamadas con el familiar lejos** (ver `DECISIONS.md`): el puntaje es 100 % local. Instalar con silenciar apagado. Resumen semanal por mensaje prellenado: propuesto para v1.1, no implementar aún.

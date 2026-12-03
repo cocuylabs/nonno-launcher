@@ -198,14 +198,23 @@
     <string name="options_source_files">Instalações de Arquivos</string>
     <string name="allowed_open">Apps na tela inicial</string>
     <string name="allowed_title">Apps na tela inicial</string>
-    <string name="allowed_body">Um app novo fica desligado até você ligá-lo aqui. Ligado significa que ele aparece na tela inicial. O Nonno só o esconde desta tela. O app ainda pode abrir por uma notificação ou por outro app. O Nonno não consegue impedir uma instalação. Remover este app abre a tela do telefone, que pergunta antes de apagar.</string>
+    <string name="allowed_body">Um app novo fica desligado até você permitir aqui. Permitida significa que ele pode aparecer na tela inicial. Em Botões da tela inicial você escolhe a ordem. Telefone fica. O Nonno só o esconde desta tela. O app ainda pode abrir por uma notificação ou por outro app. O Nonno não consegue impedir uma instalação. Remover este app abre a tela do telefone, que pergunta antes de apagar.</string>
     <string name="allowed_hidden_list">Deixe o Nonno como tela inicial para ver todos os apps. Até lá, esta lista está incompleta.</string>
     <string name="allowed_search">Buscar por nome</string>
     <string name="allowed_none">Nenhum app tem esse nome.</string>
-    <string name="allowed_on">Na tela inicial</string>
-    <string name="allowed_off">Fora da tela inicial</string>
-    <string name="allowed_factory">Sempre na tela inicial</string>
+    <string name="allowed_on">Permitida</string>
+    <string name="allowed_off">Não permitida</string>
+    <string name="allowed_factory">Sempre permitida</string>
     <string name="allowed_asks_pin">Ao abrir, pede o PIN</string>
+    <string name="tiles_open">Botões da tela inicial</string>
+    <string name="tiles_title">Botões da tela inicial</string>
+    <string name="tiles_body">Escolha quais botões aparecem e a ordem. Telefone e Ajuda ficam. Subir e Descer movem um botão. Ainda não há um máximo.</string>
+    <string name="tiles_up">Subir</string>
+    <string name="tiles_down">Descer</string>
+    <string name="tiles_hide">Ocultar</string>
+    <string name="tiles_show">Mostrar</string>
+    <string name="tiles_hidden_title">Fora da tela inicial</string>
+    <string name="tiles_hidden_none">Todos os botões estão na tela inicial.</string>
 
     <string name="delivery_home">Espero uma entrega</string>
     <string name="delivery_home_until">Entrega até %1$s</string>

@@ -5,6 +5,8 @@ import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import xyz.cocuylabs.nonno.home.HomeTiles
+import xyz.cocuylabs.nonno.home.StoredHomeTiles
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 
@@ -20,11 +22,13 @@ class FamilySettings(
     private val _silenceRisky = MutableStateFlow(prefs.getBoolean(KEY_SILENCE, false))
     private val _silencedNumbers = MutableStateFlow(readNumbers())
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
+    private val _homeTiles = MutableStateFlow(readHomeTiles())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
     val silencedNumbers: StateFlow<List<String>> = _silencedNumbers.asStateFlow()
     val deliveryStart: StateFlow<DeliveryStart> = _deliveryStart.asStateFlow()
+    val homeTiles: StateFlow<StoredHomeTiles> = _homeTiles.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
@@ -49,6 +53,36 @@ class FamilySettings(
         writeNumbers(_silencedNumbers.value.toSet() - e164)
     }
 
+    fun moveHomeTile(
+        id: String,
+        up: Boolean,
+        extraPackages: Set<String>,
+    ) {
+        editHomeTiles(extraPackages) { layout -> layout.copy(order = HomeTiles.move(layout.order, id, up)) }
+    }
+
+    fun hideHomeTile(
+        id: String,
+        extraPackages: Set<String>,
+    ) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.hide(layout, id) }
+    }
+
+    fun showHomeTile(
+        id: String,
+        extraPackages: Set<String>,
+    ) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.show(layout, id) }
+    }
+
+    /** Drops a tile the helper turned off, so allowing it again puts it back on the home screen. */
+    fun dropHomeTile(
+        id: String,
+        extraPackages: Set<String>,
+    ) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.drop(layout, id) }
+    }
+
     private fun writeNumbers(numbers: Set<String>) {
         prefs.edit { putStringSet(KEY_NUMBERS, numbers.toSet()) }
         _silencedNumbers.value = numbers.toList().sorted()
@@ -69,12 +103,38 @@ class FamilySettings(
             .toList()
             .sorted()
 
+    private fun readHomeTiles(): StoredHomeTiles {
+        val order =
+            prefs
+                .getString(KEY_TILE_ORDER, null)
+                ?.split('\n')
+                ?.filter { it.isNotBlank() }
+                .orEmpty()
+        val hidden = prefs.getStringSet(KEY_TILE_HIDDEN, emptySet()).orEmpty().toSet()
+        return StoredHomeTiles(order, hidden)
+    }
+
+    private fun editHomeTiles(
+        extraPackages: Set<String>,
+        transform: (StoredHomeTiles) -> StoredHomeTiles,
+    ) {
+        val current = HomeTiles.reconcile(_homeTiles.value, extraPackages)
+        val next = transform(current)
+        prefs.edit {
+            putString(KEY_TILE_ORDER, next.order.joinToString("\n"))
+            putStringSet(KEY_TILE_HIDDEN, next.hidden.toSet())
+        }
+        _homeTiles.value = next
+    }
+
     companion object {
         const val PREFS = "nonno_family"
         const val KEY_SILENCE = "silence_risky"
         const val KEY_NUMBERS = "silenced_numbers"
         private const val KEY_THEME = "theme"
         private const val KEY_DELIVERY = "delivery_start"
+        private const val KEY_TILE_ORDER = "home_tile_order"
+        private const val KEY_TILE_HIDDEN = "home_tile_hidden"
     }
 }
 

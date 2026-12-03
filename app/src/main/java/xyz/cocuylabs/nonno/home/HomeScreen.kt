@@ -44,15 +44,11 @@ import java.util.Locale
 
 private val TileMinHeight = 88.dp
 
-data class HomeExtra(
-    val packageName: String,
-    val label: String,
-)
-
 @Composable
 fun HomeScreen(
     state: HomeUiState,
-    extraApps: List<HomeExtra>,
+    tiles: List<HomeTile>,
+    appLabels: Map<String, String>,
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
     onSos: () -> Unit,
@@ -79,14 +75,34 @@ fun HomeScreen(
             }
             Tile(R.string.tile_sos, onClick = onSos, danger = true)
             DeliveryTile(state, onDelivery)
-            Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
-            Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
-            Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
-            Tile(R.string.tile_photos, onClick = { onAppTile(HomeApp.PHOTOS) })
-            extraApps.forEach { extra ->
-                ExtraTile(extra.label, onClick = { onExtraApp(extra.packageName) })
+            tiles.forEach { tile ->
+                when (tile) {
+                    HomeTile.Phone -> {
+                        Tile(R.string.tile_phone, onClick = { onAppTile(HomeApp.PHONE) })
+                    }
+
+                    HomeTile.Messages -> {
+                        Tile(R.string.tile_messages, onClick = { onAppTile(HomeApp.MESSAGES) })
+                    }
+
+                    HomeTile.Camera -> {
+                        Tile(R.string.tile_camera, onClick = { onAppTile(HomeApp.CAMERA) })
+                    }
+
+                    HomeTile.Photos -> {
+                        Tile(R.string.tile_photos, onClick = { onAppTile(HomeApp.PHOTOS) })
+                    }
+
+                    HomeTile.Family -> {
+                        Tile(R.string.tile_family, onClick = onFamilyTile)
+                    }
+
+                    is HomeTile.App -> {
+                        val label = appLabels[tile.packageName]
+                        if (label != null) ExtraTile(label, onClick = { onExtraApp(tile.packageName) })
+                    }
+                }
             }
-            Tile(R.string.tile_family, onClick = onFamilyTile)
             Tile(R.string.tile_storage, onClick = onStorage)
             Spacer(Modifier.height(8.dp))
             OutlinedButton(

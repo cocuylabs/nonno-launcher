@@ -139,3 +139,36 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Qué no puede hacer (decirlo claro en la ficha y en la app):** no impide instalar, no cierra otras apps, no lee SMS ni WhatsApp, no cubre números ocultos, no rechaza llamadas por defecto, y no bloquea que una app oculta se abra desde un enlace o notificación. El bloqueo duro necesita Device Owner (fase 2).
 - **Regla de redacción:** en textos de marketing, nada de «protege», «bloquea todas las estafas» ni «100 %». Usar «tú decides qué entra» y «avisa». Evita también promesas que Play pueda marcar como engañosas.
 - **Pendiente (JC decide):** si un número que el familiar banea explícitamente se **rechaza** o solo se **silencia**. Propuesta: solo silenciar por defecto (queda en el registro de perdidas), y rechazar como opción aparte, apagada, con aviso de riesgo.
+
+## 2026-12-03 — Salvaguardas contra banear un número por error
+
+- **Decisión:** banear un número es siempre una acción del familiar, detrás del PIN, y nunca desde la pantalla de la persona mayor. Se aplican estas salvaguardas:
+  1. **Silenciar, no rechazar** por defecto: la llamada queda en el registro de perdidas del teléfono y la persona mayor puede devolverla. No se oculta la notificación de perdida.
+  2. **Los contactos y la lista blanca nunca se silencian**, aunque estén baneados. Los números de emergencia no pasan por el filtro.
+  3. **Confirmación antes de banear:** muestra el número completo y, si coincide con un contacto, el nombre.
+  4. **Lista de baneados visible y reversible:** cada número con fecha, cuántas llamadas se silenciaron y un botón «Quitar». Deshacer no puede depender de un aviso que desaparece.
+  5. **Aviso al familiar:** cuando se silencia una llamada de un número baneado, queda en un registro local de «Llamadas silenciadas» (sin guardar más que número, fecha y nivel), para que el familiar note un error.
+  6. **Caducidad opcional:** el familiar puede poner a los baneos una duración (por ejemplo 30 días) en vez de que sean para siempre.
+- **Razón:** la regla de producto es que perder una llamada de medicinas o de un médico es peor que dejar pasar spam. Un error del familiar debe ser barato de ver y de revertir.
+- **Límite:** Nonno no puede saber si una persona mayor quería hablar con ese número. Si no hay contacto ni historial, el registro y el botón «Quitar» son la red de seguridad.
+
+## 2026-12-03 — Arreglar cosas a distancia sin backend (propuesto)
+
+- **Hecho:** sin servidor ni canal push permanente no se puede cambiar la configuración de la persona mayor en vivo desde otro país (el caso de JC en Chile y sus papás en EE. UU.). Eso es la fase 2.
+- **Propuesta para v1.1, «paquete de cambios firmado»:** el familiar, desde su teléfono emparejado, genera un enlace o archivo pequeño con un cambio (por ejemplo «quitar el baneo del número X» o «permitir la app Y»), firmado con el secreto compartido durante el emparejamiento por QR y con un contador contra repeticiones. Lo manda por WhatsApp o SMS. La persona mayor lo abre con Nonno, la app verifica la firma y aplica el cambio tras tocar un botón grande «Aceptar». No hay servidor ni permiso de Internet; el paso manual de la persona mayor se puede guiar por teléfono.
+- **Para el 1.0 (sin remoto):** (a) los baneos caducan por defecto, propuesta 30 días, para que un error se corrija solo; (b) el familiar puede guiar por llamada o videollamada a la persona mayor con la pantalla de Opciones; (c) la persona mayor puede devolver una llamada silenciada porque queda en perdidas.
+- **Pendiente (JC decide):** caducidad de baneos por defecto (sí/no, cuántos días) y si el paquete firmado entra en v1.1.
+
+## 2026-12-03 — Baneos: caducan a los 30 días por defecto, con opción «para siempre»
+
+- **Decisión (JC):** al banear un número, la duración por defecto es de **30 días**. El familiar puede elegir **«Para siempre»** en el mismo paso, o otra duración. Se confirma la propuesta anterior sobre el paquete de cambios firmado: va en **v1.1**.
+- **Razón:** JC y sus papás viven en países distintos y solo puede banear estando físicamente con ellos; para él un baneo permanente tiene sentido. La caducidad por defecto protege a los demás familiares de un error que no pueden corregir a distancia.
+- **Reglas que siguen valiendo:** solo silenciar (no rechazar) salvo que el familiar active rechazar de forma explícita; contactos y lista blanca nunca se silencian; lista de baneados con «Quitar» y registro de llamadas silenciadas.
+
+## 2026-12-03 — Riesgo de llamadas cuando el familiar no está presente
+
+- **Hecho:** el puntaje de riesgo corre entero en el teléfono de la persona mayor; no necesita al familiar ni conexión. Lo que cambia con la distancia es quién corrige los ajustes.
+- **Qué se decide en persona al instalar (JC):** código de país, si se activa «silenciar llamadas con señales de riesgo» (naranja y rojo; apagado por defecto), números baneados y lista blanca. Después, la persona mayor sigue viendo el aviso por niveles y los botones «Es un repartidor» y «No lo conozco». En rojo, después de la llamada, puede mandar a un familiar un mensaje prellenado por WhatsApp o SMS (pulsa Enviar ella).
+- **Recomendación para los papás de JC:** instalar con silenciar **apagado**, para no perder llamadas de medicinas ni médicos mientras no hay datos reales, y revisar el registro en la siguiente visita o por videollamada.
+- **Propuesto para v1.1 («resumen semanal»):** el teléfono prepara un mensaje con conteos de la semana (cuántas llamadas amarillas, naranjas y rojas, cuántas se silenciaron) y la persona o el familiar guiado lo envía con un toque. Solo conteos por defecto, nunca números sin consentimiento. Con eso, y con el paquete de cambios firmado, el familiar puede ajustar a distancia sin servidor.
+- **Límite:** sin backend el familiar no ve nada en vivo ni cambia ajustes sin que la persona mayor toque algo.

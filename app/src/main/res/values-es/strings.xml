@@ -198,14 +198,23 @@
     <string name="options_source_files">Instalaciones de Archivos</string>
     <string name="allowed_open">Apps en la pantalla de inicio</string>
     <string name="allowed_title">Apps en la pantalla de inicio</string>
-    <string name="allowed_body">Una app nueva queda apagada hasta que la enciendas aquí. Encendida significa que aparece en la pantalla de inicio. Nonno solo la oculta de esta pantalla. La app puede abrirse desde una notificación o desde otra app. Nonno no puede impedir una instalación. Quitar esta app abre la pantalla del teléfono, que pregunta antes de borrarla.</string>
+    <string name="allowed_body">Una app nueva queda apagada hasta que la permitas aquí. Permitida significa que puede verse en el inicio. En Botones del inicio eliges el orden. Teléfono se queda. Nonno solo la oculta de esta pantalla. La app puede abrirse desde una notificación o desde otra app. Nonno no puede impedir una instalación. Quitar esta app abre la pantalla del teléfono, que pregunta antes de borrarla.</string>
     <string name="allowed_hidden_list">Pon Nonno como pantalla de inicio para ver todas las apps. Hasta entonces esta lista está incompleta.</string>
     <string name="allowed_search">Buscar por nombre</string>
     <string name="allowed_none">Ninguna app tiene ese nombre.</string>
-    <string name="allowed_on">En la pantalla de inicio</string>
-    <string name="allowed_off">Fuera de la pantalla de inicio</string>
-    <string name="allowed_factory">Siempre en la pantalla de inicio</string>
+    <string name="allowed_on">Permitida</string>
+    <string name="allowed_off">No permitida</string>
+    <string name="allowed_factory">Siempre permitida</string>
     <string name="allowed_asks_pin">Al abrirla pide el PIN</string>
+    <string name="tiles_open">Botones del inicio</string>
+    <string name="tiles_title">Botones del inicio</string>
+    <string name="tiles_body">Elige qué botones se ven y en qué orden. Teléfono y Ayuda se quedan. Subir y Bajar mueven un botón. Todavía no hay un máximo.</string>
+    <string name="tiles_up">Subir</string>
+    <string name="tiles_down">Bajar</string>
+    <string name="tiles_hide">Ocultar</string>
+    <string name="tiles_show">Mostrar</string>
+    <string name="tiles_hidden_title">Fuera del inicio</string>
+    <string name="tiles_hidden_none">Todos los botones están en el inicio.</string>
 
     <string name="delivery_home">Espero una entrega</string>
     <string name="delivery_home_until">Entrega hasta las %1$s</string>

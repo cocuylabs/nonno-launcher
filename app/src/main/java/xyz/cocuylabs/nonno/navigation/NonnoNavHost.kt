@@ -52,8 +52,10 @@ import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.help.HelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
-import xyz.cocuylabs.nonno.home.HomeExtra
 import xyz.cocuylabs.nonno.home.HomeScreen
+import xyz.cocuylabs.nonno.home.HomeTile
+import xyz.cocuylabs.nonno.home.HomeTiles
+import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 
 @Serializable
@@ -108,6 +110,9 @@ data class SendKey(
 
 @Serializable
 data object AllowedAppsKey : NavKey
+
+@Serializable
+data object HomeTilesKey : NavKey
 
 @Serializable
 data object NewAppsKey : NavKey
@@ -168,20 +173,29 @@ fun NonnoNavHost(container: AppContainer) {
                         )
                     val state by viewModel.state.collectAsState()
                     val watch by container.quarantineStore.watch.collectAsState()
+                    val storedTiles by container.familySettings.homeTiles.collectAsState()
                     val factory = remember { container.appDirectory.factoryPackages() }
-                    val extraApps =
+                    val extras =
                         remember(watch.approved, factory) {
-                            watch.approved
-                                .filter { it !in factory }
-                                .mapNotNull { packageName ->
-                                    container.appDirectory.describe(packageName)?.let { described ->
-                                        HomeExtra(packageName, described.label)
-                                    }
-                                }.sortedBy { it.label.lowercase() }
+                            watch.approved.filter { it !in factory }.toSet()
+                        }
+                    val layout = remember(storedTiles, extras) { HomeTiles.reconcile(storedTiles, extras) }
+                    val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
+                    val appLabels =
+                        remember(layout.order) {
+                            tiles
+                                .mapNotNull { tile ->
+                                    val app = tile as? HomeTile.App ?: return@mapNotNull null
+                                    val label =
+                                        container.appDirectory.describe(app.packageName)?.label
+                                            ?: return@mapNotNull null
+                                    app.packageName to label
+                                }.toMap()
                         }
                     HomeScreen(
                         state = state,
-                        extraApps = extraApps,
+                        tiles = tiles,
+                        appLabels = appLabels,
                         onAppTile = viewModel::onAppTile,
                         onFamilyTile = { backStack.add(FamilyKey) },
                         onSos = { backStack.add(SosKey) },
@@ -239,6 +253,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onNumbers = { backStack.add(SilenceListKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
+                        onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
                         onUnknownSource = { packageName ->
                             try {
@@ -318,6 +333,15 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<AllowedAppsKey> {
                     AllowedAppsScreen(
+                        store = container.quarantineStore,
+                        directory = container.appDirectory,
+                        settings = container.familySettings,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<HomeTilesKey> {
+                    HomeTilesScreen(
+                        settings = container.familySettings,
                         store = container.quarantineStore,
                         directory = container.appDirectory,
                         onBack = { backStack.removeLastOrNull() },
@@ -469,6 +493,7 @@ private fun OptionsRoute(
     onNumbers: () -> Unit,
     onSendDelivery: () -> Unit,
     onAllowed: () -> Unit,
+    onHomeTiles: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     onUnknownSource: (String) -> Unit,
     onBack: () -> Unit,
@@ -498,6 +523,7 @@ private fun OptionsRoute(
         onSendDelivery = onSendDelivery,
         onNumbers = onNumbers,
         onAllowed = onAllowed,
+        onHomeTiles = onHomeTiles,
         onCareful = onCareful,
         sources = sources,
         onUnknownSource = onUnknownSource,
