@@ -29,7 +29,7 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 
 ## 2026-12-03 — Nunca rechazar llamadas por defecto
 
-- **Decisión:** las llamadas **nunca** se rechazan por defecto. No usar `setRejectCall` en el valor por defecto. El teléfono siempre suena. El aviso es por niveles verde / amarillo / naranja / rojo. El naranja (y el rojo) solo se silencia (`setSilenceCall`) si el familiar activó, de forma explícita, esa opción (apagada por defecto). La ventana «espero una entrega» (1, 2 o 4 horas) baja el puntaje; no es un requisito para que la llamada suene.
+- **Decisión:** las llamadas **nunca** se rechazan por defecto. No usar `setRejectCall` en el valor por defecto. El teléfono siempre suena. El aviso es por niveles verde / amarillo / naranja / rojo. El naranja (y el rojo) solo se silencia (`setSilenceCall`) si el familiar activó, de forma explícita, esa opción (apagada por defecto). La ventana «espero una entrega» (1, 2 o 4 horas, o el resto de hoy hasta la medianoche del teléfono) baja el puntaje; no es un requisito para que la llamada suene.
 - **Razón:** perder una llamada de medicinas o de un médico es peor que dejar pasar spam. El riesgo principal de diseño son los falsos positivos. Los repartidores de medicinas **probablemente** llaman con un número visible, pero no es seguro al 100 %. JC confirmó ambos escenarios (número visible y «Privado»).
 - **Límite técnico:** los números ocultos o privados **no llegan** a `CallScreeningService`. No hay que afirmar que el filtro los cubre. Los papás viven en EE. UU. y usan Google Phone y Samsung Phone; hay que probar la convivencia del rol `ROLE_CALL_SCREENING` con esos filtros antes de lanzar.
 
@@ -50,7 +50,7 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 
 ## 2026-12-03 — Visual y accesibilidad
 
-- **Decisión:** tipografía Atkinson Hyperlegible Next. Paleta: crema `#FFFCF5`, navy `#14213D`, secundario `#43506B`, primario `#0B4F6C`, acción `#0A6B3F`, peligro `#A61B1B`, aviso `#FFD166`, fondo oscuro `#0F1B2E`. Cuerpo mínimo 20 sp, botones mínimos 56 dp. Una acción por pantalla, sin gestos ocultos, contraste WCAG AA o mejor.
+- **Decisión:** tipografía Atkinson Hyperlegible Next. Paleta: crema `#FFFCF5`, navy `#14213D`, secundario `#43506B`, primario `#0B4F6C`, acción `#0A6B3F`, peligro `#A61B1B`, aviso `#FFD166`, fondo oscuro `#0F1B2E`. Cuerpo mínimo 20 sp, botones mínimos 56 dp. Una acción por pantalla, sin gestos ocultos, contraste WCAG AA o mejor. En Opciones el familiar elige el tamaño del texto (normal, grande, más grande, el más grande). Vale para íconos, menús y todas las pantallas, y se suma al tamaño de texto del teléfono.
 - **Razón:** tiene que verse como una herramienta confiable, no como «app para viejos». El color nunca es la única señal.
 
 ## 2026-12-03 — Cuarentena de apps y scareware
@@ -189,12 +189,36 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 ## 2026-12-03 — El clásico tiene pantallas, apps fijas y un bloqueo del arrastre
 
 - **Decisión (JC):** el modo Clásico puede tener varias pantallas, como un teléfono. El familiar las agrega o quita en «Botones del inicio», detrás del PIN. Hay hasta 5. Quitar la última mueve sus íconos a la anterior.
-- **Apps fijas:** en el inicio clásico se arrastra un ícono hasta Fijas. Hay hasta 4 y se quedan en todas las pantallas. Ayuda, SOS, la entrega y el espacio siguen abajo y no se arrastran. Teléfono se puede mover; no se puede ocultar.
-- **Arrastrar:** con el bloqueo apagado, los íconos del clásico se arrastran para cambiar el orden, fijarlos o soltarlos sobre Anterior o Siguiente. El modo Básico no se arrastra.
-- **Bloqueo:** en Opciones, «Bloquear íconos del clásico» nace apagado. El clásico se usa como un launcher: se arrastra un ícono, se suelta en Fijas, o se agrega una pantalla con el botón y soltando un ícono encima. Encender el bloqueo deja todo quieto. TalkBack puede fijar, quitar de fijas y cambiar de pantalla sin arrastrar.
+- **Apps fijas:** en el inicio clásico se arrastra un ícono hasta la zona fija y se queda en todas las pantallas. En Opciones el familiar elige la forma: una fila de 4 (por defecto), dos filas de 2, dos filas de 4 u una fila de 2. Si elige una más chica, los íconos que sobran vuelven a una pantalla. Teléfono se puede mover; no se puede ocultar.
+- **Solo dos lugares:** un botón está en una pantalla o queda fijo. No hay una tercera fila. El familiar decide cuáles van, en «Botones del inicio», y cualquiera se puede apagar, también Teléfono y Ayuda (JC, 2026-12-04). Si necesita más de cuatro fijos, elige dos filas (caben ocho). Si Ayuda no está en el inicio, queda un botón para abrirla: si no, no hay vuelta a los ajustes.
+- **Pantalla del clásico:** la misma elección vale para cada pantalla (por defecto, dos filas de 4). Al achicarla, el orden se conserva y los íconos que sobran pasan a la siguiente. El tamaño del texto no cambia la grilla: la elige el familiar. El nombre usa hasta dos líneas y, si no entra, se corta. En Opciones, la pantalla y las apps fijas se eligen en un dibujo de la grilla, con el nombre debajo. La elegida tiene el borde más grueso y los cuadrados rellenos.
+- **Arrastrar:** con el bloqueo apagado, se arrastra un ícono para reubicarlo. Llevarlo al borde cambia de pantalla; pasada la última, se crea otra. Soltarlo en la fila de abajo lo deja fijo. Una pantalla se va cuando se va su último ícono. El modo Básico no se arrastra.
+- **Pulsación larga:** en una parte vacía del inicio clásico se abre el menú de esa pantalla: agregar una, o quitar la que se está viendo (sus íconos pasan a la anterior). No hay un botón fijo de «Agregar una pantalla» en el inicio. Los puntos de página se tocan para cambiar. TalkBack puede agregar, quitar, fijar y mover sin el gesto.
+- **Bloqueo:** en Opciones, «Bloquear íconos del clásico» nace apagado. Encendido, nada se mueve y la pulsación larga no abre el menú.
 - **Sigue valiendo:** abrir Play, Facebook, el navegador, Archivos o Ajustes desde Nonno pide el PIN.
 
 ## 2026-12-03 — Reglas críticas de la app
 
 - **Decisión (JC):** existe una lista de reglas críticas que ninguna función puede romper, empezando por «priorizar la seguridad de la persona» y «nunca quedar en un callejón sin salida». Quedó en [`CRITICAL.md`](CRITICAL.md) con 14 reglas y su forma de comprobarlas; el PM agregó las que faltaban (falla abierta, emergencias, reversibilidad, actualizaciones, idiomas).
 - **Confirmado por JC:** la lista y el enlace desde `CLAUDE.md`.
+
+## 2026-12-04 — Gestos típicos de launcher en el modo Clásico, configurables por el familiar
+
+- **Decisión (JC):** el modo Clásico tendrá la interactividad habitual de un launcher (por ejemplo deslizar para abrir el cajón de apps o las notificaciones, doble toque, pellizco). Antes se dijo «sin gestos»; esa regla sigue valiendo para el modo Simple y para contestar llamadas (límite de `ROLE_DIALER`, fase 2). En el Clásico, el familiar decide qué gestos están activos, detrás del PIN.
+- **Condiciones (PM, para que Cursor las respete):**
+  1. Cada gesto tiene una alternativa por toque a la vista (botón o menú); ninguna función depende solo de un gesto (reglas 2, 4 y 12 de `CRITICAL.md`; TalkBack debe poder hacerlo todo).
+  2. Los gestos nacen apagados salvo los inofensivos; el familiar activa los demás en Opciones, uno por uno. Ningún gesto abre Ajustes, Play ni apps con «Pide PIN» sin pasar por el PIN.
+  3. Teléfono y Ayuda siguen a un toque, y un gesto accidental nunca puede ocultarlos ni moverlos con el bloqueo de íconos encendido.
+- **Pendiente de JC:** qué gestos entran en 1.0 y cuáles nacen encendidos (propuesta PM: encendido solo deslizar a otra pantalla; el resto apagado).
+
+## 2026-12-04 — Revisión del PM: Fijas con varias cuadrículas y paridad con un launcher típico
+
+- **Observado (Cursor, sin commit):** `FixedLayout` agrega cuatro cuadrículas para las apps fijas (4×1, 2×2, 4×2, 2×1; por defecto 4×1). La decisión del 3 de diciembre decía «hasta 4». **Pendiente de JC:** confirmar que el familiar puede elegir 2×2, 4×2 o 2×1. Propuesta PM: sí, pero Teléfono y Ayuda siguen a un toque en cualquier cuadrícula.
+- **No hay cajón de apps en Nonno, a propósito:** el inicio ya es la lista de apps permitidas, así que «deslizar hacia arriba para abrir el cajón» no aplica. Los gestos que sí tienen sentido en el Clásico: deslizar entre pantallas (ya está), bajar las notificaciones (lo hace el sistema) y quizá un buscador entre las apps permitidas.
+- **No se hará (por Play y por honestidad):** insignias de mensajes sin leer (requiere `NotificationListenerService`) ni de llamadas perdidas (`READ_CALL_LOG` es restringido en Play), ni doble toque para apagar la pantalla (requiere un servicio de accesibilidad).
+
+## 2026-12-04 — Revisión del PM: tamaño del texto propio de Nonno
+
+- **Observado (Cursor, sin commit):** Opciones tiene «Tamaño del texto» con cuatro niveles (1×, 1,25×, 1,5×, 1,75×) que se multiplican por el tamaño de letra del teléfono (`Theme.kt`).
+- **Riesgo:** con el teléfono al 200 % y el nivel más grande, la letra llega a 3,5×. Los botones, el PIN y Teléfono/Ayuda podrían salirse de la pantalla o quedar cortados, lo que rompe las reglas 2, 4 y 12 de `CRITICAL.md`.
+- **Propuesta PM:** limitar el producto final (por ejemplo a 2× el tamaño base) y probar PIN, Ayuda, SOS y el inicio en pantalla chica con el máximo. Pendiente de JC.

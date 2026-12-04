@@ -225,7 +225,7 @@ El `CallRiskScorer` del esqueleto usa por defecto el código de país `1` (EE. U
 
 ### Ventana «espero una entrega»
 
-1. **La activa la persona.** Un botón grande «Espero una entrega» en el inicio; elige 1, 2 o 4 horas. El familiar puede apagar esta opción o dejarla detrás del PIN.
+1. **La activa la persona.** Un botón grande «Espero una entrega» en el inicio; elige 1, 2 o 4 horas, o el resto de hoy. El familiar puede apagar esta opción o dejarla detrás del PIN.
 2. **La activa el familiar a distancia, sin servidor.** Le manda por WhatsApp un enlace que abre el launcher con la duración, la hora de vencimiento y una firma calculada con el secreto del QR. El launcher descarta enlaces vencidos o con firma inválida.
 3. **Termina sola.** Avisa 10 minutos antes de acabar y se cierra con el PIN del familiar si hace falta antes.
 4. **No baja la guardia.** Durante la ventana los desconocidos pasan en verde, pero el aviso sigue: «Aunque esperes un pedido, un repartidor nunca pide claves ni códigos».

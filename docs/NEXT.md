@@ -71,7 +71,7 @@ Propuesta local, sin servidor. JC puede cambiar el canal principal; hoy están l
 
 ### 7. Ventana «espero una entrega» — hecho (2026-12-03)
 
-- Botón grande en el inicio: 1, 2 o 4 horas. La llamada sigue sonando. El puntaje baja 2, salvo señales graves. El aviso verde dice la hora en que termina y que un repartidor nunca pide claves.
+- Botón grande en el inicio: 1, 2 o 4 horas, o Hoy (hasta la medianoche del teléfono). La llamada sigue sonando. El puntaje baja 2, salvo señales graves. El aviso verde dice la hora en que termina y que un repartidor nunca pide claves.
 - En Opciones el familiar elige: cualquiera puede abrirla, solo con PIN, o apagada. Apagada también rechaza el enlace. Terminarla antes pide el PIN. Si no hay PIN, termina sola.
 - El teléfono del familiar arma un enlace `nonno://delivery` firmado con el secreto del QR (duración y vencimiento). Una firma mala, vencida o más larga que las horas elegidas no cambia nada. El familiar pulsa Enviar. WhatsApp puede no volver tocable un enlace `nonno://`; eso no se probó en un chat real.
 - Diez minutos antes avisa. Si el teléfono se reinicia, la alarma se vuelve a programar. Sin permiso de notificaciones, el botón del inicio sigue mostrando la hora.
@@ -132,7 +132,8 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **App instalada por accidente** — hecho (2026-12-03). No entra al inicio. En Opciones, «Apps nuevas»: Permitir la pone en los dos modos, o Quitar abre el desinstalador del teléfono. Nonno no puede cerrarla si otra cosa la abre. El aviso se lo dice al familiar.
 
-- **Pantallas del clásico, apps fijas y bloqueo del arrastre** — hecho (2026-12-03). En el inicio clásico se arrastra un ícono, se suelta en Fijas (hasta 4, quedan en todas las pantallas) y «Agregar una pantalla» crea otra (hasta 5). El bloqueo en Opciones nace apagado; encendido, nada se mueve. Anterior y Siguiente cambian de pantalla. El modo Básico no se arrastra.
+- **Tamaño del texto** — hecho (2026-12-04). En Opciones: normal, grande, más grande o el más grande. Cambia íconos, menús y el resto de las pantallas, encima del tamaño del teléfono. La grilla de cada pantalla del clásico usa las mismas cuatro formas que los fijos (por defecto, dos filas de 4). No hay una tercera fila: Ayuda, SOS, la entrega y el espacio son botones del inicio, en una pantalla o fijos. Cualquiera se puede apagar, también Teléfono y Ayuda. Si Ayuda no está, queda un botón para abrirla. En Opciones se elige la forma con un dibujo. El tamaño del texto no cambia esa grilla.
+- **Pantallas del clásico, apps fijas y bloqueo del arrastre** — hecho (2026-12-03). En el inicio clásico se arrastra un ícono para moverlo. Al borde cambia de pantalla y, pasada la última, crea otra (hasta 5). La zona fija, en Opciones, puede ser una fila de 4, dos filas de 2, dos filas de 4 o una fila de 2. Una pantalla vacía desaparece. Mantener pulsada una parte vacía agrega o quita la pantalla actual. El bloqueo en Opciones nace apagado. El modo Básico no se arrastra.
 
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
 
@@ -145,3 +146,25 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 - **Riesgo de llamadas con el familiar lejos** (ver `DECISIONS.md`): el puntaje es 100 % local. Instalar con silenciar apagado. Resumen semanal por mensaje prellenado: propuesto para v1.1, no implementar aún.
 
 - **Reglas críticas** (`CRITICAL.md`): leerlas antes de cada función y recorrerlas antes de cada versión. El enlace desde `CLAUDE.md` ya está (confirmado por JC en `DECISIONS.md`).
+
+- **Gestos del modo Clásico** (ver `DECISIONS.md`, 2026-12-04): decidido que entran, configurables por el familiar detrás del PIN. Condiciones: alternativa por toque para cada gesto, nacen apagados salvo deslizar entre pantallas, ninguno salta el PIN, Teléfono y Ayuda siempre a un toque. El Simple sigue sin gestos. Falta que JC elija el conjunto exacto.
+
+## Revisión del PM, 2026-12-04: ¿estamos al nivel de un launcher típico?
+
+Conclusión: en lo esencial (inicio con varias pantallas, arrastrar, apps fijas, fondo propio, reloj en el Básico, alta y baja de apps automática, tema claro/oscuro) sí. Faltan cosas que un launcher normal tiene y que sí valen la pena:
+
+1. **Reloj y fecha en el Clásico.** El Básico los muestra; en `ClassicHome.kt` no encontré nada. Es lo más básico de cualquier launcher. Propuesto para 1.0, grande y legible.
+2. **Buscador entre las apps permitidas** (opcional, apagado por defecto; solo apps permitidas). Propuesto para 1.0 si Cursor tiene tiempo, si no 1.1.
+3. **Accesos directos al mantener pulsado un ícono** (`LauncherApps` shortcuts, p. ej. «llamar a mamá» en Teléfono): v1.1. Choca con la pulsación larga que hoy sirve para arrastrar, así que hay que diseñarlo.
+4. **Widgets:** v1.1 como pronto; el familiar los elegiría detrás del PIN. Riesgo: un widget de terceros puede abrir cosas sin pasar por el PIN.
+5. **Carpetas:** no. Las pantallas y las apps fijas cumplen ese papel para esta audiencia.
+6. **Insignias de no leídos, doble toque para apagar la pantalla:** no se hacen (ver `DECISIONS.md`).
+
+Otras cosas que revisé en lo que Cursor lleva sin commit (14 archivos, `ClassicHome.kt` reescrito casi entero, 522 líneas):
+- Las cuadrículas de apps fijas (`FixedLayout`) no están decididas; ver `DECISIONS.md`.
+- Cuando se pida un gesto nuevo, comprobar que no se dispare solo dentro del arrastre (la pulsación larga y el arrastre usan el mismo gesto en `ClassicHome.kt`).
+- Antes de commitear: correr `HomeTilesTest`, recorrer el Clásico con TalkBack y con fuente al 200 %, y probar el bloqueo de íconos encendido (regla 12 de `CRITICAL.md`).
+- El commit incluye mis cambios en `docs/` y `CLAUDE.md`; conviene dividirlo en `feat:` y `docs:`.
+
+- **Revisión del PM, tamaño del texto** (2026-12-04): Cursor lo agregó (ver `DECISIONS.md`). Antes de commitear, poner un tope al producto del tamaño del teléfono por el de Nonno y recorrer PIN, Ayuda, SOS y ambos inicios con el máximo, en pantalla chica.
+- **Estado de lo pedido hoy:** los gestos del Clásico y el reloj/fecha en el Clásico todavía no están en el código (`ClassicHome.kt` solo tiene pantallas deslizables, arrastre y pulsación larga).

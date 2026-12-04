@@ -30,7 +30,7 @@ Phone, Messages, Camera, and Photos stay on the home screen. A new app, includin
 
 Pair the helper in person, with a code on the screen. There is no account and no server. A message to the helper opens in WhatsApp or the text app, and the person still presses Send. "I need help" can add a map link only after they allow location. The message still opens if they say no.
 
-"I expect a delivery" starts a window of 1, 2, or 4 hours. Calls still ring. The warning still says a delivery person never asks for keys or codes.
+"I expect a delivery" starts a window of 1, 2, or 4 hours, or the rest of today. Calls still ring. The warning still says a delivery person never asks for keys or codes.
 
 Nonno does not use the internet. It does not show ads. The call list, the PIN, and the pairing code stay on the phone.
 

@@ -30,7 +30,7 @@ Teléfono, Mensajes, Cámara y Fotos se quedan en el inicio. Una app nueva, tamb
 
 El familiar se empareja en persona, con un código en la pantalla. No hay cuenta ni servidor. Un mensaje al familiar se abre en WhatsApp o en la app de textos, y la persona pulsa Enviar. «Necesito ayuda» puede agregar un enlace de mapa solo si permiten la ubicación. El mensaje se abre igual si dicen que no.
 
-«Espero una entrega» abre una ventana de 1, 2 o 4 horas. Las llamadas siguen sonando. El aviso sigue diciendo que un repartidor nunca pide claves ni códigos.
+«Espero una entrega» abre una ventana de 1, 2 o 4 horas, o lo que queda de hoy. Las llamadas siguen sonando. El aviso sigue diciendo que un repartidor nunca pide claves ni códigos.
 
 Nonno no usa internet. No muestra anuncios. La lista de llamadas, el PIN y el código de emparejamiento se quedan en el teléfono.
 
