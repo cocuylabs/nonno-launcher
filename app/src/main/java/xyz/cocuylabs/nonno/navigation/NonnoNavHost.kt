@@ -240,6 +240,9 @@ fun NonnoNavHost(container: AppContainer) {
                         onClassicDrop = { id, drop ->
                             container.familySettings.applyClassicDrop(id, drop, extras)
                         },
+                        onClassicNewPage = { id ->
+                            container.familySettings.addClassicPage(extras, id)
+                        },
                     )
                 }
                 entry<PinKey> {

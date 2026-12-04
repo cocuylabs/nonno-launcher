@@ -31,7 +31,7 @@ class FamilySettings(
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
     private val _homeTiles = MutableStateFlow(readHomeTiles())
     private val _homeMode = MutableStateFlow(readHomeMode())
-    private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, true))
+    private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, false))
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
@@ -42,7 +42,7 @@ class FamilySettings(
     val homeTiles: StateFlow<StoredHomeTiles> = _homeTiles.asStateFlow()
     val homeMode: StateFlow<HomeMode> = _homeMode.asStateFlow()
 
-    /** On until the helper turns it off. Classic icons do not move while this is on. */
+    /** Off until the helper turns it on. While it is on, classic icons stay where they are. */
     val classicDragLocked: StateFlow<Boolean> = _classicDragLocked.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
@@ -130,8 +130,18 @@ class FamilySettings(
         editHomeTiles(extraPackages) { layout -> HomeTiles.drop(layout, id) }
     }
 
-    fun addClassicPage(extraPackages: Set<String>) {
-        editHomeTiles(extraPackages) { layout -> HomeTiles.addPage(layout) }
+    fun addClassicPage(
+        extraPackages: Set<String>,
+        moveId: String? = null,
+    ) {
+        editHomeTiles(extraPackages) { layout ->
+            val added = HomeTiles.addPage(layout)
+            if (moveId == null || added.pageCount == layout.pageCount) {
+                added
+            } else {
+                HomeTiles.applyDrop(added, moveId, ClassicDrop.End(added.pages.lastIndex))
+            }
+        }
     }
 
     fun removeClassicPage(extraPackages: Set<String>) {

@@ -98,7 +98,7 @@ class HomeTilesTest {
     }
 
     @Test
-    fun theFixedRowStopsAtFourAndPhoneCannotLeaveTheFirstScreen() {
+    fun theFixedRowStopsAtFourAndAnIconCanMoveToAnotherScreen() {
         var layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
         listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY).forEach { id ->
             layout = HomeTiles.applyDrop(layout, id, ClassicDrop.Pin)
@@ -113,9 +113,9 @@ class HomeTilesTest {
         val still = HomeTiles.applyDrop(layout, calendar, ClassicDrop.Pin)
         assertEquals(false, calendar in still.pinned)
         val added = HomeTiles.addPage(layout)
-        val stayed = HomeTiles.applyDrop(added, HomeTiles.PHONE, ClassicDrop.End(1))
-        assertEquals(listOf(HomeTiles.PHONE), stayed.pages[0].take(1))
-        assertEquals(false, stayed.pages.drop(1).any { HomeTiles.PHONE in it })
+        val moved = HomeTiles.applyDrop(added, HomeTiles.PHONE, ClassicDrop.End(1))
+        assertEquals(listOf(HomeTiles.PHONE), moved.pages[1])
+        assertEquals(false, HomeTiles.PHONE in moved.pages[0])
     }
 
     @Test

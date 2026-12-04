@@ -12,7 +12,7 @@ data class StoredHomeTiles(
     val pages: List<List<String>> = emptyList(),
 )
 
-/** Where a classic icon was dropped. Phone cannot leave the first screen unless it is pinned. */
+/** Where a classic icon was dropped. */
 sealed interface ClassicDrop {
     data class Before(
         val page: Int,
@@ -272,12 +272,8 @@ object HomeTiles {
         pages: List<List<String>>,
         pinned: List<String>,
     ): List<List<String>> {
-        if (PHONE in pinned) return pages.map { page -> page.filter { it != PHONE } }
-        val without = pages.map { page -> page.filter { it != PHONE } }
-        if (without.isEmpty()) return listOf(listOf(PHONE))
-        val first = without.first()
-        val head = if (PHONE in first) first else listOf(PHONE) + first
-        return listOf(head) + without.drop(1)
+        if (PHONE !in pinned) return pages
+        return pages.map { page -> page.filter { it != PHONE } }
     }
 
     private fun moveTo(
@@ -287,7 +283,6 @@ object HomeTiles {
         page: Int,
         beforeId: String?,
     ): StoredHomeTiles {
-        if (id == PHONE && page != 0) return layout
         if (beforeId == id) return layout
         val target = page.coerceIn(0, pages.lastIndex)
         val pinned = layout.pinned.filter { it != id }

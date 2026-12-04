@@ -82,8 +82,9 @@ fun HomeScreen(
     background: Bitmap? = null,
     classic: Boolean = false,
     classicLayout: StoredHomeTiles = StoredHomeTiles(),
-    classicDragLocked: Boolean = true,
+    classicDragLocked: Boolean = false,
     onClassicDrop: (String, ClassicDrop) -> Unit = { _, _ -> },
+    onClassicNewPage: (String?) -> Unit = {},
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         HomeBackdrop(background)
@@ -102,6 +103,7 @@ fun HomeScreen(
                 onExtraApp = onExtraApp,
                 onHelp = onHelp,
                 onDrop = onClassicDrop,
+                onNewPage = onClassicNewPage,
             )
         } else {
             Column(
@@ -407,6 +409,7 @@ private fun ClassicColumn(
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onDrop: (String, ClassicDrop) -> Unit,
+    onNewPage: (String?) -> Unit,
 ) {
     val context = LocalContext.current
     val dock =
@@ -458,20 +461,6 @@ private fun ClassicColumn(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         HomeClock(now = state.now, onPhoto = onPhoto)
-        if (!locked) {
-            Surface(
-                color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    stringResource(R.string.classic_unlocked),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-        }
         ClassicBoard(
             pages = pages.ifEmpty { listOf(emptyList()) },
             pinned = pinned,
@@ -479,6 +468,7 @@ private fun ClassicColumn(
             locked = locked,
             onPhoto = onPhoto,
             onDrop = onDrop,
+            onNewPage = onNewPage,
             modifier = Modifier.weight(1f),
         )
     }

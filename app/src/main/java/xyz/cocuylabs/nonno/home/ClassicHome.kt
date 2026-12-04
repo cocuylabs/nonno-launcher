@@ -26,7 +26,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -67,6 +69,7 @@ internal fun ClassicBoard(
     locked: Boolean,
     onPhoto: Boolean,
     onDrop: (String, ClassicDrop) -> Unit,
+    onNewPage: (String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val pagerState = rememberPagerState { pages.size.coerceAtLeast(1) }
@@ -75,13 +78,24 @@ internal fun ClassicBoard(
     var pinnedZone by remember { mutableStateOf<ClassicSlot?>(null) }
     var previousZone by remember { mutableStateOf<ClassicSlot?>(null) }
     var nextZone by remember { mutableStateOf<ClassicSlot?>(null) }
+    var newPageZone by remember { mutableStateOf<ClassicSlot?>(null) }
+    var followNewPage by remember { mutableIntStateOf(-1) }
     var boardOrigin by remember { mutableStateOf(Offset.Zero) }
     var draggingId by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableStateOf(Offset.Zero) }
     var origin by remember { mutableStateOf<ClassicSlot?>(null) }
     val page = pagerState.currentPage
-    val showPinned = pinned.isNotEmpty() || draggingId != null
+    val showPinned = !locked || pinned.isNotEmpty()
+    val canAddPage = !locked && pages.size < HomeTiles.MAX_PAGES
     val dragging = pages.flatten().plus(pinned).firstOrNull { it.id == draggingId }
+
+    LaunchedEffect(pages.size, followNewPage, canAddPage) {
+        if (!canAddPage) newPageZone = null
+        if (followNewPage >= 0 && pages.lastIndex >= followNewPage) {
+            pagerState.scrollToPage(pages.lastIndex)
+            followNewPage = -1
+        }
+    }
 
     Box(
         modifier.onGloballyPositioned { boardOrigin = it.positionInRoot() },
@@ -126,7 +140,12 @@ internal fun ClassicBoard(
                                 pinnedZone,
                                 previousZone,
                                 nextZone,
+                                newPageZone,
                                 onDrop,
+                                onNewPage = { moved ->
+                                    followNewPage = pages.size
+                                    onNewPage(moved)
+                                },
                             )
                         }
                     },
@@ -158,6 +177,14 @@ internal fun ClassicBoard(
                             },
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    if (pinned.isEmpty()) {
+                        Text(
+                            stringResource(R.string.classic_fixed_hint),
+                            modifier = Modifier.padding(horizontal = 8.dp),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     pinned.forEach { cell ->
                         MovableIcon(
                             cell = cell,
@@ -194,7 +221,12 @@ internal fun ClassicBoard(
                                         pinnedZone,
                                         previousZone,
                                         nextZone,
+                                        newPageZone,
                                         onDrop,
+                                        onNewPage = { moved ->
+                                            followNewPage = pages.size
+                                            onNewPage(moved)
+                                        },
                                     )
                                 }
                             },
@@ -206,6 +238,33 @@ internal fun ClassicBoard(
                             modifier = Modifier.width(88.dp),
                         )
                     }
+                }
+            }
+            if (canAddPage) {
+                OutlinedButton(
+                    onClick = {
+                        followNewPage = pages.size
+                        onNewPage(null)
+                    },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = MinTouchTarget)
+                            .onGloballyPositioned { coords ->
+                                val bounds = coords.boundsInRoot()
+                                newPageZone =
+                                    ClassicSlot(
+                                        id = "new-page",
+                                        left = bounds.left,
+                                        top = bounds.top,
+                                        right = bounds.right,
+                                        bottom = bounds.bottom,
+                                        pinned = false,
+                                    )
+                            },
+                    contentPadding = ButtonContentPadding,
+                ) {
+                    ButtonLabel(stringResource(R.string.classic_add_screen))
                 }
             }
             if (pages.size > 1) {
@@ -268,12 +327,18 @@ private fun finishDrop(
     pinnedZone: ClassicSlot?,
     previousZone: ClassicSlot?,
     nextZone: ClassicSlot?,
+    newPageZone: ClassicSlot?,
     onDrop: (String, ClassicDrop) -> Unit,
+    onNewPage: (String) -> Unit,
 ) {
     val x = (from.left + from.right) / 2f + offset.x
     val y = (from.top + from.bottom) / 2f + offset.y
 
     fun hits(slot: ClassicSlot?): Boolean = slot != null && x in slot.left..slot.right && y in slot.top..slot.bottom
+    if (hits(newPageZone)) {
+        onNewPage(id)
+        return
+    }
     val drop =
         when {
             hits(nextZone) && page < lastPage -> {
@@ -404,7 +469,7 @@ private fun MovableIcon(
                                 true
                             }
                     }
-                    if (!pinned && cell.id != HomeTiles.PHONE && pageCount > 1) {
+                    if (!pinned && pageCount > 1) {
                         if (page > 0) {
                             actions +=
                                 CustomAccessibilityAction(previous) {

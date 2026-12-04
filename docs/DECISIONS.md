@@ -189,9 +189,9 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 ## 2026-12-03 — El clásico tiene pantallas, apps fijas y un bloqueo del arrastre
 
 - **Decisión (JC):** el modo Clásico puede tener varias pantallas, como un teléfono. El familiar las agrega o quita en «Botones del inicio», detrás del PIN. Hay hasta 5. Quitar la última mueve sus íconos a la anterior.
-- **Apps fijas:** el familiar elige hasta 4 íconos que se quedan en todas las pantallas. Teléfono se queda en la primera, salvo que esté fijo. Ayuda, SOS, la entrega y el espacio siguen abajo y no se arrastran.
+- **Apps fijas:** en el inicio clásico se arrastra un ícono hasta Fijas. Hay hasta 4 y se quedan en todas las pantallas. Ayuda, SOS, la entrega y el espacio siguen abajo y no se arrastran. Teléfono se puede mover; no se puede ocultar.
 - **Arrastrar:** con el bloqueo apagado, los íconos del clásico se arrastran para cambiar el orden, fijarlos o soltarlos sobre Anterior o Siguiente. El modo Básico no se arrastra.
-- **Bloqueo:** en Opciones, «Bloquear íconos del clásico» queda encendido. Así un toque del padre no mueve nada. Apagarlo deja arrastrar. TalkBack puede fijar, quitar de fijas y cambiar de pantalla sin arrastrar.
+- **Bloqueo:** en Opciones, «Bloquear íconos del clásico» nace apagado. El clásico se usa como un launcher: se arrastra un ícono, se suelta en Fijas, o se agrega una pantalla con el botón y soltando un ícono encima. Encender el bloqueo deja todo quieto. TalkBack puede fijar, quitar de fijas y cambiar de pantalla sin arrastrar.
 - **Sigue valiendo:** abrir Play, Facebook, el navegador, Archivos o Ajustes desde Nonno pide el PIN.
 
 ## 2026-12-03 — Reglas críticas de la app
