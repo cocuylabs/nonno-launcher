@@ -48,8 +48,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import xyz.cocuylabs.nonno.R
@@ -68,6 +70,14 @@ import java.util.Locale
 
 private val TileMinHeight = 112.dp
 private val LogoPlate = 48.dp
+
+/** Keeps a name on whole words. A word that does not fit narrows the grid instead. */
+private val unbrokenWords =
+    LineBreak(
+        strategy = LineBreak.Strategy.Simple,
+        strictness = LineBreak.Strictness.Default,
+        wordBreak = LineBreak.WordBreak.Phrase,
+    )
 
 @Composable
 fun HomeScreen(
@@ -366,10 +376,34 @@ private fun ClassicColumn(
             .safeDrawingPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        val rowHeight = classicRowHeight()
-        val gridRows = shown.maxOf { classicRowCount(it.size, pageLayout.columns) }
+        val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val width = maxWidth.value
+        val inset = if (onPhoto) 12f else 0f
+        val pageColumns =
+            shown.map { page ->
+                visibleColumns(
+                    width,
+                    scale,
+                    pageLayout.columns,
+                    page.map { it.label },
+                    textInsetDp = inset,
+                )
+            }
+        val gridRows =
+            shown.indices
+                .maxOfOrNull { index -> classicRowCount(shown[index].size, pageColumns[index]) }
+                ?.coerceAtLeast(1) ?: 1
+        val rowHeight = (ICON_PREFERRED_DP + 24f + CLASSIC_LINE_SP * scale * 2f).dp
         val gridHeight = rowHeight * gridRows + 8.dp * (gridRows - 1)
-        val pinRows = if (pinned.isEmpty()) 0 else classicRowCount(pinned.size, fixedLayout.columns)
+        val pinColumns =
+            visibleColumns(
+                width,
+                scale,
+                fixedLayout.columns,
+                pinned.map { it.label },
+                textInsetDp = inset,
+            )
+        val pinRows = if (pinned.isEmpty()) 0 else classicRowCount(pinned.size, pinColumns)
         val pinBlock =
             if (pinRows == 0) {
                 0.dp
@@ -521,16 +555,27 @@ private fun gridCell(
 
 @Composable
 private fun TileGrid(cells: List<HomeCell>) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        cells.chunked(2).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                row.forEach { cell ->
-                    Tile(cell, Modifier.weight(1f).fillMaxHeight())
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns =
+            visibleColumns(
+                availableWidthDp = maxWidth.value,
+                fontScale = LocalDensity.current.fontScale,
+                chosenColumns = 2,
+                names = cells.map { it.label },
+                fontSizeSp = BASIC_FONT_SP,
+                textInsetDp = 16f,
+            )
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            cells.chunked(columns).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    row.forEach { cell ->
+                        Tile(cell, Modifier.weight(1f).fillMaxHeight())
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f).fillMaxHeight()) }
                 }
-                if (row.size == 1) Spacer(Modifier.weight(1f).fillMaxHeight())
             }
         }
     }
@@ -574,6 +619,7 @@ internal fun ClassicCell(
     onPhoto: Boolean,
     modifier: Modifier = Modifier,
     clicks: Boolean = true,
+    iconSize: Dp = ICON_PREFERRED_DP.dp,
 ) {
     Column(
         modifier =
@@ -587,9 +633,9 @@ internal fun ClassicCell(
                     },
                 ).padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Top,
     ) {
-        ClassicMark(cell)
+        ClassicMark(cell, iconSize)
         Spacer(Modifier.height(4.dp))
         Text(
             cell.label,
@@ -601,17 +647,25 @@ internal fun ClassicCell(
                 } else {
                     Modifier
                 },
-            style = MaterialTheme.typography.bodyMedium.copy(hyphens = Hyphens.None),
+            style =
+                MaterialTheme.typography.bodyMedium.copy(
+                    hyphens = Hyphens.None,
+                    lineBreak = unbrokenWords,
+                ),
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            softWrap = true,
+            overflow = TextOverflow.Clip,
         )
     }
 }
 
 @Composable
-private fun ClassicMark(cell: HomeCell) {
+private fun ClassicMark(
+    cell: HomeCell,
+    iconSize: Dp,
+) {
     val context = LocalContext.current
     val bitmap =
         when (val mark = cell.mark) {
@@ -622,7 +676,7 @@ private fun ClassicMark(cell: HomeCell) {
         Image(
             bitmap,
             contentDescription = null,
-            modifier = Modifier.size(64.dp),
+            modifier = Modifier.size(iconSize),
             contentScale = ContentScale.Fit,
         )
         return
@@ -637,13 +691,13 @@ private fun ClassicMark(cell: HomeCell) {
                 TileTone.NORMAL -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
             }
         Box(
-            modifier = Modifier.size(64.dp).background(background, CircleShape),
+            modifier = Modifier.size(iconSize).background(background, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painterResource(mark.res),
                 contentDescription = null,
-                modifier = Modifier.size(36.dp),
+                modifier = Modifier.size(iconSize * 36f / ICON_PREFERRED_DP),
                 tint = tint,
             )
         }
@@ -673,11 +727,15 @@ private fun Tile(
             Spacer(Modifier.height(8.dp))
             Text(
                 cell.label,
-                style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.None),
+                style =
+                    MaterialTheme.typography.labelLarge.copy(
+                        hyphens = Hyphens.None,
+                        lineBreak = unbrokenWords,
+                    ),
                 textAlign = TextAlign.Center,
                 softWrap = true,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
+                maxLines = 2,
+                overflow = TextOverflow.Clip,
             )
         }
     }

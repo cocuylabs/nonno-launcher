@@ -272,8 +272,8 @@
     <string name="classic_fixed">Fixos</string>
     <string name="classic_fixed_layout_title">Apps fixos</string>
     <string name="classic_page_layout_title">Tela</string>
-    <string name="classic_page_layout_body">Como os ícones ficam em cada tela do clássico. Se você escolhe menos, a ordem fica e os que sobram passam para a próxima. O tamanho do texto não muda esta grade.</string>
-    <string name="classic_fixed_layout_body">Ficam em todas as telas do clássico. Se você escolhe menos, os ícones que sobram voltam para uma tela. Se quiser mais de quatro, use duas fileiras. O tamanho do texto não muda esta grade.</string>
+    <string name="classic_page_layout_body">Como os ícones ficam em cada tela do clássico. Se você escolhe menos, a ordem fica e os que sobram passam para a próxima. Com texto grande há menos colunas para o nome ficar inteiro.</string>
+    <string name="classic_fixed_layout_body">Ficam em todas as telas do clássico. Se você escolhe menos, os ícones que sobram voltam para uma tela. Se quiser mais de quatro, use duas fileiras. Com texto grande há menos colunas para o nome ficar inteiro.</string>
     <string name="classic_fixed_line_4">Uma fileira de 4</string>
     <string name="classic_fixed_grid_2">Duas fileiras de 2</string>
     <string name="classic_fixed_grid_4">Duas fileiras de 4</string>

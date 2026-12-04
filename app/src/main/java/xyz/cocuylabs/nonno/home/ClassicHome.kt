@@ -63,7 +63,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -227,6 +226,7 @@ internal fun ClassicBoard(
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = draggingId == null,
+                verticalAlignment = Alignment.Top,
                 modifier =
                     Modifier
                         .then(pagerSize)
@@ -298,7 +298,15 @@ internal fun ClassicBoard(
                                     )
                             },
                 ) {
-                    val columns = fixedLayout.columns
+                    val columns =
+                        visibleColumns(
+                            availableWidthDp = maxWidth.value,
+                            fontScale = LocalDensity.current.fontScale,
+                            chosenColumns = fixedLayout.columns,
+                            names = pinned.map { it.label },
+                            textInsetDp = if (onPhoto) 12f else 0f,
+                        )
+                    val mark = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
                     val cell = (maxWidth - 8.dp * (columns - 1)) / columns
                     val rows = pinned.chunked(columns).ifEmpty { listOf(emptyList()) }
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -320,6 +328,7 @@ internal fun ClassicBoard(
                                         dragging = draggingId == icon.id,
                                         slots = slots,
                                         onDrop = onDrop,
+                                        iconSize = mark,
                                         modifier = Modifier.width(cell),
                                     )
                                 }
@@ -369,15 +378,6 @@ internal fun ClassicBoard(
     }
 }
 
-/** One classic icon row: padding, the 64dp mark, the gap, and two label lines. */
-@Composable
-internal fun classicRowHeight(): Dp {
-    val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-    // 30sp is bodyMedium's line height. Multiply by the font scale in dp so the
-    // row stays tall enough for two lines after the 2× cap.
-    return 64.dp + 24.dp + 30.dp * scale * 2f
-}
-
 internal fun classicRowCount(
     icons: Int,
     columns: Int,
@@ -412,38 +412,48 @@ private fun PageGrid(
     slots: SnapshotStateMap<String, ClassicSlot>,
     onDrop: (String, ClassicDrop) -> Unit,
 ) {
-    val columns = pageLayout.columns
-    val rowHeight = classicRowHeight()
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        if (cells.isEmpty()) {
-            Text(stringResource(R.string.classic_empty), style = MaterialTheme.typography.bodyLarge)
-        }
-        cells.chunked(columns).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth().heightIn(min = rowHeight),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.Top,
-            ) {
-                row.forEach { cell ->
-                    MovableIcon(
-                        cell = cell,
-                        page = page,
-                        pageCount = pageCount,
-                        pinned = false,
-                        pinnedCount = pinnedCount,
-                        pinLimit = pinLimit,
-                        locked = locked,
-                        onPhoto = onPhoto,
-                        dragging = draggingId == cell.id,
-                        slots = slots,
-                        onDrop = onDrop,
-                        modifier = Modifier.weight(1f),
-                    )
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns =
+            visibleColumns(
+                availableWidthDp = maxWidth.value,
+                fontScale = LocalDensity.current.fontScale,
+                chosenColumns = pageLayout.columns,
+                names = cells.map { it.label },
+                textInsetDp = if (onPhoto) 12f else 0f,
+            )
+        val icon = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (cells.isEmpty()) {
+                Text(stringResource(R.string.classic_empty), style = MaterialTheme.typography.bodyLarge)
+            }
+            cells.chunked(columns).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    row.forEach { cell ->
+                        MovableIcon(
+                            cell = cell,
+                            page = page,
+                            pageCount = pageCount,
+                            pinned = false,
+                            pinnedCount = pinnedCount,
+                            pinLimit = pinLimit,
+                            locked = locked,
+                            onPhoto = onPhoto,
+                            dragging = draggingId == cell.id,
+                            slots = slots,
+                            onDrop = onDrop,
+                            iconSize = icon,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
-                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -549,6 +559,7 @@ private fun MovableIcon(
     dragging: Boolean,
     slots: SnapshotStateMap<String, ClassicSlot>,
     onDrop: (String, ClassicDrop) -> Unit,
+    iconSize: Dp,
     modifier: Modifier = Modifier,
 ) {
     val fix = stringResource(R.string.classic_fix)
@@ -561,6 +572,7 @@ private fun MovableIcon(
     ClassicCell(
         cell = cell,
         onPhoto = onPhoto,
+        iconSize = iconSize,
         clicks = locked,
         modifier =
             modifier
