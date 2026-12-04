@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 
 @Composable
@@ -30,7 +31,7 @@ internal fun StorageScreen(
             StorageSnapshot(stat.availableBytes, stat.totalBytes)
         }
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.storage_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.storage_title))
         Text(
             stringResource(
                 R.string.storage_free,

@@ -26,6 +26,7 @@ import xyz.cocuylabs.nonno.help.PIN_LENGTH
 import xyz.cocuylabs.nonno.help.PinStore
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
@@ -47,7 +48,7 @@ internal fun NewAppsScreen(
     val current = selected?.takeIf { it in pending } ?: pending.singleOrNull()
     if (current == null && pending.size > 1) {
         NonnoScreen(modifier, onBack = onBack) {
-            Text(stringResource(R.string.apps_list_title), style = MaterialTheme.typography.headlineMedium)
+            ScreenHeader(stringResource(R.string.apps_list_title))
             Text(stringResource(R.string.apps_list_body), style = MaterialTheme.typography.bodyLarge)
             pending.forEach { packageName ->
                 val label = directory.describe(packageName)?.label ?: packageName
@@ -58,7 +59,7 @@ internal fun NewAppsScreen(
     }
     if (current == null) {
         NonnoScreen(modifier, onBack = onBack) {
-            Text(stringResource(R.string.apps_list_title), style = MaterialTheme.typography.headlineMedium)
+            ScreenHeader(stringResource(R.string.apps_list_title))
             Text(stringResource(R.string.apps_none), style = MaterialTheme.typography.bodyLarge)
         }
         return
@@ -151,7 +152,7 @@ private fun NewAppDetail(
             )
         },
     ) {
-        Text(label, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
+        ScreenHeader(label)
         Text(stringResource(R.string.apps_detail_body, origin), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.apps_detail_limit), style = MaterialTheme.typography.bodyLarge)
         Text(stringResource(R.string.apps_allow_hint), style = MaterialTheme.typography.bodyLarge)

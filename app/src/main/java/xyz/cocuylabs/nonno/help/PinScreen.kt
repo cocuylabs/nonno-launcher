@@ -28,7 +28,10 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.Space
 
 private val KeyHeight = 72.dp
 
@@ -56,23 +59,18 @@ fun PinScreen(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = Space.lg),
         ) {
-            BackButton(onBack, Modifier.padding(top = 16.dp))
+            BackButton(onBack, Modifier.padding(top = Space.md))
             Column(
                 modifier =
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(top = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(top = Space.md, bottom = Space.md),
+                verticalArrangement = Arrangement.spacedBy(Space.md),
             ) {
-                Text(
-                    text = stringResource(titleRes),
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
+                ScreenHeader(stringResource(titleRes), textAlign = TextAlign.Center)
                 Text(
                     text =
                         if (state.step == PinStep.EnterRecovery) {
@@ -85,6 +83,7 @@ fun PinScreen(
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                 )
+                DisclaimerNote(stringResource(R.string.notice_pin))
                 if (showRecovery) {
                     RecoveryCode(state.recoveryCode.orEmpty())
                 } else {
@@ -115,7 +114,7 @@ fun PinScreen(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp)
+                        .padding(bottom = Space.md)
                         .heightIn(min = MinTouchTarget),
                 contentPadding = ButtonContentPadding,
             ) {
@@ -153,15 +152,15 @@ private fun DigitEntry(
             },
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.error,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 32.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = Space.xl),
         textAlign = TextAlign.Center,
     )
     listOf("123", "456", "789").forEach { row ->
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
             row.forEach { digit -> DigitKey(digit, onDigit, Modifier.weight(1f)) }
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
         OutlinedButton(
             onClick = onDelete,
             modifier = Modifier.weight(1f).heightIn(min = KeyHeight),

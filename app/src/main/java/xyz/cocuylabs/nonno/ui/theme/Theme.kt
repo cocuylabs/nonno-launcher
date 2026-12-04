@@ -62,11 +62,13 @@ fun NonnoTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = NonnoTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalNonnoSurfaces provides if (darkTheme) DarkSurfaces else LightSurfaces) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkColors else LightColors,
+            typography = NonnoTypography,
+            content = content,
+        )
+    }
 }
 
 /** System theme unless the family helper chose light or dark in Options. */

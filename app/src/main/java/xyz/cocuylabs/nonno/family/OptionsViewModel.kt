@@ -30,6 +30,17 @@ internal class OptionsViewModel(
     private val _state = MutableStateFlow(read(0))
     val state: StateFlow<OptionsUiState> = _state.asStateFlow()
 
+    private val _openSection = MutableStateFlow<String?>(null)
+    val openSection: StateFlow<String?> = _openSection.asStateFlow()
+
+    fun toggleSection(id: String) {
+        _openSection.value = if (_openSection.value == id) null else id
+    }
+
+    fun rememberSection(id: String) {
+        _openSection.value = id
+    }
+
     fun refresh() {
         settings.reloadBans()
         _state.value = read(_state.value.generation + 1)
@@ -110,6 +121,15 @@ internal class OptionsViewModel(
     }
 
     override fun toString(): String = "OptionsViewModel"
+
+    companion object {
+        const val SECTION_HOME = "home"
+        const val SECTION_APPS = "apps"
+        const val SECTION_CALLS = "calls"
+        const val SECTION_DELIVERY = "delivery"
+        const val SECTION_FAMILY = "family"
+        const val SECTION_STATUS = "status"
+    }
 
     private fun read(generation: Int): OptionsUiState =
         OptionsUiState(

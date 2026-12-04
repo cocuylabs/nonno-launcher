@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 
@@ -38,6 +39,7 @@ internal fun SosScreen(
             Text(stringResource(R.string.sos_no_helper), style = MaterialTheme.typography.bodyLarge)
         } else {
             Text(stringResource(R.string.sos_body), style = MaterialTheme.typography.bodyLarge)
+            DisclaimerNote(stringResource(R.string.notice_location))
             WideButton(stringResource(R.string.sos_button), danger = true, onClick = {
                 val allowed =
                     ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -23,9 +24,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
+import xyz.cocuylabs.nonno.ui.theme.Radius
+import xyz.cocuylabs.nonno.ui.theme.Space
 
 @Composable
 fun NonnoScreen(
@@ -39,16 +42,16 @@ fun NonnoScreen(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = Space.lg),
         ) {
-            if (onBack != null) BackButton(onBack, Modifier.padding(top = 16.dp))
+            if (onBack != null) BackButton(onBack, Modifier.padding(top = Space.md))
             Column(
                 modifier =
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(top = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(top = Space.md, bottom = Space.md),
+                verticalArrangement = Arrangement.spacedBy(Space.md),
                 content = content,
             )
         }
@@ -68,19 +71,19 @@ fun NonnoForm(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = Space.lg),
         ) {
-            if (onBack != null) BackButton(onBack, Modifier.padding(top = 16.dp))
+            if (onBack != null) BackButton(onBack, Modifier.padding(top = Space.md))
             Column(
                 modifier =
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(top = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(top = Space.md, bottom = Space.md),
+                verticalArrangement = Arrangement.spacedBy(Space.md),
                 content = content,
             )
-            Column(modifier = Modifier.padding(bottom = 16.dp)) { bottom() }
+            Column(modifier = Modifier.padding(bottom = Space.md)) { bottom() }
         }
     }
 }
@@ -110,7 +113,7 @@ fun ButtonLabel(
     Text(
         text = text,
         modifier = if (fillWidth) modifier.fillMaxWidth() else modifier,
-        style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.None),
+        style = NonnoType.button.copy(hyphens = Hyphens.None),
         textAlign = textAlign,
         maxLines = 1,
         softWrap = false,
@@ -118,7 +121,7 @@ fun ButtonLabel(
     )
 }
 
-val ButtonContentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+val ButtonContentPadding = PaddingValues(horizontal = Space.sm, vertical = Space.xs)
 
 @Composable
 fun WideButton(
@@ -142,6 +145,7 @@ fun WideButton(
         Button(
             onClick = onClick,
             modifier = buttonModifier,
+            shape = RoundedCornerShape(Radius.card),
             colors = colors,
             contentPadding = ButtonContentPadding,
         ) {
@@ -151,6 +155,7 @@ fun WideButton(
         OutlinedButton(
             onClick = onClick,
             modifier = buttonModifier,
+            shape = RoundedCornerShape(Radius.card),
             contentPadding = ButtonContentPadding,
         ) {
             ButtonLabel(label)

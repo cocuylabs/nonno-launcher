@@ -70,6 +70,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.Radius
+import xyz.cocuylabs.nonno.ui.theme.Space
+import xyz.cocuylabs.nonno.ui.theme.Stroke
 import kotlin.math.roundToInt
 
 @Composable
@@ -109,7 +112,7 @@ internal fun ClassicBoard(
     val pinnedZoneState = rememberUpdatedState(pinnedZone)
     val boardOriginState = rememberUpdatedState(boardOrigin)
     val workspaceState = rememberUpdatedState(workspace)
-    val edgePx = with(LocalDensity.current) { 48.dp.toPx() }
+    val edgePx = with(LocalDensity.current) { Space.xxl.toPx() }
     val screenOf = stringResource(R.string.classic_screen_of, page + 1, pages.size)
     val addLabel = stringResource(R.string.classic_add_screen)
     val removeLabel = stringResource(R.string.classic_remove_this)
@@ -221,7 +224,7 @@ internal fun ClassicBoard(
             },
     ) {
         val boardHeight = if (pagerHeight == null) Modifier.fillMaxHeight() else Modifier
-        Column(Modifier.fillMaxWidth().then(boardHeight), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().then(boardHeight), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             val pagerSize = if (pagerHeight == null) Modifier.weight(1f) else Modifier.height(pagerHeight)
             HorizontalPager(
                 state = pagerState,
@@ -276,7 +279,7 @@ internal fun ClassicBoard(
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(2.dp)
+                        .height(Stroke)
                         .background(MaterialTheme.colorScheme.outline),
                 )
                 BoxWithConstraints(
@@ -307,13 +310,13 @@ internal fun ClassicBoard(
                             textInsetDp = if (onPhoto) 12f else 0f,
                         )
                     val mark = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
-                    val cell = (maxWidth - 8.dp * (columns - 1)) / columns
+                    val cell = (maxWidth - Space.xs * (columns - 1)) / columns
                     val rows = pinned.chunked(columns).ifEmpty { listOf(emptyList()) }
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                         rows.forEach { row ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(Space.xs),
                             ) {
                                 row.forEach { icon ->
                                     MovableIcon(
@@ -424,7 +427,7 @@ private fun PageGrid(
         val icon = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(Space.xs),
         ) {
             if (cells.isEmpty()) {
                 Text(stringResource(R.string.classic_empty), style = MaterialTheme.typography.bodyLarge)
@@ -432,7 +435,7 @@ private fun PageGrid(
             cells.chunked(columns).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Space.xs),
                     verticalAlignment = Alignment.Top,
                 ) {
                     row.forEach { cell ->
@@ -486,8 +489,8 @@ private fun PageDots(
             ) {
                 Box(
                     Modifier
-                        .height(12.dp)
-                        .width(if (on) 32.dp else 12.dp)
+                        .height(Space.sm)
+                        .width(if (on) Space.xl else Space.sm)
                         .background(
                             if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                             CircleShape,
@@ -527,12 +530,12 @@ private fun PageMenu(
                             awaitFirstDown().consume()
                         }
                     },
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            shape = RoundedCornerShape(topStart = Radius.card, topEnd = Radius.card),
             color = MaterialTheme.colorScheme.surface,
         ) {
             Column(
-                Modifier.padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.padding(Space.lg),
+                verticalArrangement = Arrangement.spacedBy(Space.sm),
             ) {
                 Text(stringResource(R.string.classic_pages_title), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.classic_pages_body), style = MaterialTheme.typography.bodyLarge)

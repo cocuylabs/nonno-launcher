@@ -12,7 +12,9 @@ import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.callscreening.CallCheckSection
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 
 @Composable
@@ -24,7 +26,7 @@ fun HelpScreen(
 ) {
     val context = LocalContext.current
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.help_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.help_title))
         WideButton(
             stringResource(R.string.help_set_home),
             onClick = {
@@ -39,6 +41,7 @@ fun HelpScreen(
         WideButton(stringResource(R.string.help_options), onOptions)
         CallCheckSection()
         Text(stringResource(R.string.help_calls_note), style = MaterialTheme.typography.bodyLarge)
+        DisclaimerNote(stringResource(R.string.notice_calls))
         Text(
             text = stringResource(R.string.help_calls_hidden),
             style = MaterialTheme.typography.bodyLarge,

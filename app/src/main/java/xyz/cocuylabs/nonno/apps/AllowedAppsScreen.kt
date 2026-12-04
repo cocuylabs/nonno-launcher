@@ -29,8 +29,10 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.Space
 
 @Composable
 internal fun AllowedAppsScreen(
@@ -48,7 +50,7 @@ internal fun AllowedAppsScreen(
             query.isBlank() || app.label.contains(query.trim(), ignoreCase = true)
         }
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.allowed_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.allowed_title))
         Text(stringResource(R.string.allowed_body), style = MaterialTheme.typography.bodyLarge)
         if (!directory.seesEveryApp()) {
             Text(stringResource(R.string.allowed_hidden_list), style = MaterialTheme.typography.bodyLarge)
@@ -96,7 +98,7 @@ private fun AllowedAppRow(
             app.allowed -> stringResource(R.string.allowed_on)
             else -> stringResource(R.string.allowed_off)
         }
-    Column(modifier = Modifier.padding(vertical = 8.dp)) {
+    Column(modifier = Modifier.padding(vertical = Space.xs)) {
         Row(
             modifier =
                 Modifier
@@ -106,7 +108,7 @@ private fun AllowedAppRow(
                     .clickable(enabled = !app.factory) { onToggle(!app.allowed) },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Space.sm)) {
                 Text(app.label, style = MaterialTheme.typography.titleLarge)
                 Text(
                     origin,

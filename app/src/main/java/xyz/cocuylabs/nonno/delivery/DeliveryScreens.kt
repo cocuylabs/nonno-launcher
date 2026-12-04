@@ -13,7 +13,9 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.help.PinStore
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 
 @Composable
@@ -24,8 +26,9 @@ internal fun DeliveryHoursScreen(
     modifier: Modifier = Modifier,
 ) {
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.delivery_pick_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.delivery_pick_title))
         Text(stringResource(R.string.delivery_pick_body), style = MaterialTheme.typography.bodyLarge)
+        DisclaimerNote(stringResource(R.string.notice_delivery))
         deliveryChoices.forEach { (hours, label) ->
             WideButton(stringResource(label), onClick = {
                 store.start(DeliveryLinks.untilFor(hours, System.currentTimeMillis()))
@@ -46,7 +49,7 @@ internal fun DeliveryStatusScreen(
     val locale = LocalConfiguration.current.locales[0]
     val time = formatDeliveryTime(untilMillis, locale)
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.delivery_status_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.delivery_status_title))
         Text(stringResource(R.string.delivery_status_until, time), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.delivery_status_body), style = MaterialTheme.typography.bodyLarge)
         if (canEnd) {
@@ -63,7 +66,7 @@ internal fun DeliveryOffScreen(
     modifier: Modifier = Modifier,
 ) {
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.delivery_off_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.delivery_off_title))
         Text(stringResource(R.string.delivery_off_body), style = MaterialTheme.typography.bodyLarge)
     }
 }
@@ -80,7 +83,7 @@ internal fun DeliverySendScreen(
     val chooserTitle = stringResource(R.string.delivery_send_title)
     val secret = pairing.record()?.takeIf { it.role == PhoneRole.HELPER }?.secret
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(R.string.delivery_send_title), style = MaterialTheme.typography.headlineMedium)
+        ScreenHeader(stringResource(R.string.delivery_send_title))
         if (secret == null) {
             Text(stringResource(R.string.delivery_send_unpaired), style = MaterialTheme.typography.bodyLarge)
         } else {

@@ -619,11 +619,26 @@ private fun OptionsRoute(
         onTextSize = viewModel::setTextSize,
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,
-        onNumbers = onNumbers,
-        onAlwaysRing = onAlwaysRing,
-        onQuieted = onQuieted,
-        onAllowed = onAllowed,
-        onHomeTiles = onHomeTiles,
+        onNumbers = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_CALLS)
+            onNumbers()
+        },
+        onAlwaysRing = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_CALLS)
+            onAlwaysRing()
+        },
+        onQuieted = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_CALLS)
+            onQuieted()
+        },
+        onAllowed = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
+            onAllowed()
+        },
+        onHomeTiles = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_HOME)
+            onHomeTiles()
+        },
         pendingApps = pendingApps,
         onApproveApp = { packageName ->
             container.quarantineStore.approve(packageName)
@@ -662,9 +677,15 @@ private fun OptionsRoute(
         hasPhoto = background != null,
         onPickPhoto = { uri -> container.homeBackground.save(context.contentResolver, uri) },
         onRemovePhoto = container.homeBackground::clear,
-        onCareful = onCareful,
+        onCareful = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
+            onCareful(it)
+        },
         sources = sources,
         onUnknownSource = onUnknownSource,
+        openSection = viewModel.openSection.collectAsState().value,
+        onToggleSection = viewModel::toggleSection,
+        onRememberSection = viewModel::rememberSection,
         onBack = onBack,
     )
 }

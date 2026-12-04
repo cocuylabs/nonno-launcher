@@ -26,7 +26,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -34,7 +33,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -54,14 +52,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.ui.RaisedDialogSurface
+import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.Navy
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
+import xyz.cocuylabs.nonno.ui.theme.Radius
+import xyz.cocuylabs.nonno.ui.theme.Space
+import xyz.cocuylabs.nonno.ui.theme.Stroke
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -69,7 +74,7 @@ import java.util.Date
 import java.util.Locale
 
 private val TileMinHeight = 112.dp
-private val LogoPlate = 48.dp
+private val LogoPlate = Space.xxl
 
 /** Keeps a name on whole words. A word that does not fit narrows the grid instead. */
 private val unbrokenWords =
@@ -131,8 +136,8 @@ fun HomeScreen(
                     Modifier
                         .safeDrawingPadding()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(horizontal = Space.md, vertical = Space.sm),
+                verticalArrangement = Arrangement.spacedBy(Space.md),
             ) {
                 HomeClock(now = state.now, onPhoto = background != null)
                 TileGrid(
@@ -194,10 +199,10 @@ private fun HomeClock(
     }
     Surface(
         color = MaterialTheme.colorScheme.background,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(Radius.card),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Box(Modifier.padding(horizontal = Space.sm, vertical = Space.xs)) {
             ClockHeader(now)
         }
     }
@@ -374,7 +379,7 @@ private fun ClassicColumn(
         Modifier
             .fillMaxSize()
             .safeDrawingPadding()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = Space.md, vertical = Space.sm),
     ) {
         val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
         val width = maxWidth.value
@@ -394,7 +399,7 @@ private fun ClassicColumn(
                 .maxOfOrNull { index -> classicRowCount(shown[index].size, pageColumns[index]) }
                 ?.coerceAtLeast(1) ?: 1
         val rowHeight = (ICON_PREFERRED_DP + 24f + CLASSIC_LINE_SP * scale * 2f).dp
-        val gridHeight = rowHeight * gridRows + 8.dp * (gridRows - 1)
+        val gridHeight = rowHeight * gridRows + Space.xs * (gridRows - 1)
         val pinColumns =
             visibleColumns(
                 width,
@@ -408,21 +413,25 @@ private fun ClassicColumn(
             if (pinRows == 0) {
                 0.dp
             } else {
-                10.dp + rowHeight * pinRows + 8.dp * (pinRows - 1)
+                Space.sm + rowHeight * pinRows + Space.xs * (pinRows - 1)
             }
-        val dots = if (shown.size > 1) MinTouchTarget + 8.dp else 0.dp
-        val helpBlock = if (HomeTiles.HELP !in layout.order) MinTouchTarget + 12.dp else 0.dp
+        val dots = if (shown.size > 1) MinTouchTarget + Space.xs else 0.dp
+        val helpBlock = if (HomeTiles.HELP !in layout.order) MinTouchTarget + Space.sm else 0.dp
         val clockGuess = with(LocalDensity.current) { 64.sp.toDp() + 36.sp.toDp() * 2 }
-        val natural = clockGuess + 12.dp + gridHeight + dots + pinBlock + helpBlock
+        // Space.lg is slack. The guess runs a little short of the real dock, and a
+        // shortfall keeps the pinned names sliced off the bottom instead of scrolling.
+        val natural = clockGuess + Space.sm + gridHeight + dots + pinBlock + helpBlock + Space.lg
         // The dock stays at the bottom when the clock and every icon fit.
         // When they do not, the whole screen scrolls so a button is never sliced in half.
-        val scroll = natural > maxHeight
+        // A pinned row that only reserves the 56 dp minimum still slices the name, so a
+        // dock always joins the scroll on a short screen.
+        val scroll = natural > maxHeight || (pinRows > 0 && maxHeight < 720.dp)
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxHeight()),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(Space.sm),
         ) {
             HomeClock(now = state.now, onPhoto = onPhoto)
             ClassicBoard(
@@ -565,11 +574,11 @@ private fun TileGrid(cells: List<HomeCell>) {
                 fontSizeSp = BASIC_FONT_SP,
                 textInsetDp = 16f,
             )
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             cells.chunked(columns).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Space.xs),
                 ) {
                     row.forEach { cell ->
                         Tile(cell, Modifier.weight(1f).fillMaxHeight())
@@ -631,19 +640,19 @@ internal fun ClassicCell(
                     } else {
                         Modifier
                     },
-                ).padding(vertical = 4.dp),
+                ).padding(vertical = Space.xxs),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
     ) {
         ClassicMark(cell, iconSize)
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(Space.xxs))
         Text(
             cell.label,
             modifier =
                 if (onPhoto) {
                     Modifier
-                        .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(Space.xs))
+                        .padding(horizontal = 6.dp, vertical = Stroke)
                 } else {
                     Modifier
                 },
@@ -718,13 +727,13 @@ private fun Tile(
     Button(
         onClick = cell.onClick,
         modifier = modifier.heightIn(min = TileMinHeight),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(Radius.card),
         colors = tileColors(cell.tone),
-        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = Space.xs, vertical = Space.xs),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Logo(cell.mark, cell.label)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(Space.xs))
             Text(
                 cell.label,
                 style =
@@ -758,7 +767,7 @@ private fun Logo(
             }
         }
     Box(
-        modifier = Modifier.size(LogoPlate).background(Cream, RoundedCornerShape(16.dp)),
+        modifier = Modifier.size(LogoPlate).background(Cream, RoundedCornerShape(Radius.icon)),
         contentAlignment = Alignment.Center,
     ) {
         when {
@@ -766,7 +775,7 @@ private fun Logo(
                 Image(
                     bitmap,
                     contentDescription = null,
-                    modifier = Modifier.size(36.dp),
+                    modifier = Modifier.size(Space.xl),
                     contentScale = ContentScale.Fit,
                 )
             }
@@ -775,7 +784,7 @@ private fun Logo(
                 Icon(
                     painterResource(mark.res),
                     contentDescription = null,
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(Space.xl),
                     tint = Navy,
                 )
             }
@@ -797,14 +806,16 @@ private fun InfoDialog(
     messageRes: Int,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(titleRes), style = MaterialTheme.typography.titleLarge) },
-        text = { Text(stringResource(messageRes), style = MaterialTheme.typography.bodyLarge) },
-        confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = MinTouchTarget)) {
-                Text(stringResource(R.string.dialog_close), style = MaterialTheme.typography.labelLarge)
+    Dialog(onDismissRequest = onDismiss) {
+        RaisedDialogSurface(Modifier.padding(Space.lg)) {
+            Column(
+                modifier = Modifier.padding(Space.lg),
+                verticalArrangement = Arrangement.spacedBy(Space.md),
+            ) {
+                Text(stringResource(titleRes), style = NonnoType.title)
+                Text(stringResource(messageRes), style = NonnoType.body)
+                WideButton(stringResource(R.string.dialog_close), onDismiss)
             }
-        },
-    )
+        }
+    }
 }

@@ -22,8 +22,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 
@@ -90,6 +92,7 @@ private fun ConsentStep(
     NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.pair_consent_title))
         Text(stringResource(R.string.pair_consent_body), style = MaterialTheme.typography.bodyLarge)
+        DisclaimerNote(stringResource(R.string.notice_general))
         WideButton(stringResource(R.string.pair_consent_agree), onAgree)
     }
 }
@@ -279,9 +282,5 @@ private fun CheckStep(
 
 @Composable
 internal fun ScreenTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.headlineMedium,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    ScreenHeader(text)
 }

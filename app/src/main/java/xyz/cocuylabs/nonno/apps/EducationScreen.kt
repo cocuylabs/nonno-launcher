@@ -6,7 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 
 @Composable
@@ -26,8 +28,8 @@ internal fun EducationScreen(
             CarefulApp.SETTINGS -> R.string.careful_settings
         }
     NonnoScreen(modifier, onBack = onBack) {
-        Text(stringResource(title), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(R.string.careful_body), style = MaterialTheme.typography.bodyLarge)
+        ScreenHeader(stringResource(title))
+        DisclaimerNote(stringResource(R.string.careful_body))
         if (failed) {
             Text(
                 stringResource(R.string.careful_missing),

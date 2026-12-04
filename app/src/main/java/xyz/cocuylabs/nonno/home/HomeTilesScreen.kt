@@ -52,8 +52,12 @@ import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.Space
+import xyz.cocuylabs.nonno.ui.theme.Stroke
 
 private val RowHeight = 72.dp
 
@@ -104,20 +108,21 @@ internal fun HomeTilesScreen(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = Space.lg),
         ) {
-            BackButton(onBack, Modifier.padding(top = 16.dp))
+            BackButton(onBack, Modifier.padding(top = Space.md))
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(top = Space.md, bottom = Space.md),
+                verticalArrangement = Arrangement.spacedBy(Space.sm),
                 userScrollEnabled = draggingId == null,
             ) {
                 item {
-                    Text(stringResource(R.string.tiles_title), style = MaterialTheme.typography.headlineMedium)
+                    ScreenHeader(stringResource(R.string.tiles_title))
                 }
                 item {
                     Text(stringResource(R.string.tiles_body), style = MaterialTheme.typography.bodyLarge)
+                    DisclaimerNote(stringResource(R.string.notice_home_buttons))
                 }
                 item {
                     Text(stringResource(R.string.classic_screens_title), style = MaterialTheme.typography.titleLarge)
@@ -279,7 +284,7 @@ private fun DraggableTile(
                         onDragStopped = { onDragEndState.value() },
                     ),
         ) {
-            val barWidth = 24.dp.toPx()
+            val barWidth = Space.lg.toPx()
             val barHeight = 3.dp.toPx()
             val gap = 6.dp.toPx()
             val left = (size.width - barWidth) / 2f
@@ -289,13 +294,13 @@ private fun DraggableTile(
                     color = barColor,
                     topLeft = Offset(left, top + index * (barHeight + gap)),
                     size = Size(barWidth, barHeight),
-                    cornerRadius = CornerRadius(2.dp.toPx()),
+                    cornerRadius = CornerRadius(Stroke.toPx()),
                 )
             }
         }
         Text(
             label,
-            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+            modifier = Modifier.weight(1f).padding(horizontal = Space.xs),
             style = MaterialTheme.typography.titleLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -317,7 +322,7 @@ private fun HiddenTile(
     ) {
         Text(
             label,
-            modifier = Modifier.weight(1f).padding(end = 12.dp),
+            modifier = Modifier.weight(1f).padding(end = Space.sm),
             style = MaterialTheme.typography.titleLarge,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -335,7 +340,7 @@ private fun AddTile(
         modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(end = Space.sm)) {
             Text(
                 app.label,
                 style = MaterialTheme.typography.titleLarge,
@@ -365,7 +370,7 @@ private fun ClassicPlace(
 ) {
     val pinned = id in layout.pinned
     val page = layout.pages.indexOfFirst { id in it }.coerceAtLeast(0)
-    Column(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(bottom = Space.xxs)) {
         Row(
             modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
             verticalAlignment = Alignment.CenterVertically,
@@ -377,7 +382,7 @@ private fun ClassicPlace(
                     } else {
                         stringResource(R.string.classic_screen, page + 1)
                     },
-                modifier = Modifier.weight(1f).padding(end = 12.dp),
+                modifier = Modifier.weight(1f).padding(end = Space.sm),
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -389,7 +394,7 @@ private fun ClassicPlace(
             }
         }
         if (!pinned && layout.pageCount > 1) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
                 TileAction(
                     stringResource(R.string.classic_previous),
                     { onPage(page - 1) },

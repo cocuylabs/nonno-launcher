@@ -73,3 +73,18 @@ val NonnoTypography =
         labelMedium = style(20, 26, FontWeight.Medium),
         labelSmall = style(20, 26, FontWeight.Medium),
     )
+
+/**
+ * Six roles. Clock is the home time. Title is a screen header. Body is the
+ * main sentence. Button is a button label. Label is a row title. Help is the
+ * shorter explanation under a row. The icon name under a home button is 20sp
+ * and is set where that grid is drawn.
+ */
+object NonnoType {
+    val clock: TextStyle get() = NonnoTypography.displayLarge
+    val title: TextStyle get() = NonnoTypography.headlineMedium
+    val body: TextStyle get() = NonnoTypography.bodyLarge
+    val button: TextStyle get() = NonnoTypography.labelLarge
+    val label: TextStyle get() = NonnoTypography.titleLarge
+    val help: TextStyle get() = NonnoTypography.bodyMedium
+}
