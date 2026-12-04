@@ -21,15 +21,32 @@ data class DeliveryRequest(
 internal object DeliveryLinks {
     const val SCHEME = "nonno"
     const val HOST = "delivery"
-    val HOURS = setOf(1, 2, 4)
+
+    /** Rest of the local day. The signed link uses this instead of a fixed hour count. */
+    const val TODAY = 0
+    val HOURS = setOf(1, 2, 4, TODAY)
     const val SKEW_MILLIS = 5 * 60 * 1000L
     const val WARN_BEFORE_MILLIS = 10 * 60 * 1000L
     private const val HOUR_MILLIS = 3_600_000L
 
+    /** A civil day can last 25 hours when the clock falls back. */
+    private const val TODAY_CAP_MILLIS = 25 * HOUR_MILLIS
+
     fun untilFor(
         hours: Int,
         nowMillis: Long,
-    ): Long = nowMillis + hours * HOUR_MILLIS
+        zone: ZoneId = ZoneId.systemDefault(),
+    ): Long =
+        if (hours == TODAY) {
+            val date = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
+            date
+                .plusDays(1)
+                .atStartOfDay(zone)
+                .toInstant()
+                .toEpochMilli()
+        } else {
+            nowMillis + hours * HOUR_MILLIS
+        }
 
     fun link(
         secret: String,
@@ -66,7 +83,8 @@ internal object DeliveryLinks {
     ): Boolean {
         if (request.hours !in HOURS) return false
         val remaining = request.untilMillis - nowMillis
-        if (remaining <= 0 || remaining > request.hours * HOUR_MILLIS + SKEW_MILLIS) return false
+        val cap = if (request.hours == TODAY) TODAY_CAP_MILLIS else request.hours * HOUR_MILLIS
+        if (remaining <= 0 || remaining > cap + SKEW_MILLIS) return false
         val expected = signatureBytes(secret, request.hours, request.untilMillis) ?: return false
         val given = decodeHex(request.signature) ?: return false
         return MessageDigest.isEqual(expected, given)

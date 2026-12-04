@@ -5,8 +5,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.ThemeChoice
@@ -73,11 +76,21 @@ internal fun NonnoThemeFrom(
     content: @Composable () -> Unit,
 ) {
     val choice by settings.theme.collectAsState()
+    val textSize by settings.textSize.collectAsState()
     val dark =
         when (choice) {
             ThemeChoice.SYSTEM -> isSystemInDarkTheme()
             ThemeChoice.LIGHT -> false
             ThemeChoice.DARK -> true
         }
-    NonnoTheme(darkTheme = dark, content = content)
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides
+            Density(
+                density = density.density,
+                fontScale = density.fontScale * textSize.scale,
+            ),
+    ) {
+        NonnoTheme(darkTheme = dark, content = content)
+    }
 }

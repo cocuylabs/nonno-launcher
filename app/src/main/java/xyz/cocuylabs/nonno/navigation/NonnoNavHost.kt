@@ -196,12 +196,17 @@ fun NonnoNavHost(container: AppContainer) {
                     val background by container.homeBackground.photo.collectAsState()
                     val homeMode by container.familySettings.homeMode.collectAsState()
                     val classicDragLocked by container.familySettings.classicDragLocked.collectAsState()
+                    val fixedLayout by container.familySettings.fixedLayout.collectAsState()
+                    val pageLayout by container.familySettings.pageLayout.collectAsState()
                     val factory = remember { container.appDirectory.factoryPackages() }
                     val extras =
                         remember(watch.approved, factory) {
                             watch.approved.filter { it !in factory }.toSet()
                         }
-                    val layout = remember(storedTiles, extras) { HomeTiles.reconcile(storedTiles, extras) }
+                    val layout =
+                        remember(storedTiles, extras, fixedLayout) {
+                            HomeTiles.reconcile(storedTiles, extras, fixedLayout.capacity)
+                        }
                     val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
                     val appLabels =
                         remember(layout.order) {
@@ -237,11 +242,16 @@ fun NonnoNavHost(container: AppContainer) {
                         classic = homeMode == HomeMode.CLASSIC,
                         classicLayout = layout,
                         classicDragLocked = classicDragLocked,
+                        fixedLayout = fixedLayout,
+                        pageLayout = pageLayout,
                         onClassicDrop = { id, drop ->
                             container.familySettings.applyClassicDrop(id, drop, extras)
                         },
-                        onClassicNewPage = { id ->
-                            container.familySettings.addClassicPage(extras, id)
+                        onAddPage = { index ->
+                            container.familySettings.addClassicPageAfter(extras, index)
+                        },
+                        onRemovePage = { index ->
+                            container.familySettings.removeClassicPageAt(extras, index)
                         },
                     )
                 }
@@ -606,6 +616,7 @@ private fun OptionsRoute(
         onRemovePairing = onRemovePairing,
         onToggleSilence = viewModel::toggleSilence,
         onTheme = viewModel::setTheme,
+        onTextSize = viewModel::setTextSize,
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,
         onNumbers = onNumbers,
@@ -628,6 +639,26 @@ private fun OptionsRoute(
         onRemoveApp = { packageName -> container.appDirectory.uninstall(packageName) },
         onHomeMode = viewModel::setHomeMode,
         onClassicDragLocked = viewModel::setClassicDragLocked,
+        onPageLayout = { layout ->
+            val factory = container.appDirectory.factoryPackages()
+            val extras =
+                container.quarantineStore
+                    .state()
+                    .approved
+                    .filter { it !in factory }
+                    .toSet()
+            viewModel.setPageLayout(layout, extras)
+        },
+        onFixedLayout = { layout ->
+            val factory = container.appDirectory.factoryPackages()
+            val extras =
+                container.quarantineStore
+                    .state()
+                    .approved
+                    .filter { it !in factory }
+                    .toSet()
+            viewModel.setFixedLayout(layout, extras)
+        },
         hasPhoto = background != null,
         onPickPhoto = { uri -> container.homeBackground.save(context.contentResolver, uri) },
         onRemovePhoto = container.homeBackground::clear,

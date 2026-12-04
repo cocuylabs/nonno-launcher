@@ -1,6 +1,8 @@
 package xyz.cocuylabs.nonno.delivery
 
 import xyz.cocuylabs.nonno.family.PairingPayload
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -43,7 +45,20 @@ class DeliveryLinksTest {
     }
 
     @Test
-    fun onlyTheThreeDurationsParse() {
+    fun todayLastsUntilLocalMidnight() {
+        val zone = ZoneId.of("America/New_York")
+        val now = ZonedDateTime.of(2026, 12, 4, 15, 0, 0, 0, zone).toInstant().toEpochMilli()
+        val midnight = ZonedDateTime.of(2026, 12, 5, 0, 0, 0, 0, zone).toInstant().toEpochMilli()
+        assertEquals(midnight, DeliveryLinks.untilFor(DeliveryLinks.TODAY, now, zone))
+        val link = DeliveryLinks.link(secret, DeliveryLinks.TODAY, midnight)
+        val request = assertNotNull(DeliveryLinks.parse(link))
+        assertTrue(DeliveryLinks.accepts(secret, request, now))
+        val tooLong = request.copy(untilMillis = now + 26 * 3_600_000L)
+        assertFalse(DeliveryLinks.accepts(secret, tooLong, now))
+    }
+
+    @Test
+    fun onlyTheKnownDurationsParse() {
         assertNull(DeliveryLinks.parse("nonno://delivery?hours=3&until=10&sig=ab"))
         assertNull(DeliveryLinks.parse("https://example.com/delivery?hours=1&until=10&sig=ab"))
         assertNull(DeliveryLinks.parse("nonno://delivery"))

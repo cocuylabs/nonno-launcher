@@ -67,13 +67,14 @@ internal fun HomeTilesScreen(
 ) {
     val context = LocalContext.current
     val stored by settings.homeTiles.collectAsState()
+    val fixedLayout by settings.fixedLayout.collectAsState()
     val watch by store.watch.collectAsState()
     val factory = remember { directory.factoryPackages() }
     val extras =
         remember(watch.approved, factory) {
             watch.approved.filter { it !in factory }.toSet()
         }
-    val layout = remember(stored, extras) { HomeTiles.reconcile(stored, extras) }
+    val layout = remember(stored, extras, fixedLayout) { HomeTiles.reconcile(stored, extras, fixedLayout.capacity) }
     val placed = remember(layout) { (layout.order + layout.hidden).toSet() }
     val addable =
         remember(watch.pending, factory, placed) {
@@ -144,7 +145,7 @@ internal fun HomeTilesScreen(
                         DraggableTile(
                             label = tileLabel(id, directory),
                             offset = if (draggingId == id) dragOffset else 0f,
-                            canHide = id != HomeTiles.PHONE,
+                            canHide = true,
                             canMoveUp = index > 0,
                             canMoveDown = index < layout.order.lastIndex,
                             onMoveUp = { settings.moveHomeTile(id, up = true, extras) },
@@ -172,6 +173,7 @@ internal fun HomeTilesScreen(
                         ClassicPlace(
                             id = id,
                             layout = layout,
+                            pinLimit = fixedLayout.capacity,
                             onPin = { settings.applyClassicDrop(id, ClassicDrop.Pin, extras) },
                             onUnpin = { settings.applyClassicDrop(id, ClassicDrop.End(0), extras) },
                             onPage = { target ->
@@ -356,6 +358,7 @@ private fun AddTile(
 private fun ClassicPlace(
     id: String,
     layout: StoredHomeTiles,
+    pinLimit: Int,
     onPin: () -> Unit,
     onUnpin: () -> Unit,
     onPage: (Int) -> Unit,
@@ -381,11 +384,11 @@ private fun ClassicPlace(
             )
             if (pinned) {
                 TileAction(stringResource(R.string.classic_unfix), onUnpin)
-            } else if (layout.pinned.size < HomeTiles.MAX_PINNED) {
+            } else if (layout.pinned.size < pinLimit) {
                 TileAction(stringResource(R.string.classic_fix), onPin)
             }
         }
-        if (!pinned && id != HomeTiles.PHONE && layout.pageCount > 1) {
+        if (!pinned && layout.pageCount > 1) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TileAction(
                     stringResource(R.string.classic_previous),
@@ -430,6 +433,10 @@ private fun tileLabel(
             HomeTiles.CAMERA -> R.string.tile_camera
             HomeTiles.PHOTOS -> R.string.tile_photos
             HomeTiles.FAMILY -> R.string.tile_family
+            HomeTiles.SOS -> R.string.tile_sos
+            HomeTiles.DELIVERY -> R.string.delivery_home
+            HomeTiles.STORAGE -> R.string.tile_storage
+            HomeTiles.HELP -> R.string.home_help_button
             else -> null
         }
     if (builtin != null) return stringResource(builtin)

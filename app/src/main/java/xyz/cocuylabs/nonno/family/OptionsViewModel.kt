@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import xyz.cocuylabs.nonno.home.FixedLayout
+import xyz.cocuylabs.nonno.ui.theme.TextSize
 
 internal data class OptionsUiState(
     val record: PairingRecord?,
@@ -11,6 +13,9 @@ internal data class OptionsUiState(
     val theme: ThemeChoice,
     val homeMode: HomeMode,
     val classicDragLocked: Boolean,
+    val fixedLayout: FixedLayout,
+    val pageLayout: FixedLayout,
+    val textSize: TextSize,
     val deliveryStart: DeliveryStart,
     val bans: List<NumberBan>,
     val alwaysRing: List<String>,
@@ -35,6 +40,11 @@ internal class OptionsViewModel(
         refresh()
     }
 
+    fun setTextSize(size: TextSize) {
+        settings.setTextSize(size)
+        refresh()
+    }
+
     fun setHomeMode(mode: HomeMode) {
         settings.setHomeMode(mode)
         refresh()
@@ -42,6 +52,22 @@ internal class OptionsViewModel(
 
     fun setClassicDragLocked(locked: Boolean) {
         settings.setClassicDragLocked(locked)
+        refresh()
+    }
+
+    fun setPageLayout(
+        layout: FixedLayout,
+        extras: Set<String>,
+    ) {
+        settings.setPageLayout(layout, extras)
+        refresh()
+    }
+
+    fun setFixedLayout(
+        layout: FixedLayout,
+        extras: Set<String>,
+    ) {
+        settings.setFixedLayout(layout, extras)
         refresh()
     }
 
@@ -92,6 +118,9 @@ internal class OptionsViewModel(
             theme = settings.theme.value,
             homeMode = settings.homeMode.value,
             classicDragLocked = settings.classicDragLocked.value,
+            fixedLayout = settings.fixedLayout.value,
+            pageLayout = settings.pageLayout.value,
+            textSize = settings.textSize.value,
             deliveryStart = settings.deliveryStart.value,
             bans = settings.bans.value,
             alwaysRing = settings.alwaysRing.value,

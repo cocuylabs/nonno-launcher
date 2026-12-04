@@ -13,21 +13,36 @@ class HomeTilesTest {
     }
 
     @Test
-    fun phoneCannotBeHiddenAndComesBackIfTheSavedOrderLostIt() {
-        val hidden = HomeTiles.hide(StoredHomeTiles(HomeTiles.DEFAULT), HomeTiles.PHONE)
-        assertEquals(HomeTiles.DEFAULT, hidden.order)
+    fun phoneAndHelpCanBeHiddenAndStayHidden() {
+        val hiddenPhone = HomeTiles.hide(StoredHomeTiles(HomeTiles.DEFAULT), HomeTiles.PHONE)
+        assertEquals(false, HomeTiles.PHONE in hiddenPhone.order)
+        assertEquals(true, HomeTiles.PHONE in hiddenPhone.hidden)
+        val stillPhone = HomeTiles.reconcile(hiddenPhone, emptySet())
+        assertEquals(false, HomeTiles.PHONE in stillPhone.order)
+        val hiddenHelp = HomeTiles.hide(StoredHomeTiles(HomeTiles.DEFAULT), HomeTiles.HELP)
+        assertEquals(false, HomeTiles.HELP in hiddenHelp.order)
+        val stillHelp = HomeTiles.reconcile(hiddenHelp, emptySet())
+        assertEquals(false, HomeTiles.HELP in stillHelp.order)
+        val shown = HomeTiles.show(stillHelp, HomeTiles.HELP)
+        assertEquals(true, HomeTiles.HELP in shown.order)
+        assertEquals(false, HomeTiles.HELP in shown.hidden)
+    }
+
+    @Test
+    fun aButtonMissingFromTheSavedOrderComesBackUnlessItWasHidden() {
         val missing = HomeTiles.reconcile(StoredHomeTiles(order = listOf(HomeTiles.FAMILY)), emptySet())
-        assertEquals(listOf(HomeTiles.PHONE, HomeTiles.FAMILY), missing.order)
+        assertEquals(true, HomeTiles.PHONE in missing.order)
+        assertEquals(true, HomeTiles.HELP in missing.order)
     }
 
     @Test
     fun hideAndShowKeepPhoneAndPutTheButtonAtTheEnd() {
         val hidden = HomeTiles.hide(StoredHomeTiles(HomeTiles.DEFAULT), HomeTiles.MESSAGES)
-        assertEquals(listOf(HomeTiles.PHONE, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY), hidden.order)
+        assertEquals(HomeTiles.DEFAULT.filter { it != HomeTiles.MESSAGES }, hidden.order)
         assertEquals(setOf(HomeTiles.MESSAGES), hidden.hidden)
         val shown = HomeTiles.show(hidden, HomeTiles.MESSAGES)
         assertEquals(
-            listOf(HomeTiles.PHONE, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY, HomeTiles.MESSAGES),
+            HomeTiles.DEFAULT.filter { it != HomeTiles.MESSAGES } + HomeTiles.MESSAGES,
             shown.order,
         )
         assertEquals(emptySet(), shown.hidden)
@@ -37,11 +52,11 @@ class HomeTilesTest {
     fun moveSwapsNeighborsAndStopsAtTheEnds() {
         val order = HomeTiles.DEFAULT
         assertEquals(
-            listOf(HomeTiles.MESSAGES, HomeTiles.PHONE, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY),
+            listOf(HomeTiles.MESSAGES, HomeTiles.PHONE) + HomeTiles.DEFAULT.drop(2),
             HomeTiles.move(order, HomeTiles.PHONE, up = false),
         )
         assertEquals(order, HomeTiles.move(order, HomeTiles.PHONE, up = true))
-        assertEquals(order, HomeTiles.move(order, HomeTiles.FAMILY, up = false))
+        assertEquals(order, HomeTiles.move(order, HomeTiles.HELP, up = false))
     }
 
     @Test
@@ -103,7 +118,7 @@ class HomeTilesTest {
         listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY).forEach { id ->
             layout = HomeTiles.applyDrop(layout, id, ClassicDrop.Pin)
         }
-        assertEquals(HomeTiles.MAX_PINNED, layout.pinned.size)
+        assertEquals(FixedLayout.LINE_4.capacity, layout.pinned.size)
         val calendar = HomeTiles.appId("com.google.android.calendar")
         layout =
             HomeTiles.reconcile(
@@ -116,6 +131,59 @@ class HomeTilesTest {
         val moved = HomeTiles.applyDrop(added, HomeTiles.PHONE, ClassicDrop.End(1))
         assertEquals(listOf(HomeTiles.PHONE), moved.pages[1])
         assertEquals(false, HomeTiles.PHONE in moved.pages[0])
+    }
+
+    @Test
+    fun holdingTheScreenAddsAPageAfterThisOneAndRemovingItKeepsTheIcons() {
+        val start = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        val added = HomeTiles.addPageAfter(start, 0)
+        assertEquals(2, added.pageCount)
+        assertEquals(emptyList(), added.pages[1])
+        val withCamera = HomeTiles.applyDrop(added, HomeTiles.CAMERA, ClassicDrop.End(1))
+        val removed = HomeTiles.removePage(withCamera, 1)
+        assertEquals(1, removed.pageCount)
+        assertEquals(true, HomeTiles.CAMERA in removed.pages[0])
+    }
+
+    @Test
+    fun aScreenDisappearsWhenItsLastIconLeaves() {
+        val start = HomeTiles.addPage(HomeTiles.reconcile(StoredHomeTiles(), emptySet()))
+        val moved = HomeTiles.applyDrop(start, HomeTiles.CAMERA, ClassicDrop.End(1))
+        val kept = HomeTiles.removeEmptiedPages(start, moved)
+        assertEquals(2, kept.pageCount)
+        val back = HomeTiles.applyDrop(kept, HomeTiles.CAMERA, ClassicDrop.End(0))
+        val gone = HomeTiles.removeEmptiedPages(kept, back)
+        assertEquals(1, gone.pageCount)
+        assertEquals(true, HomeTiles.CAMERA in gone.pages[0])
+    }
+
+    @Test
+    fun twoRowsOfFourHoldEightAndASmallerChoiceReturnsTheRest() {
+        val packages = (1..8).map { "com.example.app$it" }.toSet()
+        var layout = HomeTiles.reconcile(StoredHomeTiles(), packages, FixedLayout.GRID_4.capacity)
+        packages.forEach { packageName ->
+            layout =
+                HomeTiles.applyDrop(
+                    layout,
+                    HomeTiles.appId(packageName),
+                    ClassicDrop.Pin,
+                    FixedLayout.GRID_4.capacity,
+                )
+        }
+        assertEquals(8, layout.pinned.size)
+        val smaller = HomeTiles.reconcile(layout, packages, FixedLayout.LINE_2.capacity)
+        assertEquals(layout.pinned.take(2), smaller.pinned)
+        assertEquals(true, layout.pinned.drop(2).all { it in smaller.pages.flatten() })
+    }
+
+    @Test
+    fun aSmallerScreenKeepsIconOrderAndMovesTheExtrasForward() {
+        val start = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        val packed = HomeTiles.reflowPages(start, FixedLayout.LINE_2.capacity)
+        assertEquals(listOf(HomeTiles.PHONE, HomeTiles.MESSAGES), packed.pages[0])
+        assertEquals(listOf(HomeTiles.CAMERA, HomeTiles.PHOTOS), packed.pages[1])
+        assertEquals(listOf(HomeTiles.FAMILY, HomeTiles.SOS), packed.pages[2])
+        assertEquals(listOf(HomeTiles.HELP), packed.pages.last())
     }
 
     @Test

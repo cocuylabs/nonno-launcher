@@ -26,11 +26,7 @@ internal fun DeliveryHoursScreen(
     NonnoScreen(modifier, onBack = onBack) {
         Text(stringResource(R.string.delivery_pick_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.delivery_pick_body), style = MaterialTheme.typography.bodyLarge)
-        listOf(
-            1 to R.string.delivery_hour_one,
-            2 to R.string.delivery_hour_two,
-            4 to R.string.delivery_hour_four,
-        ).forEach { (hours, label) ->
+        deliveryChoices.forEach { (hours, label) ->
             WideButton(stringResource(label), onClick = {
                 store.start(DeliveryLinks.untilFor(hours, System.currentTimeMillis()))
                 onDone()
@@ -89,11 +85,7 @@ internal fun DeliverySendScreen(
             Text(stringResource(R.string.delivery_send_unpaired), style = MaterialTheme.typography.bodyLarge)
         } else {
             Text(stringResource(R.string.delivery_send_body), style = MaterialTheme.typography.bodyLarge)
-            listOf(
-                1 to R.string.delivery_hour_one,
-                2 to R.string.delivery_hour_two,
-                4 to R.string.delivery_hour_four,
-            ).forEach { (hours, label) ->
+            deliveryChoices.forEach { (hours, label) ->
                 WideButton(stringResource(label), onClick = {
                     val until = DeliveryLinks.untilFor(hours, System.currentTimeMillis())
                     val link = DeliveryLinks.link(secret, hours, until)
@@ -110,6 +102,14 @@ internal fun DeliverySendScreen(
         }
     }
 }
+
+private val deliveryChoices =
+    listOf(
+        1 to R.string.delivery_hour_one,
+        2 to R.string.delivery_hour_two,
+        4 to R.string.delivery_hour_four,
+        DeliveryLinks.TODAY to R.string.delivery_hour_today,
+    )
 
 @Composable
 internal fun DeliveryLinkResultScreen(

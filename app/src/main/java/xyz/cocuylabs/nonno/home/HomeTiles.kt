@@ -12,6 +12,27 @@ data class StoredHomeTiles(
     val pages: List<List<String>> = emptyList(),
 )
 
+/** How the fixed apps sit under the classic screens. The helper picks one in Options. */
+enum class FixedLayout(
+    val columns: Int,
+    val rows: Int,
+) {
+    LINE_4(columns = 4, rows = 1),
+    GRID_2(columns = 2, rows = 2),
+    GRID_4(columns = 4, rows = 2),
+    LINE_2(columns = 2, rows = 1),
+    ;
+
+    val capacity: Int get() = columns * rows
+
+    companion object {
+        fun fromName(
+            raw: String?,
+            fallback: FixedLayout = LINE_4,
+        ): FixedLayout = entries.firstOrNull { it.name == raw } ?: fallback
+    }
+}
+
 /** Where a classic icon was dropped. */
 sealed interface ClassicDrop {
     data class Before(
@@ -51,14 +72,22 @@ sealed interface HomeTile {
 
     data object Family : HomeTile
 
+    data object Sos : HomeTile
+
+    data object Delivery : HomeTile
+
+    data object Storage : HomeTile
+
+    data object Help : HomeTile
+
     data class App(
         val packageName: String,
     ) : HomeTile
 }
 
 /**
- * Which basic-mode buttons show, and in what order.
- * Phone cannot be removed. Help is not a tile: it stays at the bottom of the home screen.
+ * Which buttons show, and in what order.
+ * Any button can be turned off. Each one sits on a screen or stays fixed.
  * There is no maximum until JC confirms one.
  */
 object HomeTiles {
@@ -67,10 +96,32 @@ object HomeTiles {
     const val CAMERA = "camera"
     const val PHOTOS = "photos"
     const val FAMILY = "family"
+    const val SOS = "sos"
+    const val DELIVERY = "delivery"
+    const val STORAGE = "storage"
+    const val HELP = "help"
     const val MAX_PAGES = 5
-    const val MAX_PINNED = 4
+    const val MAX_PINNED = 8
 
-    val DEFAULT: List<String> = listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY)
+    /** Packs classic icons in order into screens of [capacity]. Nothing is dropped. */
+    fun reflowPages(
+        layout: StoredHomeTiles,
+        capacity: Int,
+    ): StoredHomeTiles {
+        val cap = capacity.coerceIn(1, MAX_PINNED)
+        val icons = filledPages(layout).flatten()
+        if (icons.isEmpty()) return layout
+        val chunks = icons.chunked(cap).toMutableList()
+        if (chunks.size > MAX_PAGES) {
+            val tail = chunks.drop(MAX_PAGES - 1).flatten()
+            chunks.subList(MAX_PAGES - 1, chunks.size).clear()
+            chunks.add(tail)
+        }
+        return layout.copy(pages = chunks, pageCount = chunks.size)
+    }
+
+    val DEFAULT: List<String> =
+        listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY, SOS, DELIVERY, STORAGE, HELP)
 
     private const val APP_PREFIX = "app:"
 
@@ -79,22 +130,23 @@ object HomeTiles {
     fun reconcile(
         stored: StoredHomeTiles,
         extraPackages: Set<String>,
+        pinLimit: Int = FixedLayout.LINE_4.capacity,
     ): StoredHomeTiles {
         val extras = extraPackages.map(::appId).toSet()
         val known = DEFAULT.toSet() + extras
-        val hidden = stored.hidden.filter { it in known && it != PHONE }.toSet()
+        val hidden = stored.hidden.filter { it in known }.toSet()
         val source = stored.order.ifEmpty { DEFAULT }
         val kept =
             source
                 .filter { it in known && it !in hidden }
                 .distinct()
-        val withPhone = if (PHONE in kept) kept else listOf(PHONE) + kept
+        val missing = DEFAULT.filter { it !in kept && it !in hidden }
         val arrived =
             extras
                 .filter { it !in source && it !in hidden }
                 .sorted()
-        val order = withPhone + arrived
-        return arrange(stored, order, hidden)
+        val order = kept + missing + arrived
+        return arrange(stored, order, hidden, pinLimit)
     }
 
     /**
@@ -120,11 +172,33 @@ object HomeTiles {
         return ClassicDrop.End(page)
     }
 
-    fun addPage(layout: StoredHomeTiles): StoredHomeTiles {
-        val pages = filledPages(layout)
+    fun addPage(layout: StoredHomeTiles): StoredHomeTiles = addPageAfter(layout, filledPages(layout).lastIndex)
+
+    fun addPageAfter(
+        layout: StoredHomeTiles,
+        index: Int,
+    ): StoredHomeTiles {
+        val pages = filledPages(layout).toMutableList()
         if (pages.size >= MAX_PAGES) return layout.copy(pages = pages, pageCount = pages.size)
-        val next = pages + listOf(emptyList())
-        return layout.copy(pages = next, pageCount = next.size)
+        val at = (index + 1).coerceIn(0, pages.size)
+        pages.add(at, emptyList())
+        return layout.copy(pages = pages, pageCount = pages.size)
+    }
+
+    fun removePage(
+        layout: StoredHomeTiles,
+        index: Int,
+    ): StoredHomeTiles {
+        val pages = filledPages(layout)
+        if (pages.size <= 1 || index !in pages.indices) {
+            return layout.copy(pages = pages, pageCount = pages.size)
+        }
+        val kept = pages.toMutableList()
+        val icons = kept.removeAt(index)
+        val target = if (index == 0) 0 else index - 1
+        kept[target] = kept[target] + icons
+        val parked = parkPhone(kept, layout.pinned)
+        return layout.copy(pages = parked, pageCount = parked.size)
     }
 
     fun removeLastPage(layout: StoredHomeTiles): StoredHomeTiles {
@@ -135,10 +209,26 @@ object HomeTiles {
         return layout.copy(pages = next, pageCount = next.size)
     }
 
+    fun removeEmptiedPages(
+        before: StoredHomeTiles,
+        after: StoredHomeTiles,
+    ): StoredHomeTiles {
+        val previous = filledPages(before)
+        val next = filledPages(after)
+        if (previous.size != next.size) return after.copy(pages = next, pageCount = next.size)
+        val kept =
+            next.filterIndexed { index, page ->
+                page.isNotEmpty() || previous.getOrElse(index) { emptyList() }.isEmpty()
+            }
+        val pages = kept.ifEmpty { listOf(emptyList()) }
+        return after.copy(pages = pages, pageCount = pages.size)
+    }
+
     fun applyDrop(
         layout: StoredHomeTiles,
         id: String,
         drop: ClassicDrop,
+        pinLimit: Int = FixedLayout.LINE_4.capacity,
     ): StoredHomeTiles {
         if (id !in layout.order) return layout
         val pages = filledPages(layout).map { it.toMutableList() }
@@ -152,11 +242,11 @@ object HomeTiles {
             }
 
             is ClassicDrop.BeforePinned -> {
-                pinAt(layout, pages, id, drop.beforeId)
+                pinAt(layout, pages, id, drop.beforeId, pinLimit)
             }
 
             ClassicDrop.Pin -> {
-                pinAt(layout, pages, id, null)
+                pinAt(layout, pages, id, null, pinLimit)
             }
         }
     }
@@ -180,7 +270,7 @@ object HomeTiles {
         layout: StoredHomeTiles,
         id: String,
     ): StoredHomeTiles {
-        if (id == PHONE || id !in layout.order) return layout
+        if (id !in layout.order) return layout
         return layout.copy(
             order = layout.order.filter { it != id },
             hidden = layout.hidden + id,
@@ -193,7 +283,6 @@ object HomeTiles {
         layout: StoredHomeTiles,
         id: String,
     ): StoredHomeTiles {
-        if (id == PHONE) return layout.copy(hidden = layout.hidden - PHONE)
         val order = if (id in layout.order) layout.order else layout.order + id
         return layout.copy(order = order, hidden = layout.hidden - id)
     }
@@ -231,6 +320,22 @@ object HomeTiles {
                 HomeTile.Family
             }
 
+            SOS -> {
+                HomeTile.Sos
+            }
+
+            DELIVERY -> {
+                HomeTile.Delivery
+            }
+
+            STORAGE -> {
+                HomeTile.Storage
+            }
+
+            HELP -> {
+                HomeTile.Help
+            }
+
             else -> {
                 if (!id.startsWith(APP_PREFIX)) return null
                 val packageName = id.removePrefix(APP_PREFIX)
@@ -242,13 +347,15 @@ object HomeTiles {
         stored: StoredHomeTiles,
         order: List<String>,
         hidden: Set<String>,
+        pinLimit: Int,
     ): StoredHomeTiles {
         val visible = order.toSet()
+        val limit = pinLimit.coerceIn(1, MAX_PINNED)
         val pinned =
             stored.pinned
                 .filter { it in visible }
                 .distinct()
-                .take(MAX_PINNED)
+                .take(limit)
         val pageCount = stored.pageCount.coerceIn(1, MAX_PAGES)
         val seen = mutableSetOf<String>()
         val pages =
@@ -304,9 +411,11 @@ object HomeTiles {
         pages: List<MutableList<String>>,
         id: String,
         beforeId: String?,
+        pinLimit: Int,
     ): StoredHomeTiles {
+        val limit = pinLimit.coerceIn(1, MAX_PINNED)
         val already = id in layout.pinned
-        if (!already && layout.pinned.size >= MAX_PINNED) return layout
+        if (!already && layout.pinned.size >= limit) return layout
         if (beforeId == id) return layout
         pages.forEach { it.remove(id) }
         val pinned = layout.pinned.filter { it != id }.toMutableList()
@@ -317,7 +426,7 @@ object HomeTiles {
                 pinned.indexOf(beforeId).let { if (it < 0) pinned.size else it }
             }
         pinned.add(index, id)
-        val kept = pinned.take(MAX_PINNED)
+        val kept = pinned.take(limit)
         val parked = parkPhone(pages.map { it.toList() }, kept)
         return layout.copy(pinned = kept, pages = parked, pageCount = parked.size)
     }

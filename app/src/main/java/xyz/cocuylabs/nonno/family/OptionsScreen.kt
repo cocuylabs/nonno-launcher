@@ -14,14 +14,22 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -35,10 +43,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -46,10 +59,12 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.CarefulApp
+import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.TextSize
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -67,6 +82,7 @@ internal fun OptionsScreen(
     onRemovePairing: () -> Unit,
     onToggleSilence: () -> Unit,
     onTheme: (ThemeChoice) -> Unit,
+    onTextSize: (TextSize) -> Unit,
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
     onNumbers: () -> Unit,
@@ -79,6 +95,8 @@ internal fun OptionsScreen(
     onRemoveApp: (String) -> Unit,
     onHomeMode: (HomeMode) -> Unit,
     onClassicDragLocked: (Boolean) -> Unit,
+    onFixedLayout: (FixedLayout) -> Unit,
+    onPageLayout: (FixedLayout) -> Unit,
     hasPhoto: Boolean,
     onPickPhoto: (Uri) -> Boolean,
     onRemovePhoto: () -> Unit,
@@ -146,6 +164,12 @@ internal fun OptionsScreen(
             onCheckedChange = onClassicDragLocked,
             detail = stringResource(R.string.classic_lock_body),
         )
+        Text(stringResource(R.string.classic_page_layout_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.classic_page_layout_body), style = MaterialTheme.typography.bodyLarge)
+        LayoutChoices(selected = state.pageLayout, onSelect = onPageLayout)
+        Text(stringResource(R.string.classic_fixed_layout_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.classic_fixed_layout_body), style = MaterialTheme.typography.bodyLarge)
+        LayoutChoices(selected = state.fixedLayout, onSelect = onFixedLayout)
         WideButton(stringResource(R.string.tiles_open), onHomeTiles, filled = false)
         if (pendingApps.isNotEmpty()) {
             SectionTitle(stringResource(R.string.apps_list_title))
@@ -163,6 +187,15 @@ internal fun OptionsScreen(
         }
         WideButton(stringResource(R.string.allowed_open), onAllowed, filled = false)
         HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+        Text(stringResource(R.string.text_size_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.text_size_body), style = MaterialTheme.typography.bodyLarge)
+        TextSize.entries.forEach { size ->
+            WideButton(
+                stringResource(textSizeName(size)),
+                { onTextSize(size) },
+                filled = state.textSize == size,
+            )
+        }
         Text(stringResource(R.string.options_theme), style = MaterialTheme.typography.titleLarge)
         StatusLine(stringResource(themeName(state.theme)))
         WideButton(
@@ -737,6 +770,110 @@ private fun themeName(choice: ThemeChoice): Int =
         ThemeChoice.SYSTEM -> R.string.options_theme_name_system
         ThemeChoice.LIGHT -> R.string.options_theme_name_light
         ThemeChoice.DARK -> R.string.options_theme_name_dark
+    }
+
+private fun textSizeName(size: TextSize): Int =
+    when (size) {
+        TextSize.NORMAL -> R.string.text_size_normal
+        TextSize.LARGE -> R.string.text_size_large
+        TextSize.LARGER -> R.string.text_size_larger
+        TextSize.LARGEST -> R.string.text_size_largest
+    }
+
+/** Four pictures of the grid. The name stays under each picture. */
+@Composable
+private fun LayoutChoices(
+    selected: FixedLayout,
+    onSelect: (FixedLayout) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        FixedLayout.entries.chunked(2).forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                row.forEach { layout ->
+                    LayoutChoice(
+                        layout = layout,
+                        selected = selected == layout,
+                        onClick = { onSelect(layout) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LayoutChoice(
+    layout: FixedLayout,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(20.dp)
+    val borderColor =
+        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    Column(
+        modifier =
+            modifier
+                .heightIn(min = MinTouchTarget)
+                .clip(shape)
+                .border(width = if (selected) 4.dp else 2.dp, color = borderColor, shape = shape)
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        LayoutPreview(layout = layout, selected = selected)
+        Text(
+            stringResource(fixedLayoutName(layout)),
+            style = MaterialTheme.typography.bodyLarge.copy(hyphens = Hyphens.None),
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun LayoutPreview(
+    layout: FixedLayout,
+    selected: Boolean,
+) {
+    val mark = MaterialTheme.colorScheme.onSurface
+    Column(
+        modifier =
+            Modifier
+                .height(56.dp)
+                .clearAndSetSemantics {},
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        repeat(layout.rows) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                repeat(layout.columns) {
+                    val cell = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
+                    Box(
+                        if (selected) {
+                            cell.background(mark)
+                        } else {
+                            cell.border(width = 2.dp, color = mark, shape = RoundedCornerShape(6.dp))
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun fixedLayoutName(layout: FixedLayout): Int =
+    when (layout) {
+        FixedLayout.LINE_4 -> R.string.classic_fixed_line_4
+        FixedLayout.GRID_2 -> R.string.classic_fixed_grid_2
+        FixedLayout.GRID_4 -> R.string.classic_fixed_grid_4
+        FixedLayout.LINE_2 -> R.string.classic_fixed_line_2
     }
 
 private fun homeModeName(mode: HomeMode): Int =

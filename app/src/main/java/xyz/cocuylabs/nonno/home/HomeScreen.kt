@@ -30,6 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -83,8 +84,11 @@ fun HomeScreen(
     classic: Boolean = false,
     classicLayout: StoredHomeTiles = StoredHomeTiles(),
     classicDragLocked: Boolean = false,
+    fixedLayout: FixedLayout = FixedLayout.LINE_4,
+    pageLayout: FixedLayout = FixedLayout.GRID_4,
     onClassicDrop: (String, ClassicDrop) -> Unit = { _, _ -> },
-    onClassicNewPage: (String?) -> Unit = {},
+    onAddPage: (Int) -> Unit = {},
+    onRemovePage: (Int) -> Unit = {},
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         HomeBackdrop(background)
@@ -94,6 +98,8 @@ fun HomeScreen(
                 layout = classicLayout,
                 appLabels = appLabels,
                 locked = classicDragLocked,
+                fixedLayout = fixedLayout,
+                pageLayout = pageLayout,
                 onPhoto = background != null,
                 onAppTile = onAppTile,
                 onFamilyTile = onFamilyTile,
@@ -103,7 +109,8 @@ fun HomeScreen(
                 onExtraApp = onExtraApp,
                 onHelp = onHelp,
                 onDrop = onClassicDrop,
-                onNewPage = onClassicNewPage,
+                onAddPage = onAddPage,
+                onRemovePage = onRemovePage,
             )
         } else {
             Column(
@@ -116,19 +123,25 @@ fun HomeScreen(
             ) {
                 HomeClock(now = state.now, onPhoto = background != null)
                 TileGrid(
-                    homeCells(
-                        state,
-                        tiles,
-                        appLabels,
-                        onAppTile,
-                        onFamilyTile,
-                        onSos,
-                        onStorage,
-                        onDelivery,
-                        onExtraApp,
-                        onHelp,
-                    ),
+                    tiles.mapNotNull { tile ->
+                        gridCell(
+                            tile,
+                            state,
+                            appLabels,
+                            context = LocalContext.current,
+                            onAppTile,
+                            onFamilyTile,
+                            onSos,
+                            onStorage,
+                            onDelivery,
+                            onExtraApp,
+                            onHelp,
+                        )
+                    },
                 )
+                if (tiles.none { it is HomeTile.Help }) {
+                    HelpDoor(onHelp)
+                }
             }
         }
     }
@@ -237,120 +250,13 @@ internal sealed interface TileMark {
     ) : TileMark
 }
 
-internal enum class CellPlace { GRID, DOCK }
-
 internal data class HomeCell(
     val id: String,
     val label: String,
     val onClick: () -> Unit,
     val mark: TileMark,
     val tone: TileTone,
-    val place: CellPlace = CellPlace.GRID,
 )
-
-@Composable
-private fun homeCells(
-    state: HomeUiState,
-    tiles: List<HomeTile>,
-    appLabels: Map<String, String>,
-    onAppTile: (HomeApp) -> Unit,
-    onFamilyTile: () -> Unit,
-    onSos: () -> Unit,
-    onStorage: () -> Unit,
-    onDelivery: () -> Unit,
-    onExtraApp: (String) -> Unit,
-    onHelp: () -> Unit,
-): List<HomeCell> {
-    val context = LocalContext.current
-    val cells = mutableListOf<HomeCell>()
-    cells +=
-        HomeCell(
-            "dock:sos",
-            stringResource(R.string.tile_sos),
-            onSos,
-            TileMark.Drawn(R.drawable.ic_tile_sos),
-            TileTone.DANGER,
-            CellPlace.DOCK,
-        )
-    deliveryCell(state, onDelivery)?.let { cells += it }
-    tiles.forEach { tile ->
-        when (tile) {
-            HomeTile.Phone -> {
-                cells +=
-                    appCell(HomeTiles.PHONE, HomeApp.PHONE, R.string.tile_phone, context) { onAppTile(HomeApp.PHONE) }
-            }
-
-            HomeTile.Messages -> {
-                cells +=
-                    appCell(HomeTiles.MESSAGES, HomeApp.MESSAGES, R.string.tile_messages, context) {
-                        onAppTile(HomeApp.MESSAGES)
-                    }
-            }
-
-            HomeTile.Camera -> {
-                cells +=
-                    appCell(
-                        HomeTiles.CAMERA,
-                        HomeApp.CAMERA,
-                        R.string.tile_camera,
-                        context,
-                    ) { onAppTile(HomeApp.CAMERA) }
-            }
-
-            HomeTile.Photos -> {
-                cells +=
-                    appCell(
-                        HomeTiles.PHOTOS,
-                        HomeApp.PHOTOS,
-                        R.string.tile_photos,
-                        context,
-                    ) { onAppTile(HomeApp.PHOTOS) }
-            }
-
-            HomeTile.Family -> {
-                cells +=
-                    HomeCell(
-                        HomeTiles.FAMILY,
-                        stringResource(R.string.tile_family),
-                        onFamilyTile,
-                        TileMark.Drawn(R.drawable.ic_tile_family),
-                        TileTone.NORMAL,
-                    )
-            }
-
-            is HomeTile.App -> {
-                val label = appLabels[tile.packageName] ?: return@forEach
-                cells +=
-                    HomeCell(
-                        HomeTiles.appId(tile.packageName),
-                        label,
-                        { onExtraApp(tile.packageName) },
-                        TileMark.App(tile.packageName),
-                        TileTone.NORMAL,
-                    )
-            }
-        }
-    }
-    cells +=
-        HomeCell(
-            "dock:storage",
-            stringResource(R.string.tile_storage),
-            onStorage,
-            TileMark.Drawn(R.drawable.ic_tile_storage),
-            TileTone.NORMAL,
-            CellPlace.DOCK,
-        )
-    cells +=
-        HomeCell(
-            "dock:help",
-            stringResource(R.string.home_help_button),
-            onHelp,
-            TileMark.Drawn(R.drawable.ic_tile_help),
-            TileTone.HELP,
-            CellPlace.DOCK,
-        )
-    return cells
-}
 
 @Composable
 private fun appCell(
@@ -385,12 +291,11 @@ private fun deliveryCell(
             stringResource(if (soon) R.string.delivery_home_ending else R.string.delivery_home_until, time)
         }
     return HomeCell(
-        "dock:delivery",
+        HomeTiles.DELIVERY,
         label,
         onDelivery,
         TileMark.Drawn(R.drawable.ic_tile_delivery),
         TileTone.WARNING,
-        CellPlace.DOCK,
     )
 }
 
@@ -400,6 +305,8 @@ private fun ClassicColumn(
     layout: StoredHomeTiles,
     appLabels: Map<String, String>,
     locked: Boolean,
+    fixedLayout: FixedLayout,
+    pageLayout: FixedLayout,
     onPhoto: Boolean,
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
@@ -409,48 +316,45 @@ private fun ClassicColumn(
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onDrop: (String, ClassicDrop) -> Unit,
-    onNewPage: (String?) -> Unit,
+    onAddPage: (Int) -> Unit,
+    onRemovePage: (Int) -> Unit,
 ) {
     val context = LocalContext.current
-    val dock =
-        listOfNotNull(
-            HomeCell(
-                "dock:sos",
-                stringResource(R.string.tile_sos),
-                onSos,
-                TileMark.Drawn(R.drawable.ic_tile_sos),
-                TileTone.DANGER,
-                CellPlace.DOCK,
-            ),
-            deliveryCell(state, onDelivery),
-            HomeCell(
-                "dock:storage",
-                stringResource(R.string.tile_storage),
-                onStorage,
-                TileMark.Drawn(R.drawable.ic_tile_storage),
-                TileTone.NORMAL,
-                CellPlace.DOCK,
-            ),
-            HomeCell(
-                "dock:help",
-                stringResource(R.string.home_help_button),
-                onHelp,
-                TileMark.Drawn(R.drawable.ic_tile_help),
-                TileTone.HELP,
-                CellPlace.DOCK,
-            ),
-        )
     val pages =
         layout.pages.map { page ->
             page.mapNotNull { id ->
                 val tile = HomeTiles.toTile(id) ?: return@mapNotNull null
-                gridCell(tile, appLabels, context, onAppTile, onFamilyTile, onExtraApp)
+                gridCell(
+                    tile,
+                    state,
+                    appLabels,
+                    context,
+                    onAppTile,
+                    onFamilyTile,
+                    onSos,
+                    onStorage,
+                    onDelivery,
+                    onExtraApp,
+                    onHelp,
+                )
             }
         }
     val pinned =
         layout.pinned.mapNotNull { id ->
             val tile = HomeTiles.toTile(id) ?: return@mapNotNull null
-            gridCell(tile, appLabels, context, onAppTile, onFamilyTile, onExtraApp)
+            gridCell(
+                tile,
+                state,
+                appLabels,
+                context,
+                onAppTile,
+                onFamilyTile,
+                onSos,
+                onStorage,
+                onDelivery,
+                onExtraApp,
+                onHelp,
+            )
         }
     Column(
         modifier =
@@ -464,12 +368,33 @@ private fun ClassicColumn(
         ClassicBoard(
             pages = pages.ifEmpty { listOf(emptyList()) },
             pinned = pinned,
-            dock = dock,
             locked = locked,
+            fixedLayout = fixedLayout,
+            pageLayout = pageLayout,
             onPhoto = onPhoto,
             onDrop = onDrop,
-            onNewPage = onNewPage,
+            onAddPage = onAddPage,
+            onRemovePage = onRemovePage,
             modifier = Modifier.weight(1f),
+        )
+        if (HomeTiles.HELP !in layout.order) {
+            HelpDoor(onHelp)
+        }
+    }
+}
+
+@Composable
+private fun HelpDoor(onHelp: () -> Unit) {
+    OutlinedButton(
+        onClick = onHelp,
+        modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+    ) {
+        Text(
+            stringResource(R.string.home_help_button),
+            style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.None),
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -477,11 +402,16 @@ private fun ClassicColumn(
 @Composable
 private fun gridCell(
     tile: HomeTile,
+    state: HomeUiState,
     appLabels: Map<String, String>,
     context: Context,
     onAppTile: (HomeApp) -> Unit,
     onFamilyTile: () -> Unit,
+    onSos: () -> Unit,
+    onStorage: () -> Unit,
+    onDelivery: () -> Unit,
     onExtraApp: (String) -> Unit,
+    onHelp: () -> Unit,
 ): HomeCell? =
     when (tile) {
         HomeTile.Phone -> {
@@ -512,6 +442,40 @@ private fun gridCell(
                 onFamilyTile,
                 TileMark.Drawn(R.drawable.ic_tile_family),
                 TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.Sos -> {
+            HomeCell(
+                HomeTiles.SOS,
+                stringResource(R.string.tile_sos),
+                onSos,
+                TileMark.Drawn(R.drawable.ic_tile_sos),
+                TileTone.DANGER,
+            )
+        }
+
+        HomeTile.Delivery -> {
+            deliveryCell(state, onDelivery)
+        }
+
+        HomeTile.Storage -> {
+            HomeCell(
+                HomeTiles.STORAGE,
+                stringResource(R.string.tile_storage),
+                onStorage,
+                TileMark.Drawn(R.drawable.ic_tile_storage),
+                TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.Help -> {
+            HomeCell(
+                HomeTiles.HELP,
+                stringResource(R.string.home_help_button),
+                onHelp,
+                TileMark.Drawn(R.drawable.ic_tile_help),
+                TileTone.HELP,
             )
         }
 

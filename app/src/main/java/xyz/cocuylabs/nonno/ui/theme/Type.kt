@@ -39,6 +39,21 @@ private fun style(
     fontWeight = weight,
 )
 
+/** In-app text scale. Normal is the current size. It stacks on the system font size, and body text stays at least 20sp. */
+enum class TextSize(
+    val scale: Float,
+) {
+    NORMAL(1f),
+    LARGE(1.25f),
+    LARGER(1.5f),
+    LARGEST(1.75f),
+    ;
+
+    companion object {
+        fun fromName(raw: String?): TextSize = entries.firstOrNull { it.name == raw } ?: NORMAL
+    }
+}
+
 /** Body and label text never go below 20sp (product rule for older adults). */
 val NonnoTypography =
     Typography(

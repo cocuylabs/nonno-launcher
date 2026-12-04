@@ -1,28 +1,36 @@
 package xyz.cocuylabs.nonno.home
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.drag
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -38,7 +46,9 @@ import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.boundsInRoot
@@ -47,17 +57,19 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.ButtonContentPadding
-import xyz.cocuylabs.nonno.ui.ButtonLabel
+import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import kotlin.math.roundToInt
 
@@ -65,104 +77,211 @@ import kotlin.math.roundToInt
 internal fun ClassicBoard(
     pages: List<List<HomeCell>>,
     pinned: List<HomeCell>,
-    dock: List<HomeCell>,
     locked: Boolean,
+    fixedLayout: FixedLayout,
+    pageLayout: FixedLayout,
     onPhoto: Boolean,
     onDrop: (String, ClassicDrop) -> Unit,
-    onNewPage: (String?) -> Unit,
+    onAddPage: (Int) -> Unit,
+    onRemovePage: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val pagerState = rememberPagerState { pages.size.coerceAtLeast(1) }
     val scope = rememberCoroutineScope()
     val slots = remember { SnapshotStateMap<String, ClassicSlot>() }
     var pinnedZone by remember { mutableStateOf<ClassicSlot?>(null) }
-    var previousZone by remember { mutableStateOf<ClassicSlot?>(null) }
-    var nextZone by remember { mutableStateOf<ClassicSlot?>(null) }
-    var newPageZone by remember { mutableStateOf<ClassicSlot?>(null) }
+    var workspace by remember { mutableStateOf<Rect?>(null) }
     var followNewPage by remember { mutableIntStateOf(-1) }
+    var pageMenu by remember { mutableStateOf(false) }
     var boardOrigin by remember { mutableStateOf(Offset.Zero) }
+    var boardBounds by remember { mutableStateOf<Rect?>(null) }
     var draggingId by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableStateOf(Offset.Zero) }
     var origin by remember { mutableStateOf<ClassicSlot?>(null) }
     val page = pagerState.currentPage
-    val showPinned = !locked || pinned.isNotEmpty()
-    val canAddPage = !locked && pages.size < HomeTiles.MAX_PAGES
+    val showPinned = pinned.isNotEmpty() || draggingId != null
     val dragging = pages.flatten().plus(pinned).firstOrNull { it.id == draggingId }
+    val pageState = rememberUpdatedState(page)
+    val countState = rememberUpdatedState(pages.size)
+    val onDropState = rememberUpdatedState(onDrop)
+    val onHoldState = rememberUpdatedState { if (!locked) pageMenu = true }
+    val cellsState = rememberUpdatedState((pages.flatten() + pinned).associateBy { it.id })
+    val pinnedZoneState = rememberUpdatedState(pinnedZone)
+    val boardOriginState = rememberUpdatedState(boardOrigin)
+    val workspaceState = rememberUpdatedState(workspace)
+    val edgePx = with(LocalDensity.current) { 48.dp.toPx() }
+    val screenOf = stringResource(R.string.classic_screen_of, page + 1, pages.size)
+    val addLabel = stringResource(R.string.classic_add_screen)
+    val removeLabel = stringResource(R.string.classic_remove_this)
+    val fixedLabel = stringResource(R.string.classic_fixed)
 
-    LaunchedEffect(pages.size, followNewPage, canAddPage) {
-        if (!canAddPage) newPageZone = null
-        if (followNewPage >= 0 && pages.lastIndex >= followNewPage) {
-            pagerState.scrollToPage(pages.lastIndex)
+    LaunchedEffect(pages.size, followNewPage) {
+        if (followNewPage in pages.indices) {
+            pagerState.scrollToPage(followNewPage)
             followNewPage = -1
+        } else if (pagerState.currentPage > pages.lastIndex) {
+            pagerState.scrollToPage(pages.lastIndex.coerceAtLeast(0))
+        }
+    }
+
+    LaunchedEffect(draggingId, dragOffset, page, pages.size) {
+        val from = origin ?: return@LaunchedEffect
+        if (draggingId == null) return@LaunchedEffect
+        val bounds = boardBounds ?: return@LaunchedEffect
+        val x = (from.left + from.right) / 2f + dragOffset.x
+        val goNext = x > bounds.right - edgePx
+        val goPrev = x < bounds.left + edgePx
+        if (!goNext && !goPrev) return@LaunchedEffect
+        delay(320)
+        if (draggingId == null) return@LaunchedEffect
+        if (goNext) {
+            if (page < pages.lastIndex) {
+                pagerState.animateScrollToPage(page + 1)
+            } else if (pages.size < HomeTiles.MAX_PAGES) {
+                followNewPage = pages.size
+                onAddPage(page)
+            }
+        } else if (page > 0) {
+            pagerState.animateScrollToPage(page - 1)
         }
     }
 
     Box(
-        modifier.onGloballyPositioned { boardOrigin = it.positionInRoot() },
+        modifier
+            .onGloballyPositioned {
+                boardOrigin = it.positionInRoot()
+                boardBounds = it.boundsInRoot()
+            }.pointerInput(locked) {
+                if (locked) return@pointerInput
+                val timeout = viewConfiguration.longPressTimeoutMillis
+                val slop = viewConfiguration.touchSlop
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    val root = boardOriginState.value + down.position
+                    val hit =
+                        slots.values.firstOrNull { slot ->
+                            root.x in slot.left..slot.right && root.y in slot.top..slot.bottom
+                        }
+                    if (hit != null) {
+                        down.consume()
+                        var overshoot = Offset.Zero
+                        val dragged =
+                            awaitTouchSlopOrCancellation(down.id) { change, over ->
+                                change.consume()
+                                overshoot = over
+                            }
+                        if (dragged == null) {
+                            cellsState.value[hit.id]?.onClick?.invoke()
+                            return@awaitEachGesture
+                        }
+                        draggingId = hit.id
+                        origin = hit
+                        dragOffset = overshoot
+                        val finished =
+                            drag(dragged.id) { change ->
+                                dragOffset += change.positionChange()
+                                change.consume()
+                            }
+                        val id = draggingId
+                        val from = origin
+                        val offset = dragOffset
+                        val currentPage = pageState.value
+                        val zone = pinnedZoneState.value
+                        val currentSlots = slots.values.toList()
+                        draggingId = null
+                        dragOffset = Offset.Zero
+                        origin = null
+                        if (finished && id != null && from != null) {
+                            finishDrop(id, from, offset, currentPage, currentSlots, zone, onDropState.value)
+                        }
+                    } else {
+                        val area = workspaceState.value
+                        val onWorkspace =
+                            area != null && root.x in area.left..area.right && root.y in area.top..area.bottom
+                        if (!onWorkspace) return@awaitEachGesture
+                        val completed =
+                            withTimeoutOrNull(timeout) {
+                                var heldStill = true
+                                while (heldStill) {
+                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                    val change = event.changes.firstOrNull { it.id == down.id }
+                                    if (
+                                        change == null ||
+                                        !change.pressed ||
+                                        (change.position - down.position).getDistance() > slop
+                                    ) {
+                                        heldStill = false
+                                    }
+                                }
+                                true
+                            }
+                        if (completed == null) onHoldState.value()
+                    }
+                }
+            },
     ) {
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = draggingId == null,
-                modifier = Modifier.weight(1f).fillMaxWidth(),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .onGloballyPositioned { workspace = it.boundsInRoot() }
+                        .semantics {
+                            contentDescription = screenOf
+                            if (locked) return@semantics
+                            val actions = mutableListOf<CustomAccessibilityAction>()
+                            if (countState.value < HomeTiles.MAX_PAGES) {
+                                actions +=
+                                    CustomAccessibilityAction(addLabel) {
+                                        onAddPage(page)
+                                        true
+                                    }
+                            }
+                            if (countState.value > 1) {
+                                actions +=
+                                    CustomAccessibilityAction(removeLabel) {
+                                        onRemovePage(page)
+                                        true
+                                    }
+                            }
+                            customActions = actions
+                        },
             ) { index ->
                 PageGrid(
                     cells = pages.getOrNull(index).orEmpty(),
                     page = index,
                     pageCount = pages.size,
                     pinnedCount = pinned.size,
+                    pinLimit = fixedLayout.capacity,
+                    pageLayout = pageLayout,
                     locked = locked,
                     onPhoto = onPhoto,
                     draggingId = draggingId,
                     slots = slots,
                     onDrop = onDrop,
-                    onDragStart = { id, over ->
-                        draggingId = id
-                        origin = slots[id]
-                        dragOffset = over
-                    },
-                    onDrag = { dragOffset += it },
-                    onDragEnd = {
-                        val id = draggingId
-                        val from = origin
-                        val offset = dragOffset
-                        draggingId = null
-                        dragOffset = Offset.Zero
-                        origin = null
-                        if (id != null && from != null) {
-                            finishDrop(
-                                id,
-                                from,
-                                offset,
-                                page,
-                                pages.lastIndex,
-                                slots.values.toList(),
-                                pinnedZone,
-                                previousZone,
-                                nextZone,
-                                newPageZone,
-                                onDrop,
-                                onNewPage = { moved ->
-                                    followNewPage = pages.size
-                                    onNewPage(moved)
-                                },
-                            )
-                        }
-                    },
-                    onDragCancel = {
-                        draggingId = null
-                        dragOffset = Offset.Zero
-                        origin = null
-                    },
                 )
             }
+            PageDots(
+                count = pages.size,
+                current = page,
+                onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
+            )
             if (showPinned) {
-                Text(stringResource(R.string.classic_fixed), style = MaterialTheme.typography.titleLarge)
-                Row(
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(MaterialTheme.colorScheme.outline),
+                )
+                BoxWithConstraints(
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = MinTouchTarget)
+                            .semantics { contentDescription = fixedLabel }
                             .onGloballyPositioned { coords ->
                                 val bounds = coords.boundsInRoot()
                                 pinnedZone =
@@ -175,125 +294,38 @@ internal fun ClassicBoard(
                                         pinned = true,
                                     )
                             },
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    if (pinned.isEmpty()) {
-                        Text(
-                            stringResource(R.string.classic_fixed_hint),
-                            modifier = Modifier.padding(horizontal = 8.dp),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    pinned.forEach { cell ->
-                        MovableIcon(
-                            cell = cell,
-                            page = 0,
-                            pageCount = pages.size,
-                            pinned = true,
-                            pinnedCount = pinned.size,
-                            locked = locked,
-                            onPhoto = onPhoto,
-                            dragging = draggingId == cell.id,
-                            slots = slots,
-                            onDrop = onDrop,
-                            onDragStart = { id, over ->
-                                draggingId = id
-                                origin = slots[id]
-                                dragOffset = over
-                            },
-                            onDrag = { dragOffset += it },
-                            onDragEnd = {
-                                val id = draggingId
-                                val from = origin
-                                val offset = dragOffset
-                                draggingId = null
-                                dragOffset = Offset.Zero
-                                origin = null
-                                if (id != null && from != null) {
-                                    finishDrop(
-                                        id,
-                                        from,
-                                        offset,
-                                        page,
-                                        pages.lastIndex,
-                                        slots.values.toList(),
-                                        pinnedZone,
-                                        previousZone,
-                                        nextZone,
-                                        newPageZone,
-                                        onDrop,
-                                        onNewPage = { moved ->
-                                            followNewPage = pages.size
-                                            onNewPage(moved)
-                                        },
+                    val columns = fixedLayout.columns
+                    val cell = (maxWidth - 8.dp * (columns - 1)) / columns
+                    val rows = pinned.chunked(columns).ifEmpty { listOf(emptyList()) }
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        rows.forEach { row ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                row.forEach { icon ->
+                                    MovableIcon(
+                                        cell = icon,
+                                        page = 0,
+                                        pageCount = pages.size,
+                                        pinned = true,
+                                        pinnedCount = pinned.size,
+                                        pinLimit = fixedLayout.capacity,
+                                        locked = locked,
+                                        onPhoto = onPhoto,
+                                        dragging = draggingId == icon.id,
+                                        slots = slots,
+                                        onDrop = onDrop,
+                                        modifier = Modifier.width(cell),
                                     )
                                 }
-                            },
-                            onDragCancel = {
-                                draggingId = null
-                                dragOffset = Offset.Zero
-                                origin = null
-                            },
-                            modifier = Modifier.width(88.dp),
-                        )
+                                repeat(columns - row.size) { Spacer(Modifier.width(cell)) }
+                            }
+                        }
                     }
                 }
             }
-            if (canAddPage) {
-                OutlinedButton(
-                    onClick = {
-                        followNewPage = pages.size
-                        onNewPage(null)
-                    },
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = MinTouchTarget)
-                            .onGloballyPositioned { coords ->
-                                val bounds = coords.boundsInRoot()
-                                newPageZone =
-                                    ClassicSlot(
-                                        id = "new-page",
-                                        left = bounds.left,
-                                        top = bounds.top,
-                                        right = bounds.right,
-                                        bottom = bounds.bottom,
-                                        pinned = false,
-                                    )
-                            },
-                    contentPadding = ButtonContentPadding,
-                ) {
-                    ButtonLabel(stringResource(R.string.classic_add_screen))
-                }
-            }
-            if (pages.size > 1) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    ScreenButton(
-                        label = stringResource(R.string.classic_previous),
-                        enabled = page > 0,
-                        onClick = { scope.launch { pagerState.animateScrollToPage(page - 1) } },
-                        onPlace = { previousZone = it },
-                    )
-                    Text(
-                        stringResource(R.string.classic_screen_of, page + 1, pages.size),
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center,
-                    )
-                    ScreenButton(
-                        label = stringResource(R.string.classic_next),
-                        enabled = page < pages.lastIndex,
-                        onClick = { scope.launch { pagerState.animateScrollToPage(page + 1) } },
-                        onPlace = { nextZone = it },
-                    )
-                }
-            }
-            ClassicDock(dock, onPhoto)
         }
         val from = origin
         if (dragging != null && from != null) {
@@ -314,6 +346,23 @@ internal fun ClassicBoard(
                         }.semantics { hideFromAccessibility() },
             )
         }
+        if (pageMenu) {
+            BackHandler { pageMenu = false }
+            PageMenu(
+                canAdd = pages.size < HomeTiles.MAX_PAGES,
+                canRemove = pages.size > 1,
+                onAdd = {
+                    pageMenu = false
+                    followNewPage = page + 1
+                    onAddPage(page)
+                },
+                onRemove = {
+                    pageMenu = false
+                    onRemovePage(page)
+                },
+                onClose = { pageMenu = false },
+            )
+        }
     }
 }
 
@@ -322,37 +371,13 @@ private fun finishDrop(
     from: ClassicSlot,
     offset: Offset,
     page: Int,
-    lastPage: Int,
     slots: List<ClassicSlot>,
     pinnedZone: ClassicSlot?,
-    previousZone: ClassicSlot?,
-    nextZone: ClassicSlot?,
-    newPageZone: ClassicSlot?,
     onDrop: (String, ClassicDrop) -> Unit,
-    onNewPage: (String) -> Unit,
 ) {
     val x = (from.left + from.right) / 2f + offset.x
     val y = (from.top + from.bottom) / 2f + offset.y
-
-    fun hits(slot: ClassicSlot?): Boolean = slot != null && x in slot.left..slot.right && y in slot.top..slot.bottom
-    if (hits(newPageZone)) {
-        onNewPage(id)
-        return
-    }
-    val drop =
-        when {
-            hits(nextZone) && page < lastPage -> {
-                ClassicDrop.End(page + 1)
-            }
-
-            hits(previousZone) && page > 0 -> {
-                ClassicDrop.End(page - 1)
-            }
-
-            else -> {
-                HomeTiles.resolveDrop(x, y, page, id, slots, pinnedZone)
-            }
-        }
+    val drop = HomeTiles.resolveDrop(x, y, page, id, slots, pinnedZone)
     if (drop != null) onDrop(id, drop)
 }
 
@@ -362,16 +387,15 @@ private fun PageGrid(
     page: Int,
     pageCount: Int,
     pinnedCount: Int,
+    pinLimit: Int,
+    pageLayout: FixedLayout,
     locked: Boolean,
     onPhoto: Boolean,
     draggingId: String?,
     slots: SnapshotStateMap<String, ClassicSlot>,
     onDrop: (String, ClassicDrop) -> Unit,
-    onDragStart: (String, Offset) -> Unit,
-    onDrag: (Offset) -> Unit,
-    onDragEnd: () -> Unit,
-    onDragCancel: () -> Unit,
 ) {
+    val columns = pageLayout.columns
     Column(
         modifier =
             Modifier
@@ -382,7 +406,7 @@ private fun PageGrid(
         if (cells.isEmpty()) {
             Text(stringResource(R.string.classic_empty), style = MaterialTheme.typography.bodyLarge)
         }
-        cells.chunked(3).forEach { row ->
+        cells.chunked(columns).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -394,19 +418,103 @@ private fun PageGrid(
                         pageCount = pageCount,
                         pinned = false,
                         pinnedCount = pinnedCount,
+                        pinLimit = pinLimit,
                         locked = locked,
                         onPhoto = onPhoto,
                         dragging = draggingId == cell.id,
                         slots = slots,
                         onDrop = onDrop,
-                        onDragStart = onDragStart,
-                        onDrag = onDrag,
-                        onDragEnd = onDragEnd,
-                        onDragCancel = onDragCancel,
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PageDots(
+    count: Int,
+    current: Int,
+    onSelect: (Int) -> Unit,
+) {
+    if (count <= 1) return
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(count) { index ->
+            val label = stringResource(R.string.classic_screen, index + 1)
+            val on = index == current
+            Box(
+                modifier =
+                    Modifier
+                        .size(MinTouchTarget)
+                        .semantics {
+                            contentDescription = label
+                            selected = on
+                        }.clickable { onSelect(index) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier
+                        .height(12.dp)
+                        .width(if (on) 32.dp else 12.dp)
+                        .background(
+                            if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                            CircleShape,
+                        ),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PageMenu(
+    canAdd: Boolean,
+    canRemove: Boolean,
+    onAdd: () -> Unit,
+    onRemove: () -> Unit,
+    onClose: () -> Unit,
+) {
+    Box(Modifier.fillMaxSize().zIndex(4f)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.45f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClose,
+                ),
+        )
+        Surface(
+            modifier =
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown().consume()
+                        }
+                    },
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            color = MaterialTheme.colorScheme.surface,
+        ) {
+            Column(
+                Modifier.padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.classic_pages_title), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.classic_pages_body), style = MaterialTheme.typography.bodyLarge)
+                if (canAdd) WideButton(stringResource(R.string.classic_add_screen), onAdd)
+                if (canRemove) {
+                    WideButton(stringResource(R.string.classic_remove_this), onRemove, filled = false)
+                }
+                WideButton(stringResource(R.string.classic_pages_close), onClose, filled = false)
             }
         }
     }
@@ -419,22 +527,14 @@ private fun MovableIcon(
     pageCount: Int,
     pinned: Boolean,
     pinnedCount: Int,
+    pinLimit: Int,
     locked: Boolean,
     onPhoto: Boolean,
     dragging: Boolean,
     slots: SnapshotStateMap<String, ClassicSlot>,
     onDrop: (String, ClassicDrop) -> Unit,
-    onDragStart: (String, Offset) -> Unit,
-    onDrag: (Offset) -> Unit,
-    onDragEnd: () -> Unit,
-    onDragCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val startState = rememberUpdatedState(onDragStart)
-    val moveState = rememberUpdatedState(onDrag)
-    val endState = rememberUpdatedState(onDragEnd)
-    val cancelState = rememberUpdatedState(onDragCancel)
-    val clickState = rememberUpdatedState(cell.onClick)
     val fix = stringResource(R.string.classic_fix)
     val unfix = stringResource(R.string.classic_unfix)
     val previous = stringResource(R.string.classic_previous)
@@ -462,7 +562,7 @@ private fun MovableIcon(
                                 onDrop(cell.id, ClassicDrop.End(0))
                                 true
                             }
-                    } else if (pinnedCount < HomeTiles.MAX_PINNED) {
+                    } else if (pinnedCount < pinLimit) {
                         actions +=
                             CustomAccessibilityAction(fix) {
                                 onDrop(cell.id, ClassicDrop.Pin)
@@ -486,73 +586,6 @@ private fun MovableIcon(
                         }
                     }
                     customActions = actions
-                }.pointerInput(cell.id, locked) {
-                    if (locked) return@pointerInput
-                    awaitEachGesture {
-                        val down = awaitFirstDown()
-                        down.consume()
-                        var overshoot = Offset.Zero
-                        val dragged =
-                            awaitTouchSlopOrCancellation(down.id) { change, over ->
-                                change.consume()
-                                overshoot += over
-                            }
-                        if (dragged == null) {
-                            clickState.value()
-                            return@awaitEachGesture
-                        }
-                        startState.value(cell.id, overshoot)
-                        val finished =
-                            drag(dragged.id) { change ->
-                                moveState.value(change.positionChange())
-                                change.consume()
-                            }
-                        if (finished) endState.value() else cancelState.value()
-                    }
                 },
     )
-}
-
-@Composable
-private fun RowScope.ScreenButton(
-    label: String,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    onPlace: (ClassicSlot) -> Unit,
-) {
-    OutlinedButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier =
-            Modifier
-                .weight(1f)
-                .heightIn(min = MinTouchTarget)
-                .onGloballyPositioned { coords ->
-                    val bounds = coords.boundsInRoot()
-                    onPlace(ClassicSlot(label, bounds.left, bounds.top, bounds.right, bounds.bottom, pinned = false))
-                },
-        contentPadding = ButtonContentPadding,
-    ) {
-        ButtonLabel(label)
-    }
-}
-
-@Composable
-private fun ClassicDock(
-    dock: List<HomeCell>,
-    onPhoto: Boolean,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        dock.chunked(2).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                row.forEach { cell ->
-                    ClassicCell(cell, onPhoto, Modifier.weight(1f))
-                }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            }
-        }
-    }
 }
