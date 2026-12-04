@@ -189,7 +189,7 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 ## 2026-12-03 — El clásico tiene pantallas, apps fijas y un bloqueo del arrastre
 
 - **Decisión (JC):** el modo Clásico puede tener varias pantallas, como un teléfono. El familiar las agrega o quita en «Botones del inicio», detrás del PIN. Hay hasta 5. Quitar la última mueve sus íconos a la anterior.
-- **Apps fijas:** en el inicio clásico se arrastra un ícono hasta la zona fija y se queda en todas las pantallas. En Opciones el familiar elige la forma: una fila de 4 (por defecto), dos filas de 2, dos filas de 4 u una fila de 2. Si elige una más chica, los íconos que sobran vuelven a una pantalla. Teléfono se puede mover; no se puede ocultar.
+- **Apps fijas:** en el inicio clásico se arrastra un ícono hasta la zona fija y se queda en todas las pantallas. En Opciones el familiar elige la forma: una fila de 4 (por defecto), dos filas de 2, dos filas de 4 u una fila de 2. Si elige una más chica, los íconos que sobran vuelven a una pantalla. Teléfono se puede mover. ~~No se puede ocultar~~ (reemplazado el 2026-12-04: el familiar puede quitarlo; ver «Revisión del PM del 1.0»).
 - **Solo dos lugares:** un botón está en una pantalla o queda fijo. No hay una tercera fila. El familiar decide cuáles van, en «Botones del inicio», y cualquiera se puede apagar, también Teléfono y Ayuda (JC, 2026-12-04). Si necesita más de cuatro fijos, elige dos filas (caben ocho). Si Ayuda no está en el inicio, queda un botón para abrirla: si no, no hay vuelta a los ajustes.
 - **Pantalla del clásico:** la misma elección vale para cada pantalla (por defecto, dos filas de 4). Al achicarla, el orden se conserva y los íconos que sobran pasan a la siguiente. El tamaño del texto no cambia la grilla: la elige el familiar. El nombre usa hasta dos líneas y, si no entra, se corta. En Opciones, la pantalla y las apps fijas se eligen en un dibujo de la grilla, con el nombre debajo. La elegida tiene el borde más grueso y los cuadrados rellenos.
 - **Arrastrar:** con el bloqueo apagado, se arrastra un ícono para reubicarlo. Llevarlo al borde cambia de pantalla; pasada la última, se crea otra. Soltarlo en la fila de abajo lo deja fijo. Una pantalla se va cuando se va su último ícono. El modo Básico no se arrastra.
@@ -222,3 +222,77 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Observado (Cursor, sin commit):** Opciones tiene «Tamaño del texto» con cuatro niveles (1×, 1,25×, 1,5×, 1,75×) que se multiplican por el tamaño de letra del teléfono (`Theme.kt`).
 - **Riesgo:** con el teléfono al 200 % y el nivel más grande, la letra llega a 3,5×. Los botones, el PIN y Teléfono/Ayuda podrían salirse de la pantalla o quedar cortados, lo que rompe las reglas 2, 4 y 12 de `CRITICAL.md`.
 - **Propuesta PM:** limitar el producto final (por ejemplo a 2× el tamaño base) y probar PIN, Ayuda, SOS y el inicio en pantalla chica con el máximo. Pendiente de JC.
+
+## 2026-12-04 — Revisión del PM del 1.0 (compila; faltan decisiones)
+
+- **Verificado por el PM:** `./gradlew testPlayDebugUnitTest lintPlayDebug assemblePlayRelease assembleFossRelease` termina en `BUILD SUCCESSFUL` sobre el commit `436ec9c`. No se probó en un teléfono real ni se recorrió TalkBack; eso falta antes de llamarlo listo.
+- **Contradicción a resolver (JC, 2026-12-04, según Cursor):** el familiar puede quitar Teléfono y Ayuda del inicio. Eso cambió la regla 4 de `CRITICAL.md` y dejó una línea vieja en esta misma bitácora («Teléfono se puede mover; no se puede ocultar»). Riesgo: una persona mayor sin botón Teléfono no puede marcar desde Nonno, y la regla 1 (seguridad primero) gana a la 4. **Propuesta PM:** permitirlo solo tras un aviso claro detrás del PIN («sin Teléfono, desde Nonno no se puede llamar ni a emergencias»), y dejar siempre un acceso a «Llamada de emergencia» (marcador del sistema con 911/112 prellenado).
+- **Tope del texto:** sigue sin tope al producto del tamaño del teléfono por el de Nonno (hasta 3,5×). Pendiente.
+- **Pedidos de JC aún sin código (4 dic):** reloj y fecha en el Clásico, buscador entre las apps permitidas, y los gestos configurables del Clásico (solo hay pantallas deslizables, arrastre y pulsación larga).
+- **No existen todavía:** `PRIVACY.md`, `SECURITY.md`, la ficha con capturas, el cierre del conflicto ButApps y la marca. Sin `PRIVACY.md` no se puede publicar en Play.
+- **Sin probar en la realidad:** el enlace `nonno://delivery` en un chat real de WhatsApp, la convivencia de `ROLE_CALL_SCREENING` con el teléfono de Samsung o Google, el tema oscuro en todas las pantallas y TalkBack en el Clásico.
+
+## 2026-12-04 — Dirección de UX/UI: más orden y tokens, sin perder simplicidad
+
+- **Pedido (JC):** que Nonno se vea más premium y ordenado, con tokens de diseño, sin perder simplicidad.
+- **Punto de partida (PM, leyendo el código):** hay `Color.kt`, `Type.kt` y `Theme.kt`, pero no hay escala de espaciado, radios ni elevaciones. Los valores están sueltos en las pantallas (`16.dp` 21 veces, `12.dp` 19, `8.dp` 19, y otros como 6, 20, 24, 28, 32, 36, 48, 64 y 72).
+- **Propuesta de tokens (pendiente de JC):**
+  1. Espaciado en una escala corta: 4, 8, 12, 16, 24, 32 y 48. Nada fuera de esa lista.
+  2. Radios: uno para botones y tarjetas, uno más chico para campos y uno para íconos del inicio.
+  3. Elevación: dos niveles como máximo (plano y levantado); en oscuro se usa un tono de superficie, no sombra.
+  4. Tipografía: una escala fija de seis estilos (reloj, título, cuerpo, botón, etiqueta, ayuda), todos de 20 sp o más salvo la etiqueta bajo un ícono, que se decide aparte.
+  5. Color por rol (superficie, texto, acción, peligro, aviso, contorno) y no por valor; el color nunca es la única señal.
+  6. Componentes únicos: botón, tarjeta, fila con interruptor, encabezado de pantalla y diálogo, para que todas las pantallas de Opciones, Ayuda, PIN y avisos se vean iguales.
+- **Límites que no cambian:** botones de al menos 56 dp, texto de al menos 20 sp, contraste WCAG AA, al 200 % de fuente sin cortarse, claro y oscuro, y las reglas 2, 4 y 12 de `CRITICAL.md`. Premium aquí significa menos cosas por pantalla, más aire y una jerarquía clara, no más adornos.
+- **Antes de implementarlo:** JC manda sus ideas de UX/UI y se elige el tono (por ejemplo cálido y editorial, o limpio y neutro). Cursor no debe tocar los valores de color de la marca sin decisión.
+
+## 2026-12-04 — Decisiones de JC tras la revisión del PM
+
+- **Teléfono y Ayuda:** se quedan como están, el familiar puede quitarlos sin aviso extra ni acceso fijo a emergencias (JC; el PM había propuesto un aviso con PIN y un acceso fijo, y JC lo descartó). Sigue valiendo lo ya hecho: si Ayuda no está en el inicio, queda un botón para abrir los ajustes, y un número de emergencia que llama no se silencia. La regla 4 de `CRITICAL.md` queda como la dejó Cursor. Riesgo aceptado por JC: sin el botón Teléfono, desde Nonno no se marca.
+- **Tamaño del texto:** tope de 2× al producto del tamaño del teléfono por el de Nonno. Hay que probar PIN, Ayuda, SOS y ambos inicios con el máximo, en pantalla chica. Quedó en `cappedFontScale`: el producto no pasa de 2.
+- **Reloj y fecha en el Clásico:** entran en el 1.0, grandes y legibles. Es el mismo reloj del Básico (`HomeClock`): hora, día y fecha en líneas separadas, sobre un fondo sólido si hay foto.
+- **Gestos extra del Clásico (y el buscador):** después del 1.0. En el 1.0 solo está deslizar entre pantallas, el arrastre y la pulsación larga. Esto reemplaza el «Pendiente de JC» de la entrada de gestos del 2026-12-04; las tres condiciones del PM siguen valiendo para cuando se hagan.
+
+## 2026-12-04 — La capa de UX/UI con tokens entra en el 1.0
+
+- **Decisión (JC):** el orden visual y los tokens de diseño (ver «Dirección de UX/UI» arriba) entran en el 1.0, no después.
+- **Alcance para el 1.0 (propuesta PM, JC la ajusta):** escala de espaciado, radios, elevación, escala tipográfica y color por rol en `ui/theme`, más los componentes comunes (botón, tarjeta, fila con interruptor, encabezado de pantalla, diálogo) aplicados a todas las pantallas. Se conserva la paleta de marca y no cambia el comportamiento de ninguna función.
+- **Orden:** primero el tope de texto y el reloj del Clásico; después los tokens, en un solo cambio por pantalla y con pruebas de capturas en 100 % y 200 % de fuente, claro y oscuro, en es, en y pt-BR.
+- **Efecto en el plan:** suma unos días a la fase 3 (termina hacia el 20 de dic). Si se corre, la fase 4 (pruebas) se mueve esa misma cantidad; las fechas del 1.0 siguen siendo estimaciones.
+- **Pendiente de JC:** sus ideas concretas de UX/UI y el tono visual. Mientras tanto Cursor aplica el tono actual (crema y navy, cálido y legible) y no inventa estilos nuevos.
+
+## 2026-12-04 — Opciones del familiar: visual, agrupada, con ejemplos y avisos
+
+- **Pedido (JC):** el menú de Opciones debe ser más visual y explicativo, con un token de superficie para agrupar, componentes reutilizables por escenario, superficies con degradados ligeros si hacen falta, ejemplos y explicaciones en cada elemento, avisos para que no demanden, y un interruptor por sección para navegar mejor.
+- **Punto de partida (PM, leyendo `OptionsScreen.kt`):** una sola lista larga de unas once secciones, casi todas con `WideButton` iguales. No se distingue lo que se prende de lo que abre otra pantalla ni de lo peligroso, y casi no hay explicación.
+- **Secciones plegables:** cada sección es un encabezado tocable (ícono, título, una línea de resumen del estado actual como «Simple · texto normal», y flecha). Se abre una a la vez; al entrar, todas cerradas salvo la que se acaba de usar. Mínimo 56 dp, TalkBack anuncia «expandido/contraído», y nada importante (avisos, permisos que faltan) queda escondido: si algo falla, el resumen de la sección lo muestra con una marca visible. Agrupación propuesta para el 1.0: **Inicio y apariencia** (modo, pantallas, apps fijas, botones, foto, tema, tamaño del texto), **Apps** (permitidas, nuevas, que piden PIN, orígenes desconocidos), **Llamadas** (silenciar, números, siempre suenan, registro), **Entrega**, **Familia y PIN**, **Permisos y estado** (permisos, apps por defecto, avisos legales).
+- **Tokens de superficie (se suman a los de la entrada de UX/UI):**
+  1. `surface`: fondo de la pantalla.
+  2. `surface-group`: tarjeta que agrupa las opciones de una sección; puede llevar un degradado vertical muy leve (cambio de luminosidad de pocos puntos, siempre dentro del contraste AA); en oscuro, un tono de superficie plano sin degradado.
+  3. `surface-selected`: opción elegida (borde más grueso y relleno, nunca solo color).
+  4. `surface-info`: bloque de explicación y ejemplo, tinte azul suave.
+  5. `surface-warning`: aviso y descargo, tinte del color de aviso `#FFD166` con ícono y texto, no solo color.
+  6. `surface-danger`: acciones destructivas (quitar emparejamiento, borrar foto, terminar la ventana).
+  7. `surface-raised`: diálogos y hojas, con la elevación más alta.
+- **Componentes reutilizables (uno por escenario):** `OptionsSection` (encabezado plegable), `OptionGroup` (usa `surface-group`), `SwitchRow` (título, una línea de qué hace, interruptor), `ChoiceCards` (selector visual con un dibujo pequeño: Simple y Clásico, cuadrículas, tema), `ValueRow` (etiqueta, valor actual y flecha, abre otra pantalla), `ActionRow` (acción puntual), `InfoNote` (explicación más «Ejemplo:»), `DisclaimerNote` (aviso), `DangerAction`, `StatusChip` (permiso: concedido, falta, no disponible). Todas respetan 56 dp, 20 sp, 200 % de fuente, claro y oscuro, TalkBack, es/en/pt-BR.
+- **Cada elemento tiene tres cosas:** qué hace en una frase, un ejemplo concreto («Ejemplo: si activas esto, una llamada naranja suena sin sonido, pero queda en perdidas») y, si corresponde, su límite. Los ejemplos no usan números reales. Redacción simple, sin tecnicismos, sin prometer más de lo que Nonno hace (regla 11 de `CRITICAL.md`).
+- **Avisos (la redacción final la revisa un abogado antes de publicar; el PM no da asesoría legal):**
+  1. **General, en «Avisos legales» de Opciones y en el consentimiento del emparejamiento:** Nonno es una herramienta de ayuda y no garantiza detectar, silenciar ni bloquear estafas, llamadas o apps; no reemplaza el cuidado de la familia ni a los servicios de emergencia; el software se entrega «tal cual» y sin garantía, como dice la licencia GPL-3.0 (en la versión de Play, según los términos de Play).
+  2. **Llamadas:** el puntaje puede equivocarse. Una llamada legítima puede avisarse o silenciarse, y una fraudulenta puede sonar. Contactos, números «siempre suenan» y emergencias no se silencian. Los números ocultos no se ven.
+  3. **Apps:** un launcher solo oculta; no impide instalar ni cierra otras apps. Quitar usa el desinstalador de Android.
+  4. **Ubicación y mensajes:** solo al pedir ayuda, aproximada, y la persona pulsa Enviar; Nonno no envía nada solo.
+  5. **Ventana de entrega:** baja el puntaje; no garantiza que la llamada sea de un repartidor, y un repartidor nunca pide claves.
+  6. **PIN y recuperación:** si se pierden el PIN y el código, la única salida es borrar los datos de Nonno.
+  7. **Quitar Teléfono o Ayuda del inicio:** aviso breve de que, sin ese botón, desde Nonno no se marca (JC decidió no pedir confirmación extra; el aviso es informativo, no un paso más).
+- **Lo que se mantiene:** el orden, nombres y comportamiento de cada función; solo cambia cómo se presentan y se agrupan. Nada de esto abre la puerta a gestos ni a funciones nuevas.
+- **Pendiente de JC:** el correo de contacto para `PRIVACY.md` y `SECURITY.md`, y quién revisa los avisos (abogado) antes de publicar. Hasta entonces los textos son borradores.
+
+## 2026-12-04 — El texto grande no puede romper la grilla del Clásico (corrige una línea anterior)
+
+- **Problema (capturas de JC en el emulador, 4 columnas con texto grande):** los nombres se parten a media palabra («Phon / e», «Phot / os», «Mes / sag…»), se cortan con «…» y la fila de arriba queda con texto y sin íconos. Se ve roto y rompe las reglas 2 y 12 de `CRITICAL.md` y la decisión de «líneas enteras, sin cortar palabras».
+- **Causa:** `ClassicHome.kt` calcula las columnas solo con la elección del familiar (`fixedLayout.columns`, `pageLayout.columns`) y se decidió que «el tamaño del texto no cambia la grilla». Eso queda **reemplazado**.
+- **Decisión (PM, a confirmar por JC al verlo en pantalla):** las columnas que se muestran son el menor de la elección del familiar y las que caben sin partir palabras. Se calcula con el ancho disponible, el `fontScale` efectivo y el nombre más largo de la fila. Si no caben 4, se muestran 3, 2 o 1; si hacen falta más filas, se desplaza o hay más pantallas. La elección del familiar no se borra: se respeta cuando cabe.
+- **Reglas del nombre:** nunca se parte una palabra a media palabra; hasta dos líneas; si una palabra sola no cabe en el ancho de la celda, se reduce a una columna menos y no el tamaño de letra (el mínimo es 20 sp). Nunca «…» en el nombre de una app: si no cabe, menos columnas.
+- **Íconos:** el ícono siempre se ve. Si la celda es muy angosta, el ícono se achica hasta 48 dp antes de quitar columnas.
+- **Mismo criterio** para la zona de apps fijas y para el Básico (dos botones por fila: a texto grande pasa a uno).
+- **Prueba obligatoria:** capturas del inicio Clásico y Básico con fuente 100 %, 150 % y 200 %, tamaño de Nonno normal y máximo (tope 2×), en pantalla chica (≈ 360 dp de ancho), en en, es y pt-BR. Nombres de prueba: «Phone», «Messages», «Photos», «Mensajes», «Fotografias», «Configurações». Sin palabras partidas ni «…».

@@ -147,7 +147,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **Reglas críticas** (`CRITICAL.md`): leerlas antes de cada función y recorrerlas antes de cada versión. El enlace desde `CLAUDE.md` ya está (confirmado por JC en `DECISIONS.md`).
 
-- **Gestos del modo Clásico** (ver `DECISIONS.md`, 2026-12-04): decidido que entran, configurables por el familiar detrás del PIN. Condiciones: alternativa por toque para cada gesto, nacen apagados salvo deslizar entre pantallas, ninguno salta el PIN, Teléfono y Ayuda siempre a un toque. El Simple sigue sin gestos. Falta que JC elija el conjunto exacto.
+- **Gestos del modo Clásico** (ver `DECISIONS.md`, 2026-12-04): JC decidió el 2026-12-04 que los gestos extra y el buscador quedan para después del 1.0. En el 1.0 solo está deslizar entre pantallas, el arrastre y la pulsación larga. Las tres condiciones del PM siguen valiendo para cuando se hagan.
 
 ## Revisión del PM, 2026-12-04: ¿estamos al nivel de un launcher típico?
 
@@ -168,3 +168,40 @@ Otras cosas que revisé en lo que Cursor lleva sin commit (14 archivos, `Classic
 
 - **Revisión del PM, tamaño del texto** (2026-12-04): Cursor lo agregó (ver `DECISIONS.md`). Antes de commitear, poner un tope al producto del tamaño del teléfono por el de Nonno y recorrer PIN, Ayuda, SOS y ambos inicios con el máximo, en pantalla chica.
 - **Estado de lo pedido hoy:** los gestos del Clásico y el reloj/fecha en el Clásico todavía no están en el código (`ClassicHome.kt` solo tiene pantallas deslizables, arrastre y pulsación larga).
+
+## Revisión del PM del 1.0, 2026-12-04
+
+Compilación, tests, lint y los APK release `play` y `foss` pasan en `436ec9c`. Pero «1.0 listo» todavía no se puede decir. Falta, en este orden:
+
+1. **Regla 4:** JC decidió dejar Teléfono y Ayuda removibles, sin aviso extra ni acceso fijo a emergencias. Ver `DECISIONS.md`.
+2. **Tope del tamaño de texto:** hecho, y recorrido en pantalla chica (ver «Recorrido en emulador»).
+3. **Reloj y fecha en el Clásico:** hecho. El buscador y los gestos extra quedan para después del 1.0.
+4. **Probar en un teléfono real** (el de los papás o uno equivalente): rol de llamadas, aviso, silenciar, cuarentena, ventana de entrega, enlace `nonno://delivery` por WhatsApp, TalkBack y modo oscuro.
+5. **`PRIVACY.md` y `SECURITY.md`** (sin política de privacidad no se publica en Play), capturas de la ficha y revisar el aviso legal.
+6. **Decisiones de JC:** ButApps y marca, Play a nombre de Cocuy Labs o de JC, WhatsApp o SMS, y el primer push de estos commits.
+7. **Dirección de UX/UI con tokens** (ver `DECISIONS.md`): después de que JC pruebe en el teléfono y mande sus ideas.
+
+## Para Cursor, decidido por JC el 2026-12-04
+
+1. **Tope de 2× al texto:** hecho. `cappedFontScale` limita el tamaño del teléfono por el nivel de Nonno a 2×. El test está en `FontScaleTest`.
+2. **Reloj y fecha en el Clásico** (1.0): hecho. Arriba, el mismo `HomeClock` del Básico. El día y la fecha van en líneas separadas.
+3. **Teléfono y Ayuda:** no se cambió; siguen pudiendo quitarse (ver `DECISIONS.md`).
+4. **Gestos extra y buscador:** no se implementaron. En el 1.0 solo hay deslizar entre pantallas, arrastre y pulsación larga.
+5. Después: probar en teléfono real y la dirección de UX/UI con tokens. Los borradores `PRIVACY.md` y `SECURITY.md` están en el repo; el correo de contacto sigue como «JC to confirm».
+
+## Recorrido en emulador, 2026-12-04
+
+Pixel API 34, ventana 720×1280 a 320 dpi (pantalla chica), fuente del sistema al 200 % y texto de Nonno en el más grande (el tope lo deja en 2×), tema oscuro, bloqueo de íconos encendido. Luego se devolvió el emulador a 1080×2400, fuente 100 %, tema claro, texto normal y bloqueo apagado. No se borraron los datos.
+
+- **Clásico:** el reloj y la fecha se leen enteros, en dos líneas para el día y la fecha. Con foto de fondo el reloj queda sobre color sólido, en oscuro y en claro. Los íconos y el botón de Ayuda (cuando Ayuda no está en la grilla) se ven enteros al desplazar. El nombre usa hasta dos líneas y después puntos suspensivos. Un arrastre no movió íconos ni abrió el menú de pantallas.
+- **Básico:** mismas condiciones. Los mosaicos se ven enteros al desplazar. «Messages» se parte a mitad de palabra porque la celda es angosta; el botón no queda cortado.
+- **PIN:** Continuar queda abajo. Los números, Borrar y «I forgot my PIN» se ven enteros al desplazar el teclado. El PIN del emulador abrió Ayuda.
+- **Ayuda y SOS:** Volver queda arriba. Los botones se ven enteros. En SOS, «Write the help message» y en Ayuda «Use Nonno as home» quedan en una línea con puntos suspensivos.
+- **TalkBack:** se encendió sobre el clásico con el bloqueo activo. El inicio anuncia «Screen 1 of 1» y «Fixed». No se recorrió cada control con los gestos de TalkBack, ni con el bloqueo apagado, así que no se activaron las acciones de agregar, quitar o fijar.
+- **No se probó:** una llamada real de emergencia (el test `safeguardsRing` comprueba que 911 sigue sonando con un silencio y con el aviso rojo), un teléfono físico, el enlace de entrega en WhatsApp, ni el tema oscuro en todas las pantallas fuera de inicio, PIN, Ayuda y SOS.
+
+- **Tokens de UX/UI en el 1.0** (decidido por JC el 2026-12-04; ver `DECISIONS.md`): hacerlo después del tope de texto y del reloj del Clásico. No cambiar la paleta de marca ni el comportamiento. Esperar las ideas concretas de JC antes de rediseñar pantallas; mientras tanto, solo ordenar con tokens y componentes comunes.
+
+- **Opciones más visual y explicativa** (decidido por JC el 2026-12-04; spec en `DECISIONS.md`, «Opciones del familiar: visual, agrupada, con ejemplos y avisos»): secciones plegables con resumen, tokens de superficie (`surface-group` con degradado leve, `-selected`, `-info`, `-warning`, `-danger`, `-raised`), componentes reutilizables, ejemplo y límite en cada elemento, y «Avisos legales». Hacerlo junto con los tokens de UX/UI. Los textos de avisos son borradores hasta que los revise un abogado.
+
+- **Arreglo urgente de la grilla del Clásico con texto grande** (2026-12-04; ver `DECISIONS.md`): columnas adaptivas según ancho y `fontScale`, sin partir palabras ni «…». Va antes que los tokens y que el rediseño de Opciones.
