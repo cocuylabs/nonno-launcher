@@ -296,3 +296,14 @@ No cambies estas decisiones por tu cuenta. Si una implementación las contradice
 - **Íconos:** el ícono siempre se ve. Si la celda es muy angosta, el ícono se achica hasta 48 dp antes de quitar columnas.
 - **Mismo criterio** para la zona de apps fijas y para el Básico (dos botones por fila: a texto grande pasa a uno).
 - **Prueba obligatoria:** capturas del inicio Clásico y Básico con fuente 100 %, 150 % y 200 %, tamaño de Nonno normal y máximo (tope 2×), en pantalla chica (≈ 360 dp de ancho), en en, es y pt-BR. Nombres de prueba: «Phone», «Messages», «Photos», «Mensajes», «Fotografias», «Configurações». Sin palabras partidas ni «…».
+
+## 2026-12-04 — Tokens y Opciones, cómo quedaron en el código
+
+- **Tono:** se aplicó el tono actual (crema y navy). No se inventó una paleta nueva. Las ideas visuales concretas de JC siguen pendientes; esto no las cierra.
+- **Escala de espaciado:** 4, 8, 12, 16, 24, 32 y 48, solo para huecos y relleno. Quedan fuera, con nombre propio, porque una regla del producto ya los pide o porque no son un hueco: el toque de 56 dp, el ícono de 64 dp (el mínimo de 48 dp sí está en la escala), la tecla del PIN y la fila de botones del inicio de 72 dp, el mosaico mínimo de 112 dp, el QR de 240 dp, y el trazo de 2 dp. El dibujo de la cuadrícula usa 6 dp y 22 dp, y la marca de arrastre 3 dp: son el dibujo, no un margen.
+- **Ajustes al pasar a la escala:** el relleno de pantalla que era 20 dp pasó a 24. El dibujo del logo que era 36 dp pasó a 32. La esquina de la hoja que era 28 dp pasó a 24. Una estimación interna de desplazamiento que era 10 dp pasó a 12. El comportamiento de cada función no cambia.
+- **Radios:** 24 para botones y tarjetas, 12 para campos y notas, 16 para el ícono del inicio. **Elevación:** plana, o 4 dp y solo en claro. En oscuro una superficie levantada cambia de tono y no dibuja sombra.
+- **Superficies:** el grupo en claro es un degradado vertical muy leve (crema hacia un crema más bajo). En oscuro es un tono plano. Selección, info, aviso, peligro y levantada tienen color propio y el texto sigue en navy o crema para mantener contraste.
+- **Opciones:** seis secciones, una abierta a la vez. Al entrar están todas cerradas. Si se abre otra pantalla (números, apps, botones), esa sección sigue abierta al volver. TalkBack anuncia expandido o contraído. Si hay apps nuevas esperando, o falta un permiso o un rol, el resumen de la sección cerrada dice que hay que mirarla, con texto y no solo color.
+- **Teléfono y Ayuda** siguen pudiendo quitarse. El aviso es informativo. No hay confirmación extra, ni gestos nuevos, ni buscador, ni `setRejectCall(true)`, ni permiso de Internet, ni analítica.
+- **Avisos y ejemplos:** borrador en `docs/TEXTOS-REVISION.md`, en español, para JC y un abogado. Los campos «JC to confirm» de `PRIVACY.md` y `SECURITY.md` no se tocaron.

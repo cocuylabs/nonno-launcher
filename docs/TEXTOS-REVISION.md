@@ -1,0 +1,276 @@
+# Textos nuevos de Opciones, para revisión
+
+Borrador para JC y para un abogado. No es asesoría legal. Los mismos textos están en inglés (`values/strings.xml`) y en portugués de Brasil (`values-pt-rBR/strings.xml`). Aquí está el español que ve la persona.
+
+Los ejemplos no usan números de teléfono reales. No prometen que Nonno detecte, silencie o bloquee todo. El aviso de las apps cuidadosas dice que el aviso no bloquea la app y no pide el PIN.
+
+Hasta que alguien los revise, no se deben publicar como texto definitivo.
+
+## `help_calls_note`
+
+Nonno nunca bloquea tus llamadas. Solo te ayuda a detectar las riesgosas.
+
+## `pair_consent_body`
+
+Tu familiar podrá crear códigos de aprobación para este teléfono. Nonno no envía mensajes solo. Tú pulsas Enviar en WhatsApp o en mensajes de texto. Nada se sube a un servidor.
+
+## `options_silence_warning`
+
+Apagado por defecto. Si lo enciendes, las llamadas naranja y rojas quedan en silencio, pero no se rechazan. Puede ocultar a un médico o a un repartidor. Los números ocultos igual suenan.
+
+## `text_size_body`
+
+Cambia las palabras de los íconos, de los menús y de todas las pantallas. Se suma al tamaño de texto del teléfono.
+
+## `options_numbers_body`
+
+Estas llamadas quedan en silencio y siguen en las perdidas. Los contactos, los números que siempre suenan y las emergencias siguen sonando. Uno nuevo dura 30 días, salvo que elijas otra duración.
+
+## `apps_settings_body`
+
+Estas apps no están en el inicio. Permitir la agrega a Básico y a Clásico. Quitar abre el desinstalador del teléfono. Nonno no puede cerrar una app que se abre sola.
+
+## `options_apps_body`
+
+Nonno muestra un aviso cada vez que se abren desde aquí. No están en la pantalla de inicio.
+
+## `options_sources_body`
+
+El interruptor abre el ajuste del teléfono. Nonno no puede cambiarlo solo.
+
+## `home_mode_body`
+
+Básico muestra dos botones grandes por fila. Clásico muestra íconos de apps, más grandes que en un teléfono normal, con el nombre debajo de cada ícono. Clásico puede tener más de una pantalla, y las apps fijas se quedan en todas.
+
+## `tiles_body`
+
+Arrastra una fila para cambiar el orden. Cada botón va en una pantalla o queda fijo. Cualquiera se puede apagar. Todavía no hay un máximo.
+
+## `classic_lock_body`
+
+Apagado, arrastra un ícono para moverlo. Mantén pulsada una parte vacía para agregar o quitar una pantalla. Encendido, se quedan.
+
+## `classic_page_layout_body`
+
+Cómo se sientan los íconos en cada pantalla del clásico. Si eliges menos, se conserva el orden y los que sobran pasan a la siguiente. Con texto grande hay menos columnas para que el nombre quede entero.
+
+## `classic_fixed_layout_body`
+
+Se quedan en todas las pantallas del clásico. Si eliges menos, los íconos que sobran vuelven a una pantalla. Si quieres más de cuatro, usa dos filas. Con texto grande hay menos columnas para que el nombre quede entero.
+
+## `photo_body`
+
+La foto se queda en este teléfono. El reloj y los botones siguen sobre colores sólidos para que se lean bien.
+
+## `delivery_options_body`
+
+La pantalla de inicio puede abrirla, o solo después del PIN. Apagada oculta el botón. Un enlace firmado del teléfono del familiar sigue funcionando, salvo que esté apagada.
+
+## `a11y_expanded`
+
+Expandido
+
+## `a11y_collapsed`
+
+Contraído
+
+## `options_needs_look`
+
+Hay que mirarlo
+
+## `options_group_home`
+
+Inicio y apariencia
+
+## `options_group_apps`
+
+Apps
+
+## `options_group_delivery`
+
+Entrega
+
+## `options_group_family`
+
+Familia y PIN
+
+## `options_group_status`
+
+Permisos y estado
+
+## `options_sum_home`
+
+%1$s · %2$s
+
+## `options_sum_apps_wait`
+
+Hay apps nuevas en espera
+
+## `options_sum_apps_ok`
+
+Las apps permitidas siguen en el inicio
+
+## `options_sum_calls_on`
+
+Las llamadas de riesgo pueden quedar en silencio
+
+## `options_sum_calls_off`
+
+Las llamadas de riesgo siguen sonando
+
+## `options_sum_family_on`
+
+Hay un familiar emparejado
+
+## `options_sum_family_off`
+
+Todavía no hay familiar
+
+## `options_sum_status_ok`
+
+Los permisos se ven listos
+
+## `options_sum_status_attention`
+
+Algo todavía hay que mirarlo
+
+## `status_on`
+
+Activado
+
+## `status_missing`
+
+Falta
+
+## `status_unavailable`
+
+No disponible
+
+## `legal_title`
+
+Avisos legales
+
+## `example_prefix`
+
+Ejemplo: %1$s
+
+## `notice_general`
+
+Nonno es una ayuda. No promete detectar, silenciar ni bloquear cada estafa, llamada o app. No reemplaza a tu familia ni a los servicios de emergencia. La app se entrega tal cual, sin garantía, bajo la licencia GPL-3.0. La versión de Play también sigue los términos de Play.
+
+## `notice_calls`
+
+El puntaje puede equivocarse. Una llamada real puede avisarse o silenciarse, y una estafa puede sonar. Los contactos guardados, los números de siempre suenan y las emergencias no se silencian. Los números ocultos no se ven.
+
+## `notice_apps`
+
+Un launcher solo puede ocultar una app. No puede impedir una instalación ni cerrar otra app. Quitar abre el desinstalador de Android.
+
+## `notice_location`
+
+La ubicación se usa solo al pedir ayuda, y solo un lugar aproximado. Tú pulsas Enviar. Nonno no envía nada solo.
+
+## `notice_delivery`
+
+Una ventana de entrega baja el puntaje. No significa que la llamada sea de un repartidor, y un repartidor nunca pide claves.
+
+## `notice_pin`
+
+Si se pierden el PIN y el código de recuperación, la única salida es borrar los datos de Nonno.
+
+## `notice_home_buttons`
+
+Si Teléfono no está en el inicio, desde Nonno no se puede marcar. Si Ayuda está oculta, queda un botón para abrir los ajustes. Este aviso solo informa.
+
+## `example_mode`
+
+El Básico son dos botones grandes por fila. El Clásico son íconos con el nombre debajo.
+
+## `limit_mode`
+
+Ayuda sigue al alcance. El inicio no tiene botón de volver.
+
+## `example_text`
+
+Con texto más grande hay menos columnas para que el nombre quede entero.
+
+## `limit_text`
+
+El texto no pasa del doble del tamaño normal.
+
+## `example_photo`
+
+La foto se ve en los huecos. El reloj y los botones quedan sobre un color sólido.
+
+## `example_tiles`
+
+Si ocultas Cámara, sale del inicio. No se desinstala.
+
+## `example_apps_new`
+
+Una app instalada después espera aquí. Permitir la pone en los dos inicios.
+
+## `limit_apps_new`
+
+Nonno no puede cerrar una app que abre otra app.
+
+## `example_careful`
+
+Abrir Play desde Nonno muestra primero un aviso. Después eliges Abrir.
+
+## `limit_careful`
+
+El aviso no bloquea la app y no pide el PIN.
+
+## `example_sources`
+
+Apaga las instalaciones desde el navegador si una página no deja de ofrecer apps.
+
+## `example_silence`
+
+Si activas esto, una llamada naranja suena sin sonido, pero queda en perdidas.
+
+## `example_numbers`
+
+Un número silenciado sigue sonando si es un contacto, un número de siempre suenan o una emergencia.
+
+## `example_delivery`
+
+Mientras la ventana está abierta, una llamada desconocida tiene un puntaje más bajo. Igual suena.
+
+## `example_pair`
+
+Emparejas en la misma habitación. No se sube nada.
+
+## `example_location`
+
+El mensaje de ayuda puede llevar un enlace al mapa solo si permites la ubicación y pulsas Enviar.
+
+## `example_lock`
+
+Enciéndelo antes de entregar el teléfono y los íconos se quedan donde los dejaste.
+
+## `example_page`
+
+Cuatro columnas en un teléfono ancho. Con texto grande, tres o menos para que cada nombre quede entero.
+
+## `example_fixed`
+
+Teléfono y Ayuda pueden quedarse en todas las pantallas. Los demás íconos se mueven con las páginas.
+
+## `options_theme_body`
+
+Claro, oscuro, o igual que el teléfono.
+
+## `example_theme`
+
+Oscuro usa los colores de noche. Claro mantiene el fondo crema.
+
+## `example_always`
+
+Un número de la clínica marcado para que siempre suene no se silencia, aunque el puntaje sea alto.
+
+## `example_log`
+
+La lista muestra las llamadas que Nonno dejó en silencio. No muestra todas las llamadas.
+

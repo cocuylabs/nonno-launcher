@@ -179,7 +179,7 @@ Compilación, tests, lint y los APK release `play` y `foss` pasan en `436ec9c`. 
 4. **Probar en un teléfono real** (el de los papás o uno equivalente): rol de llamadas, aviso, silenciar, cuarentena, ventana de entrega, enlace `nonno://delivery` por WhatsApp, TalkBack y modo oscuro.
 5. **`PRIVACY.md` y `SECURITY.md`** (sin política de privacidad no se publica en Play), capturas de la ficha y revisar el aviso legal.
 6. **Decisiones de JC:** ButApps y marca, Play a nombre de Cocuy Labs o de JC, WhatsApp o SMS, y el primer push de estos commits.
-7. **Dirección de UX/UI con tokens** (ver `DECISIONS.md`): después de que JC pruebe en el teléfono y mande sus ideas.
+7. **Dirección de UX/UI con tokens:** el tono actual ya está en el código. Las ideas concretas de JC siguen pendientes. Ver «Tokens y Opciones, 2026-12-04».
 
 ## Para Cursor, decidido por JC el 2026-12-04
 
@@ -187,7 +187,7 @@ Compilación, tests, lint y los APK release `play` y `foss` pasan en `436ec9c`. 
 2. **Reloj y fecha en el Clásico** (1.0): hecho. Arriba, el mismo `HomeClock` del Básico. El día y la fecha van en líneas separadas.
 3. **Teléfono y Ayuda:** no se cambió; siguen pudiendo quitarse (ver `DECISIONS.md`).
 4. **Gestos extra y buscador:** no se implementaron. En el 1.0 solo hay deslizar entre pantallas, arrastre y pulsación larga.
-5. Después: probar en teléfono real y la dirección de UX/UI con tokens. Los borradores `PRIVACY.md` y `SECURITY.md` están en el repo; el correo de contacto sigue como «JC to confirm».
+5. **Tokens y Opciones:** hecho en código (ver «Tokens y Opciones, 2026-12-04»). Los borradores `PRIVACY.md` y `SECURITY.md` están en el repo; el correo de contacto sigue como «JC to confirm». Falta probar en un teléfono real.
 
 ## Recorrido en emulador, 2026-12-04
 
@@ -200,12 +200,31 @@ Pixel API 34, ventana 720×1280 a 320 dpi (pantalla chica), fuente del sistema a
 - **TalkBack:** se encendió sobre el clásico con el bloqueo activo. El inicio anuncia «Screen 1 of 1» y «Fixed». No se recorrió cada control con los gestos de TalkBack, ni con el bloqueo apagado, así que no se activaron las acciones de agregar, quitar o fijar.
 - **No se probó:** una llamada real de emergencia (el test `safeguardsRing` comprueba que 911 sigue sonando con un silencio y con el aviso rojo), un teléfono físico, el enlace de entrega en WhatsApp, ni el tema oscuro en todas las pantallas fuera de inicio, PIN, Ayuda y SOS.
 
-- **Tokens de UX/UI en el 1.0** (decidido por JC el 2026-12-04; ver `DECISIONS.md`): hacerlo después del tope de texto y del reloj del Clásico. No cambiar la paleta de marca ni el comportamiento. Esperar las ideas concretas de JC antes de rediseñar pantallas; mientras tanto, solo ordenar con tokens y componentes comunes.
-
-- **Opciones más visual y explicativa** (decidido por JC el 2026-12-04; spec en `DECISIONS.md`, «Opciones del familiar: visual, agrupada, con ejemplos y avisos»): secciones plegables con resumen, tokens de superficie (`surface-group` con degradado leve, `-selected`, `-info`, `-warning`, `-danger`, `-raised`), componentes reutilizables, ejemplo y límite en cada elemento, y «Avisos legales». Hacerlo junto con los tokens de UX/UI. Los textos de avisos son borradores hasta que los revise un abogado.
+- **Tokens y Opciones:** hechos. El detalle y lo que se pudo probar está en «Tokens y Opciones, 2026-12-04». Las ideas visuales concretas de JC siguen pendientes; se aplicó el tono actual.
 
 ## Grilla con texto grande, 2026-12-04
 
 Hecho. La elección del familiar sigue guardada y es el máximo. Si el nombre no cabe entero, el inicio muestra menos columnas (4, 3, 2 o 1) y el resto se desplaza. El nombre usa hasta dos líneas, sin partir una palabra y sin «…». El ícono no baja de 48 dp. El Básico pasa de dos botones por fila a uno cuando el texto no cabe. La fila de arriba se cortaba porque el paginador centraba la página y la altura mínima de la fila se comía el ícono; ahora la página se alinea arriba y, si no entra, se desplaza.
 
 Recorrido en el emulador (Pixel API 34, 720×1280 a 320 dpi, unos 360 dp de ancho), inicio Clásico y Básico, fuente del sistema al 100 %, 150 % y 200 %, texto de Nonno normal y el más grande, en en, es y pt-BR. Al 200 % el tope deja igual el texto normal y el más grande. En las 36 capturas los nombres se leen enteros («Family», «I need help», «I expect a delivery», «Necesito ayuda», «Espero una entrega», «Preciso de ajuda», «Espaço do telefone», «Mensagens», «Teléfono») y no aparece «…». Con texto grande hay menos columnas y lo que no entra en la pantalla se ve al desplazar, con el ícono. El cálculo de columnas, con «Phone», «Messages», «Fotografias» y «Configurações», está en `GridColumnsTest`. Después se devolvió el emulador a 1080×2400, fuente 100 %, tema claro, texto normal y el inicio clásico de antes. No se borraron los datos.
+
+## Tokens y Opciones, 2026-12-04
+
+Hecho en código. El tope de 2× ya estaba (`cappedFontScale`, `FontScaleTest`) y el tema lo usa. El reloj del Clásico ya estaba (`HomeClock`, día y fecha en líneas separadas). Se agregaron los tokens de espaciado, radio, elevación, tipo y superficie, los componentes comunes, y Opciones en seis secciones. Una abierta a la vez. El borrador en español para JC y un abogado está en `docs/TEXTOS-REVISION.md`. No se tocó el correo «JC to confirm» de `PRIVACY.md` ni de `SECURITY.md`.
+
+En una pantalla chica el muelle del Clásico reservaba solo 56 dp y cortaba el nombre. Si hay apps fijas y la pantalla mide menos de 720 dp de alto, el inicio se desplaza para que el nombre entre entero. En una pantalla más alta el muelle sigue abajo.
+
+Recorrido en el emulador Pixel API 34, 720×1280 a 320 dpi:
+
+- **Clásico, 100 % y 200 %, claro y oscuro, en:** el reloj y la fecha se leen; a 200 % la fecha va en dos líneas y los nombres quedan enteros en una columna («I need help», «I expect a delivery»). En oscuro el reloj es crema sobre navy. Lo que no entra se ve al desplazar, con el ícono.
+- **Básico, 100 % y 200 %, claro, en:** a 100 % hay dos botones por fila; la última fila empieza abajo y se ve entera al desplazar. A 200 % hay un botón por fila, con el nombre entero.
+- **es a 200 %, Clásico:** «Familia», «Necesito ayuda», «Espero una entrega», «Espacio del teléfono» y «Ayuda» se leen enteros.
+- **pt-BR a 100 %, Básico, después de desplazar:** «Mensagens», «Telefone», «Fotos», «Família», «Preciso de ajuda», «Espero uma entrega», «Espaço do telefone» y «Ajuda» se leen enteros.
+- **PIN a 100 % y a 200 % en es:** las teclas miden 72 dp. El PIN del emulador abre Ayuda. El aviso del PIN se ve. A 200 % hay que desplazar para llegar al teclado.
+- **Ayuda y SOS a 100 %:** Volver queda arriba. SOS muestra el aviso de ubicación y el botón de escribir el mensaje. No se recorrió Ayuda ni SOS en pt-BR ni en oscuro.
+- **Opciones a 100 % en y a 200 % en es:** seis secciones con resumen, cerradas al entrar. Se abrió «Home and look» y se vio la nota con «Example:». A 200 % el resumen ocupa varias líneas porque no cabe en una; no parte palabras. No se abrió una sección con un permiso faltando, así que no se vio la marca «hay que mirarla» en un resumen cerrado.
+- **TalkBack:** se encendió sobre Opciones. El encabezado es un botón. El volcado de la pantalla no trae el texto «expandido/contraído», y el registro de TalkBack no mostró la frase. El código pone `stateDescription`. No se hizo el recorrido de gestos.
+
+Después se devolvió el emulador a 1080×2400, densidad 420, fuente 100 %, tema claro, idioma de la app sin forzar, TalkBack apagado y las preferencias de antes. No se borraron los datos.
+
+**No se probó:** teléfono físico, llamada real, contraste medido con una herramienta (los colores de superficie están elegidos para AA, sin un medidor), Opciones en oscuro y en pt-BR, ni cada sección abierta en los tres idiomas.
