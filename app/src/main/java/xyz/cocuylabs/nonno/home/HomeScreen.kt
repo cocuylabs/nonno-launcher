@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,6 +51,7 @@ import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
@@ -356,29 +359,54 @@ private fun ClassicColumn(
                 onHelp,
             )
         }
-    Column(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .safeDrawingPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    val shown = pages.ifEmpty { listOf(emptyList()) }
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        HomeClock(now = state.now, onPhoto = onPhoto)
-        ClassicBoard(
-            pages = pages.ifEmpty { listOf(emptyList()) },
-            pinned = pinned,
-            locked = locked,
-            fixedLayout = fixedLayout,
-            pageLayout = pageLayout,
-            onPhoto = onPhoto,
-            onDrop = onDrop,
-            onAddPage = onAddPage,
-            onRemovePage = onRemovePage,
-            modifier = Modifier.weight(1f),
-        )
-        if (HomeTiles.HELP !in layout.order) {
-            HelpDoor(onHelp)
+        val rowHeight = classicRowHeight()
+        val gridRows = shown.maxOf { classicRowCount(it.size, pageLayout.columns) }
+        val gridHeight = rowHeight * gridRows + 8.dp * (gridRows - 1)
+        val pinRows = if (pinned.isEmpty()) 0 else classicRowCount(pinned.size, fixedLayout.columns)
+        val pinBlock =
+            if (pinRows == 0) {
+                0.dp
+            } else {
+                10.dp + rowHeight * pinRows + 8.dp * (pinRows - 1)
+            }
+        val dots = if (shown.size > 1) MinTouchTarget + 8.dp else 0.dp
+        val helpBlock = if (HomeTiles.HELP !in layout.order) MinTouchTarget + 12.dp else 0.dp
+        val clockGuess = with(LocalDensity.current) { 64.sp.toDp() + 36.sp.toDp() * 2 }
+        val natural = clockGuess + 12.dp + gridHeight + dots + pinBlock + helpBlock
+        // The dock stays at the bottom when the clock and every icon fit.
+        // When they do not, the whole screen scrolls so a button is never sliced in half.
+        val scroll = natural > maxHeight
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxHeight()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            HomeClock(now = state.now, onPhoto = onPhoto)
+            ClassicBoard(
+                pages = shown,
+                pinned = pinned,
+                locked = locked,
+                fixedLayout = fixedLayout,
+                pageLayout = pageLayout,
+                onPhoto = onPhoto,
+                onDrop = onDrop,
+                onAddPage = onAddPage,
+                onRemovePage = onRemovePage,
+                pagerHeight = if (scroll) gridHeight else null,
+                modifier = if (scroll) Modifier.fillMaxWidth() else Modifier.weight(1f),
+            )
+            if (HomeTiles.HELP !in layout.order) {
+                HelpDoor(onHelp)
+            }
         }
     }
 }

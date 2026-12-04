@@ -88,7 +88,7 @@ internal fun NonnoThemeFrom(
         LocalDensity provides
             Density(
                 density = density.density,
-                fontScale = density.fontScale * textSize.scale,
+                fontScale = cappedFontScale(density.fontScale, textSize.scale),
             ),
     ) {
         NonnoTheme(darkTheme = dark, content = content)

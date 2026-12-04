@@ -25,10 +25,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -62,8 +60,10 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -85,6 +85,7 @@ internal fun ClassicBoard(
     onAddPage: (Int) -> Unit,
     onRemovePage: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    pagerHeight: Dp? = null,
 ) {
     val pagerState = rememberPagerState { pages.size.coerceAtLeast(1) }
     val scope = rememberCoroutineScope()
@@ -220,13 +221,15 @@ internal fun ClassicBoard(
                 }
             },
     ) {
-        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val boardHeight = if (pagerHeight == null) Modifier.fillMaxHeight() else Modifier
+        Column(Modifier.fillMaxWidth().then(boardHeight), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val pagerSize = if (pagerHeight == null) Modifier.weight(1f) else Modifier.height(pagerHeight)
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = draggingId == null,
                 modifier =
                     Modifier
-                        .weight(1f)
+                        .then(pagerSize)
                         .fillMaxWidth()
                         .onGloballyPositioned { workspace = it.boundsInRoot() }
                         .semantics {
@@ -366,6 +369,20 @@ internal fun ClassicBoard(
     }
 }
 
+/** One classic icon row: padding, the 64dp mark, the gap, and two label lines. */
+@Composable
+internal fun classicRowHeight(): Dp {
+    val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    // 30sp is bodyMedium's line height. Multiply by the font scale in dp so the
+    // row stays tall enough for two lines after the 2× cap.
+    return 64.dp + 24.dp + 30.dp * scale * 2f
+}
+
+internal fun classicRowCount(
+    icons: Int,
+    columns: Int,
+): Int = if (icons <= 0) 1 else (icons + columns - 1) / columns
+
 private fun finishDrop(
     id: String,
     from: ClassicSlot,
@@ -396,11 +413,9 @@ private fun PageGrid(
     onDrop: (String, ClassicDrop) -> Unit,
 ) {
     val columns = pageLayout.columns
+    val rowHeight = classicRowHeight()
     Column(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (cells.isEmpty()) {
@@ -408,8 +423,9 @@ private fun PageGrid(
         }
         cells.chunked(columns).forEach { row ->
             Row(
-                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+                modifier = Modifier.fillMaxWidth().heightIn(min = rowHeight),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.Top,
             ) {
                 row.forEach { cell ->
                     MovableIcon(
@@ -424,7 +440,7 @@ private fun PageGrid(
                         dragging = draggingId == cell.id,
                         slots = slots,
                         onDrop = onDrop,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

@@ -139,6 +139,7 @@ class CallPolicyTest {
         assertEquals(CallQuiet.RING, quiet(risky = true, level = RiskLevel.RED, contactsKnown = false))
         assertEquals(CallQuiet.RING, quiet(bans = bans, whitelist = setOf("+16502530000")))
         assertEquals(CallQuiet.RING, quiet(bans = bans, emergency = true, digits = "911"))
+        assertEquals(CallQuiet.RING, quiet(risky = true, level = RiskLevel.RED, emergency = true, digits = "911"))
         val expired = listOf(ban("+16502530000", until = now - 1))
         assertEquals(CallQuiet.RING, quiet(bans = expired))
     }
