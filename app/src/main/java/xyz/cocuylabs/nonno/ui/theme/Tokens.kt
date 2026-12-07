@@ -37,6 +37,7 @@ object Measure {
     val row = 72.dp
     val mark = 32.dp
     val qr = 240.dp
+    val wordmark = 160.dp
 }
 
 /** Flat, or raised. In dark theme a raised surface changes tone and draws no shadow. */

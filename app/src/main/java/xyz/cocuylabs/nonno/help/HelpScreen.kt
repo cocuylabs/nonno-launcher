@@ -9,6 +9,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,7 +19,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.ContextCompat
@@ -30,6 +34,7 @@ import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 
 @Composable
@@ -92,6 +97,12 @@ fun HelpScreen(
             style = NonnoType.help.copy(fontWeight = FontWeight.Bold),
         )
         WideButton(stringResource(R.string.pin_change), onChangePin, filled = false)
+        Image(
+            painterResource(R.drawable.nonno_wordmark),
+            contentDescription = stringResource(R.string.app_name),
+            modifier = Modifier.width(Measure.wordmark),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
+        )
         Text(
             text = stringResource(R.string.help_version, BuildConfig.VERSION_NAME, BuildConfig.DISTRIBUTION),
             style = NonnoType.help,

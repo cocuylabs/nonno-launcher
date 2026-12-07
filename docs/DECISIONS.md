@@ -488,6 +488,6 @@ Llega desde diseño (handoff en `design/brand/`). Sustituye la marca de «Logo»
 - Ícono adaptativo (`res/drawable/ic_launcher_*`, `mipmap-anydpi/ic_launcher*.xml`) y notificación (`ic_stat_nonno`, antes `ic_stat_shield`) copiados tal cual del handoff. El manifiesto usa `ic_launcher_round` como `roundIcon`.
 - Sin PNG heredados: `minSdk` es 26 y el ícono adaptativo basta. Por la misma razón, `mipmap-anydpi/` y no `-v26/` (lint lo marcaría como obsoleto).
 - Ícono de la ficha de Play: `store-listing/play-icon-512.png`. README con la wordmark (navy, crema en modo oscuro).
-- La app no muestra la wordmark ni el escudo en Compose (no hay pantalla «Acerca de» ni bienvenida), así que no hay VectorDrawable de la wordmark todavía.
+- Wordmark en la app (pedido de JC): `res/drawable/nonno_wordmark.xml`, al pie de Ayuda, sobre la versión, a 160 dp de ancho. Es un solo VectorDrawable pintado con `onBackground` (navy en claro, crema en oscuro), así sigue también el tema que elige el familiar en Opciones; un `drawable-night` no lo haría. El trazado se copió sin tocar: lint `VectorPath` se ignora en ese archivo porque la «o» y su hueco deben ir en el mismo path.
 - Reglas: no redibujar ni recolorear, la n siempre calada, la wordmark nunca como ícono, mínimos 96 px de ancho (wordmark) y 16 px de alto (marca sola).
 - **Pendiente de diseño (no inventar):** gráfico destacado de Play (1024 × 500) y capturas de la ficha.
