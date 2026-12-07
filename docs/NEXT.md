@@ -4,7 +4,7 @@ Brief para retomar hoy en Cursor o Claude. Antes de escribir código, lee tambi�
 
 Trabajo en `/Users/jcmujica/Code/jc/nonno-launcher`, rama `main`, commits con Conventional Commits y `git commit -s`. El repo es de `cocuylabs`. **No hagas push** hasta que JC lo pida para ese push.
 
-## Estado actual (2026-12-03, último commit `ca281cf`)
+## ~~Estado actual (2026-12-03, último commit `ca281cf`)~~ _(desfasado; el estado al 2026-12-07 está al final de este archivo; HEAD es `de005ac`)_
 
 Ya está y compila (tests unitarios, lint, APK debug y release con R8 para `play` y `foss`). El repo público es `github.com/cocuylabs/nonno-launcher` (`origin`, rama `main`). **No hagas push** hasta que JC lo pida para ese push.
 
@@ -259,7 +259,66 @@ Detalle en `DECISIONS.md` («Observado (Cursor)» y «Revisión del PM: design s
 3. Probar en emulador o teléfono el cambio de `MainActivity`/manifiesto (Atrás en el inicio, recientes, elegir app de inicio, forzar cierre) y añadir una prueba si se puede. CRITICAL 3.
 4. Corregir `sos_no_helper_body` (en/es/pt-BR) para el caso «Teléfono fuera del inicio».
 5. Resolver el copy de `TEXTOS-REVISION.md`: `notice_delivery`, `notice_calls` es, `example_silence`, `ban_summary`, `call_warning_green`. Con JC y un abogado.
-6. Decidir con JC: `quietHomeRows`, `deliveryConfirm`, banner de entrega abierta, verde de Teléfono, «Ejemplo:» frente a «Por ejemplo,», y dónde va `Nonno Launcher Design System/`.
+6. Decidir con JC: `quietHomeRows`, `deliveryConfirm`, banner de entrega abierta, verde de Teléfono, «Ejemplo:» frente a «Por ejemplo,», ~~y dónde va `Nonno Launcher Design System/`~~ _(decidido el 2026-12-07: `design/system/`, commit `d9f9b65`)_.
 7. Recorrer con 200 % y en oscuro las pantallas S- nuevas (Opciones, PIN, Entrega, Espacio, SOS) y guardar capturas; hoy no hay.
 8. Cuando JC lo diga: commits separados `feat:`/`docs:` (la carpeta del kit aparte). Sigue sin haber push.
 9. Actualizar cabeceras desfasadas: `NEXT.md` «Estado actual» (dice `ca281cf`), `PLAN.md` ~410 y ~521 (PRIVACY/SECURITY existen), `PLAN.md` §13, y `CLAUDE.md` «Where things are» (no menciona `docs/UX-RECOMPOSITION.md` ni el kit).
+
+## Ronda 2026-12-07 (PM)
+
+Detalle en `DECISIONS.md` («Observado (Cursor): commit `c1efbde`» y «Revisión del PM: ronda 2026-12-07»).
+
+**Resuelto:** commit `c1efbde` con todo lo anterior (sin push); línea de «Pantalla del clásico» corregida; tests de grilla con «Messages», «Phone» y «Photos» a 363 dp; 110 tests en verde; APK release play y foss se generan.
+
+**Pendiente (el build completo falla en lint):**
+
+1. **Lint, 3 errores:** `ClassicHome.kt:102` (`modifier` debe ser el primer parámetro opcional) y el plural `classic_page_columns` sin `many` en `values-es/strings.xml:269` y `values-pt-rBR/strings.xml:269`. CI corre lint: hoy `c1efbde` fallaría.
+2. `GridColumns.kt`: `LABEL_EM` 0,51 queda bajo el 0,53 medido de «Messages»; el comentario es incorrecto. Probar en teléfono con nombres largos y 100/150/200 %; añadir «Mensajes» y «Fotografias» a 363 dp.
+3. `HomeTiles.releaseExtraPins` / `FamilySettings.noteClassicPlaces`: confirmar que girar el teléfono o cambiar el texto no quita íconos de la fila fija.
+4. `MainActivity.kt`, `AndroidManifest.xml`, `NonnoNavHost.kt`: probar `finishAndRemoveTask`, `clearTaskOnLaunch`, `excludeFromRecents` y el Atrás tragado (CRITICAL 3).
+5. `sos_no_helper_body` (3 idiomas, `SosScreen.kt:43`): ya no decir «usa Teléfono» si Teléfono está quitado.
+6. ~~Kit `Nonno Launcher Design System/` (con `uploads/` y PDF) está commiteado en un repo público: JC decide antes de cualquier push.~~ _(resuelto el 2026-12-07 en `d9f9b65`: el kit vive en `design/system/` y `uploads/` se borró; eran copias)_
+7. `NonnoType` 10 roles frente a 6; dp sueltos (`NonnoComponents.kt:433,702,707,740,850`, `NonnoScreen.kt:105,107`, `HomeTilesScreen.kt:312-313`, `HomeScreen.kt:82,456,714,824`, `OptionsScreen.kt:1074-1130`).
+8. `NonnoScreen.kt:129` `Ellipsis`; `NonnoComponents.kt:533` y `HomeScreen.kt:463` con 1 línea sin `Ellipsis`.
+9. Copy de `TEXTOS-REVISION.md` sin resolver (entrega, llamadas es, silenciar, `ban_summary`, `call_warning_green`).
+10. `CLAUDE.md` tiene cambios sin commitear (reescritura de Cursor): JC decide si los commitea.
+11. Decisiones de JC aún abiertas: `quietHomeRows`, `deliveryConfirm`, banner de entrega, verde de Teléfono, «Ejemplo:» vs «Por ejemplo,».
+12. Cabeceras desfasadas: `NEXT.md` «Estado actual» (dice `ca281cf`), `PLAN.md` ~410 y ~521 (PRIVACY/SECURITY ya existen), `PLAN.md` §13.
+
+## Estado actual, 2026-12-07 (HEAD `de005ac`)
+
+Para alinear a JC y al PM. Detalle de esta ronda en `DECISIONS.md` («Observado (Cursor): arreglo de lint…» y «Revisión del PM: estado tras arreglo de lint»).
+
+**Repo:** `c1efbde` (recomposición), `d7477e8` (`CLAUDE.md`) y `de005ac` (huecos de seguridad y lint). Sin push. Sin commitear: solo estas notas en `DECISIONS.md` y `NEXT.md`.
+
+**Build de hoy:** verde. 118 tests, lint playDebug sin avisos, APK release play y foss sin firmar. Log `/tmp/nonno_check5.log`.
+
+### Hecho en código para el 1.0
+
+- Inicio Básico (dos botones por fila; banner ámbar si la entrega está abierta) y Clásico (páginas, zona fija, arrastre con bloqueo, columnas que elige el familiar, reloj y fecha).
+- Tope de texto 2×; grilla que no parte palabras (con el riesgo de `LABEL_EM` 0,51).
+- Teléfono y Ayuda se pueden quitar, con nota informativa, sin confirmación extra.
+- Filtro de llamadas: nunca rechaza; silenciar solo con opt-in; falla abierta si algo se cae; no avisa a contactos, «siempre suenan» ni emergencias.
+- PIN con hash y código de recuperación; 5 fallos y espera creciente hasta 30 minutos (también en el recupero).
+- Emparejamiento presencial, Familia, SOS y mensajes (el envío lo hace la persona).
+- Cuarentena de apps nuevas, lista permitida, aviso al abrir Play y similares, espacio del teléfono.
+- Ventana de entrega (un toque la abre; un enlace solo la alarga).
+- Opciones en 6 secciones, tokens, superficies y componentes; strings en en, es y pt-BR; sabores `play` y `foss`.
+- Borradores: `PRIVACY.md`, `SECURITY.md`, `docs/TEXTOS-REVISION.md`, ficha en `store-listing/` (en-US, es-419, pt-BR). Kit de diseño en `design/system/`.
+
+### Falta para cerrar el 1.0 y para publicar en Play
+
+1. Probar en teléfono (papás: Google Phone y Samsung Phone, llamada oculta; 3 marcas más; 100/150/200 %; oscuro; pt-BR). Guardar capturas. Hoy no hay pruebas físicas de esta ronda.
+2. Probar el comportamiento del launcher: `finishAndRemoveTask`, `clearTaskOnLaunch`, `excludeFromRecents`, Atrás en el inicio (CRITICAL 3).
+3. Probar `LABEL_EM` 0,51 con nombres largos; `releaseExtraPins` al girar o cambiar el texto.
+4. Corregir `sos_no_helper_body` (no decir «usa Teléfono» si está quitado).
+5. Revisión legal del copy (`TEXTOS-REVISION.md`, avisos, consentimiento, pantalla educativa).
+6. Correo de contacto en `PRIVACY.md` y `SECURITY.md` (hoy «JC to confirm»). `PLAN.md` ~410 y ~521 aún dicen que no existen: ya hay borrador.
+7. Capturas de la ficha de Play (hay textos en `store-listing/`, no vi capturas nuevas en el repo).
+8. Marca: TMview, TSDR, INAPI; conflicto con ButApps; titular de la cuenta (Cocuy Labs o JC).
+9. Comisión del 15 %, datos fiscales de Chile, precios para un neto de US$2; IVA en una compra de prueba.
+10. Decidir: kit en la raíz (con PDF y captura) antes de cualquier push; `quietHomeRows` y `deliveryConfirm`; banner de entrega; verde de Teléfono; «Ejemplo:» vs «Por ejemplo,»; botón a 1 línea con «…».
+11. Cabeceras desfasadas: esta sección reemplaza el «Estado actual» de 2026-12-03; `PLAN.md` §13 sigue en «3 de diciembre».
+12. Okay de JC para commitear estas notas y, cuando lo pida, para el push.
+
+**Fuera del 1.0 (ya decidido):** gestos extra y buscador, rotación de fotos, respaldo sin backend, `ROLE_DIALER` y números ocultos, backend.

@@ -354,7 +354,7 @@ Cursor no tocó `DECISIONS.md` en esta ronda. Todo lo siguiente está **sin comm
 
 ## 2026-12-06 — Revisión del PM: design system (2026-12-06)
 
-Estado: `HEAD` = `0b3edf7`; 36 archivos modificados y 7 nuevos **sin commitear** (código, strings, manifiesto, el kit, `UX-RECOMPOSITION.md`, el brief). Mis docs (`DECISIONS.md`, `NEXT.md`, `PLAN.md`) siguen sin commitear e intactos; `PRIVACY.md`, `SECURITY.md` y `TEXTOS-REVISION.md` están commiteados y sin cambios. No hay push.
+Estado: ~~`HEAD` = `0b3edf7`; 36 archivos modificados y 7 nuevos **sin commitear**~~ _(desfasado el 2026-12-07: todo quedó en el commit `c1efbde`)_; texto original: `HEAD` = `0b3edf7`; 36 archivos modificados y 7 nuevos **sin commitear** (código, strings, manifiesto, el kit, `UX-RECOMPOSITION.md`, el brief). Mis docs (`DECISIONS.md`, `NEXT.md`, `PLAN.md`) siguen sin commitear e intactos; `PRIVACY.md`, `SECURITY.md` y `TEXTOS-REVISION.md` están commiteados y sin cambios. No hay push.
 
 **Verificado:**
 
@@ -374,7 +374,98 @@ Estado: `HEAD` = `0b3edf7`; 36 archivos modificados y 7 nuevos **sin commitear**
 4. **Comportamiento del launcher.** `BackHandler` que traga el Atrás en el inicio, `excludeFromRecents`, `clearTaskOnLaunch` y `finishAndRemoveTask()` cuando no es la raíz de la tarea. Sin tests y sin verificar en teléfono ni emulador. CRITICAL 3: el cambio de launcher desde Ajustes de Android no depende de esto, pero hay que probar que Nonno no se cierre solo.
 5. **Copy:** el de `TEXTOS-REVISION.md` (entrega, llamadas es, silenciar) no se resolvió. `ban_summary` suma «Queda en las perdidas». `sos_no_helper_body` dice «Mientras tanto, usa Teléfono para llamar»: si el familiar quitó Teléfono del inicio, la frase queda falsa (CRITICAL 11, honestidad).
 6. **Kit y app divergen.** El kit propone «Por ejemplo,» y la app dice «Ejemplo:». El kit dice «sin degradados» pero el grupo de Opciones los usa (decisión de JC: ligero en claro). El kit es HTML; no hay galería ni `@Preview` en Compose.
-7. **La carpeta `Nonno Launcher Design System/`** (nombre con espacios, 178 archivos, con un PDF del brief y una captura en `uploads/`) está en la raíz de un repo GPL público y sin ignorar. Decidir dónde vive antes de commitear.
+7. **La carpeta `Nonno Launcher Design System/`** (nombre con espacios, 178 archivos, con un PDF del brief y una captura en `uploads/`) está en la raíz de un repo GPL público y sin ignorar. Decidir dónde vive antes de commitear. _(Decidido el 2026-12-07: `design/system/`, ver la entrada «Kit de diseño en `design/system/`».)_
 8. **No se probó:** nada de esta ronda corriendo la app (ni emulador ni teléfono), ni contraste, ni oscuro, ni pt-BR, ni cada pantalla a 200 %. No comparé las 19 pantallas S- una a una con el código.
 
-**Decisiones de JC pendientes por esto:** `quietHomeRows` y `deliveryConfirm` (hoy apagados); banner de entrega abierta en el Básico (hoy activo); verde de acción solo para Teléfono; dónde vive el kit; «Ejemplo:» frente a «Por ejemplo,».
+**Decisiones de JC pendientes por esto:** `quietHomeRows` y `deliveryConfirm` (hoy apagados); banner de entrega abierta en el Básico (hoy activo); verde de acción solo para Teléfono; ~~dónde vive el kit~~ _(decidido el 2026-12-07: `design/system/`)_; «Ejemplo:» frente a «Por ejemplo,».
+
+## 2026-12-07 — Observado (Cursor): commit `c1efbde` y cambios de la ronda
+
+Cursor y JC no registraron estos puntos en `DECISIONS.md` (sí actualizaron dos líneas existentes: la de «Pantalla del clásico», tachada con nota, y mi punto 1 de la revisión del 2026-12-04, que ahora cita 0,51).
+
+- **Todo se commiteó en un solo commit**, `c1efbde` (2026-12-07 09:00, hora de Chile, firmado `-s`, co-autor Cursor): «feat: recompose screens so the home and the helper read at a glance». Mezcla código, strings, docs, el kit (`Nonno Launcher Design System/`, 178 archivos, con `uploads/` y el PDF del brief), `design/nonno-ux-brief.pdf` y `design/build_ux_brief.py`. No se separó `feat:` de `docs:` ni se sacó el kit. Sin push.
+- **Pantalla del clásico: columnas en vez de forma.** `PageColumns` (`FamilySettings.setPageLayout(PageColumns)`): el familiar elige el número de columnas, hasta 4, y cada pantalla lleva las filas que quepan; ya no es una `FixedLayout`. El valor guardado se lee con `PageColumns.fromStored` (si queda un valor viejo, no lo verifiqué). Nuevo: `discardEmptyTail` y `classic_pages_full` («Ya tienes el máximo de pantallas…»).
+- **Fijas dibujan solo los lugares que caben.** `FamilySettings.noteClassicPlaces` y `HomeTiles.releaseExtraPins`: si la fila fija dibuja menos lugares que la opción, las apps fijas de más vuelven a una pantalla. Es una escritura en los datos del familiar disparada por el ancho de pantalla o la escala de texto; hay que mirar que no quite íconos de la fija al rotar o cambiar el texto.
+- **Arrastre del Clásico:** al soltar sobre la banda fija gana la banda (ya observado); el borde izquierdo o derecho de una fila gira la página (`ClassicEdge`, `ClassicPageEdgeTest`: borde, hueco sobre el muelle, bajo la fila levantada, el muelle y el medio no giran). Es un gesto de arrastre, solo con el bloqueo apagado.
+- **`LABEL_EM` baja de 0,55 a 0,51 y `LABEL_SAFETY_DP` de 4 a 0** (`GridColumns.kt`): con 360 dp y 100 %, «Messages» pasa de 3 a 4 columnas; con 1,5× en 411 dp, «Messages» pasa de 2 a 3 y «Configurações» de 1 a 2. `GridColumnsTest` se actualizó a esos valores y suma «Messages», «Phone», «Photos» a 363 dp. El comentario del código dice que 0,51 «sigue por encima» de «Messages» (≈ 0,53), lo que no es cierto: 0,51 < 0,53. Es un promedio por letra; no medí el ancho real.
+- **`CLAUDE.md` reescrito y sin commitear** (se ve en `git status`): títulos de arquitectura, notas de lint (`MissingTranslation` y `HardcodedText` son errores, `allWarningsAsErrors`), `minSdk` 26, «Current behavior (keep consistent)», y menciona el kit y `UxFlags`.
+- **Sin cambio desde el 2026-12-06:** `MainActivity`/manifiesto, `sos_no_helper_body`, `NonnoType` (10 roles), los dp sueltos, el copy de `TEXTOS-REVISION.md` (salvo una línea de la grilla) y el `Ellipsis` de `NonnoScreen.kt:129`.
+
+## 2026-12-07 — Revisión del PM: ronda 2026-12-07
+
+**Build (log `/tmp/nonno_check4.log`; `/tmp/nonno_check4b.log` para las dos release):**
+
+- `./gradlew cleanTestPlayDebugUnitTest testPlayDebugUnitTest lintPlayDebug assemblePlayRelease assembleFossRelease` → **BUILD FAILED en 1 min 4 s**, en `:app:lintPlayDebug`, con 3 errores.
+- Tests: 110, 0 fallos, 0 errores, 0 omitidos (eran 99).
+- Lint, 3 errores: (1) `ClassicHome.kt:102` `ModifierParameter` (el `modifier` debe ser el primer parámetro opcional, hoy va tras `onDiscardEmptyTail` y `onPlaces`); (2) `values-es/strings.xml:269` y (3) `values-pt-rBR/strings.xml:269` `MissingQuantity`: el plural `classic_page_columns` no define `many`. El plural de en es correcto con `one` y `other`.
+- Como lint abortó, corrí `./gradlew assemblePlayRelease assembleFossRelease` aparte: BUILD SUCCESSFUL, APK release sin firmar de play y foss. Es decir, lo único roto es lint (y CI corre lint, así que el commit `c1efbde` fallaría en CI). No corrí `lintFossDebug`.
+- Árbol: limpio salvo `CLAUDE.md`. Mis entradas siguen en `c1efbde`, sin pérdidas; dos líneas de ellas las ajustó Cursor o JC (ver arriba).
+
+**Resuelto frente a la ronda anterior:**
+
+- Todo está commiteado (aunque en un solo commit).
+- La línea de «Pantalla del clásico» en `DECISIONS.md` ya no contradice el código.
+- Tests para «Messages», «Phone» y «Photos» a 363 dp. Faltan «Mensajes» y «Fotografias» a 363 dp.
+
+**No resuelto:**
+
+1. `MainActivity.kt` (`finishAndRemoveTask()`), `AndroidManifest.xml` (`clearTaskOnLaunch`, `excludeFromRecents`) y el `BackHandler` de `NonnoNavHost.kt`: sin cambios ni pruebas. Riesgo que queda: que Nonno se cierre solo, que el recientes no lo muestre y que el Atrás en el inicio no haga nada. `CLAUDE.md` ahora lo documenta como comportamiento («Back there does nothing»), no como excepción.
+2. `sos_no_helper_body` (en/es/pt-BR, `SosScreen.kt:43`): sigue diciendo «usa Teléfono para llamar»; falso si Teléfono está quitado (CRITICAL 11).
+3. ~~El kit sigue en la raíz, ahora commiteado, con `uploads/nonno-ux-brief.pdf`, `uploads/nonno-wordmark-n-escudo.jpg` y `uploads/pasted-1796599433557-0.png`, en un repo público.~~ _(resuelto el 2026-12-07 en `d9f9b65`)_
+4. `NonnoType` sigue con 10 roles (`Type.kt`) frente a los 6 acordados.
+5. dp sueltos que quedan: `NonnoComponents.kt:433,702,707,740,850`, `NonnoScreen.kt:105,107`, `HomeTilesScreen.kt:312-313`, `HomeScreen.kt:82,456,714,824`, `OptionsScreen.kt:1074-1130` (6 y 22 dp), `ClassicHome.kt` (0 dp). `RowHeight`/`KeyHeight` 72 dp tienen su `Measure.row`/`Measure.key` sin usar.
+6. Copy de `TEXTOS-REVISION.md`: `notice_delivery`, `notice_calls` es, `example_silence`, `ban_summary` y `call_warning_green` sin cambiar.
+7. Puntos suspensivos: `Ellipsis` en `NonnoScreen.kt:129` (etiqueta de botón, una línea). `StatusChip` (`NonnoComponents.kt:533`) y `HomeScreen.kt:463` con `maxLines = 1` y `softWrap = false` sin `Ellipsis`: se pueden recortar. En el editor de botones del familiar no queda ninguno.
+
+**Contra CRITICAL y decisiones fijas:** manifiesto sin INTERNET y sin Accessibility, NotificationListener ni READ_CALL_LOG (permisos: notificaciones, arranque, ubicación aproximada, contactos). `setRejectCall(false)`. Tope 2× en `FontScale.kt` sin cambios. Strings: en 413, es 412, pt-BR 412 (solo falta `app_name`, que no se traduce), pero el plural de es y pt-BR está incompleto para lint. La grilla sigue sin cortar palabras en teoría, con el riesgo de 0,51 descrito arriba.
+
+**Riesgos nuevos:** (a) ~~lint rojo en el commit~~ _(resuelto el 2026-12-07 en `de005ac`: lint pasa; ver la revisión posterior);_ (b) `LABEL_EM` 0,51 por debajo de lo medido para «Messages», sin prueba en pantalla; (c) `releaseExtraPins` toca los datos del familiar según el ancho; (d) un commit grande que mezcla kit, docs y código, difícil de revertir por partes; (e) el kit, con PDF y captura, ya está en el historial local; sacarlo ahora implica reescribir historia, que no hago sin okay de JC.
+
+**Pendiente de JC:** ~~autorizar el arreglo de lint (plural con `many`, orden del `modifier`),~~ _(hecho en `de005ac`)_  ~~decidir lo del kit (si va al repo o se saca antes del push),~~ _(va al repo en `design/system/`, `d9f9b65`)_ `quietHomeRows`, `deliveryConfirm`, banner de entrega abierta, verde de Teléfono, «Ejemplo:» frente a «Por ejemplo,», dejar o no el botón a 1 línea, corregir `sos_no_helper_body`, revisión legal del copy, y probar en teléfono con 100/150/200 %.
+
+## 2026-12-07 — Observado (Cursor): arreglo de lint y cierre de huecos de seguridad (`de005ac`)
+
+Commits después de `c1efbde`, ambos el 2026-12-07 09:17 (hora de Chile), firmados `-s`, co-autor Claude Opus 5.5. Sin push. Mis entradas de la ronda anterior en `DECISIONS.md` y `NEXT.md` siguen sin commitear.
+
+- **`d7477e8` `docs:`** se commiteó la reescritura de `CLAUDE.md` (arquitectura, lint y warnings como error, `minSdk` 26, kit y `UxFlags`).
+- **`de005ac` `fix: close safety gaps found in the code review`:** además del lint, cierra huecos que no estaban en `DECISIONS.md` con este detalle:
+
+  1. **Llamadas, falla abierta (CRITICAL 5 y 6).** Si fallan el puntaje, el baneo, la agenda o el aviso, el servicio igual responde y la llamada suena (`runCatching` + `QuietChoice(RING)`). El aviso no se muestra a un contacto guardado, un número de «siempre suena» ni una emergencia (`warnsAbout`, con `CallWarningsTest`). Residual: si esa consulta falla, el código usa `getOrDefault(shown.first.warns)`, así que un contacto guardado podría recibir aviso. `setRejectCall(false)` no cambia.
+  2. **PIN y código de recuperación: 5 fallos y espera creciente (CRITICAL 9, ahora en código).** `PinAttempts.kt` guarda los intentos aparte del hash (`nonno_pin_attempts`). Tras 5 fallos, 1 minuto; cada bloqueo siguiente duplica, hasta 30 minutos. El mismo candado vale para el PIN y para el recupero: durante la espera, el código de recuperación tampoco abre (el botón «Olvidé mi PIN» sigue visible; al enviarlo, si sigue bloqueado, vuelve el aviso `locked_until`). Un valor corrupto se lee como cero fallos. Texto nuevo `locked_until` en en/es/pt-BR (reemplaza `apps_locked`).
+  3. **Apps nuevas.** El código de aprobación queda atado a cada app (`remember(packageName)`). El candado se refresca solo al vencer. Una app reinstalada vuelve a la cola (`known = present` en `reconcileApps`). El código de 6 dígitos acepta la ventana actual, la anterior y la siguiente (reloj del familiar adelantado). Tests en `AppSafetyTest` y `PairingCodesTest`.
+  4. **Entrega.** «Abrir» usa la hora del toque, no la de componer la pantalla (`DeliveryScreens.kt`). Un enlace `nonno://delivery` solo alarga la ventana; uno más corto no la recorta (`DeliveryLinkActivity.kt`).
+  5. **Lint.** `modifier` es el primer parámetro opcional en `ClassicHome.kt`. El plural `classic_page_columns` tiene `many` en es y pt-BR.
+
+## 2026-12-07 — Revisión del PM: estado tras arreglo de lint (2026-12-07)
+
+Revisado sobre `de005ac` (después de `c1efbde` y `d7477e8`). Sin commitear: solo `docs/DECISIONS.md` y `docs/NEXT.md` (mis entradas). Sin push.
+
+**Build** (log `/tmp/nonno_check5.log`): `./gradlew cleanTestPlayDebugUnitTest testPlayDebugUnitTest lintPlayDebug assemblePlayRelease assembleFossRelease` → **BUILD SUCCESSFUL en 44 s**. 137 tareas (39 ejecutadas, 12 de caché, 86 al día). Tests: 118, 0 fallos, 0 errores, 0 omitidos (eran 110; la tarea de tests salió `FROM-CACHE`, el recuento incluye los tests nuevos de esta ronda). Lint playDebug: «No issues found» (0 errores, 0 avisos). APK release sin firmar de play y foss. No corrí `lintFossDebug`.
+
+**Lint de la ronda anterior: resuelto.** `ClassicHome.kt`: `modifier` va antes de `onDiscardEmptyTail` y `onPlaces`. `classic_page_columns` define `one`, `many` y `other` en es y pt-BR.
+
+**Pendientes abiertos, sin cambio en esta ronda:**
+
+1. `MainActivity.kt` (`finishAndRemoveTask()`), `AndroidManifest.xml` (`clearTaskOnLaunch`, `excludeFromRecents`) y el `BackHandler` de `NonnoNavHost.kt`: sin pruebas en teléfono.
+2. `sos_no_helper_body` (en/es/pt-BR, `SosScreen.kt:43`): sigue diciendo «usa Teléfono para llamar».
+3. ~~El kit `Nonno Launcher Design System/` sigue en la raíz, commiteado, con `uploads/` (PDF del brief y una captura).~~ _(resuelto el 2026-12-07 en `d9f9b65`)_
+4. Copy de `TEXTOS-REVISION.md` sin cambiar: `notice_delivery`, `notice_calls` es, `example_silence`, `ban_summary`, `call_warning_green`.
+5. dp sueltos (mismos archivos que el 12-06 / ronda anterior).
+6. `LABEL_EM` 0,51 en `GridColumns.kt` frente a «Messages» ≈ 0,53; el comentario sigue siendo incorrecto.
+7. `NonnoType` con 10 roles; `Ellipsis` en `NonnoScreen.kt:129`.
+8. `UxFlags.quietHomeRows` y `deliveryConfirm` siguen apagados.
+
+**Contra CRITICAL y decisiones fijas:** manifiesto sin INTERNET ni Accessibility, NotificationListener o READ_CALL_LOG. `setRejectCall(false)`. Tope 2× sin cambios. Strings: en 413, es 412, pt-BR 412 (solo falta `app_name`, que no se traduce); los plurales de es y pt-BR ya incluyen `many`. La grilla sigue sin cortar palabras en teoría, con el riesgo de 0,51.
+
+**Riesgos nuevos de `de005ac`:** (a) si falla la consulta de contactos o de lista blanca, un contacto guardado podría recibir aviso (`getOrDefault(shown.first.warns)`); (b) el recupero del PIN no funciona mientras dura el bloqueo, hasta 30 minutos (CRITICAL 7: la salida definitiva sigue siendo borrar los datos de la app); (c) el código de aprobación vale 30 minutos (tres ventanas de 10). No se probó en teléfono.
+
+**Estado del 1.0 (resumen, según código y docs; el detalle está en `NEXT.md`):** en código están el inicio Básico y Clásico, tokens, Opciones, filtro de llamadas que nunca rechaza, PIN con recupero y ahora candado, emparejamiento, cuarentena, ventana de entrega, foto fija, strings en tres idiomas y sabores play/foss. Para publicar falta: pruebas en teléfonos reales (papás, varias marcas, 100/150/200 %, oscuro), revisión legal del copy, correo de contacto en `PRIVACY.md` y `SECURITY.md` (hoy «JC to confirm»; los archivos existen, aunque `PLAN.md` ~410 y ~521 aún los marca como pendientes), capturas de la ficha (`store-listing/` ya tiene borradores en en-US, es-419 y pt-BR), marca (ButApps, TMview, TSDR, INAPI), titular de la cuenta de Play, comisión del 15 % y precios para un neto de US$2, y el okay de JC para el push. Flags y copy abiertos, arriba.
+
+## 2026-12-07 — Kit de diseño en `design/system/`
+
+Decisión de JC. Commit `d9f9b65`, sin push.
+
+- El kit se queda en el repo, pero se movió de `Nonno Launcher Design System/` (en la raíz, con espacios en el nombre) a `design/system/`, junto a los bocetos y el brief. Es una referencia visual: no se compila en la app.
+- Se borró `uploads/` porque solo tenía copias: el brief (idéntico a `design/nonno-ux-brief.pdf`), la wordmark (idéntica a `design/system/assets/brand/`) y una captura suelta. El `readme.md` y el `BUILD_PROMPT.md` del kit, y `CLAUDE.md`, ya apuntan a los archivos que quedan.
+- Si el kit se vuelve a exportar desde la herramienta de diseño, debe ir a `design/system/` para no recrear la carpeta vieja.
+- No se convierte en skill de Claude Code: su readme pide textos nuevos en español, y la app tiene el inglés como idioma base.
