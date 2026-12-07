@@ -8,8 +8,8 @@ Este proyecto es el sistema visual y la **recomposición de UX de cada pantalla 
 
 ## Fuentes
 - Código: `nonno-launcher/` (carpeta local montada; repo público `github.com/cocuylabs/nonno-launcher`). Leídos: `ui/theme/{Color,Surfaces,Tokens,Type,Theme}.kt`, `ui/NonnoComponents.kt`, `ui/NonnoScreen.kt`, `home/HomeScreen.kt`, `home/ClassicHome.kt`, `apps/EducationScreen.kt`, `res/values-es/strings.xml`, `res/drawable/*`, `design/README.md`.
-- `uploads/nonno-ux-brief.pdf` — brief de 17 páginas: ids C-, S-, SH-, reglas rojas. Es la estructura actual, no una propuesta.
-- `uploads/nonno-wordmark-n-escudo.jpg` — wordmark elegida (boceto).
+- `../nonno-ux-brief.pdf` — brief de 17 páginas: ids C-, S-, SH-, reglas rojas. Es la estructura actual, no una propuesta.
+- `assets/brand/nonno-wordmark-n-escudo.jpg` — wordmark elegida (boceto).
 - `design/nonno-launcher.jpg` — boceto de personaje (copiado a `assets/brand/nonno-personaje-boceto.jpg`).
 - No usados a propósito: wordmarks de mano y de prohibido, la variante «Nonfo», y los nombres descartados (bunker, okina, bunkie).
 

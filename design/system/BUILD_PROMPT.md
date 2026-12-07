@@ -4,7 +4,7 @@ You are implementing the redesigned UX of **Nonno Launcher**, an open-source And
 
 ## Sources, read in this order
 1. `readme.md` (this design system): product context, red rules, content and visual foundations, iconography, component index.
-2. `uploads/nonno-ux-brief.pdf`: the current structure. It defines the C- (pieces), S- (screens) and SH- (shells) ids and the red behaviour rules.
+2. `../nonno-ux-brief.pdf`: the current structure. It defines the C- (pieces), S- (screens) and SH- (shells) ids and the red behaviour rules.
 3. `ui_kits/nonno-app/notes.js`: for every S-, which piece stays, changes, merges or is new, its states, and the ideas flagged as touching a red rule.
 4. `ui_kits/nonno-app/*.jsx` and `components/**`: reference compositions and props (`*.d.ts`, `*.prompt.md`). Treat them as the visual spec, not production code.
 5. `tokens/*.css`: the exact values.

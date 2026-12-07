@@ -58,7 +58,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 
 Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, secondary `#43506B`, primary `#0B4F6C`, action `#0A6B3F`, danger `#A61B1B`, warning `#FFD166`, dark background `#0F1B2E`. Logo: shield variant of the second "n" ("no-no"). Sketches live in `design/`.
 
-`Nonno Launcher Design System/` is a JSX/HTML design kit (components, guidelines, icons) used as the visual reference. It is not compiled into the app; its `SKILL.md` covers prototyping with it.
+`design/system/` is a JSX/HTML design kit (components, guidelines, icons) used as the visual reference. It is not compiled into the app; its `SKILL.md` covers prototyping with it.
 
 ## Where things are
 
