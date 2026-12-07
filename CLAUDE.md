@@ -56,7 +56,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 
 ## Design
 
-Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, secondary `#43506B`, primary `#0B4F6C`, action `#0A6B3F`, danger `#A61B1B`, warning `#FFD166`, dark background `#0F1B2E`. Logo: shield variant of the second "n" ("no-no"). Sketches live in `design/`.
+Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, secondary `#43506B`, primary `#0B4F6C`, action `#0A6B3F`, danger `#A61B1B`, warning `#FFD166`, dark background `#0F1B2E`. Logo: a shield with a cut-out «n» as the third letter. Final SVGs in `design/brand/`; old raster sketches in `design/`.
 
 `design/system/` is a JSX/HTML design kit (components, guidelines, icons) used as the visual reference. It is not compiled into the app; its `SKILL.md` covers prototyping with it.
 
@@ -75,4 +75,4 @@ Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, sec
 - The family tile opens a paired helper, or explains that pairing is in Help. Call warnings are notifications. The service always allows the call, and silences only after an explicit opt-in.
 - A new app stays off the home screen until the helper allows it in Options. Nonno cannot block the install or close other apps. The helper can reorder and hide any home button, including Phone and Help. If Help is hidden, a button stays so settings are reachable. Messages, Camera, and Photos start on the home screen.
 - The delivery window is 1, 2, or 4 hours, or the rest of today until local midnight. Calls still ring. A signed `nonno://delivery` link can start it. Ending it early asks for the PIN.
-- Launcher icon is the vector shield (navy field, cream shield, plus a monochrome version). The wordmark is still a sketch in `design/`.
+- Brand: the third letter of «Nonno» is a solid shield with a cut-out «n»; the shield alone is the launcher icon (navy field, cream shield, monochrome layer) and the notification icon (`ic_stat_nonno`). Final assets and usage rules live in `design/brand/` (copy them as is, never redraw). The wordmark is never used as an icon.

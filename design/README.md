@@ -2,16 +2,20 @@
 
 Bocetos raster de Nonno Launcher, copiados el 3 de diciembre de 2026 (America/Santiago) desde `/workspace/launcher-name/logos/` en la box de Grok Bot. **No son arte final:** salieron de un generador de imágenes, el texto puede aparecer mal escrito y el color es aproximado respecto de la paleta. Hay que redibujarlos en vector y probarlos a 48 dp.
 
-## Elegido por ahora
+## Marca final
 
-JC se quedó con la variante del **escudo** (la segunda «n» lleva un escudo en el hueco; juego «no-no»). No hay que gastar más ciclo en el logo ahora. Más adelante podría explorarse una «n» cursiva con forma de escudo, incluso como ícono solo.
+La marca final está en [`brand/`](brand/README.md): la tercera letra de «Nonno» es un escudo sólido con la «n» calada, y el escudo solo es el ícono. SVG, favicons y reglas de uso ahí. Los bocetos de abajo quedan solo como historia.
+
+## Boceto elegido antes (reemplazado el 2026-12-07)
+
+JC se había quedado con la variante del **escudo** (la segunda «n» lleva un escudo en el hueco; juego «no-no»).
 
 | Archivo | Qué es |
 | --- | --- |
 | `nonno-wordmark-n-escudo.jpg` | Wordmark elegida: escudo teal en el hueco de la segunda n |
 | `nonno-launcher.jpg` | Boceto de personaje: nonno con lentes ámbar y suéter teal, paleta de la app |
 
-El ícono del launcher (`app/src/main/res/`) es el escudo en vector (fondo navy, escudo crema, más la versión monocroma). La wordmark no se usa como ícono: a 48 dp no se lee.
+El ícono del launcher (`app/src/main/res/`) sale de `brand/`. La wordmark no se usa como ícono: a 48 dp no se lee.
 
 ## Otras pruebas de wordmark (no elegidas)
 

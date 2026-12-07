@@ -9,7 +9,7 @@ Este proyecto es el sistema visual y la **recomposición de UX de cada pantalla 
 ## Fuentes
 - Código: `nonno-launcher/` (carpeta local montada; repo público `github.com/cocuylabs/nonno-launcher`). Leídos: `ui/theme/{Color,Surfaces,Tokens,Type,Theme}.kt`, `ui/NonnoComponents.kt`, `ui/NonnoScreen.kt`, `home/HomeScreen.kt`, `home/ClassicHome.kt`, `apps/EducationScreen.kt`, `res/values-es/strings.xml`, `res/drawable/*`, `design/README.md`.
 - `../nonno-ux-brief.pdf` — brief de 17 páginas: ids C-, S-, SH-, reglas rojas. Es la estructura actual, no una propuesta.
-- `assets/brand/nonno-wordmark-n-escudo.jpg` — wordmark elegida (boceto).
+- `assets/brand/nonno-wordmark-navy.svg` — wordmark final (copia de `design/brand/svg/`). `nonno-wordmark-n-escudo.jpg` queda como boceto viejo.
 - `design/nonno-launcher.jpg` — boceto de personaje (copiado a `assets/brand/nonno-personaje-boceto.jpg`).
 - No usados a propósito: wordmarks de mano y de prohibido, la variante «Nonfo», y los nombres descartados (bunker, okina, bunkie).
 
@@ -51,11 +51,11 @@ Nonno avisa y nunca rechaza una llamada · silenciar nace apagado · un número 
 - **Imágenes**: no hay fotografía de marca. La foto del inicio es del familiar y no sale del teléfono.
 
 ## ICONOGRAPHY
-- Set propio y mínimo, copiado de `app/src/main/res/drawable` a `assets/icons/`: `tile-family`, `tile-help`, `tile-sos`, `tile-storage`, `tile-delivery`, `stat-shield` (24×24, relleno sólido, `currentColor`). Están en el componente `Glyph` como datos de trazado.
+- Set propio y mínimo, copiado de `app/src/main/res/drawable` a `assets/icons/`: `tile-family`, `tile-help`, `tile-sos`, `tile-storage`, `tile-delivery`, `stat-shield` (ahora `ic_stat_nonno`) (24×24, relleno sólido, `currentColor`). Están en el componente `Glyph` como datos de trazado.
 - Chevron: línea de 2 dp, igual que el que dibuja `NonnoComponents.kt`.
 - Apps del sistema (Teléfono, Mensajes, Cámara, Fotos y las permitidas): en el teléfono, su ícono real, pedido al sistema. En los mocks se usan sustitutos de **Material Icons** rellenos (misma familia que las marcas de `res/drawable`): `assets/icons/app-*.svg` y `Glyph` (phone, messages, camera, photos, store, browser, files, settings…). Apps de terceros con marca propia (WhatsApp, Facebook, TikTok) se ven con su primera letra, el fallback del código: no se dibujan logos ajenos.
 - Sin fuente de íconos, sin emoji, sin caracteres Unicode como ícono. La única marca tipográfica es «!» dentro de un círculo ámbar en C-NOTE-WARN.
-- Ícono de la app: escudo crema sobre navy (`assets/brand/nonno-icon.svg`) y monocromo. La wordmark no es ícono.
+- Ícono de la app: escudo crema con la n calada sobre navy (`assets/brand/nonno-icon.svg`) y monocromo. La wordmark no es ícono.
 
 ## Componentes (inventario C- del brief)
 Namespace del bundle: `window.NonnoLauncherDesignSystem_71753f`.
@@ -84,7 +84,7 @@ Tile en tres pesos (media, ancha, fila tranquila) · Note con frase-título y ta
 - `styles.css` — punto de entrada (solo `@import`).
 - `tokens/` — `fonts.css`, `colors.css` (claro + `[data-theme="dark"]`), `typography.css`, `spacing.css`, `base.css`.
 - `assets/fonts/` — Atkinson Hyperlegible Next (TTF variable) + OFL.
-- `assets/brand/` — `nonno-icon.svg`, `nonno-icon-mono.svg`, `nonno-wordmark-n-escudo.jpg` (boceto), `nonno-personaje-boceto.jpg`.
+- `assets/brand/` — `nonno-icon.svg`, `nonno-icon-mono.svg`, `nonno-wordmark-navy.svg`, `nonno-wordmark-n-escudo.jpg` (boceto viejo), `nonno-personaje-boceto.jpg`.
 - `assets/icons/` — marcas de `res/drawable`.
 - `guidelines/` — tarjetas de color, tipo, espaciado, marca.
 - `components/` — ver arriba.

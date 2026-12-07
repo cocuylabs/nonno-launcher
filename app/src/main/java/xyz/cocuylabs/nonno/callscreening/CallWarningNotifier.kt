@@ -39,7 +39,7 @@ internal object CallWarningNotifier {
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_stat_shield)
+                .setSmallIcon(R.drawable.ic_stat_nonno)
                 .setContentTitle(context.getString(titleRes(risk)))
                 .setSubText(context.getString(levelRes(risk.level)))
                 .setContentText(message)
@@ -50,12 +50,12 @@ internal object CallWarningNotifier {
                 .apply {
                     if (risk.level != RiskLevel.GREEN) {
                         addAction(
-                            R.drawable.ic_stat_shield,
+                            R.drawable.ic_stat_nonno,
                             context.getString(R.string.call_action_delivery),
                             action(context, digits, ACTION_DELIVERY),
                         )
                         addAction(
-                            R.drawable.ic_stat_shield,
+                            R.drawable.ic_stat_nonno,
                             context.getString(R.string.call_action_unknown),
                             unknownAction(context, digits),
                         )

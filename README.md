@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="design/brand/svg/nonno-wordmark-cream.svg">
+    <img src="design/brand/svg/nonno-wordmark-navy.svg" alt="Nonno" width="320">
+  </picture>
+</p>
+
 # Nonno Launcher
 
 > Nonno says no.

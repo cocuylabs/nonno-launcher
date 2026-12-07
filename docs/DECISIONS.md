@@ -479,3 +479,15 @@ Decisión de JC. Sustituye el código de país fijo en `+1` (EE. UU.).
 - Números de emergencia: se reconocen con el país del teléfono (por ejemplo, 190 en Brasil). 911, 112, 988 y 999 siguen sonando siempre.
 - Un número escrito sin código de país (familiar o silenciar) usa el país del teléfono, y EE. UU. si nunca se supo. El texto de ayuda `pair_number_hint` cambió en en, es y pt-BR: ya no dice que 10 dígitos se guardan como número de EE. UU. Conviene sumarlo a `TEXTOS-REVISION.md`.
 - No hay opción en Opciones para cambiar el país a mano; queda para más adelante si hace falta.
+
+## 2026-12-07 — Marca final: escudo con la «n» calada
+
+Llega desde diseño (handoff en `design/brand/`). Sustituye la marca de «Logo» (2026-12-03) y el escudo liso del ícono.
+
+- La tercera letra de «Nonno» es un escudo sólido con la **n calada**. El escudo solo es el ícono de la app y el de las notificaciones.
+- Ícono adaptativo (`res/drawable/ic_launcher_*`, `mipmap-anydpi/ic_launcher*.xml`) y notificación (`ic_stat_nonno`, antes `ic_stat_shield`) copiados tal cual del handoff. El manifiesto usa `ic_launcher_round` como `roundIcon`.
+- Sin PNG heredados: `minSdk` es 26 y el ícono adaptativo basta. Por la misma razón, `mipmap-anydpi/` y no `-v26/` (lint lo marcaría como obsoleto).
+- Ícono de la ficha de Play: `store-listing/play-icon-512.png`. README con la wordmark (navy, crema en modo oscuro).
+- La app no muestra la wordmark ni el escudo en Compose (no hay pantalla «Acerca de» ni bienvenida), así que no hay VectorDrawable de la wordmark todavía.
+- Reglas: no redibujar ni recolorear, la n siempre calada, la wordmark nunca como ícono, mínimos 96 px de ancho (wordmark) y 16 px de alto (marca sola).
+- **Pendiente de diseño (no inventar):** gráfico destacado de Play (1024 × 500) y capturas de la ficha.

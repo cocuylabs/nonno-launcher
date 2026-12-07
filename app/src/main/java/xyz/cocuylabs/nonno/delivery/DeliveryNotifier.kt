@@ -40,7 +40,7 @@ internal object DeliveryNotifier {
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_stat_shield)
+                .setSmallIcon(R.drawable.ic_stat_nonno)
                 .setContentTitle(context.getString(R.string.delivery_warn_title))
                 .setContentText(text)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
