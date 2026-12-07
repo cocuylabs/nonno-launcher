@@ -491,3 +491,14 @@ Llega desde diseño (handoff en `design/brand/`). Sustituye la marca de «Logo»
 - Wordmark en la app (pedido de JC): `res/drawable/nonno_wordmark.xml`, al pie de Ayuda, sobre la versión, a 160 dp de ancho. Es un solo VectorDrawable pintado con `onBackground` (navy en claro, crema en oscuro), así sigue también el tema que elige el familiar en Opciones; un `drawable-night` no lo haría. El trazado se copió sin tocar: lint `VectorPath` se ignora en ese archivo porque la «o» y su hueco deben ir en el mismo path.
 - Reglas: no redibujar ni recolorear, la n siempre calada, la wordmark nunca como ícono, mínimos 96 px de ancho (wordmark) y 16 px de alto (marca sola).
 - **Pendiente de diseño (no inventar):** gráfico destacado de Play (1024 × 500) y capturas de la ficha.
+
+## 2026-12-07 — Precios en Play Console
+
+Decisión de JC. Guardado en Play Console (Cocuy Labs, Nonno Launcher, app de pago). La app sigue en borrador: nadie puede comprarla todavía.
+
+- Base de **US$2,35** convertida por Play a 177 países (el cálculo de `PLAN.md` §11 para un neto de US$2 con 15 % de comisión). Play redondea a precios locales y suma el IVA donde va incluido.
+- Ejemplos: EE. UU. US$2,39 (el sales tax se suma al pagar), Alemania EUR 2,59 (19 % incluido), Brasil BRL 12,99.
+- **Chile a mano: CLP 2.690.** La conversión de Play daba CLP 2.400, que deja menos de US$2 netos. Play marca Chile como «Sin IVA»: no cobra ni entera el IVA. Si Cocuy Labs está registrada en IVA, el 19 % sale de ese precio. Confirmarlo con el contador.
+- Sin RevenueCat ni compras dentro de la app: el cobro es la compra de la app en Play, sin código (ver la entrada del 2026-12-03). RevenueCat necesitaría internet, y Nonno no tiene ese permiso.
+
+**Pendiente de JC en Play Console** (Administrar cuenta → Configuración de las apps de Play): el perfil de pagos no se pudo ver («Requisitos que faltan para acceder a esta página»). Revisar que esté activo con los datos fiscales de Chile; confirmar la inscripción en el tramo del 15 % (si no, la comisión es 30 % y el neto baja de US$2); agregar la cuenta de JC en «Prueba de licencias» para una compra de prueba con el primer build de prueba interna.
