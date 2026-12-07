@@ -93,6 +93,16 @@ class ApprovalCodesTest {
         assertTrue(ApprovalCodes.matches(secret, ahead, now))
         assertFalse(ApprovalCodes.matches(secret, twoAhead, now))
     }
+
+    @Test
+    fun theNextWindowDoesNotMatchEarly() {
+        val now = ApprovalCodes.WINDOW_MILLIS * 6 - (5 * 60 * 1000L)
+        val next = ApprovalCodes.code(secret, ApprovalCodes.WINDOW_MILLIS * 6)
+        assertFalse(ApprovalCodes.matches(secret, next, now))
+        val edge = ApprovalCodes.WINDOW_MILLIS * 6 - ApprovalCodes.MAX_SKEW_MILLIS
+        assertTrue(ApprovalCodes.matches(secret, next, edge))
+        assertFalse(ApprovalCodes.matches(secret, next, edge - 1))
+    }
 }
 
 class HelperNumbersTest {
