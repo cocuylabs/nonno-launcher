@@ -33,6 +33,28 @@ enum class FixedLayout(
     }
 }
 
+/** How many columns a classic screen uses. Rows are however many fit. */
+enum class PageColumns(
+    val count: Int,
+) {
+    FOUR(4),
+    THREE(3),
+    TWO(2),
+    ONE(1),
+    ;
+
+    companion object {
+        fun fromStored(raw: String?): PageColumns =
+            when (raw) {
+                FOUR.name, "4", "LINE_4", "GRID_4" -> FOUR
+                THREE.name, "3" -> THREE
+                TWO.name, "2", "LINE_2", "GRID_2" -> TWO
+                ONE.name, "1" -> ONE
+                else -> FOUR
+            }
+    }
+}
+
 /** Where a classic icon was dropped. */
 sealed interface ClassicDrop {
     data class Before(
@@ -103,23 +125,6 @@ object HomeTiles {
     const val MAX_PAGES = 5
     const val MAX_PINNED = 8
 
-    /** Packs classic icons in order into screens of [capacity]. Nothing is dropped. */
-    fun reflowPages(
-        layout: StoredHomeTiles,
-        capacity: Int,
-    ): StoredHomeTiles {
-        val cap = capacity.coerceIn(1, MAX_PINNED)
-        val icons = filledPages(layout).flatten()
-        if (icons.isEmpty()) return layout
-        val chunks = icons.chunked(cap).toMutableList()
-        if (chunks.size > MAX_PAGES) {
-            val tail = chunks.drop(MAX_PAGES - 1).flatten()
-            chunks.subList(MAX_PAGES - 1, chunks.size).clear()
-            chunks.add(tail)
-        }
-        return layout.copy(pages = chunks, pageCount = chunks.size)
-    }
-
     val DEFAULT: List<String> =
         listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY, SOS, DELIVERY, STORAGE, HELP)
 
@@ -150,8 +155,10 @@ object HomeTiles {
     }
 
     /**
-     * Which classic slot the finger landed on.
-     * A drop that is still inside the icon being dragged returns null so a small slip does not reorder.
+     * Which classic slot the finger landed on. [x] and [y] are the finger, not the
+     * center of the icon. A drop that is still inside the icon being dragged returns
+     * null so a small slip does not reorder. The fixed band wins over the page once
+     * the finger is inside it, including its empty slots.
      */
     fun resolveDrop(
         x: Float,
@@ -162,13 +169,14 @@ object HomeTiles {
         pinnedZone: ClassicSlot?,
     ): ClassicDrop? {
         fun contains(slot: ClassicSlot): Boolean = x in slot.left..slot.right && y in slot.top..slot.bottom
+        if (pinnedZone != null && contains(pinnedZone)) {
+            val pinnedHit = slots.firstOrNull { it.pinned && it.id != draggedId && contains(it) }
+            return if (pinnedHit != null) ClassicDrop.BeforePinned(pinnedHit.id) else ClassicDrop.Pin
+        }
         val own = slots.firstOrNull { it.id == draggedId }
         if (own != null && contains(own)) return null
-        val hit = slots.firstOrNull { it.id != draggedId && contains(it) }
-        if (hit != null) {
-            return if (hit.pinned) ClassicDrop.BeforePinned(hit.id) else ClassicDrop.Before(page, hit.id)
-        }
-        if (pinnedZone != null && contains(pinnedZone)) return ClassicDrop.Pin
+        val hit = slots.firstOrNull { !it.pinned && it.id != draggedId && contains(it) }
+        if (hit != null) return ClassicDrop.Before(page, hit.id)
         return ClassicDrop.End(page)
     }
 
@@ -201,6 +209,16 @@ object HomeTiles {
         return layout.copy(pages = parked, pageCount = parked.size)
     }
 
+    /** Drops a blank screen left behind when a drag opens one and the icon lands elsewhere. */
+    fun withoutEmptyTail(layout: StoredHomeTiles): StoredHomeTiles {
+        if (layout.pageCount <= 1) return layout
+        val pages = filledPages(layout)
+        if (pages.lastOrNull().isNullOrEmpty()) {
+            return removeLastPage(layout.copy(pages = pages, pageCount = pages.size))
+        }
+        return layout
+    }
+
     fun removeLastPage(layout: StoredHomeTiles): StoredHomeTiles {
         val pages = filledPages(layout)
         if (pages.size <= 1) return layout.copy(pages = pages, pageCount = pages.size)
@@ -222,6 +240,22 @@ object HomeTiles {
             }
         val pages = kept.ifEmpty { listOf(emptyList()) }
         return after.copy(pages = pages, pageCount = pages.size)
+    }
+
+    /** Puts pins that no longer fit the row back on the last screen, in the same order. */
+    fun releaseExtraPins(
+        layout: StoredHomeTiles,
+        pinLimit: Int,
+    ): StoredHomeTiles {
+        val limit = pinLimit.coerceIn(1, MAX_PINNED)
+        if (layout.pinned.size <= limit) return layout
+        val kept = layout.pinned.take(limit)
+        val overflow = layout.pinned.drop(limit)
+        val pages = filledPages(layout).map { page -> page.filter { it !in overflow }.toMutableList() }.toMutableList()
+        if (pages.isEmpty()) pages.add(mutableListOf())
+        pages[pages.lastIndex].addAll(overflow)
+        val parked = parkPhone(pages.map { it.toList() }, kept)
+        return layout.copy(pinned = kept, pages = parked, pageCount = parked.size)
     }
 
     fun applyDrop(

@@ -1,0 +1,15 @@
+/* From ui/theme/Tokens.kt. 1 dp = 1 px in every mock. */
+:root{
+--nn-space-xxs:4px;--nn-space-xs:8px;--nn-space-sm:12px;--nn-space-md:16px;--nn-space-lg:24px;--nn-space-xl:32px;--nn-space-xxl:48px;
+--nn-screen-gutter:24px;--nn-home-gutter:16px;
+--nn-radius-card:24px;--nn-radius-field:12px;--nn-radius-icon:16px;--nn-radius-label:8px;--nn-radius-pill:999px;
+--nn-stroke:2px;--nn-stroke-selected:4px;
+--nn-touch:56px;--nn-key:72px;--nn-icon:64px;--nn-icon-min:48px;--nn-logo-plate-size:48px;--nn-logo:32px;--nn-tile-min:112px;--nn-qr:240px;--nn-mark:32px;
+--nn-elevation-raised:0 4px 12px rgba(20,33,61,.16),0 1px 3px rgba(20,33,61,.12);
+--nn-ease:cubic-bezier(.2,0,0,1); /* @kind other */
+--nn-dur-fast:120ms; /* @kind other */
+--nn-dur:220ms; /* @kind other */
+}
+[data-theme="dark"]{--nn-elevation-raised:none}
+@media (prefers-reduced-motion:reduce){:root{--nn-dur-fast:0ms; /* @kind other */
+--nn-dur:0ms; /* @kind other */}}

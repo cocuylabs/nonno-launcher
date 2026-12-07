@@ -4,17 +4,20 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
 
 @Composable
 internal fun SosScreen(
@@ -33,13 +36,19 @@ internal fun SosScreen(
             val link = if (granted) coarseMapLink(context) else null
             onWrite(if (link == null) plain else withPlace.format(link))
         }
-    NonnoScreen(modifier, onBack = onBack) {
-        ScreenTitle(stringResource(R.string.sos_title))
-        if (!ready) {
-            Text(stringResource(R.string.sos_no_helper), style = MaterialTheme.typography.bodyLarge)
-        } else {
-            Text(stringResource(R.string.sos_body), style = MaterialTheme.typography.bodyLarge)
-            DisclaimerNote(stringResource(R.string.notice_location))
+    if (!ready) {
+        NonnoScreen(modifier, onBack = onBack) {
+            ScreenHeader(stringResource(R.string.sos_title))
+            Text(stringResource(R.string.sos_no_helper), style = NonnoType.body.copy(fontWeight = FontWeight.Bold))
+            Text(stringResource(R.string.sos_no_helper_body), style = NonnoType.body)
+            Text(stringResource(R.string.sos_not_emergency), style = NonnoType.help)
+        }
+        return
+    }
+    NonnoForm(
+        modifier = modifier,
+        onBack = onBack,
+        bottom = {
             WideButton(stringResource(R.string.sos_button), danger = true, onClick = {
                 val allowed =
                     ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
@@ -51,6 +60,11 @@ internal fun SosScreen(
                     permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                 }
             })
-        }
+        },
+    ) {
+        ScreenHeader(stringResource(R.string.sos_title))
+        Text(stringResource(R.string.sos_body), style = NonnoType.body)
+        DisclaimerNote(stringResource(R.string.notice_location_short))
+        Text(stringResource(R.string.sos_not_emergency), style = NonnoType.help)
     }
 }

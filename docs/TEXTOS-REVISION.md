@@ -52,7 +52,7 @@ Apagado, arrastra un ícono para moverlo. Mantén pulsada una parte vacía para 
 
 ## `classic_page_layout_body`
 
-Cómo se sientan los íconos en cada pantalla del clásico. Si eliges menos, se conserva el orden y los que sobran pasan a la siguiente. Con texto grande hay menos columnas para que el nombre quede entero.
+Cuántas columnas usa cada pantalla del clásico. Lleva las filas que quepan. Con texto grande hay menos columnas para que el nombre quede entero.
 
 ## `classic_fixed_layout_body`
 

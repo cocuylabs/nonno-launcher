@@ -1,9 +1,11 @@
 package xyz.cocuylabs.nonno.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -19,16 +21,19 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
+import xyz.cocuylabs.nonno.ui.theme.Stroke
 
 @Composable
 fun NonnoScreen(
@@ -50,7 +55,7 @@ fun NonnoScreen(
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(top = Space.md, bottom = Space.md),
+                        .padding(top = if (onBack == null) Space.md else 0.dp, bottom = Space.md),
                 verticalArrangement = Arrangement.spacedBy(Space.md),
                 content = content,
             )
@@ -79,7 +84,7 @@ fun NonnoForm(
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(top = Space.md, bottom = Space.md),
+                        .padding(top = if (onBack == null) Space.md else 0.dp, bottom = Space.md),
                 verticalArrangement = Arrangement.spacedBy(Space.md),
                 content = content,
             )
@@ -95,10 +100,14 @@ fun BackButton(
 ) {
     OutlinedButton(
         onClick = onBack,
-        modifier = modifier.heightIn(min = MinTouchTarget),
-        contentPadding = ButtonContentPadding,
+        modifier = modifier.padding(bottom = Space.md).heightIn(min = MinTouchTarget),
+        shape = RoundedCornerShape(percent = 50),
+        contentPadding = PaddingValues(start = Space.sm, end = 20.dp, top = Space.xs, bottom = Space.xs),
     ) {
-        ButtonLabel(stringResource(R.string.back), fillWidth = false)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Chevron(facing = ChevronFacing.LEFT, size = Space.lg)
+            ButtonLabel(stringResource(R.string.back), fillWidth = false)
+        }
     }
 }
 
@@ -130,6 +139,7 @@ fun WideButton(
     modifier: Modifier = Modifier,
     filled: Boolean = true,
     danger: Boolean = false,
+    enabled: Boolean = true,
 ) {
     val colors =
         if (danger) {
@@ -145,6 +155,7 @@ fun WideButton(
         Button(
             onClick = onClick,
             modifier = buttonModifier,
+            enabled = enabled,
             shape = RoundedCornerShape(Radius.card),
             colors = colors,
             contentPadding = ButtonContentPadding,
@@ -155,7 +166,20 @@ fun WideButton(
         OutlinedButton(
             onClick = onClick,
             modifier = buttonModifier,
+            enabled = enabled,
             shape = RoundedCornerShape(Radius.card),
+            colors =
+                if (danger) {
+                    ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                } else {
+                    ButtonDefaults.outlinedButtonColors()
+                },
+            border =
+                if (danger) {
+                    BorderStroke(Stroke, MaterialTheme.colorScheme.error)
+                } else {
+                    ButtonDefaults.outlinedButtonBorder(enabled)
+                },
             contentPadding = ButtonContentPadding,
         ) {
             ButtonLabel(label)

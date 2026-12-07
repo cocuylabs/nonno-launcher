@@ -3,11 +3,13 @@ package xyz.cocuylabs.nonno.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,44 +24,77 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.zIndex
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.theme.Elevation
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.Navy
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 import xyz.cocuylabs.nonno.ui.theme.StrokeSelected
+import xyz.cocuylabs.nonno.ui.theme.Warning
+import androidx.compose.ui.graphics.drawscope.Stroke as DrawStroke
 
-enum class ChipState { ON, MISSING, UNAVAILABLE }
+enum class ChipState { ON, MISSING, UNAVAILABLE, WAITING, NEUTRAL }
+
+enum class NoteTone { INFO, WARN, DANGER }
+
+enum class NoteSize { REGULAR, LARGE }
+
+enum class SheetKind { SHEET, DIALOG }
 
 @Composable
 internal fun ScreenHeader(
     text: String,
     textAlign: TextAlign = TextAlign.Start,
+    eyebrow: String? = null,
 ) {
-    Text(
-        text = text,
-        style = NonnoType.title,
-        modifier = Modifier.fillMaxWidth(),
-        textAlign = textAlign,
-    )
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.xxs)) {
+        if (eyebrow != null) {
+            Text(
+                text = eyebrow,
+                style = NonnoType.help.copy(hyphens = Hyphens.None),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = textAlign,
+            )
+        }
+        Text(
+            text = text,
+            style = NonnoType.title,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = textAlign,
+        )
+    }
 }
 
 @Composable
@@ -73,14 +108,23 @@ internal fun OptionsSection(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val stateText = stringResource(if (expanded) R.string.a11y_expanded else R.string.a11y_collapsed)
+    val shape = RoundedCornerShape(Radius.card)
+    val lookColor = MaterialTheme.colorScheme.error
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
         Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = MinTouchTarget)
-                    .clip(RoundedCornerShape(Radius.card))
-                    .clickable(onClick = onClick, role = Role.Button)
+                    .clip(shape)
+                    .background(if (expanded) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent)
+                    .then(
+                        if (needsLook) {
+                            Modifier.border(Stroke, lookColor, shape)
+                        } else {
+                            Modifier
+                        },
+                    ).clickable(onClick = onClick, role = Role.Button)
                     .semantics { stateDescription = stateText }
                     .padding(horizontal = Space.md, vertical = Space.xs),
             verticalAlignment = Alignment.CenterVertically,
@@ -97,7 +141,7 @@ internal fun OptionsSection(
                 if (needsLook) {
                     Text(
                         stringResource(R.string.options_needs_look),
-                        style = NonnoType.help.copy(hyphens = Hyphens.None),
+                        style = NonnoType.help.copy(hyphens = Hyphens.None, fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -144,6 +188,7 @@ internal fun SwitchRow(
     body: String? = null,
     enabled: Boolean = true,
 ) {
+    val stateWord = stringResource(if (checked) R.string.switch_state_on else R.string.switch_state_off)
     Row(
         modifier =
             modifier
@@ -154,7 +199,7 @@ internal fun SwitchRow(
                     enabled = enabled,
                     role = Role.Switch,
                     onValueChange = onCheckedChange,
-                ),
+                ).semantics { stateDescription = stateWord },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
@@ -170,12 +215,19 @@ internal fun SwitchRow(
                 )
             }
         }
-        Switch(
-            checked = checked,
-            onCheckedChange = null,
-            enabled = enabled,
-            modifier = Modifier.heightIn(min = MinTouchTarget).widthIn(min = MinTouchTarget),
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Switch(
+                checked = checked,
+                onCheckedChange = null,
+                enabled = enabled,
+                modifier = Modifier.heightIn(min = MinTouchTarget).widthIn(min = MinTouchTarget),
+            )
+            Text(
+                stateWord,
+                style = NonnoType.help.copy(hyphens = Hyphens.None),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -183,9 +235,11 @@ internal fun SwitchRow(
 internal fun ChoiceCards(
     choices: List<ChoiceCard>,
     modifier: Modifier = Modifier,
+    columns: Int = 2,
 ) {
+    val width = columns.coerceAtLeast(1)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        choices.chunked(2).forEach { row ->
+        choices.chunked(width).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Space.sm),
@@ -193,7 +247,7 @@ internal fun ChoiceCards(
                 row.forEach { choice ->
                     ChoiceCardView(choice, Modifier.weight(1f))
                 }
-                if (row.size == 1) Box(Modifier.weight(1f))
+                repeat(width - row.size) { Box(Modifier.weight(1f)) }
             }
         }
     }
@@ -203,6 +257,7 @@ internal data class ChoiceCard(
     val label: String,
     val selected: Boolean,
     val onClick: () -> Unit,
+    val hint: String? = null,
     val drawing: @Composable () -> Unit = {},
 )
 
@@ -233,6 +288,14 @@ private fun ChoiceCardView(
             style = NonnoType.body.copy(hyphens = Hyphens.None),
             textAlign = TextAlign.Center,
         )
+        if (choice.hint != null) {
+            Text(
+                choice.hint,
+                style = NonnoType.help.copy(hyphens = Hyphens.None),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -240,15 +303,22 @@ private fun ChoiceCardView(
 internal fun ValueRow(
     label: String,
     value: String,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    chip: ChipState? = null,
 ) {
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
                 .heightIn(min = MinTouchTarget)
-                .clickable(onClick = onClick, role = Role.Button),
+                .then(
+                    if (onClick != null) {
+                        Modifier.clickable(onClick = onClick, role = Role.Button)
+                    } else {
+                        Modifier
+                    },
+                ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
@@ -259,8 +329,13 @@ internal fun ValueRow(
                 style = NonnoType.help.copy(hyphens = Hyphens.None),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (chip != null) {
+                StatusChip(chip)
+            }
         }
-        Chevron(expanded = false)
+        if (onClick != null) {
+            Chevron(expanded = false)
+        }
     }
 }
 
@@ -276,27 +351,105 @@ internal fun ActionRow(
 internal fun InfoNote(
     explanation: String,
     modifier: Modifier = Modifier,
+    title: String? = null,
     example: String? = null,
     limit: String? = null,
+    size: NoteSize = NoteSize.REGULAR,
 ) {
-    val surfaces = LocalNonnoSurfaces.current
-    NoteBlock(surfaces.info, modifier) {
-        NoteLine(explanation, surfaces.onInfo)
-        if (example != null) NoteLine(stringResource(R.string.example_prefix, example), surfaces.onInfo)
-        if (limit != null) NoteLine(limit, surfaces.onInfo)
-    }
+    Note(
+        tone = NoteTone.INFO,
+        modifier = modifier,
+        title = title,
+        body = explanation,
+        example = example,
+        limit = limit,
+        size = size,
+    )
 }
 
 @Composable
 internal fun DisclaimerNote(
     text: String,
     modifier: Modifier = Modifier,
+    title: String? = null,
+    size: NoteSize = NoteSize.REGULAR,
+) {
+    Note(
+        tone = NoteTone.WARN,
+        modifier = modifier,
+        title = title,
+        body = text,
+        size = size,
+    )
+}
+
+@Composable
+internal fun DangerNote(
+    text: String,
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    size: NoteSize = NoteSize.REGULAR,
+) {
+    Note(
+        tone = NoteTone.DANGER,
+        modifier = modifier,
+        title = title,
+        body = text,
+        size = size,
+    )
+}
+
+@Composable
+internal fun Note(
+    tone: NoteTone,
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    body: String? = null,
+    example: String? = null,
+    limit: String? = null,
+    size: NoteSize = NoteSize.REGULAR,
 ) {
     val surfaces = LocalNonnoSurfaces.current
-    NoteBlock(surfaces.warning, modifier) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalAlignment = Alignment.Top) {
-            Mark("!")
-            NoteLine(text, surfaces.onWarning)
+    val background =
+        when (tone) {
+            NoteTone.INFO -> surfaces.info
+            NoteTone.WARN -> surfaces.warning
+            NoteTone.DANGER -> surfaces.danger
+        }
+    val foreground =
+        when (tone) {
+            NoteTone.INFO -> surfaces.onInfo
+            NoteTone.WARN -> surfaces.onWarning
+            NoteTone.DANGER -> surfaces.onDanger
+        }
+    val large = size == NoteSize.LARGE
+    val textStyle = (if (large) NonnoType.body else NonnoType.help).copy(hyphens = Hyphens.None)
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(if (large) Radius.card else Radius.field))
+                .background(background)
+                .padding(if (large) 20.dp else Space.md),
+        horizontalArrangement = Arrangement.spacedBy(Space.sm),
+        verticalAlignment = Alignment.Top,
+    ) {
+        if (tone != NoteTone.INFO) {
+            NoteMark(warn = tone == NoteTone.WARN)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(Space.xs), modifier = Modifier.weight(1f)) {
+            if (title != null) {
+                Text(title, style = textStyle.copy(fontWeight = FontWeight.Bold), color = foreground)
+            }
+            if (body != null) {
+                Text(body, style = textStyle, color = foreground)
+            }
+            if (example != null) {
+                Text(stringResource(R.string.example_prefix, example), style = textStyle, color = foreground)
+            }
+            if (limit != null) {
+                Text(limit, style = textStyle.copy(fontWeight = FontWeight.SemiBold), color = foreground)
+            }
         }
     }
 }
@@ -313,26 +466,74 @@ internal fun DangerAction(
 internal fun StatusChip(
     state: ChipState,
     modifier: Modifier = Modifier,
+    label: String? = null,
 ) {
-    val label =
-        stringResource(
-            when (state) {
-                ChipState.ON -> R.string.status_on
-                ChipState.MISSING -> R.string.status_missing
-                ChipState.UNAVAILABLE -> R.string.status_unavailable
-            },
-        )
+    val text =
+        label
+            ?: stringResource(
+                when (state) {
+                    ChipState.ON -> R.string.status_on
+                    ChipState.MISSING -> R.string.status_missing
+                    ChipState.UNAVAILABLE -> R.string.status_unavailable
+                    ChipState.WAITING -> R.string.status_waiting
+                    ChipState.NEUTRAL -> R.string.status_on
+                },
+            )
     val surfaces = LocalNonnoSurfaces.current
-    Text(
-        label,
+    val marked = state == ChipState.MISSING || state == ChipState.WAITING
+    val background =
+        when (state) {
+            ChipState.ON -> surfaces.info
+            ChipState.MISSING, ChipState.WAITING -> surfaces.warning
+            ChipState.UNAVAILABLE -> Color.Transparent
+            ChipState.NEUTRAL -> MaterialTheme.colorScheme.surfaceVariant
+        }
+    val foreground =
+        when (state) {
+            ChipState.ON -> surfaces.onInfo
+            ChipState.MISSING, ChipState.WAITING -> surfaces.onWarning
+            ChipState.UNAVAILABLE -> MaterialTheme.colorScheme.onSurfaceVariant
+            ChipState.NEUTRAL -> MaterialTheme.colorScheme.onSurface
+        }
+    val shape = RoundedCornerShape(Radius.field)
+    Row(
         modifier =
             modifier
-                .clip(RoundedCornerShape(Radius.field))
-                .background(if (state == ChipState.MISSING) surfaces.warning else surfaces.info)
-                .padding(horizontal = Space.sm, vertical = Space.xxs),
-        style = NonnoType.help.copy(hyphens = Hyphens.None),
-        color = if (state == ChipState.MISSING) surfaces.onWarning else surfaces.onInfo,
-    )
+                .clip(shape)
+                .background(background)
+                .then(
+                    when (state) {
+                        ChipState.MISSING, ChipState.WAITING -> {
+                            Modifier.border(Stroke, Warning, shape)
+                        }
+
+                        ChipState.UNAVAILABLE -> {
+                            Modifier.dashedBorder(
+                                Stroke,
+                                MaterialTheme.colorScheme.outline,
+                                Radius.field,
+                            )
+                        }
+
+                        else -> {
+                            Modifier
+                        }
+                    },
+                ).padding(horizontal = Space.sm, vertical = Space.xxs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Space.xxs),
+    ) {
+        if (marked) {
+            Text("!", style = NonnoType.help.copy(fontWeight = FontWeight.Bold), color = foreground)
+        }
+        Text(
+            text,
+            style = NonnoType.help.copy(hyphens = Hyphens.None, fontWeight = FontWeight.SemiBold),
+            color = foreground,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
 }
 
 @Composable
@@ -354,54 +555,35 @@ internal fun RaisedDialogSurface(
 }
 
 @Composable
-private fun NoteBlock(
-    background: Color,
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(Radius.field))
-                .background(background)
-                .padding(Space.md),
-        verticalArrangement = Arrangement.spacedBy(Space.xs),
-        content = content,
-    )
-}
-
-@Composable
-private fun NoteLine(
-    text: String,
-    color: Color,
-) {
-    Text(
-        text,
-        style = NonnoType.help.copy(hyphens = Hyphens.None),
-        color = color,
-    )
-}
-
-@Composable
-private fun Mark(glyph: String) {
-    val surfaces = LocalNonnoSurfaces.current
+private fun NoteMark(warn: Boolean) {
+    val fill = if (warn) Warning else MaterialTheme.colorScheme.error
+    val ink = if (warn) Navy else MaterialTheme.colorScheme.onError
     Box(
         modifier =
             Modifier
-                .size(
-                    Space.xl,
-                ).background(surfaces.warning, CircleShape)
-                .border(Stroke, surfaces.onWarning, CircleShape),
+                .size(Measure.mark)
+                .clearAndSetSemantics {}
+                .background(fill, CircleShape)
+                .then(if (warn) Modifier.border(Stroke, Navy, CircleShape) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Text(glyph, style = NonnoType.label, color = surfaces.onWarning)
+        Text("!", style = NonnoType.help.copy(fontWeight = FontWeight.Bold), color = ink)
     }
 }
 
+internal enum class ChevronFacing { RIGHT, DOWN, LEFT }
+
 @Composable
-private fun Chevron(
+internal fun Chevron(
     expanded: Boolean,
+    size: Dp = Space.lg,
+) {
+    Chevron(facing = if (expanded) ChevronFacing.DOWN else ChevronFacing.RIGHT, size = size)
+}
+
+@Composable
+internal fun Chevron(
+    facing: ChevronFacing,
     size: Dp = Space.lg,
 ) {
     val color = MaterialTheme.colorScheme.onSurface
@@ -411,7 +593,22 @@ private fun Chevron(
                 val spread = size.toPx() * 0.22f
                 val mid = Offset(this.size.width / 2f, this.size.height / 2f)
                 val stroke = Stroke.toPx()
-                if (expanded) {
+                val expanded = facing == ChevronFacing.DOWN
+                val left = facing == ChevronFacing.LEFT
+                if (left) {
+                    drawLine(
+                        color,
+                        Offset(mid.x + spread / 2f, mid.y - spread),
+                        Offset(mid.x - spread / 2f, mid.y),
+                        stroke,
+                    )
+                    drawLine(
+                        color,
+                        Offset(mid.x - spread / 2f, mid.y),
+                        Offset(mid.x + spread / 2f, mid.y + spread),
+                        stroke,
+                    )
+                } else if (expanded) {
                     drawLine(
                         color,
                         Offset(mid.x - spread, mid.y - spread / 2f),
@@ -440,4 +637,226 @@ private fun Chevron(
                 }
             },
     )
+}
+
+internal fun Modifier.dashedBorder(
+    width: Dp,
+    color: Color,
+    radius: Dp,
+): Modifier =
+    this.drawBehind {
+        val strokePx = width.toPx()
+        val inset = strokePx / 2f
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(inset, inset),
+            size = Size(this.size.width - strokePx, this.size.height - strokePx),
+            cornerRadius = CornerRadius(radius.toPx(), radius.toPx()),
+            style =
+                DrawStroke(
+                    width = strokePx,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f)),
+                ),
+        )
+    }
+
+@Composable
+internal fun PinMask(
+    length: Int,
+    filled: Int,
+    error: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val spoken = stringResource(R.string.pin_digits_entered, filled.coerceIn(0, length), length)
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = spoken },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.md),
+    ) {
+        (0 until length).chunked(4).forEach { indexes ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+                indexes.forEach { index ->
+                    val on = index < filled
+                    val borderColor =
+                        when {
+                            error -> MaterialTheme.colorScheme.error
+                            on -> MaterialTheme.colorScheme.onSurface
+                            else -> MaterialTheme.colorScheme.outline
+                        }
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(Measure.touch)
+                                .clearAndSetSemantics {}
+                                .clip(RoundedCornerShape(Radius.field))
+                                .background(if (on) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent)
+                                .border(Stroke, borderColor, RoundedCornerShape(Radius.field)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .size(20.dp)
+                                    .then(
+                                        if (on) {
+                                            Modifier.background(MaterialTheme.colorScheme.onSurface, CircleShape)
+                                        } else {
+                                            Modifier.dashedBorder(Stroke, MaterialTheme.colorScheme.outline, 10.dp)
+                                        },
+                                    ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun PaperCode(
+    value: String,
+    groupSize: Int,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    framed: Boolean = true,
+) {
+    val clean = value.filter { !it.isWhitespace() }
+    val spoken = listOfNotNull(label, clean.toList().joinToString(" ")).joinToString(": ")
+    val surfaces = LocalNonnoSurfaces.current
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = spoken }
+                .then(
+                    if (framed) {
+                        Modifier
+                            .clip(RoundedCornerShape(Radius.card))
+                            .background(surfaces.raised)
+                            .dashedBorder(Stroke, MaterialTheme.colorScheme.outline, Radius.card)
+                            .padding(horizontal = Space.md, vertical = 20.dp)
+                    } else {
+                        Modifier
+                    },
+                ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.xs),
+    ) {
+        if (label != null) {
+            Text(
+                label,
+                modifier = Modifier.clearAndSetSemantics {},
+                style = NonnoType.help,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        clean.chunked(groupSize).filter { it.isNotEmpty() }.forEach { group ->
+            Text(
+                group,
+                modifier = Modifier.clearAndSetSemantics {},
+                style = NonnoType.code,
+                color = surfaces.onRaised,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun NonnoSheet(
+    title: String,
+    onClose: () -> Unit,
+    closeLabel: String,
+    kind: SheetKind = SheetKind.SHEET,
+    closeOnScrim: Boolean = kind == SheetKind.SHEET,
+    actions: @Composable ColumnScope.() -> Unit = {},
+    body: @Composable ColumnScope.() -> Unit,
+) {
+    if (kind == SheetKind.DIALOG) {
+        Dialog(
+            onDismissRequest = { if (closeOnScrim) onClose() },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Box(Modifier.fillMaxSize().padding(Space.lg), contentAlignment = Alignment.Center) {
+                SheetPanel(title, onClose, closeLabel, showHandle = false, actions, body)
+            }
+        }
+        return
+    }
+    Box(Modifier.fillMaxSize().zIndex(4f)) {
+        val source = remember { MutableInteractionSource() }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.scrim)
+                .clickable(
+                    interactionSource = source,
+                    indication = null,
+                    enabled = closeOnScrim,
+                    onClick = onClose,
+                ),
+        )
+        SheetPanel(
+            title = title,
+            onClose = onClose,
+            closeLabel = closeLabel,
+            showHandle = true,
+            actions = actions,
+            body = body,
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+}
+
+@Composable
+private fun SheetPanel(
+    title: String,
+    onClose: () -> Unit,
+    closeLabel: String,
+    showHandle: Boolean,
+    actions: @Composable ColumnScope.() -> Unit,
+    body: @Composable ColumnScope.() -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val surfaces = LocalNonnoSurfaces.current
+    val shape =
+        if (showHandle) {
+            RoundedCornerShape(topStart = Radius.card, topEnd = Radius.card)
+        } else {
+            RoundedCornerShape(Radius.card)
+        }
+    val panelClicks = remember { MutableInteractionSource() }
+    Surface(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clickable(interactionSource = panelClicks, indication = null, onClick = {}),
+        shape = shape,
+        color = surfaces.raised,
+        contentColor = surfaces.onRaised,
+        shadowElevation = if (surfaces.groupFlat) Elevation.flat else Elevation.raised,
+    ) {
+        Column(
+            Modifier.padding(horizontal = Space.lg, vertical = Space.lg),
+            verticalArrangement = Arrangement.spacedBy(Space.md),
+        ) {
+            if (showHandle) {
+                Box(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .size(width = 40.dp, height = Space.xxs)
+                        .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), CircleShape),
+                )
+            }
+            Text(title, style = NonnoType.title)
+            Column(verticalArrangement = Arrangement.spacedBy(Space.sm), content = body)
+            Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                actions()
+                WideButton(closeLabel, onClose, filled = false)
+            }
+        }
+    }
 }

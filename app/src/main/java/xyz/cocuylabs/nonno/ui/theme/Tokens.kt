@@ -18,11 +18,25 @@ object Space {
     val xxl = 48.dp
 }
 
-/** One radius for buttons and cards, a smaller one for fields, one for home icons. */
+/** Card and button, field and note, home icon, and the label that sits on a photo. */
 object Radius {
     val card = 24.dp
     val field = 12.dp
     val icon = 16.dp
+    val label = 8.dp
+}
+
+/** Sizes that are not gaps: touch, key, icon, and the basic tile. */
+object Measure {
+    val touch = 56.dp
+    val key = 72.dp
+    val icon = 64.dp
+    val iconMin = 48.dp
+    val logoPlate = 48.dp
+    val tileMin = 112.dp
+    val row = 72.dp
+    val mark = 32.dp
+    val qr = 240.dp
 }
 
 /** Flat, or raised. In dark theme a raised surface changes tone and draws no shadow. */

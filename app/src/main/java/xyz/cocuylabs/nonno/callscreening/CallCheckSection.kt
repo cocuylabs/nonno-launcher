@@ -22,18 +22,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.ChipState
+import xyz.cocuylabs.nonno.ui.ValueRow
 
 /** Asks for the call-screening role. Below Android 10 that role does not exist. */
 @Composable
 fun CallCheckSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-        Text(
-            text = stringResource(R.string.help_check_calls_unavailable),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = modifier.fillMaxWidth(),
+        ValueRow(
+            label = stringResource(R.string.help_check_calls),
+            value = stringResource(R.string.help_check_calls_unavailable),
+            chip = ChipState.UNAVAILABLE,
+            modifier = modifier,
         )
         return
     }
@@ -46,17 +47,12 @@ fun CallCheckSection(modifier: Modifier = Modifier) {
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
             launchRoleRequest(context, roleLauncher)
         }
-    if (held) {
-        Text(
-            text = stringResource(R.string.help_check_calls_on),
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = modifier.fillMaxWidth(),
-        )
-        return
-    }
-    WideButton(
-        stringResource(R.string.help_check_calls),
+    ValueRow(
+        label = stringResource(R.string.help_check_calls),
+        value = stringResource(if (held) R.string.help_calls_now else R.string.help_calls_off),
+        chip = if (held) ChipState.ON else ChipState.MISSING,
         onClick = {
+            if (held) return@ValueRow
             val needsNotification =
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
@@ -68,7 +64,6 @@ fun CallCheckSection(modifier: Modifier = Modifier) {
             }
         },
         modifier = modifier,
-        filled = false,
     )
 }
 

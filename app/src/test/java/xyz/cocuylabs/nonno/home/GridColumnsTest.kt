@@ -14,8 +14,8 @@ class GridColumnsTest {
                 Triple(1f, 320f, "Fotografias") to 2,
                 Triple(1f, 320f, "Configurações") to 2,
                 Triple(1f, 360f, "Phone") to 4,
-                Triple(1f, 360f, "Messages") to 3,
-                Triple(1f, 360f, "Fotografias") to 2,
+                Triple(1f, 360f, "Messages") to 4,
+                Triple(1f, 360f, "Fotografias") to 3,
                 Triple(1f, 360f, "Configurações") to 2,
                 Triple(1f, 411f, "Phone") to 4,
                 Triple(1f, 411f, "Messages") to 4,
@@ -25,20 +25,20 @@ class GridColumnsTest {
                 Triple(1.5f, 320f, "Messages") to 2,
                 Triple(1.5f, 320f, "Fotografias") to 1,
                 Triple(1.5f, 320f, "Configurações") to 1,
-                Triple(1.5f, 360f, "Phone") to 3,
+                Triple(1.5f, 360f, "Phone") to 4,
                 Triple(1.5f, 360f, "Messages") to 2,
-                Triple(1.5f, 360f, "Fotografias") to 1,
+                Triple(1.5f, 360f, "Fotografias") to 2,
                 Triple(1.5f, 360f, "Configurações") to 1,
                 Triple(1.5f, 411f, "Phone") to 4,
-                Triple(1.5f, 411f, "Messages") to 2,
+                Triple(1.5f, 411f, "Messages") to 3,
                 Triple(1.5f, 411f, "Fotografias") to 2,
-                Triple(1.5f, 411f, "Configurações") to 1,
+                Triple(1.5f, 411f, "Configurações") to 2,
                 Triple(2f, 320f, "Phone") to 2,
                 Triple(2f, 320f, "Messages") to 1,
                 Triple(2f, 320f, "Fotografias") to 1,
                 Triple(2f, 320f, "Configurações") to 1,
                 Triple(2f, 360f, "Phone") to 3,
-                Triple(2f, 360f, "Messages") to 1,
+                Triple(2f, 360f, "Messages") to 2,
                 Triple(2f, 360f, "Fotografias") to 1,
                 Triple(2f, 360f, "Configurações") to 1,
                 Triple(2f, 411f, "Phone") to 3,
@@ -60,6 +60,10 @@ class GridColumnsTest {
     fun theHelperChoiceIsTheCeiling() {
         assertEquals(2, visibleColumns(411f, fontScale = 1f, chosenColumns = 2, names = listOf("Phone")))
         assertEquals(4, visibleColumns(411f, fontScale = 1f, chosenColumns = 4, names = listOf("Phone", "Messages")))
+        assertEquals(
+            4,
+            visibleColumns(363f, fontScale = 1f, chosenColumns = 4, names = listOf("Messages", "Phone", "Photos")),
+        )
     }
 
     @Test
@@ -70,7 +74,7 @@ class GridColumnsTest {
             nameFits("Messages", textWidthDp = 74f, fontScale = 1f),
         )
         assertEquals(
-            2,
+            3,
             visibleColumns(360f, fontScale = 2f, chosenColumns = 4, names = listOf("I need help")),
         )
     }

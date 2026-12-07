@@ -15,7 +15,7 @@ import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.ThemeChoice
 
 /** Minimum touch target size for every interactive element (product rule). */
-val MinTouchTarget = 56.dp
+val MinTouchTarget = Measure.touch
 
 private val LightColors =
     lightColorScheme(
@@ -35,6 +35,7 @@ private val LightColors =
         outline = CreamOutline,
         error = Danger,
         onError = Cream,
+        scrim = ScrimLight,
     )
 
 private val DarkColors =
@@ -55,6 +56,7 @@ private val DarkColors =
         outline = NightOutline,
         error = NightDanger,
         onError = NightBackground,
+        scrim = ScrimDark,
     )
 
 @Composable

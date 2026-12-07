@@ -40,7 +40,8 @@ internal object CallWarningNotifier {
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_shield)
-                .setContentTitle(context.getString(R.string.call_warning_title))
+                .setContentTitle(context.getString(titleRes(risk)))
+                .setSubText(context.getString(levelRes(risk.level)))
                 .setContentText(message)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(message))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -74,6 +75,22 @@ internal object CallWarningNotifier {
         }
         return context.getString(messageRes(risk))
     }
+
+    private fun titleRes(risk: CallRisk): Int =
+        when (risk.level) {
+            RiskLevel.GREEN -> R.string.call_title_green
+            RiskLevel.YELLOW -> R.string.call_title_yellow
+            RiskLevel.ORANGE -> R.string.call_title_orange
+            RiskLevel.RED -> R.string.call_title_red
+        }
+
+    private fun levelRes(level: RiskLevel): Int =
+        when (level) {
+            RiskLevel.GREEN -> R.string.call_level_expected
+            RiskLevel.YELLOW -> R.string.call_level_notice
+            RiskLevel.ORANGE -> R.string.call_level_alert
+            RiskLevel.RED -> R.string.call_level_risk
+        }
 
     private fun messageRes(risk: CallRisk): Int =
         when {

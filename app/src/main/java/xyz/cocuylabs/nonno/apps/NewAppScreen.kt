@@ -1,5 +1,8 @@
 package xyz.cocuylabs.nonno.apps
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.text.KeyboardOptions
@@ -13,10 +16,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.Hyphens
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.ApprovalCodes
 import xyz.cocuylabs.nonno.family.MessageIntents
@@ -24,11 +29,17 @@ import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.help.PIN_LENGTH
 import xyz.cocuylabs.nonno.help.PinStore
+import xyz.cocuylabs.nonno.ui.DangerNote
+import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
+import xyz.cocuylabs.nonno.ui.theme.Space
 
 @Composable
 internal fun NewAppsScreen(
@@ -49,7 +60,7 @@ internal fun NewAppsScreen(
     if (current == null && pending.size > 1) {
         NonnoScreen(modifier, onBack = onBack) {
             ScreenHeader(stringResource(R.string.apps_list_title))
-            Text(stringResource(R.string.apps_list_body), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.apps_list_body), style = NonnoType.body)
             pending.forEach { packageName ->
                 val label = directory.describe(packageName)?.label ?: packageName
                 WideButton(label, onClick = { selected = packageName })
@@ -60,7 +71,6 @@ internal fun NewAppsScreen(
     if (current == null) {
         NonnoScreen(modifier, onBack = onBack) {
             ScreenHeader(stringResource(R.string.apps_list_title))
-            Text(stringResource(R.string.apps_none), style = MaterialTheme.typography.bodyLarge)
         }
         return
     }
@@ -123,7 +133,9 @@ private fun NewAppDetail(
     val now = System.currentTimeMillis()
     val locked = gate.locked(now)
     val context = LocalContext.current
-    val helper = pairing.record()?.takeIf { it.role == PhoneRole.HOME }?.helperE164
+    val record = pairing.record()
+    val helper = record?.takeIf { it.role == PhoneRole.HOME }?.helperE164
+    val canUseCode = pinStore.hasPin() || record != null
     val tell = stringResource(R.string.apps_tell_body, label, origin)
     NonnoForm(
         modifier = modifier,
@@ -131,6 +143,7 @@ private fun NewAppDetail(
         bottom = {
             WideButton(
                 label = stringResource(R.string.apps_allow),
+                enabled = canUseCode && !locked,
                 onClick = {
                     val fresh = store.gate()
                     if (fresh.locked(System.currentTimeMillis())) {
@@ -152,39 +165,25 @@ private fun NewAppDetail(
             )
         },
     ) {
-        ScreenHeader(label)
-        Text(stringResource(R.string.apps_detail_body, origin), style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.apps_detail_limit), style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.apps_allow_hint), style = MaterialTheme.typography.bodyLarge)
-        if (!pinStore.hasPin()) {
-            Text(stringResource(R.string.apps_need_pin), style = MaterialTheme.typography.bodyLarge)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Space.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppMark(packageName, label, Measure.icon)
+            Column(verticalArrangement = Arrangement.spacedBy(Space.xxs)) {
+                Text(label, style = NonnoType.title.copy(hyphens = Hyphens.None))
+                Text(
+                    stringResource(R.string.apps_detail_body, origin),
+                    style = NonnoType.help,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
-        OutlinedTextField(
-            value = code,
-            onValueChange = {
-                code = it.filter { char -> char.isDigit() }.take(ApprovalCodes.LENGTH)
-                wrong = false
-            },
-            modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            textStyle = MaterialTheme.typography.headlineSmall,
-            enabled = !locked,
-            label = { Text(stringResource(R.string.apps_code_label)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
+        InfoNote(
+            explanation = stringResource(R.string.apps_note_body),
+            limit = stringResource(R.string.apps_detail_limit),
         )
-        if (locked) {
-            Text(
-                stringResource(R.string.apps_locked),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.error,
-            )
-        } else if (wrong) {
-            Text(
-                stringResource(R.string.apps_wrong),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
         WideButton(stringResource(R.string.apps_remove), onClick = {
             directory.uninstall(packageName)
         }, filled = false, danger = true)
@@ -199,7 +198,39 @@ private fun NewAppDetail(
                 filled = false,
             )
             if (cannotSend) {
-                Text(stringResource(R.string.send_missing), style = MaterialTheme.typography.bodyLarge)
+                DangerNote(stringResource(R.string.send_missing))
+            }
+        }
+        if (!canUseCode) {
+            DisclaimerNote(stringResource(R.string.apps_need_pin))
+        } else {
+            OutlinedTextField(
+                value = code,
+                onValueChange = {
+                    code = it.filter { char -> char.isDigit() }.take(ApprovalCodes.LENGTH)
+                    wrong = false
+                },
+                modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+                textStyle = NonnoType.title,
+                enabled = !locked,
+                label = { Text(stringResource(R.string.apps_code_label)) },
+                supportingText = { Text(stringResource(R.string.apps_allow_hint), style = NonnoType.help) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                isError = wrong || locked,
+            )
+            if (locked) {
+                Text(
+                    stringResource(R.string.apps_locked),
+                    style = NonnoType.body,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            } else if (wrong) {
+                Text(
+                    stringResource(R.string.apps_wrong),
+                    style = NonnoType.body,
+                    color = MaterialTheme.colorScheme.error,
+                )
             }
         }
     }

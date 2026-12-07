@@ -132,7 +132,7 @@ Play solo exige 36 hasta ~agosto de 2027. El esqueleto apunta a 37 (`compileSdk`
 
 - **App instalada por accidente** — hecho (2026-12-03). No entra al inicio. En Opciones, «Apps nuevas»: Permitir la pone en los dos modos, o Quitar abre el desinstalador del teléfono. Nonno no puede cerrarla si otra cosa la abre. El aviso se lo dice al familiar.
 
-- **Tamaño del texto** — hecho (2026-12-04). En Opciones: normal, grande, más grande o el más grande. Cambia íconos, menús y el resto de las pantallas, encima del tamaño del teléfono. La grilla de cada pantalla del clásico usa las mismas cuatro formas que los fijos (por defecto, dos filas de 4). No hay una tercera fila: Ayuda, SOS, la entrega y el espacio son botones del inicio, en una pantalla o fijos. Cualquiera se puede apagar, también Teléfono y Ayuda. Si Ayuda no está, queda un botón para abrirla. En Opciones se elige la forma con un dibujo. Esa forma es el máximo: si el texto grande no deja el nombre entero, se muestran menos columnas.
+- **Tamaño del texto** — hecho (2026-12-04). En Opciones: normal, grande, más grande o el más grande. Cambia íconos, menús y el resto de las pantallas, encima del tamaño del teléfono. Cada pantalla del clásico elige cuántas columnas (4, 3, 2 o 1; por defecto 4) y lleva las filas que quepan. No hay una tercera fila: Ayuda, SOS, la entrega y el espacio son botones del inicio, en una pantalla o fijos. Cualquiera se puede apagar, también Teléfono y Ayuda. Si Ayuda no está, queda un botón para abrirla. En Opciones se elige la forma con un dibujo. Esa forma es el máximo: si el texto grande no deja el nombre entero, se muestran menos columnas.
 - **Pantallas del clásico, apps fijas y bloqueo del arrastre** — hecho (2026-12-03). En el inicio clásico se arrastra un ícono para moverlo. Al borde cambia de pantalla y, pasada la última, crea otra (hasta 5). La zona fija, en Opciones, puede ser una fila de 4, dos filas de 2, dos filas de 4 o una fila de 2. Una pantalla vacía desaparece. Mantener pulsada una parte vacía agrega o quita la pantalla actual. El bloqueo en Opciones nace apagado. El modo Básico no se arrastra.
 
 - **Revisar redacción** — hecho (2026-12-03). El `README` y la ficha ya no dicen que Nonno protege o que le dice no a las estafas. El eslogan «Nonno says no.» se queda. La descripción breve dice que tú decides qué entra y que Nonno avisa. En la lista de apps, el interruptor oculta y «Quitar esta app» abre el desinstalador de Android. Teléfono, Mensajes, Cámara y Fotos no tienen ese botón.
@@ -228,3 +228,38 @@ Recorrido en el emulador Pixel API 34, 720×1280 a 320 dpi:
 Después se devolvió el emulador a 1080×2400, densidad 420, fuente 100 %, tema claro, idioma de la app sin forzar, TalkBack apagado y las preferencias de antes. No se borraron los datos.
 
 **No se probó:** teléfono físico, llamada real, contraste medido con una herramienta (los colores de superficie están elegidos para AA, sin un medidor), Opciones en oscuro y en pt-BR, ni cada sección abierta en los tres idiomas.
+
+## Revisión del PM de la entrega de Cursor, 2026-12-04
+
+Detalle en `DECISIONS.md` («Revisión del PM: entrega de Cursor»). Resumen:
+
+**Cumplido (verificado en código y en build):** grilla del Clásico y Básico sin partir palabras (`GridColumns.kt`); tope 2× (`FontScale.kt`); reloj y fecha en el Clásico; tokens y superficies; componentes reutilizables; Opciones con 6 secciones colapsables, ejemplos y 7 avisos en en/es/pt-BR; `PRIVACY.md` y `SECURITY.md` (borradores); commits separados `feat:`/`docs:`. Build, 93 tests y lint en verde; APK release play y foss sin firmar.
+
+**Pendiente concreto:**
+
+1. Probar en un teléfono físico, 100/150/200 %, es/pt-BR/en, con «Photos», «Mensajes», «Fotografias», «Configurações» y nombres largos de apps; guardar capturas en el repo (hoy no hay). Si algún nombre de una palabra no cabe en una columna a 200 %, hoy se recorta (`GridColumns.kt`, `visibleColumns` devuelve 1): decidir si se reduce la letra o se acepta.
+2. Añadir «Photos» y «Mensajes» a `GridColumnsTest.kt`.
+3. Decidir si el «…» de `HomeTilesScreen.kt` (~líneas 305, 327, 347, 387) y de `NonnoScreen.kt:118` queda (son pantallas del familiar).
+4. Revisar con JC y un abogado `notice_delivery` («nunca pide claves»), `notice_calls` es («los números de siempre suenan»), `example_silence` («queda en perdidas») y `notice_general`.
+5. Correo de contacto en `PRIVACY.md` y `SECURITY.md` (hoy «JC to confirm»).
+6. Opciones en oscuro y en pt-BR, cada sección abierta, y TalkBack con gestos (Cursor no lo hizo).
+7. Actualizar cabeceras: `NEXT.md` «Estado actual» (dice `ca281cf`), `PLAN.md` línea ~410 y ~521 (PRIVACY/SECURITY ya existen como borrador) y §13.
+8. Commit de la línea del PM en `docs/PLAN.md` (sin commitear) y de esta entrada, cuando JC lo diga. No hay push.
+
+## Revisión del PM: design system, 2026-12-06
+
+Detalle en `DECISIONS.md` («Observado (Cursor)» y «Revisión del PM: design system»). Nada de esto está commiteado (HEAD sigue en `0b3edf7`).
+
+**Cumplido:** build verde con `--rerun-tasks` (99 tests, lint sin avisos, APK release play y foss); tokens y 7 superficies; componentes; sin `Ellipsis` en el editor de botones (`HomeTilesScreen.kt`); manifiesto sin INTERNET ni permisos prohibidos; strings en 3 idiomas completos; llamadas nunca rechazadas; Phone y Help removibles con nota informativa; tope 2× y grilla sin cambios.
+
+**Pendiente concreto:**
+
+1. Sustituir los valores sueltos por tokens o `Measure`: `NonnoComponents.kt:433,702,707,740,846`, `NonnoScreen.kt:105,107`, `OptionsScreen.kt:1084-1095`, `ClassicHome.kt:376`, `HomeScreen.kt:82,448,706,816`, `HomeTilesScreen.kt:326-327`.
+2. `NonnoScreen.kt:~129`: la etiqueta de botón usa `Ellipsis`. Decidir (JC): dejarla a 1 línea o permitir 2 líneas a 200 %.
+3. Probar en emulador o teléfono el cambio de `MainActivity`/manifiesto (Atrás en el inicio, recientes, elegir app de inicio, forzar cierre) y añadir una prueba si se puede. CRITICAL 3.
+4. Corregir `sos_no_helper_body` (en/es/pt-BR) para el caso «Teléfono fuera del inicio».
+5. Resolver el copy de `TEXTOS-REVISION.md`: `notice_delivery`, `notice_calls` es, `example_silence`, `ban_summary`, `call_warning_green`. Con JC y un abogado.
+6. Decidir con JC: `quietHomeRows`, `deliveryConfirm`, banner de entrega abierta, verde de Teléfono, «Ejemplo:» frente a «Por ejemplo,», y dónde va `Nonno Launcher Design System/`.
+7. Recorrer con 200 % y en oscuro las pantallas S- nuevas (Opciones, PIN, Entrega, Espacio, SOS) y guardar capturas; hoy no hay.
+8. Cuando JC lo diga: commits separados `feat:`/`docs:` (la carpeta del kit aparte). Sigue sin haber push.
+9. Actualizar cabeceras desfasadas: `NEXT.md` «Estado actual» (dice `ca281cf`), `PLAN.md` ~410 y ~521 (PRIVACY/SECURITY existen), `PLAN.md` §13, y `CLAUDE.md` «Where things are» (no menciona `docs/UX-RECOMPOSITION.md` ni el kit).

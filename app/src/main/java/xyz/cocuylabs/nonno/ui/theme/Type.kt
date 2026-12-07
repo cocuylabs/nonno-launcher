@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import xyz.cocuylabs.nonno.R
 
@@ -75,16 +76,28 @@ val NonnoTypography =
     )
 
 /**
- * Six roles. Clock is the home time. Title is a screen header. Body is the
- * main sentence. Button is a button label. Label is a row title. Help is the
- * shorter explanation under a row. The icon name under a home button is 20sp
- * and is set where that grid is drawn.
+ * Type roles from the design tokens. Clock is the basic-home time. Date is the
+ * weekday and the calendar line. Title is a screen header. Label is a row.
+ * Button is a button label. Body is the main sentence. Help is the shorter
+ * line. Icon name sits under a classic icon. Code is a recovery or approval
+ * code, with tabular figures.
  */
 object NonnoType {
-    val clock: TextStyle get() = NonnoTypography.displayLarge
+    val clock: TextStyle get() = NonnoTypography.displayLarge.copy(fontFeatureSettings = TABULAR)
+    val clockCompact: TextStyle get() = NonnoTypography.displayMedium.copy(fontFeatureSettings = TABULAR)
+    val date: TextStyle get() = NonnoTypography.headlineSmall
     val title: TextStyle get() = NonnoTypography.headlineMedium
-    val body: TextStyle get() = NonnoTypography.bodyLarge
-    val button: TextStyle get() = NonnoTypography.labelLarge
     val label: TextStyle get() = NonnoTypography.titleLarge
+    val button: TextStyle get() = NonnoTypography.labelLarge
+    val body: TextStyle get() = NonnoTypography.bodyLarge
     val help: TextStyle get() = NonnoTypography.bodyMedium
+    val iconName: TextStyle get() = NonnoTypography.labelMedium
+    val code: TextStyle
+        get() =
+            NonnoTypography.displaySmall.copy(
+                fontFeatureSettings = TABULAR,
+                letterSpacing = 0.08.em,
+            )
+
+    private const val TABULAR = "tnum"
 }

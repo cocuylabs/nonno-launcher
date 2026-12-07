@@ -20,14 +20,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.PaperCode
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
 
 @Composable
 internal fun PairScreen(
@@ -89,11 +93,17 @@ private fun ConsentStep(
     onBack: () -> Unit,
     modifier: Modifier,
 ) {
-    NonnoScreen(modifier, onBack = onBack) {
-        ScreenTitle(stringResource(R.string.pair_consent_title))
-        Text(stringResource(R.string.pair_consent_body), style = MaterialTheme.typography.bodyLarge)
-        DisclaimerNote(stringResource(R.string.notice_general))
-        WideButton(stringResource(R.string.pair_consent_agree), onAgree)
+    NonnoForm(
+        modifier = modifier,
+        onBack = onBack,
+        bottom = { WideButton(stringResource(R.string.pair_consent_agree), onAgree) },
+    ) {
+        ScreenHeader(
+            stringResource(R.string.pair_consent_title),
+            eyebrow = stringResource(R.string.pair_step, 1),
+        )
+        Text(stringResource(R.string.pair_consent_body), style = NonnoType.body)
+        DisclaimerNote(stringResource(R.string.pair_consent_note))
     }
 }
 
@@ -112,13 +122,13 @@ private fun NumberStep(
         onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pin_confirm), onContinue) },
     ) {
-        ScreenTitle(stringResource(titleRes))
-        Text(stringResource(hintRes), style = MaterialTheme.typography.bodyLarge)
+        ScreenHeader(stringResource(titleRes), eyebrow = stringResource(R.string.pair_step, 2))
+        Text(stringResource(hintRes), style = NonnoType.help)
         OutlinedTextField(
             value = step.raw,
             onValueChange = onChange,
             modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            textStyle = MaterialTheme.typography.bodyLarge,
+            textStyle = NonnoType.body,
             isError = step.invalid,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             singleLine = true,
@@ -126,7 +136,7 @@ private fun NumberStep(
         if (step.invalid) {
             Text(
                 stringResource(R.string.pair_number_invalid),
-                style = MaterialTheme.typography.bodyLarge,
+                style = NonnoType.body,
                 color = MaterialTheme.colorScheme.error,
             )
         }
@@ -147,12 +157,15 @@ private fun ShowStep(
         onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pair_show_done), onDone) },
     ) {
-        ScreenTitle(stringResource(R.string.pair_show_title))
-        Text(stringResource(R.string.pair_show_hint), style = MaterialTheme.typography.bodyLarge)
+        ScreenHeader(
+            stringResource(R.string.pair_show_title),
+            eyebrow = stringResource(R.string.pair_step, 3),
+        )
+        Text(stringResource(R.string.pair_show_hint), style = NonnoType.body)
         Image(
             bitmap = qr,
             contentDescription = stringResource(R.string.pair_qr_description),
-            modifier = Modifier.size(240.dp).align(Alignment.CenterHorizontally),
+            modifier = Modifier.size(Measure.qr).align(Alignment.CenterHorizontally),
         )
         Column(
             modifier =
@@ -163,7 +176,7 @@ private fun ShowStep(
             step.lines.forEach { line ->
                 Text(
                     text = line,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = NonnoType.code,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -185,13 +198,13 @@ private fun EnterStep(
         onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pair_enter_button), onContinue) },
     ) {
-        ScreenTitle(stringResource(R.string.pair_enter_title))
-        Text(stringResource(R.string.pair_enter_hint), style = MaterialTheme.typography.bodyLarge)
+        ScreenHeader(stringResource(R.string.pair_enter_title))
+        Text(stringResource(R.string.pair_enter_hint), style = NonnoType.body)
         OutlinedTextField(
             value = step.raw,
             onValueChange = onChange,
             modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            textStyle = MaterialTheme.typography.headlineSmall,
+            textStyle = NonnoType.code,
             isError = step.invalid,
             keyboardOptions =
                 KeyboardOptions(
@@ -202,7 +215,7 @@ private fun EnterStep(
         if (step.invalid) {
             Text(
                 stringResource(R.string.pair_enter_invalid),
-                style = MaterialTheme.typography.bodyLarge,
+                style = NonnoType.body,
                 color = MaterialTheme.colorScheme.error,
             )
         }
@@ -218,18 +231,10 @@ private fun ApprovalStep(
 ) {
     val spoken = stringResource(R.string.pair_approval_code, step.code)
     NonnoScreen(modifier, onBack = onBack) {
-        ScreenTitle(stringResource(R.string.pair_approval_title))
-        Text(stringResource(R.string.pair_approval_hint), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            text = step.code.chunked(3).joinToString(" "),
-            style = MaterialTheme.typography.displaySmall,
-            textAlign = TextAlign.Center,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .semantics { contentDescription = spoken },
-        )
-        WideButton(stringResource(R.string.pair_approval_new), onNewCode)
+        ScreenHeader(stringResource(R.string.pair_approval_title))
+        Text(stringResource(R.string.pair_approval_hint), style = NonnoType.body)
+        PaperCode(value = step.code, groupSize = 3, label = spoken)
+        WideButton(stringResource(R.string.pair_approval_new), onNewCode, filled = false)
     }
 }
 
@@ -246,36 +251,37 @@ private fun CheckStep(
         onBack = onBack,
         bottom = { WideButton(stringResource(R.string.pair_check_button), onCheck) },
     ) {
-        ScreenTitle(stringResource(R.string.pair_check_title))
-        Text(stringResource(R.string.pair_check_hint), style = MaterialTheme.typography.bodyLarge)
+        ScreenHeader(stringResource(R.string.pair_check_title))
+        Text(stringResource(R.string.pair_check_hint), style = NonnoType.body)
         OutlinedTextField(
             value = step.raw,
             onValueChange = onChange,
             modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
-            textStyle = MaterialTheme.typography.displaySmall,
+            textStyle = NonnoType.code,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
         )
-        val result =
-            when (step.result) {
-                CheckResult.NONE -> null
-                CheckResult.VALID -> R.string.pair_check_valid
-                CheckResult.INVALID -> R.string.pair_check_invalid
-                CheckResult.UNPAIRED -> R.string.pair_check_unpaired
+        when (step.result) {
+            CheckResult.NONE -> {
             }
-        if (result != null) {
-            Text(
-                stringResource(result),
-                style = MaterialTheme.typography.bodyLarge,
-                color =
-                    if (step.result ==
-                        CheckResult.VALID
-                    ) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.error
-                    },
-            )
+
+            CheckResult.VALID -> {
+                InfoNote(
+                    explanation = stringResource(R.string.pair_check_valid_body),
+                    title = stringResource(R.string.pair_check_valid),
+                )
+            }
+
+            CheckResult.INVALID -> {
+                DangerNote(
+                    stringResource(R.string.pair_check_invalid_body),
+                    title = stringResource(R.string.pair_check_invalid),
+                )
+            }
+
+            CheckResult.UNPAIRED -> {
+                DangerNote(stringResource(R.string.pair_check_unpaired))
+            }
         }
     }
 }

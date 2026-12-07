@@ -39,13 +39,16 @@ internal class AppWatch(
         val arrived = pending - before
         if (announce && arrived.isNotEmpty()) {
             val name = directory.describe(arrived.first())?.label ?: context.getString(R.string.apps_unknown_name)
-            val text =
-                if (arrived.size == 1) {
-                    context.getString(R.string.apps_notice_one, name)
-                } else {
-                    context.resources.getQuantityString(R.plurals.apps_notice_many, arrived.size, arrived.size)
-                }
-            NewAppNotifier.show(context, context.getString(R.string.apps_notice_title), text)
+            val title: String
+            val text: String
+            if (arrived.size == 1) {
+                title = context.getString(R.string.apps_notice_title_one, name)
+                text = context.getString(R.string.apps_notice_one)
+            } else {
+                title = context.resources.getQuantityString(R.plurals.apps_notice_many, arrived.size, arrived.size)
+                text = context.getString(R.string.apps_notice_many_tap)
+            }
+            NewAppNotifier.show(context, title, text)
         }
     }
 

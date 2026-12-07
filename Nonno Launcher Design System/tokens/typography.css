@@ -1,0 +1,21 @@
+/* Six roles from ui/theme/Type.kt (NonnoType) plus the clock date and icon name.
+   --nn-text-scale is Nonno's own text size (1, 1.25, 1.5, 1.75) on top of the system's. Nothing body-level goes below 20.
+   Set it on the phone container: <div data-nn style="--nn-text-scale:1.5">. */
+:root{
+--nn-font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+--nn-text-scale:1;
+}
+/* Size tokens are re-declared on any scale container so changing --nn-text-scale there recalculates them
+   (a calc() on :root alone resolves once and descendants inherit the fixed value). */
+:root,[data-nn],.nn-root,[data-text-scale]{
+--nn-clock-size:calc(72px*var(--nn-text-scale));--nn-clock-line:calc(80px*var(--nn-text-scale));--nn-clock-weight:700;
+--nn-date-size:calc(28px*var(--nn-text-scale));--nn-date-line:calc(36px*var(--nn-text-scale));--nn-date-weight:600;
+--nn-title-size:calc(32px*var(--nn-text-scale));--nn-title-line:calc(40px*var(--nn-text-scale));--nn-title-weight:700;
+--nn-label-size:calc(26px*var(--nn-text-scale));--nn-label-line:calc(34px*var(--nn-text-scale));--nn-label-weight:600;
+--nn-button-size:calc(24px*var(--nn-text-scale));--nn-button-line:calc(30px*var(--nn-text-scale));--nn-button-weight:700;
+--nn-body-size:calc(22px*var(--nn-text-scale));--nn-body-line:calc(32px*var(--nn-text-scale));--nn-body-weight:400;
+--nn-help-size:calc(20px*var(--nn-text-scale));--nn-help-line:calc(30px*var(--nn-text-scale));--nn-help-weight:400;
+--nn-iconname-size:calc(20px*var(--nn-text-scale));--nn-iconname-line:calc(26px*var(--nn-text-scale));--nn-iconname-weight:500;
+--nn-code-size:calc(48px*var(--nn-text-scale));--nn-code-line:calc(56px*var(--nn-text-scale));--nn-code-weight:700;--nn-code-tracking:.08em;
+--nn-key-size:calc(32px*var(--nn-text-scale));
+}

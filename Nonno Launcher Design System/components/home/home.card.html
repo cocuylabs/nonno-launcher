@@ -1,0 +1,30 @@
+<!-- @dsCard group="Components" viewport="700x600" name="Inicio" subtitle="C-CLOCK, C-TILE, C-ICON, C-DOCK, C-SLOT, C-DOTS, C-BACKDROP" -->
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--nn-bg)}.lbl{font:600 13px/16px var(--nn-font);color:var(--nn-fg-secondary);letter-spacing:.02em;margin-bottom:6px}</style>
+</head><body class="nn-root"><div id="root"></div>
+<script type="text/babel">
+const NN = window.NonnoLauncherDesignSystem_71753f;
+const L = ({t, children, style}) => <div style={style}><div className="lbl">{t}</div>{children}</div>;
+
+const { Clock, Tile, HomeIcon, Dock, Slot, PageDots } = NN;
+function App(){const [pg,setPg]=React.useState(0);
+return <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:24,padding:24}}>
+<div style={{display:'flex',flexDirection:'column',gap:10}}>
+<L t="C-CLOCK"><Clock /></L>
+<L t="C-TILE · media, ancha, fila"><div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
+<Tile label="Teléfono" glyph="phone" tone="action" /><Tile label="Necesito ayuda" tone="danger" glyph="sos" />
+<Tile label="Entrega hasta las 14:30" tone="warning" glyph="delivery" size="wide" />
+<Tile label="Espacio del teléfono" tone="quiet" glyph="storage" size="row" /></div></L>
+</div>
+<div style={{display:'flex',flexDirection:'column',gap:12}}>
+<L t="C-ICON"><div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:8}}><HomeIcon label="Mensajes" glyph="messages" /><HomeIcon label="Familia" glyph="family" /><HomeIcon label="Necesito ayuda" glyph="sos" tone="danger" /></div></L>
+<L t="C-DOCK · en reposo"><Dock><HomeIcon label="Teléfono" glyph="phone" tone="action" /><HomeIcon label="Cámara" glyph="camera" /><HomeIcon label="Fotos" glyph="photos" /><HomeIcon label="Ayuda" glyph="help" tone="quiet" /></Dock></L>
+<L t="C-DOCK · arrastrando + C-SLOT"><Dock dragging><HomeIcon label="Teléfono" glyph="phone" tone="action" /><HomeIcon label="Cámara" glyph="camera" /><Slot active /><Slot /></Dock></L>
+<L t="C-DOTS"><PageDots count={3} active={pg} onSelect={setPg} /></L>
+</div></div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

@@ -1,0 +1,5 @@
+/* Minimal base so cards and kits inherit the font and palette. */
+.nn-root,[data-nn]{font-family:var(--nn-font);color:var(--nn-fg);background:var(--nn-bg);-webkit-font-smoothing:antialiased}
+.nn-root a,[data-nn] a{color:var(--nn-link);text-decoration:underline;text-underline-offset:3px}
+.nn-root a:hover,[data-nn] a:hover{text-decoration-thickness:2px}
+.nn-root *:focus-visible,[data-nn] *:focus-visible{outline:3px solid var(--nn-fill-primary);outline-offset:3px}

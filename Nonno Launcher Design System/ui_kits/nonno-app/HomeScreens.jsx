@@ -1,0 +1,94 @@
+const NNh = window.NonnoLauncherDesignSystem_71753f;
+const { Clock, Tile, HelpDoor, Backdrop, Sheet, HomeIcon, Dock, Slot, PageDots, Button, Help } = NNh;
+
+function HomeBasic({ v, go, say, setV }) {
+  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp';
+  const sys = (n) => () => say('Abre ' + n + ' del teléfono.');
+  return (
+    <div style={{ position: 'absolute', inset: 0 }}>
+      <Backdrop placeholder={photo} />
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 0', gap: 12 }}>
+        <Clock onPhoto={photo} time="10:42" weekday="Jueves" date="4 de diciembre" />
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 24, paddingBottom: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 8 }}>
+            {delivery && <Tile label="Entrega hasta las 14:30" status="El teléfono sigue sonando" tone="warning" glyph="delivery" size="wide" onClick={() => go('S-DELIVERY', 'open')} />}
+            <Tile label="Teléfono" glyph="phone" tone="action" onClick={sys('Teléfono')} />
+            <Tile label="Mensajes" glyph="messages" onClick={sys('Mensajes')} />
+            <Tile label="Cámara" glyph="camera" onClick={sys('Cámara')} />
+            <Tile label="Fotos" glyph="photos" onClick={sys('Fotos')} />
+            <Tile label="Familia" glyph="family" onClick={() => go('S-FAMILY')} />
+            <Tile label="Necesito ayuda" tone="danger" glyph="sos" onClick={() => go('S-SOS')} />
+            <Tile label="WhatsApp" onClick={sys('WhatsApp')} />
+            <Tile label="Play Store" glyph="store" onClick={() => go('S-EDU', 'play')} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {!delivery && <Tile label="Espero una entrega" tone="quiet" glyph="delivery" size="row" onClick={() => go('S-DELIVERY')} />}
+            <Tile label="Espacio del teléfono" tone="quiet" glyph="storage" size="row" onClick={() => go('S-STORAGE')} />
+            {nohelp ? <HelpDoor onClick={() => go('S-PIN', 'enter')} /> : <Tile label="Ayuda" tone="quiet" glyph="help" size="row" onClick={() => go('S-PIN', 'enter')} />}
+          </div>
+        </div>
+      </div>
+      {v === 'missing' && <Sheet kind="dialog" title="No se encontró la app" closeLabel="Aceptar" closeOnScrim={false} onClose={() => setV('normal')}>Este teléfono todavía no tiene una app para esto. Pídele ayuda a tu familiar.</Sheet>}
+    </div>
+  );
+}
+
+const CLASSIC_PAGES = [
+  [{ l: 'Mensajes', g: 'messages' }, { l: 'Cámara', g: 'camera' }, { l: 'Fotos', g: 'photos' }, { l: 'Familia', g: 'family' }, { l: 'WhatsApp' }, { l: 'Play Store', g: 'store', edu: 'play' }, { l: 'Espacio del teléfono', g: 'storage', to: 'S-STORAGE' }, { l: 'Espero una entrega', g: 'delivery', tone: 'warning', to: 'S-DELIVERY' }],
+  [{ l: 'Facebook', edu: 'facebook' }, { l: 'Calculadora', g: 'calculator' }],
+];
+const CLASSIC_DOCK = [{ l: 'Teléfono', g: 'phone', tone: 'action' }, { l: 'Necesito ayuda', g: 'sos', tone: 'danger', to: 'S-SOS' }, { l: 'Ayuda', g: 'help', tone: 'quiet', to: 'S-PIN', tv: 'enter' }];
+
+function HomeClassic({ v, go, say, setV, forceSheet }) {
+  const [page, setPage] = React.useState(0);
+  const photo = v === 'photo', drag = v === 'drag', hint = v === 'hint', empty = v === 'empty';
+  const sheet = forceSheet || (v === 'menu' ? 'menu' : null);
+  const pages = empty ? [CLASSIC_PAGES[0], []] : CLASSIC_PAGES;
+  const p = Math.min(empty ? 1 : page, pages.length - 1);
+  const open = (c) => () => {
+    if (drag) return;
+    if (c.edu) return go('S-EDU', c.edu);
+    if (c.to) return go(c.to, c.tv);
+    say('Abre ' + c.l + '.');
+  };
+  const hold = React.useRef(null), sx = React.useRef(null);
+  const down = (e) => { sx.current = e.clientX; if (e.target === e.currentTarget) hold.current = setTimeout(() => setV('menu'), 550); };
+  const up = (e) => { clearTimeout(hold.current); const dx = e.clientX - (sx.current ?? e.clientX); if (Math.abs(dx) > 50) setPage((x) => Math.max(0, Math.min(pages.length - 1, x + (dx < 0 ? 1 : -1)))); };
+  const icon = (c, i, extra = {}) => <HomeIcon key={c.l + i} label={c.l} glyph={c.g} tone={c.tone || 'primary'} onPhoto={photo} onClick={open(c)} {...extra} />;
+  return (
+    <div style={{ position: 'absolute', inset: 0 }}>
+      <Backdrop placeholder={photo} />
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 12px', gap: 8 }}>
+        <Clock onPhoto={photo} size="medium" time="10:42" weekday="Jueves" date="4 de diciembre" />
+        <div onPointerDown={down} onPointerUp={up} onPointerLeave={() => clearTimeout(hold.current)}
+          style={{ flex: 1, minHeight: 0, overflowY: drag ? 'hidden' : 'auto', borderRadius: 24, border: '2px ' + (drag ? 'dashed var(--nn-fill-primary)' : 'solid transparent'), padding: 6, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gridAutoRows: 'min-content', gap: '12px 4px', alignContent: 'start', touchAction: 'pan-y' }}>
+          {pages[p].length === 0
+            ? <div style={{ gridColumn: '1 / -1', paddingTop: 48 }}><Help align="center">No hay nada en esta pantalla.</Help></div>
+            : pages[p].map((c, i) => icon(c, i, drag && i === 2 ? { ghost: true } : {}))}
+          {drag && <Slot height={96} label="Lugar vacío en la página" />}
+        </div>
+        {hint && <div style={{ alignSelf: 'center', background: 'var(--nn-note-info-bg)', color: 'var(--nn-note-info-fg)', borderRadius: 12, padding: '6px 14px', font: '600 var(--nn-help-size)/var(--nn-help-line) var(--nn-font)', textAlign: 'center' }}>Mantén pulsado un ícono para moverlo.</div>}
+        <PageDots count={pages.length} active={p} onSelect={setPage} />
+        <div style={{ position: 'relative' }}>
+          <Dock columns={3} dragging={drag} onPhoto={photo}>
+            {drag ? [icon(CLASSIC_DOCK[0], 0), icon(CLASSIC_DOCK[2], 2), <Slot key="s1" active height={96} label="Lugar vacío en fijas" />] : CLASSIC_DOCK.map((c, i) => icon(c, i))}
+          </Dock>
+          {drag && <div style={{ position: 'absolute', left: 222, top: -40, width: 84, pointerEvents: 'none' }}><HomeIcon label="Fotos" glyph="photos" lifted /></div>}
+        </div>
+      </div>
+      {sheet && (
+        <Sheet title="Esta pantalla" onClose={() => setV(forceSheet ? v : 'rest')}
+          actions={<>{sheet !== 'last' && <Button variant="secondary" onClick={() => say('Se agregó la pantalla 3.')}>Agregar una pantalla</Button>}<Button variant="secondary" onClick={() => say('Los íconos pasan a la pantalla anterior.')}>Quitar esta pantalla</Button></>}>
+          {sheet === 'last' ? 'Ya tienes el máximo de pantallas. Puedes quitar esta; sus íconos pasan a la anterior.' : 'Agrega una pantalla, o quita esta. Los íconos de la que quitas pasan a la anterior.'}
+        </Sheet>
+      )}
+    </div>
+  );
+}
+
+function OverlayScreen(props) {
+  if (props.v === 'dialog') return <HomeBasic {...props} v="missing" setV={() => props.say('Se cerró el diálogo.')} />;
+  return <HomeClassic {...props} v="rest" forceSheet={props.v} setV={() => props.say('Se cerró el menú.')} />;
+}
+
+window.NONNO_SCREENS = Object.assign(window.NONNO_SCREENS || {}, { 'S-HOME-BASIC': HomeBasic, 'S-HOME-CLASSIC': HomeClassic, 'S-OVERLAY': OverlayScreen });

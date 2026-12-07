@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import xyz.cocuylabs.nonno.home.FixedLayout
+import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.ui.theme.TextSize
 
 internal data class OptionsUiState(
@@ -14,7 +15,7 @@ internal data class OptionsUiState(
     val homeMode: HomeMode,
     val classicDragLocked: Boolean,
     val fixedLayout: FixedLayout,
-    val pageLayout: FixedLayout,
+    val pageLayout: PageColumns,
     val textSize: TextSize,
     val deliveryStart: DeliveryStart,
     val bans: List<NumberBan>,
@@ -66,11 +67,8 @@ internal class OptionsViewModel(
         refresh()
     }
 
-    fun setPageLayout(
-        layout: FixedLayout,
-        extras: Set<String>,
-    ) {
-        settings.setPageLayout(layout, extras)
+    fun setPageLayout(columns: PageColumns) {
+        settings.setPageLayout(columns)
         refresh()
     }
 

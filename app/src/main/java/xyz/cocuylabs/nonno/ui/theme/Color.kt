@@ -34,3 +34,7 @@ val NightInfo = Color(0xFF173246)
 val NightWarning = Color(0xFF3A3118)
 val NightDangerSurface = Color(0xFF3E2426)
 val NightRaised = Color(0xFF243656)
+
+/** Scrim over the home when a sheet or dialog is open. 56% night in light, 64% black in dark. */
+val ScrimLight = Color(0x8F0F1B2E)
+val ScrimDark = Color(0xA3000000)

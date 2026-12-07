@@ -113,6 +113,17 @@ class HomeTilesTest {
     }
 
     @Test
+    fun aNarrowScreenSendsTheExtraFixedIconBackToAPage() {
+        var layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY).forEach { id ->
+            layout = HomeTiles.applyDrop(layout, id, ClassicDrop.Pin)
+        }
+        val fitted = HomeTiles.releaseExtraPins(layout, 3)
+        assertEquals(listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS), fitted.pinned)
+        assertEquals(true, HomeTiles.FAMILY in fitted.pages.flatten())
+    }
+
+    @Test
     fun theFixedRowStopsAtFourAndAnIconCanMoveToAnotherScreen() {
         var layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
         listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY).forEach { id ->
@@ -177,13 +188,26 @@ class HomeTilesTest {
     }
 
     @Test
-    fun aSmallerScreenKeepsIconOrderAndMovesTheExtrasForward() {
+    fun aSavedScreenChoiceIsAColumnCount() {
+        assertEquals(PageColumns.FOUR, PageColumns.fromStored(null))
+        assertEquals(4, PageColumns.fromStored("GRID_4").count)
+        assertEquals(4, PageColumns.fromStored("LINE_4").count)
+        assertEquals(2, PageColumns.fromStored("GRID_2").count)
+        assertEquals(2, PageColumns.fromStored("LINE_2").count)
+        assertEquals(3, PageColumns.fromStored("THREE").count)
+        assertEquals(1, PageColumns.fromStored("ONE").count)
+    }
+
+    @Test
+    fun aScreenOpenedDuringADragGoesAwayWhenTheIconLandsOnTheDock() {
         val start = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
-        val packed = HomeTiles.reflowPages(start, FixedLayout.LINE_2.capacity)
-        assertEquals(listOf(HomeTiles.PHONE, HomeTiles.MESSAGES), packed.pages[0])
-        assertEquals(listOf(HomeTiles.CAMERA, HomeTiles.PHOTOS), packed.pages[1])
-        assertEquals(listOf(HomeTiles.FAMILY, HomeTiles.SOS), packed.pages[2])
-        assertEquals(listOf(HomeTiles.HELP), packed.pages.last())
+        val spawned = HomeTiles.addPage(start)
+        val pinned = HomeTiles.applyDrop(spawned, HomeTiles.PHONE, ClassicDrop.Pin)
+        val settled = HomeTiles.removeEmptiedPages(spawned, pinned)
+        val cleaned = HomeTiles.withoutEmptyTail(settled)
+        assertEquals(true, HomeTiles.PHONE in cleaned.pinned)
+        assertEquals(1, cleaned.pageCount)
+        assertEquals(false, cleaned.pages.any { HomeTiles.PHONE in it })
     }
 
     @Test
@@ -198,5 +222,83 @@ class HomeTilesTest {
                 pinned = false,
             )
         assertNull(HomeTiles.resolveDrop(5f, 5f, 0, HomeTiles.PHONE, listOf(slot), null))
+    }
+
+    @Test
+    fun theFingerInTheFixedBandPinsTheIcon() {
+        val page =
+            ClassicSlot(
+                id = HomeTiles.PHONE,
+                left = 0f,
+                top = 0f,
+                right = 40f,
+                bottom = 40f,
+                pinned = false,
+            )
+        val zone =
+            ClassicSlot(
+                id = "pinned-zone",
+                left = 0f,
+                top = 80f,
+                right = 120f,
+                bottom = 160f,
+                pinned = true,
+            )
+        assertEquals(
+            ClassicDrop.Pin,
+            HomeTiles.resolveDrop(60f, 120f, 0, HomeTiles.MESSAGES, listOf(page), zone),
+        )
+    }
+
+    @Test
+    fun theFixedBandWinsWhenTheDraggedSlotStillCoversIt() {
+        val own =
+            ClassicSlot(
+                id = HomeTiles.PHONE,
+                left = 0f,
+                top = 80f,
+                right = 120f,
+                bottom = 160f,
+                pinned = false,
+            )
+        val zone =
+            ClassicSlot(
+                id = "pinned-zone",
+                left = 0f,
+                top = 80f,
+                right = 120f,
+                bottom = 160f,
+                pinned = true,
+            )
+        assertEquals(
+            ClassicDrop.Pin,
+            HomeTiles.resolveDrop(60f, 120f, 1, HomeTiles.PHONE, listOf(own), zone),
+        )
+    }
+
+    @Test
+    fun theFingerOnAFixedIconInsertsBeforeIt() {
+        val pinnedIcon =
+            ClassicSlot(
+                id = HomeTiles.CAMERA,
+                left = 0f,
+                top = 80f,
+                right = 40f,
+                bottom = 160f,
+                pinned = true,
+            )
+        val zone =
+            ClassicSlot(
+                id = "pinned-zone",
+                left = 0f,
+                top = 80f,
+                right = 120f,
+                bottom = 160f,
+                pinned = true,
+            )
+        assertEquals(
+            ClassicDrop.BeforePinned(HomeTiles.CAMERA),
+            HomeTiles.resolveDrop(20f, 100f, 0, HomeTiles.MESSAGES, listOf(pinnedIcon), zone),
+        )
     }
 }

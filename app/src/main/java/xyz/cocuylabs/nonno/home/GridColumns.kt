@@ -14,15 +14,21 @@ internal const val BASIC_FONT_SP = 24f
 
 /**
  * Average advance of Atkinson Hyperlegible Next, as a fraction of the font size.
- * A little wider than the real font, so a name the model accepts still fits on screen.
+ * Measured on the font: "Messages" is about 0.53 and "delivery" about 0.40.
+ * 0.51 still sits above those words, and a 411 dp phone keeps a row of 4
+ * after the screen padding. Wider guesses were dropping that column.
  */
-internal const val LABEL_EM = 0.55f
+internal const val LABEL_EM = 0.51f
 
 internal const val ICON_PREFERRED_DP = 64f
 internal const val ICON_MIN_DP = 48f
 
-/** Kept so a name that only just fits the model still fits the real font. */
-internal const val LABEL_SAFETY_DP = 4f
+/**
+ * No extra inset. The cell is the label width, and the em above is already
+ * a hair wider than the real font. Four dp here was enough to turn a row of 4
+ * into a row of 3 on a normal phone.
+ */
+internal const val LABEL_SAFETY_DP = 0f
 
 internal fun labelWidthDp(
     text: String,

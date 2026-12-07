@@ -29,8 +29,11 @@ import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.PaperCode
+import xyz.cocuylabs.nonno.ui.PinMask
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
 
 private val KeyHeight = 72.dp
@@ -67,7 +70,7 @@ fun PinScreen(
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(top = Space.md, bottom = Space.md),
+                        .padding(bottom = Space.md),
                 verticalArrangement = Arrangement.spacedBy(Space.md),
             ) {
                 ScreenHeader(stringResource(titleRes), textAlign = TextAlign.Center)
@@ -83,9 +86,22 @@ fun PinScreen(
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                 )
-                DisclaimerNote(stringResource(R.string.notice_pin))
+                if (state.step == PinStep.Choose) {
+                    DisclaimerNote(stringResource(R.string.pin_no_default))
+                }
                 if (showRecovery) {
-                    RecoveryCode(state.recoveryCode.orEmpty())
+                    PaperCode(
+                        value = state.recoveryCode.orEmpty(),
+                        groupSize = PIN_LENGTH,
+                        label = stringResource(R.string.pin_recovery_label),
+                    )
+                    Text(
+                        text = stringResource(R.string.pin_recovery_keep),
+                        style = NonnoType.help,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
                 } else {
                     DigitEntry(state, onDigit, onDelete)
                     if (state.step == PinStep.Unlock) {
@@ -133,14 +149,10 @@ private fun DigitEntry(
     onDelete: () -> Unit,
 ) {
     val expected = if (state.step == PinStep.EnterRecovery) RECOVERY_LENGTH else PIN_LENGTH
-    val progress = stringResource(R.string.pin_digits_entered, state.digits.length, expected)
-    val maskStyle =
-        if (expected > PIN_LENGTH) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall
-    Text(
-        text = "●".repeat(state.digits.length) + "○".repeat(expected - state.digits.length),
-        style = maskStyle,
-        modifier = Modifier.fillMaxWidth().semantics { contentDescription = progress },
-        textAlign = TextAlign.Center,
+    PinMask(
+        length = expected,
+        filled = state.digits.length,
+        error = state.error != null && state.digits.isEmpty(),
     )
     Text(
         text =
@@ -169,20 +181,6 @@ private fun DigitEntry(
             ButtonLabel(stringResource(R.string.pin_delete))
         }
         DigitKey('0', onDigit, Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun RecoveryCode(code: String) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .semantics(mergeDescendants = true) { contentDescription = code },
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(code.take(PIN_LENGTH), style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
-        Text(code.drop(PIN_LENGTH), style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
     }
 }
 

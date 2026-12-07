@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import xyz.cocuylabs.nonno.home.ClassicDrop
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.HomeTiles
+import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
 import xyz.cocuylabs.nonno.ui.theme.TextSize
 
@@ -35,7 +36,8 @@ class FamilySettings(
     private val _homeMode = MutableStateFlow(readHomeMode())
     private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, false))
     private val _fixedLayout = MutableStateFlow(readFixedLayout())
-    private val _pageLayout = MutableStateFlow(readPageLayout())
+    private var screenPinLimit: Int = FixedLayout.LINE_4.capacity
+    private val _pageLayout = MutableStateFlow(readPageColumns())
     private val _textSize = MutableStateFlow(readTextSize())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
@@ -50,7 +52,7 @@ class FamilySettings(
     /** Off until the helper turns it on. While it is on, classic icons stay where they are. */
     val classicDragLocked: StateFlow<Boolean> = _classicDragLocked.asStateFlow()
     val fixedLayout: StateFlow<FixedLayout> = _fixedLayout.asStateFlow()
-    val pageLayout: StateFlow<FixedLayout> = _pageLayout.asStateFlow()
+    val pageLayout: StateFlow<PageColumns> = _pageLayout.asStateFlow()
     val textSize: StateFlow<TextSize> = _textSize.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
@@ -73,13 +75,9 @@ class FamilySettings(
         _textSize.value = size
     }
 
-    fun setPageLayout(
-        layout: FixedLayout,
-        extraPackages: Set<String>,
-    ) {
-        prefs.edit { putString(KEY_PAGE_LAYOUT, layout.name) }
-        _pageLayout.value = layout
-        editHomeTiles(extraPackages) { current -> HomeTiles.reflowPages(current, layout.capacity) }
+    fun setPageLayout(columns: PageColumns) {
+        prefs.edit { putString(KEY_PAGE_LAYOUT, columns.name) }
+        _pageLayout.value = columns
     }
 
     fun setFixedLayout(
@@ -198,17 +196,33 @@ class FamilySettings(
         editHomeTiles(extraPackages) { layout -> HomeTiles.removePage(layout, index) }
     }
 
+    fun discardEmptyTail(extraPackages: Set<String>) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.withoutEmptyTail(layout) }
+    }
+
     fun applyClassicDrop(
         id: String,
         drop: ClassicDrop,
         extraPackages: Set<String>,
     ) {
+        val limit = screenPinLimit.coerceIn(1, _fixedLayout.value.capacity)
         editHomeTiles(extraPackages) { layout ->
             HomeTiles.removeEmptiedPages(
                 layout,
-                HomeTiles.applyDrop(layout, id, drop, _fixedLayout.value.capacity),
+                HomeTiles.applyDrop(layout, id, drop, limit),
             )
         }
+    }
+
+    /** The row draws fewer places than the saved choice when the screen is narrow. */
+    fun noteClassicPlaces(
+        places: Int,
+        extraPackages: Set<String>,
+    ) {
+        val fitted = places.coerceIn(1, _fixedLayout.value.capacity)
+        screenPinLimit = fitted
+        if (_homeTiles.value.pinned.size <= fitted) return
+        editHomeTiles(extraPackages) { layout -> HomeTiles.releaseExtraPins(layout, fitted) }
     }
 
     private fun readDeliveryStart(): DeliveryStart =
@@ -217,8 +231,7 @@ class FamilySettings(
 
     private fun readFixedLayout(): FixedLayout = FixedLayout.fromName(prefs.getString(KEY_FIXED_LAYOUT, null))
 
-    private fun readPageLayout(): FixedLayout =
-        FixedLayout.fromName(prefs.getString(KEY_PAGE_LAYOUT, null), FixedLayout.GRID_4)
+    private fun readPageColumns(): PageColumns = PageColumns.fromStored(prefs.getString(KEY_PAGE_LAYOUT, null))
 
     private fun readTextSize(): TextSize = TextSize.fromName(prefs.getString(KEY_TEXT_SIZE, null))
 

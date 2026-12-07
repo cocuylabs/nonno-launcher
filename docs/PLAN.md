@@ -516,7 +516,7 @@ Hecho: los puntos 1 a 8 de [`NEXT.md`](NEXT.md) (layout, PIN con hash, ícono ad
 
 Pendiente:
 
-- [ ] Fase 3 restante: el máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están el modo Clásico, la foto de fondo fija, la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar con duración y salvaguardas, los permisos y las apps por defecto.
+- [ ] Fase 3 restante (JC, 2026-12-04): tokens de diseño y orden visual de todas las pantallas entran en el 1.0 (ver `DECISIONS.md`); puede sumar unos días a esta fase. Además: el máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están el modo Clásico, la foto de fondo fija, la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar con duración y salvaguardas, los permisos y las apps por defecto.
 - [ ] Revisar TMview, TSDR y el buscador oficial de INAPI; aclarar el conflicto con ButApps.
 - [ ] `PRIVACY.md` y `SECURITY.md`.
 - [ ] Probar `CallScreeningService` en los teléfonos de los papás (Google Phone y Samsung Phone), incluida una llamada oculta, y en 3 marcas más.

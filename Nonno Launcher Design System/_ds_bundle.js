@@ -1,0 +1,4157 @@
+/* @ds-bundle: {"format":4,"namespace":"NonnoLauncherDesignSystem_71753f","components":[{"name":"BackButton","sourcePath":"components/actions/BackButton.jsx"},{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"HelpDoor","sourcePath":"components/actions/HelpDoor.jsx"},{"name":"AppMark","sourcePath":"components/core/AppMark.jsx"},{"name":"Glyph","sourcePath":"components/core/Glyph.jsx"},{"name":"Chip","sourcePath":"components/feedback/Chip.jsx"},{"name":"Note","sourcePath":"components/feedback/Note.jsx"},{"name":"Sheet","sourcePath":"components/feedback/Sheet.jsx"},{"name":"Choice","sourcePath":"components/forms/Choice.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"ListRow","sourcePath":"components/forms/ListRow.jsx"},{"name":"Section","sourcePath":"components/forms/Section.jsx"},{"name":"SwitchRow","sourcePath":"components/forms/SwitchRow.jsx"},{"name":"ValueRow","sourcePath":"components/forms/ValueRow.jsx"},{"name":"Backdrop","sourcePath":"components/home/Backdrop.jsx"},{"name":"Clock","sourcePath":"components/home/Clock.jsx"},{"name":"Dock","sourcePath":"components/home/Dock.jsx"},{"name":"HomeIcon","sourcePath":"components/home/HomeIcon.jsx"},{"name":"PageDots","sourcePath":"components/home/PageDots.jsx"},{"name":"Slot","sourcePath":"components/home/Slot.jsx"},{"name":"Tile","sourcePath":"components/home/Tile.jsx"},{"name":"Code","sourcePath":"components/pin/Code.jsx"},{"name":"Keypad","sourcePath":"components/pin/Keypad.jsx"},{"name":"PinMask","sourcePath":"components/pin/PinMask.jsx"},{"name":"QrBlock","sourcePath":"components/pin/QrBlock.jsx"},{"name":"Notification","sourcePath":"components/shells/Notification.jsx"},{"name":"Screen","sourcePath":"components/shells/Screen.jsx"},{"name":"Body","sourcePath":"components/text/Body.jsx"},{"name":"Help","sourcePath":"components/text/Help.jsx"},{"name":"ScreenHeader","sourcePath":"components/text/ScreenHeader.jsx"}],"sourceHashes":{"components/actions/BackButton.jsx":"ecb525ba1b1d","components/actions/Button.jsx":"4b5613da097f","components/actions/HelpDoor.jsx":"576b6d9600f6","components/core/AppMark.jsx":"8609bca05e80","components/core/Glyph.jsx":"136432f8039a","components/feedback/Chip.jsx":"af273dcb7210","components/feedback/Note.jsx":"2d48e6ae1a1c","components/feedback/Sheet.jsx":"baea987092b2","components/forms/Choice.jsx":"e405df3ccdcc","components/forms/Field.jsx":"3d8f9b209a2c","components/forms/ListRow.jsx":"d5e36dd54c94","components/forms/Section.jsx":"3d92abd76964","components/forms/SwitchRow.jsx":"314a485339d9","components/forms/ValueRow.jsx":"6c826e8fecd3","components/home/Backdrop.jsx":"7b2c2f9621e4","components/home/Clock.jsx":"c754144d9e7c","components/home/Dock.jsx":"d592ed8a48ad","components/home/HomeIcon.jsx":"3ba09154a85e","components/home/PageDots.jsx":"5afb0601cc68","components/home/Slot.jsx":"da51a1c7b3d2","components/home/Tile.jsx":"85862c26dab9","components/pin/Code.jsx":"562e4ebc58fc","components/pin/Keypad.jsx":"a9bea778cf08","components/pin/PinMask.jsx":"09670265d325","components/pin/QrBlock.jsx":"d8855e49c5a3","components/shells/Notification.jsx":"1fd14b11a40b","components/shells/Screen.jsx":"603e44d8e9e2","components/text/Body.jsx":"215ce67ea2dc","components/text/Help.jsx":"44adab8559aa","components/text/ScreenHeader.jsx":"567dc4153e0f","ui_kits/nonno-app/HelperScreens.jsx":"ceb9190bc3e4","ui_kits/nonno-app/HomeScreens.jsx":"e68b21ef9e3e","ui_kits/nonno-app/PersonScreens.jsx":"6613e08c99ee","ui_kits/nonno-app/Shell.jsx":"34d6486d6b6e","ui_kits/nonno-app/ds-fallback.js":"7692e95773ce","ui_kits/nonno-app/notes.js":"5fc3b81390ba"},"inlinedExternals":[],"unexposedExports":[]} */
+
+(() => {
+
+const __ds_ns = (window.NonnoLauncherDesignSystem_71753f = window.NonnoLauncherDesignSystem_71753f || {});
+
+const __ds_scope = {};
+
+(__ds_ns.__errors = __ds_ns.__errors || []);
+
+// components/core/Glyph.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+// Path data copied from app/src/main/res/drawable (ic_tile_*, ic_stat_shield). Chevrons mirror the 2 dp line chevron drawn in NonnoComponents.kt.
+const PATHS = {
+  family: 'M9,12c1.93,0 3.5,-1.57 3.5,-3.5S10.93,5 9,5 5.5,6.57 5.5,8.5 7.07,12 9,12zM16,12c1.93,0 3.5,-1.57 3.5,-3.5S17.93,5 16,5s-3.5,1.57 -3.5,3.5S14.07,12 16,12zM9,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.330,-4 -8,-4zM16,14c-0.35,0 -0.75,0.03 -1.17,0.08 1.39,0.96 2.17,2.18 2.17,3.42V20h6v-2c0,-2.66 -4.67,-4 -7,-4z',
+  help: 'M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM13,18h-2v-2h2v2zM13.1,14.2h-2.1c0,-2.4 2.2,-2.2 2.2,-4.2 0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2H7c0,-2.2 1.8,-4 4,-4s4,1.8 4,4c0,2.5 -2.2,2.9 -2.9,4.2z',
+  sos: 'M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM11,6h2v8h-2zM11,16h2v2h-2z',
+  storage: 'M4,14h4v6H4zM10,8h4v12h-4zM16,4h4v16h-4z',
+  delivery: 'M12,2L3,7v10l9,5 9,-5V7L12,2zM12,4.2l6.2,3.4L12,11 5.8,7.6 12,4.2zM5,9.2l6,3.3v6.8l-6,-3.3V9.2zM13,19.3v-6.8l6,-3.3v6.8l-6,3.3z',
+  shield: 'M12,2 L20,6 L20,12 C20,17 16,20 12,22 C8,20 4,17 4,12 L4,6 Z',
+  // System-app stand-ins: Material Icons (filled, Apache 2.0) — same family as the res/drawable marks. The phone shows the real app icon.
+  phone: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+  messages: 'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z',
+  camera: 'M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z',
+  photos: 'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z',
+  store: 'M16 6V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H2v13c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6h-6zm-6-2h4v2h-4V4zM9 18V9l7.5 4L9 18z',
+  browser: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z',
+  files: 'M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z',
+  settings: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',
+  calculator: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z',
+  radio: 'M3.24 6.15C2.51 6.43 2 7.17 2 8v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8c0-1.11-.89-2-2-2H8.3l8.26-3.34L15.88 1 3.24 6.15zM7 20c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-8h-2v-2h-2v2H4V8h16v4z',
+  game: 'm21.58 16.09-1.09-7.66A3.996 3.996 0 0 0 16.53 5H7.47C5.48 5 3.79 6.46 3.51 8.43l-1.09 7.66a2.545 2.545 0 0 0 4.32 2.16L9 16h6l2.25 2.25c.48.48 1.13.75 1.8.75 1.56 0 2.75-1.37 2.53-2.91zM11 11H9v2H8v-2H6v-1h2V8h1v2h2v1zm4-1c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2 3c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z',
+  music: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+  video: 'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z'
+};
+const CHEVRONS = {
+  'chevron-right': '9,6 15,12 9,18',
+  'chevron-left': '15,6 9,12 15,18',
+  'chevron-down': '6,9 12,15 18,9',
+  'chevron-up': '6,15 12,9 18,15'
+};
+function Glyph({
+  name,
+  size = 24,
+  color = 'currentColor',
+  label,
+  style
+}) {
+  const a11y = label ? {
+    role: 'img',
+    'aria-label': label
+  } : {
+    'aria-hidden': true
+  };
+  const box = {
+    width: size,
+    height: size,
+    display: 'block',
+    flex: 'none',
+    ...style
+  };
+  if (CHEVRONS[name]) {
+    return /*#__PURE__*/React.createElement("svg", _extends({
+      viewBox: "0 0 24 24",
+      style: box
+    }, a11y), /*#__PURE__*/React.createElement("polyline", {
+      points: CHEVRONS[name],
+      fill: "none",
+      stroke: color,
+      strokeWidth: "2.25",
+      strokeLinecap: "round",
+      strokeLinejoin: "round"
+    }));
+  }
+  const d = PATHS[name];
+  if (!d) return null;
+  return /*#__PURE__*/React.createElement("svg", _extends({
+    viewBox: "0 0 24 24",
+    style: box
+  }, a11y), /*#__PURE__*/React.createElement("path", {
+    d: d,
+    fill: color
+  }));
+}
+Object.assign(__ds_scope, { Glyph });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Glyph.jsx", error: String((e && e.message) || e) }); }
+
+// components/actions/BackButton.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+function usePress() {
+  const [p, setP] = React.useState(false);
+  return [p, {
+    onPointerDown: () => setP(true),
+    onPointerUp: () => setP(false),
+    onPointerLeave: () => setP(false),
+    onPointerCancel: () => setP(false)
+  }];
+}
+/** C-BACK. Outlined, min 56, «Volver» on one line. Always visible; the home has none. */
+function BackButton({
+  onClick,
+  label = 'Volver'
+}) {
+  const [pressed, press] = usePress();
+  return /*#__PURE__*/React.createElement("button", _extends({
+    type: "button",
+    onClick: onClick
+  }, press, {
+    style: {
+      alignSelf: 'flex-start',
+      minHeight: 'var(--nn-touch)',
+      padding: '8px 20px 8px 12px',
+      borderRadius: 'var(--nn-radius-pill)',
+      border: '2px solid var(--nn-outline)',
+      background: pressed ? 'var(--nn-container)' : 'transparent',
+      color: 'var(--nn-fg)',
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6,
+      cursor: 'pointer',
+      WebkitTapHighlightColor: 'transparent'
+    }
+  }), /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: "chevron-left",
+    size: 24
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('button'),
+      whiteSpace: 'nowrap'
+    }
+  }, label));
+}
+Object.assign(__ds_scope, { BackButton });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/actions/BackButton.jsx", error: String((e && e.message) || e) }); }
+
+// components/actions/Button.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+function usePress() {
+  const [p, setP] = React.useState(false);
+  return [p, {
+    onPointerDown: () => setP(true),
+    onPointerUp: () => setP(false),
+    onPointerLeave: () => setP(false),
+    onPointerCancel: () => setP(false)
+  }];
+}
+/** C-BUTTON-PRIMARY / -SECONDARY / -DANGER. Full width, min 56, radius 24, label 24 bold on one line. */
+function Button({
+  variant = 'primary',
+  children,
+  onClick,
+  disabled = false,
+  glyph,
+  sublabel,
+  width = 'full',
+  type = 'button'
+}) {
+  const [pressed, press] = usePress();
+  const v = {
+    primary: {
+      background: 'var(--nn-fill-primary)',
+      color: 'var(--nn-on-primary)',
+      border: '2px solid transparent'
+    },
+    secondary: {
+      background: 'transparent',
+      color: 'var(--nn-fg)',
+      border: '2px solid var(--nn-outline)'
+    },
+    danger: {
+      background: 'var(--nn-fill-danger)',
+      color: 'var(--nn-on-danger)',
+      border: '2px solid transparent'
+    },
+    action: {
+      background: 'var(--nn-fill-action)',
+      color: 'var(--nn-on-action)',
+      border: '2px solid transparent'
+    }
+  }[variant];
+  return /*#__PURE__*/React.createElement("button", _extends({
+    type: type,
+    onClick: disabled ? undefined : onClick,
+    disabled: disabled
+  }, press, {
+    style: {
+      ...v,
+      width: width === 'full' ? '100%' : 'auto',
+      minHeight: 'var(--nn-touch)',
+      borderRadius: 'var(--nn-radius-card)',
+      padding: '8px 16px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 2,
+      cursor: disabled ? 'default' : 'pointer',
+      opacity: disabled ? 0.45 : 1,
+      boxShadow: pressed && !disabled ? 'inset 0 0 0 999px rgba(20,33,61,.14)' : 'none',
+      transition: 'box-shadow var(--nn-dur-fast) var(--nn-ease)',
+      WebkitTapHighlightColor: 'transparent'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('button'),
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      whiteSpace: 'nowrap',
+      hyphens: 'none'
+    }
+  }, glyph && /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: glyph,
+    size: 28
+  }), children), sublabel && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      fontWeight: 400,
+      opacity: 0.92,
+      whiteSpace: 'nowrap'
+    }
+  }, sublabel));
+}
+Object.assign(__ds_scope, { Button });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/actions/Button.jsx", error: String((e && e.message) || e) }); }
+
+// components/actions/HelpDoor.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-HELPDOOR. Shown at the end of the home only when the Ayuda tile is hidden. It is the way to settings. */
+function HelpDoor({
+  onClick,
+  label = 'Ayuda'
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onClick,
+    style: {
+      width: '100%',
+      minHeight: 'var(--nn-touch)',
+      borderRadius: 'var(--nn-radius-card)',
+      border: '2px solid var(--nn-outline)',
+      background: 'var(--nn-bg)',
+      color: 'var(--nn-fg)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 10,
+      cursor: 'pointer',
+      padding: '8px 16px'
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: "help",
+    size: 28
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('button'),
+      whiteSpace: 'nowrap'
+    }
+  }, label));
+}
+Object.assign(__ds_scope, { HelpDoor });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/actions/HelpDoor.jsx", error: String((e && e.message) || e) }); }
+
+// components/core/AppMark.jsx
+try { (() => {
+/** Cream plate behind a logo on a home tile (code: LogoPlate 48, Radius.icon 16, logo 32). */
+function AppMark({
+  glyph,
+  letter,
+  src,
+  size = 48,
+  round = false,
+  tone,
+  outlined = false
+}) {
+  const tones = {
+    primary: ['var(--nn-fill-primary)', 'var(--nn-on-primary)'],
+    action: ['var(--nn-fill-action)', 'var(--nn-on-action)'],
+    danger: ['var(--nn-fill-danger)', 'var(--nn-on-danger)'],
+    warning: ['var(--nn-fill-warning)', 'var(--nn-on-warning-fill)'],
+    quiet: ['var(--nn-fill-quiet)', 'var(--nn-on-quiet)']
+  };
+  const [bg, ink] = tone ? tones[tone] : ['var(--nn-logo-plate)', 'var(--nn-logo-ink)'];
+  const inner = Math.round(size * (round ? 36 / 64 : 32 / 48));
+  return /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      width: size,
+      height: size,
+      flex: 'none',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: bg,
+      color: ink,
+      borderRadius: round ? '50%' : 'var(--nn-radius-icon)',
+      overflow: 'hidden',
+      boxSizing: 'border-box',
+      border: outlined ? '2px solid var(--nn-container)' : 0
+    }
+  }, src ? /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "",
+    style: {
+      width: inner,
+      height: inner,
+      objectFit: 'contain'
+    }
+  }) : glyph ? /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: glyph,
+    size: inner
+  }) : /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 600,
+      fontSize: Math.round(size * 0.54),
+      lineHeight: 1
+    }
+  }, (letter || '?').slice(0, 1).toUpperCase()));
+}
+Object.assign(__ds_scope, { AppMark });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/AppMark.jsx", error: String((e && e.message) || e) }); }
+
+// components/feedback/Chip.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-CHIP. En orden / Falta / No disponible. The word is the signal; the tint only helps. */
+function Chip({
+  state = 'on',
+  children
+}) {
+  const s = {
+    on: {
+      bg: 'var(--nn-note-info-bg)',
+      fg: 'var(--nn-note-info-fg)',
+      border: '2px solid transparent',
+      label: 'En orden',
+      mark: null
+    },
+    missing: {
+      bg: 'var(--nn-note-warn-bg)',
+      fg: 'var(--nn-note-warn-fg)',
+      border: '2px solid var(--nn-warning)',
+      label: 'Falta',
+      mark: '!'
+    },
+    unavailable: {
+      bg: 'transparent',
+      fg: 'var(--nn-fg-secondary)',
+      border: '2px dashed var(--nn-outline)',
+      label: 'No disponible',
+      mark: null
+    },
+    waiting: {
+      bg: 'var(--nn-note-warn-bg)',
+      fg: 'var(--nn-note-warn-fg)',
+      border: '2px solid var(--nn-warning)',
+      label: 'Esperando',
+      mark: '!'
+    },
+    neutral: {
+      bg: 'var(--nn-container)',
+      fg: 'var(--nn-fg)',
+      border: '2px solid transparent',
+      label: '',
+      mark: null
+    }
+  }[state];
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6,
+      padding: '2px 12px',
+      borderRadius: 'var(--nn-radius-field)',
+      background: s.bg,
+      color: s.fg,
+      border: s.border,
+      whiteSpace: 'nowrap',
+      fontWeight: 600
+    }
+  }, s.mark && /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      fontWeight: 800
+    }
+  }, s.mark), children || s.label);
+}
+Object.assign(__ds_scope, { Chip });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Chip.jsx", error: String((e && e.message) || e) }); }
+
+// components/feedback/Note.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-NOTE-INFO (info), C-NOTE-WARN (warn). warn carries a «!» in a circle besides the amber ground. */
+function Note({
+  tone = 'info',
+  title,
+  children,
+  example,
+  limit,
+  size = 'regular'
+}) {
+  const c = {
+    info: ['var(--nn-note-info-bg)', 'var(--nn-note-info-fg)'],
+    warn: ['var(--nn-note-warn-bg)', 'var(--nn-note-warn-fg)'],
+    danger: ['var(--nn-note-danger-bg)', 'var(--nn-note-danger-fg)']
+  }[tone];
+  const big = size === 'large';
+  const line = {
+    ...T(big ? 'body' : 'help'),
+    margin: 0,
+    color: c[1],
+    textWrap: 'pretty',
+    hyphens: 'none'
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    role: tone === 'info' ? undefined : 'note',
+    style: {
+      background: c[0],
+      color: c[1],
+      borderRadius: big ? 'var(--nn-radius-card)' : 'var(--nn-radius-field)',
+      padding: big ? 20 : 16,
+      display: 'flex',
+      gap: 12,
+      alignItems: 'flex-start'
+    }
+  }, tone !== 'info' && /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      width: 'var(--nn-mark)',
+      height: 'var(--nn-mark)',
+      flex: 'none',
+      borderRadius: '50%',
+      background: tone === 'warn' ? 'var(--nn-note-warn-mark)' : 'var(--nn-fill-danger)',
+      border: '2px solid ' + (tone === 'warn' ? 'var(--nn-navy)' : 'transparent'),
+      color: tone === 'warn' ? 'var(--nn-navy)' : 'var(--nn-on-danger)',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 800,
+      fontSize: 20,
+      lineHeight: 1
+    }
+  }, "!"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8,
+      minWidth: 0
+    }
+  }, title && /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...line,
+      fontWeight: 700
+    }
+  }, title), children && /*#__PURE__*/React.createElement("p", {
+    style: line
+  }, children), example && /*#__PURE__*/React.createElement("p", {
+    style: line
+  }, "Por ejemplo, ", example), limit && /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...line,
+      fontWeight: 600
+    }
+  }, limit)));
+}
+Object.assign(__ds_scope, { Note });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Note.jsx", error: String((e && e.message) || e) }); }
+
+// components/feedback/Sheet.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** SH-OVERLAY: C-PAGEMENU (kind="sheet") and C-DIALOG (kind="dialog") as one visual piece. Closes with a visible button. */
+function Sheet({
+  kind = 'sheet',
+  title,
+  children,
+  actions,
+  closeLabel = 'Cerrar',
+  onClose,
+  closeOnScrim = kind === 'sheet'
+}) {
+  const panel = kind === 'sheet' ? {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderRadius: '24px 24px 0 0',
+    padding: '12px 24px 24px'
+  } : {
+    position: 'absolute',
+    left: 24,
+    right: 24,
+    top: '50%',
+    transform: 'translateY(-50%)',
+    borderRadius: 'var(--nn-radius-card)',
+    padding: 24
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      zIndex: 50
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: closeOnScrim ? onClose : undefined,
+    style: {
+      position: 'absolute',
+      inset: 0,
+      background: 'var(--nn-scrim)'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": typeof title === 'string' ? title : undefined,
+    style: {
+      ...panel,
+      background: 'var(--nn-raised)',
+      color: 'var(--nn-on-raised)',
+      boxShadow: 'var(--nn-elevation-raised)',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 16
+    }
+  }, kind === 'sheet' && /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      alignSelf: 'center',
+      width: 40,
+      height: 4,
+      borderRadius: 2,
+      background: 'var(--nn-outline)',
+      opacity: 0.5
+    }
+  }), title && /*#__PURE__*/React.createElement("h2", {
+    style: {
+      ...T('title'),
+      margin: 0
+    }
+  }, title), children && /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...T('body'),
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 12
+    }
+  }, children), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 12
+    }
+  }, actions, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onClose,
+    style: {
+      width: '100%',
+      minHeight: 'var(--nn-touch)',
+      borderRadius: 'var(--nn-radius-card)',
+      border: '2px solid var(--nn-outline)',
+      background: 'transparent',
+      color: 'inherit',
+      cursor: 'pointer',
+      ...T('button')
+    }
+  }, closeLabel))));
+}
+Object.assign(__ds_scope, { Sheet });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Sheet.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/Choice.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-CHOICE. One option among several, two per row. Selected: thicker border, tinted ground and the word «Elegido». */
+function Choice({
+  options = [],
+  value,
+  onChange,
+  columns = 2,
+  name
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    role: "radiogroup",
+    "aria-label": name,
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${columns}, minmax(0,1fr))`,
+      gap: 12
+    }
+  }, options.map(o => {
+    const sel = o.value === value;
+    return /*#__PURE__*/React.createElement("button", {
+      key: o.value,
+      type: "button",
+      role: "radio",
+      "aria-checked": sel,
+      onClick: () => onChange && onChange(o.value),
+      style: {
+        minHeight: 'var(--nn-touch)',
+        borderRadius: 'var(--nn-radius-card)',
+        border: (sel ? 'var(--nn-stroke-selected)' : 'var(--nn-stroke)') + ' solid ' + (sel ? 'var(--nn-fill-primary)' : 'var(--nn-outline)'),
+        padding: sel ? 10 : 12,
+        background: sel ? 'var(--nn-selected)' : 'transparent',
+        color: 'var(--nn-fg)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 4,
+        cursor: 'pointer',
+        textAlign: 'center'
+      }
+    }, o.drawing, /*#__PURE__*/React.createElement("span", {
+      style: {
+        ...T('body'),
+        fontWeight: sel ? 700 : 400,
+        hyphens: 'none'
+      }
+    }, o.label), o.hint && /*#__PURE__*/React.createElement("span", {
+      style: {
+        ...T('help'),
+        color: 'var(--nn-fg-secondary)'
+      }
+    }, o.hint), /*#__PURE__*/React.createElement("span", {
+      style: {
+        ...T('help'),
+        fontWeight: 600,
+        color: 'var(--nn-fill-primary)',
+        visibility: sel ? 'visible' : 'hidden'
+      }
+    }, "Elegido"));
+  }));
+}
+Object.assign(__ds_scope, { Choice });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Choice.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/Field.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-FIELD. One line, min 56, 22 or larger for a code. */
+function Field({
+  label,
+  value = '',
+  onChange,
+  placeholder,
+  code = false,
+  error,
+  help,
+  inputMode,
+  type = 'text',
+  id
+}) {
+  const [focus, setFocus] = React.useState(false);
+  const fid = id || React.useId();
+  const border = error ? 'var(--nn-text-danger)' : focus ? 'var(--nn-fill-primary)' : 'var(--nn-outline)';
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8
+    }
+  }, label && /*#__PURE__*/React.createElement("label", {
+    htmlFor: fid,
+    style: {
+      ...T('help'),
+      fontWeight: 600,
+      color: 'var(--nn-fg)'
+    }
+  }, label), /*#__PURE__*/React.createElement("input", {
+    id: fid,
+    type: type,
+    value: value,
+    placeholder: placeholder,
+    inputMode: inputMode || (code ? 'numeric' : undefined),
+    "aria-invalid": !!error,
+    onChange: e => onChange && onChange(e.target.value),
+    onFocus: () => setFocus(true),
+    onBlur: () => setFocus(false),
+    style: {
+      ...(code ? {
+        fontFamily: 'var(--nn-font)',
+        fontSize: 'var(--nn-code-size)',
+        lineHeight: 'var(--nn-code-line)',
+        fontWeight: 700,
+        letterSpacing: '.18em',
+        textAlign: 'center'
+      } : T('body')),
+      minHeight: 'var(--nn-touch)',
+      width: '100%',
+      boxSizing: 'border-box',
+      padding: '8px 16px',
+      borderRadius: 'var(--nn-radius-field)',
+      border: '2px solid ' + border,
+      boxShadow: focus || error ? 'inset 0 0 0 2px ' + border : 'none',
+      background: 'var(--nn-bg)',
+      color: 'var(--nn-fg)',
+      outline: 'none',
+      fontVariantNumeric: 'tabular-nums'
+    }
+  }), error && /*#__PURE__*/React.createElement("p", {
+    role: "alert",
+    style: {
+      ...T('help'),
+      margin: 0,
+      color: 'var(--nn-text-danger)',
+      fontWeight: 600
+    }
+  }, error), help && !error && /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...T('help'),
+      margin: 0,
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, help));
+}
+Object.assign(__ds_scope, { Field });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Field.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/ListRow.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-ROW. Name, detail, state in words, and a switch or Subir/Bajar/Ocultar/Mostrar buttons. */
+function ListRow({
+  title,
+  detail,
+  status,
+  mark,
+  trailing,
+  actions,
+  divider = true
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 10,
+      padding: '12px 0',
+      borderBottom: divider ? '2px solid var(--nn-container)' : 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12
+    }
+  }, mark, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('label'),
+      color: 'var(--nn-fg)',
+      hyphens: 'none'
+    }
+  }, title), detail && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, detail), status && /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 6
+    }
+  }, status)), trailing), actions && actions.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 8
+    }
+  }, actions.map(a => /*#__PURE__*/React.createElement("button", {
+    key: a.label,
+    type: "button",
+    onClick: a.onClick,
+    disabled: a.disabled,
+    style: {
+      ...T('help'),
+      fontWeight: 700,
+      minHeight: 'var(--nn-touch)',
+      padding: '8px 16px',
+      borderRadius: 'var(--nn-radius-pill)',
+      border: '2px solid ' + (a.danger ? 'var(--nn-text-danger)' : 'var(--nn-outline)'),
+      background: 'transparent',
+      color: a.danger ? 'var(--nn-text-danger)' : 'var(--nn-fg)',
+      cursor: a.disabled ? 'default' : 'pointer',
+      opacity: a.disabled ? 0.4 : 1,
+      whiteSpace: 'nowrap'
+    }
+  }, a.label))));
+}
+Object.assign(__ds_scope, { ListRow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/ListRow.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/Section.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-SECTION. Collapsible Options group: chevron, title, one-line summary, «Mira esto» when something is pending. */
+function Section({
+  title,
+  summary,
+  needsLook = false,
+  open = false,
+  onToggle,
+  children
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    "aria-expanded": open,
+    onClick: onToggle,
+    style: {
+      width: '100%',
+      minHeight: 'var(--nn-touch)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '8px 16px',
+      borderRadius: 'var(--nn-radius-card)',
+      border: '2px solid ' + (needsLook ? 'var(--nn-text-danger)' : 'transparent'),
+      background: open ? 'var(--nn-container)' : 'transparent',
+      color: 'var(--nn-fg)',
+      textAlign: 'left',
+      cursor: 'pointer'
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: open ? 'chevron-down' : 'chevron-right',
+    size: 24
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('label'),
+      hyphens: 'none'
+    }
+  }, title), summary && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, summary), needsLook && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-text-danger)',
+      fontWeight: 700
+    }
+  }, "! Mira esto"))), open && /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderRadius: 'var(--nn-radius-card)',
+      background: 'linear-gradient(var(--nn-group-top), var(--nn-group-bottom))',
+      padding: 16,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 12
+    }
+  }, children));
+}
+Object.assign(__ds_scope, { Section });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Section.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/SwitchRow.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-SWITCH. Title, optional help, switch. The whole row toggles. Min 56. */
+function SwitchRow({
+  title,
+  help,
+  checked = false,
+  onChange,
+  disabled = false,
+  stateWords = ['Apagado', 'Encendido']
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    role: "switch",
+    "aria-checked": checked,
+    disabled: disabled,
+    onClick: () => !disabled && onChange && onChange(!checked),
+    style: {
+      width: '100%',
+      minHeight: 'var(--nn-touch)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '6px 0',
+      background: 'transparent',
+      border: 0,
+      color: 'var(--nn-fg)',
+      textAlign: 'left',
+      cursor: disabled ? 'default' : 'pointer',
+      opacity: disabled ? 0.55 : 1
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('label'),
+      hyphens: 'none'
+    }
+  }, title), help && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, help)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 2,
+      flex: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      width: 56,
+      height: 32,
+      borderRadius: 16,
+      boxSizing: 'border-box',
+      border: '2px solid ' + (checked ? 'var(--nn-fill-primary)' : 'var(--nn-outline)'),
+      background: checked ? 'var(--nn-fill-primary)' : 'var(--nn-container)',
+      position: 'relative',
+      transition: 'background var(--nn-dur) var(--nn-ease)'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      top: checked ? 2 : 6,
+      left: checked ? 26 : 6,
+      width: checked ? 24 : 16,
+      height: checked ? 24 : 16,
+      borderRadius: '50%',
+      background: checked ? 'var(--nn-on-primary)' : 'var(--nn-outline)',
+      transition: 'all var(--nn-dur) var(--nn-ease)'
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontSize: 16,
+      lineHeight: '20px',
+      fontWeight: 600,
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, checked ? stateWords[1] : stateWords[0])));
+}
+Object.assign(__ds_scope, { SwitchRow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/SwitchRow.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/ValueRow.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-VALUE. Row that opens a system setting (or a child screen): title, current value, chevron. */
+function ValueRow({
+  title,
+  value,
+  onClick,
+  status
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onClick,
+    style: {
+      width: '100%',
+      minHeight: 'var(--nn-touch)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '6px 0',
+      background: 'transparent',
+      border: 0,
+      color: 'var(--nn-fg)',
+      textAlign: 'left',
+      cursor: 'pointer'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('label'),
+      hyphens: 'none'
+    }
+  }, title), value && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, value)), status, /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: "chevron-right",
+    size: 24
+  }));
+}
+Object.assign(__ds_scope, { ValueRow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/ValueRow.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/Backdrop.jsx
+try { (() => {
+/** C-BACKDROP. Cream (or night) ground, or a local photo cropped to fill. */
+function Backdrop({
+  src,
+  placeholder = false
+}) {
+  if (src) return /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "",
+    style: {
+      position: 'absolute',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover'
+    }
+  });
+  if (placeholder) {
+    return /*#__PURE__*/React.createElement("div", {
+      "aria-hidden": "true",
+      style: {
+        position: 'absolute',
+        inset: 0,
+        background: 'repeating-linear-gradient(135deg, #8A9A8C 0 14px, #829385 14px 28px)',
+        display: 'flex',
+        alignItems: 'flex-end',
+        justifyContent: 'flex-end',
+        padding: 8
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontFamily: 'ui-monospace, monospace',
+        fontSize: 11,
+        color: '#FFFCF5',
+        background: 'rgba(15,27,46,.55)',
+        padding: '2px 6px',
+        borderRadius: 4
+      }
+    }, "foto local del familiar"));
+  }
+  return /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      position: 'absolute',
+      inset: 0,
+      background: 'var(--nn-bg)'
+    }
+  });
+}
+Object.assign(__ds_scope, { Backdrop });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/Backdrop.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/Clock.jsx
+try { (() => {
+/** C-CLOCK. Big time; weekday on one line and the date on another. On a photo it sits on a cream pill. */
+function Clock({
+  time = '10:42',
+  weekday = 'Jueves',
+  date = '4 de diciembre',
+  onPhoto = false,
+  size = 'large',
+  status
+}) {
+  const big = size === 'large';
+  const inner = /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 700,
+      fontSize: big ? 'var(--nn-clock-size)' : 'calc(56px*var(--nn-text-scale))',
+      lineHeight: big ? 'var(--nn-clock-line)' : 'calc(64px*var(--nn-text-scale))',
+      color: 'var(--nn-fg)',
+      fontVariantNumeric: 'tabular-nums',
+      letterSpacing: '-.01em'
+    }
+  }, time), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 'var(--nn-date-weight)',
+      fontSize: 'var(--nn-date-size)',
+      lineHeight: 'var(--nn-date-line)',
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, weekday), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 'var(--nn-date-weight)',
+      fontSize: 'var(--nn-date-size)',
+      lineHeight: 'var(--nn-date-line)',
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, date), status);
+  if (!onPhoto) return inner;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--nn-bg)',
+      borderRadius: 'var(--nn-radius-card)',
+      padding: '8px 12px'
+    }
+  }, inner);
+}
+Object.assign(__ds_scope, { Clock });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/Clock.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/Dock.jsx
+try { (() => {
+/** C-DOCK. Fixed zone of the classic home. Stays at the bottom. */
+function Dock({
+  children,
+  columns = 4,
+  dragging = false,
+  onPhoto = false
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    role: "group",
+    "aria-label": "Fijas",
+    style: {
+      display: 'grid',
+      gridTemplateColumns: `repeat(${columns}, minmax(0,1fr))`,
+      gap: 8,
+      padding: 8,
+      borderRadius: 'var(--nn-radius-card)',
+      background: onPhoto ? 'var(--nn-bg)' : 'var(--nn-container)',
+      border: '2px ' + (dragging ? 'dashed var(--nn-fill-primary)' : 'solid transparent'),
+      transition: 'border-color var(--nn-dur) var(--nn-ease)'
+    }
+  }, children);
+}
+Object.assign(__ds_scope, { Dock });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/Dock.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/HomeIcon.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-ICON. Classic icon: mark 48–64, name 20 below, up to two lines, no ellipsis, no broken words. */
+function HomeIcon({
+  label,
+  glyph,
+  letter,
+  src,
+  tone = 'primary',
+  size = 64,
+  onPhoto = false,
+  lifted = false,
+  ghost = false,
+  onClick,
+  onPointerDown
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onClick,
+    onPointerDown: onPointerDown,
+    style: {
+      minHeight: 'var(--nn-touch)',
+      width: '100%',
+      padding: '4px 0',
+      background: 'transparent',
+      border: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 4,
+      cursor: 'pointer',
+      color: 'var(--nn-fg)',
+      opacity: ghost ? 0.25 : 1,
+      transform: lifted ? 'scale(1.08) translateY(-4px)' : 'none',
+      filter: lifted ? 'drop-shadow(0 8px 12px rgba(20,33,61,.28))' : 'none',
+      transition: 'transform var(--nn-dur) var(--nn-ease)',
+      touchAction: 'none',
+      WebkitTapHighlightColor: 'transparent'
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.AppMark, {
+    glyph: glyph,
+    letter: letter || label,
+    src: src,
+    size: size,
+    round: true,
+    tone: glyph && tone !== 'quiet' && tone !== 'plain' ? tone : undefined,
+    outlined: !glyph || tone === 'quiet' || tone === 'plain'
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('iconname'),
+      textAlign: 'center',
+      hyphens: 'none',
+      wordBreak: 'keep-all',
+      overflowWrap: 'normal',
+      ...(onPhoto ? {
+        background: 'var(--nn-bg)',
+        borderRadius: 'var(--nn-radius-label)',
+        padding: '2px 6px'
+      } : {})
+    }
+  }, label));
+}
+Object.assign(__ds_scope, { HomeIcon });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/HomeIcon.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/PageDots.jsx
+try { (() => {
+/** C-DOTS. Active dot is wider. Each dot is a 56 target and names its screen. */
+function PageDots({
+  count = 1,
+  active = 0,
+  onSelect
+}) {
+  if (count < 2) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'center'
+    }
+  }, Array.from({
+    length: count
+  }).map((_, i) => /*#__PURE__*/React.createElement("button", {
+    key: i,
+    type: "button",
+    "aria-label": `Pantalla ${i + 1} de ${count}`,
+    "aria-current": i === active ? 'page' : undefined,
+    onClick: () => onSelect && onSelect(i),
+    style: {
+      width: 'var(--nn-touch)',
+      height: 'var(--nn-touch)',
+      background: 'transparent',
+      border: 0,
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      cursor: 'pointer'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: i === active ? 32 : 12,
+      height: 12,
+      borderRadius: 6,
+      background: i === active ? 'var(--nn-fg)' : 'transparent',
+      border: '2px solid var(--nn-fg)',
+      boxSizing: 'border-box',
+      transition: 'width var(--nn-dur) var(--nn-ease)'
+    }
+  }))));
+}
+Object.assign(__ds_scope, { PageDots });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/PageDots.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/Slot.jsx
+try { (() => {
+/** C-SLOT. Empty place in the dock (or page) while dragging. Same size as the icon in that row. */
+function Slot({
+  height = 96,
+  active = false,
+  label
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    "aria-label": label || 'Lugar vacío',
+    style: {
+      height,
+      borderRadius: 'var(--nn-radius-icon)',
+      border: '2px dashed ' + (active ? 'var(--nn-fill-primary)' : 'var(--nn-outline)'),
+      background: active ? 'var(--nn-selected)' : 'transparent',
+      boxSizing: 'border-box'
+    }
+  });
+}
+Object.assign(__ds_scope, { Slot });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/Slot.jsx", error: String((e && e.message) || e) }); }
+
+// components/home/Tile.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+function usePress() {
+  const [p, setP] = React.useState(false);
+  return [p, {
+    onPointerDown: () => setP(true),
+    onPointerUp: () => setP(false),
+    onPointerLeave: () => setP(false),
+    onPointerCancel: () => setP(false)
+  }];
+}
+/** C-TILE. Basic home button: logo, name 24 bold. Names never break mid-word. */
+function Tile({
+  label,
+  tone = 'primary',
+  size = 'half',
+  glyph,
+  letter,
+  src,
+  status,
+  onClick
+}) {
+  const [pressed, press] = usePress();
+  const c = {
+    primary: ['var(--nn-fill-primary)', 'var(--nn-on-primary)', 'transparent'],
+    action: ['var(--nn-fill-action)', 'var(--nn-on-action)', 'transparent'],
+    danger: ['var(--nn-fill-danger)', 'var(--nn-on-danger)', 'transparent'],
+    warning: ['var(--nn-fill-warning)', 'var(--nn-on-warning-fill)', 'transparent'],
+    quiet: ['var(--nn-bg)', 'var(--nn-fg)', 'var(--nn-outline)']
+  }[tone];
+  const row = size !== 'half';
+  const compact = size === 'row';
+  return /*#__PURE__*/React.createElement("button", _extends({
+    type: "button",
+    onClick: onClick
+  }, press, {
+    style: {
+      gridColumn: row ? '1 / -1' : undefined,
+      minHeight: compact ? 72 : 'var(--nn-tile-min)',
+      width: '100%',
+      borderRadius: 'var(--nn-radius-card)',
+      background: c[0],
+      color: c[1],
+      border: '2px solid ' + c[2],
+      padding: compact ? '8px 16px' : row ? '12px 16px' : '12px 8px',
+      display: 'flex',
+      flexDirection: row ? 'row' : 'column',
+      alignItems: 'center',
+      justifyContent: row ? 'flex-start' : 'center',
+      gap: row ? 16 : 8,
+      cursor: 'pointer',
+      textAlign: row ? 'left' : 'center',
+      boxShadow: pressed ? 'inset 0 0 0 999px rgba(20,33,61,.16)' : 'none',
+      transition: 'box-shadow var(--nn-dur-fast) var(--nn-ease)',
+      WebkitTapHighlightColor: 'transparent'
+    }
+  }), /*#__PURE__*/React.createElement(__ds_scope.AppMark, {
+    glyph: glyph,
+    letter: letter || label,
+    src: src,
+    size: compact ? 40 : 48
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('button'),
+      hyphens: 'none',
+      overflowWrap: 'normal',
+      wordBreak: 'keep-all',
+      textWrap: 'balance'
+    }
+  }, label), status && /*#__PURE__*/React.createElement("span", {
+    style: {
+      ...T('help'),
+      fontWeight: 600
+    }
+  }, status)));
+}
+Object.assign(__ds_scope, { Tile });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/Tile.jsx", error: String((e && e.message) || e) }); }
+
+// components/pin/Code.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-CODE. Large code; two lines for the recovery and pairing codes. Read aloud as one block. */
+function Code({
+  value = '',
+  groupSize = 4,
+  label,
+  framed = true
+}) {
+  const clean = value.replace(/\s+/g, '');
+  const groups = clean.match(new RegExp('.{1,' + groupSize + '}', 'g')) || [];
+  return /*#__PURE__*/React.createElement("figure", {
+    "aria-label": (label ? label + ': ' : '') + clean.split('').join(' '),
+    style: {
+      margin: 0,
+      padding: framed ? '20px 16px' : 0,
+      borderRadius: 'var(--nn-radius-card)',
+      background: framed ? 'var(--nn-raised)' : 'transparent',
+      border: framed ? '2px dashed var(--nn-outline)' : 0,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, label && /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, label), groups.map((g, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    "aria-hidden": "true",
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontSize: 'var(--nn-code-size)',
+      lineHeight: 'var(--nn-code-line)',
+      fontWeight: 700,
+      letterSpacing: 'var(--nn-code-tracking)',
+      fontVariantNumeric: 'tabular-nums',
+      color: 'var(--nn-fg)',
+      whiteSpace: 'nowrap'
+    }
+  }, g)));
+}
+Object.assign(__ds_scope, { Code });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/pin/Code.jsx", error: String((e && e.message) || e) }); }
+
+// components/pin/Keypad.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-KEYPAD. Keys 72 high. Rows 1-2-3, 4-5-6, 7-8-9, Borrar + 0. */
+function Keypad({
+  onDigit,
+  onDelete,
+  disabled = false
+}) {
+  const key = (label, onClick, wide, aria) => /*#__PURE__*/React.createElement("button", {
+    key: label,
+    type: "button",
+    "aria-label": aria || label,
+    disabled: disabled,
+    onClick: onClick,
+    style: {
+      gridColumn: wide ? 'span 1' : undefined,
+      height: 'var(--nn-key)',
+      borderRadius: 'var(--nn-radius-icon)',
+      border: '2px solid var(--nn-outline)',
+      background: 'var(--nn-bg)',
+      color: 'var(--nn-fg)',
+      cursor: 'pointer',
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 700,
+      fontSize: /\d/.test(label) ? 'var(--nn-key-size)' : 'var(--nn-button-size)',
+      fontVariantNumeric: 'tabular-nums',
+      WebkitTapHighlightColor: 'transparent'
+    },
+    onPointerDown: e => e.currentTarget.style.background = 'var(--nn-container)',
+    onPointerUp: e => e.currentTarget.style.background = 'var(--nn-bg)',
+    onPointerLeave: e => e.currentTarget.style.background = 'var(--nn-bg)'
+  }, label);
+  const d = n => key(String(n), () => onDigit && onDigit(String(n)));
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+      gap: 8
+    }
+  }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d), key('Borrar', onDelete, false, 'Borrar un dígito'), d(0), /*#__PURE__*/React.createElement("span", null));
+}
+Object.assign(__ds_scope, { Keypad });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/pin/Keypad.jsx", error: String((e && e.message) || e) }); }
+
+// components/pin/PinMask.jsx
+try { (() => {
+/** C-MASK. Filled and empty circles. Screen readers hear «Dígitos ingresados: n de 4». Digits are never shown. */
+function PinMask({
+  length = 4,
+  filled = 0,
+  error = false
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    role: "status",
+    "aria-live": "polite",
+    "aria-label": `Dígitos ingresados: ${filled} de ${length}`,
+    style: {
+      display: 'flex',
+      justifyContent: 'center',
+      gap: 16
+    }
+  }, Array.from({
+    length
+  }).map((_, i) => {
+    const on = i < filled;
+    return /*#__PURE__*/React.createElement("span", {
+      key: i,
+      "aria-hidden": "true",
+      style: {
+        width: 56,
+        height: 56,
+        borderRadius: 'var(--nn-radius-field)',
+        border: '2px solid ' + (error ? 'var(--nn-text-danger)' : on ? 'var(--nn-fg)' : 'var(--nn-outline)'),
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: on ? 'var(--nn-container)' : 'transparent'
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        width: 20,
+        height: 20,
+        borderRadius: '50%',
+        background: on ? 'var(--nn-fg)' : 'transparent',
+        border: on ? 0 : '2px dashed var(--nn-outline)'
+      }
+    }));
+  }));
+}
+Object.assign(__ds_scope, { PinMask });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/pin/PinMask.jsx", error: String((e && e.message) || e) }); }
+
+// components/pin/QrBlock.jsx
+try { (() => {
+/** C-QR. 240 square QR with the same secret written below in big letters. No camera needed. */
+function QrBlock({
+  secret = '',
+  qrSrc
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    role: "img",
+    "aria-label": "Cuadrado del emparejamiento. Las letras tambi\xE9n est\xE1n escritas abajo.",
+    style: {
+      width: 'var(--nn-qr)',
+      height: 'var(--nn-qr)',
+      boxSizing: 'border-box',
+      borderRadius: 'var(--nn-radius-field)',
+      background: '#FFFFFF',
+      border: '2px solid var(--nn-outline)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 16
+    }
+  }, qrSrc ? /*#__PURE__*/React.createElement("img", {
+    src: qrSrc,
+    alt: "",
+    style: {
+      width: '100%',
+      height: '100%',
+      imageRendering: 'pixelated'
+    }
+  }) : /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'var(--nn-font)',
+      fontSize: 18,
+      color: '#43506B',
+      textAlign: 'center'
+    }
+  }, "C\xF3digo QR", /*#__PURE__*/React.createElement("br", null), "240 \xD7 240")), /*#__PURE__*/React.createElement(__ds_scope.Code, {
+    value: secret,
+    groupSize: 4,
+    framed: false
+  }));
+}
+Object.assign(__ds_scope, { QrBlock });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/pin/QrBlock.jsx", error: String((e && e.message) || e) }); }
+
+// components/shells/Notification.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** SH-NOTIF. A system notification, not a Nonno screen. Two text actions at most. */
+function Notification({
+  title,
+  text,
+  level,
+  actions = [],
+  time = 'ahora',
+  onClick
+}) {
+  const lv = {
+    verde: ['#DDF1E6', '#0A6B3F', 'Esperada'],
+    amarillo: ['#FFF4D6', '#14213D', 'Aviso'],
+    naranja: ['#FFE3CC', '#7A3300', 'Alerta'],
+    rojo: ['#FBEAEA', '#A61B1B', 'Riesgo']
+  }[level];
+  return /*#__PURE__*/React.createElement("div", {
+    onClick: onClick,
+    style: {
+      background: 'var(--nn-raised)',
+      color: 'var(--nn-on-raised)',
+      borderRadius: 24,
+      padding: 16,
+      boxShadow: 'var(--nn-elevation-raised)',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8,
+      cursor: onClick ? 'pointer' : 'default'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      fontFamily: 'var(--nn-font)',
+      fontSize: 16,
+      lineHeight: '20px',
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 24,
+      height: 24,
+      borderRadius: '50%',
+      background: 'var(--nn-navy)',
+      color: 'var(--nn-cream)',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
+    name: "shield",
+    size: 14
+  })), /*#__PURE__*/React.createElement("span", null, "Nonno \xB7 ", time), lv && /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      background: lv[0],
+      color: lv[1],
+      borderRadius: 8,
+      padding: '2px 10px',
+      fontWeight: 700
+    }
+  }, lv[2])), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...T('help'),
+      fontWeight: 700,
+      color: 'var(--nn-on-raised)'
+    }
+  }, title), text && /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-on-raised)'
+    }
+  }, text), actions.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginTop: 4
+    }
+  }, actions.slice(0, 2).map((a, i) => /*#__PURE__*/React.createElement("button", {
+    key: a.label,
+    type: "button",
+    onClick: e => {
+      e.stopPropagation();
+      a.onClick && a.onClick();
+    },
+    style: {
+      flex: 1,
+      minHeight: 'var(--nn-touch)',
+      borderRadius: 'var(--nn-radius-pill)',
+      border: '2px solid ' + (i === 0 ? 'transparent' : 'var(--nn-outline)'),
+      background: i === 0 ? 'var(--nn-container)' : 'transparent',
+      color: 'var(--nn-on-raised)',
+      fontFamily: 'var(--nn-font)',
+      fontWeight: 700,
+      fontSize: 18,
+      lineHeight: '22px',
+      cursor: 'pointer',
+      padding: '6px 10px',
+      whiteSpace: 'nowrap'
+    }
+  }, a.label))));
+}
+Object.assign(__ds_scope, { Notification });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/shells/Notification.jsx", error: String((e && e.message) || e) }); }
+
+// components/shells/Screen.jsx
+try { (() => {
+/** SH-SCREEN / SH-FORM / SH-LIST. Fixed Volver on top, scrolling column (16 gaps, 24 margins), optional fixed footer. */
+function Screen({
+  onBack,
+  backLabel,
+  footer,
+  children,
+  gap = 16
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      background: 'var(--nn-bg)',
+      color: 'var(--nn-fg)',
+      fontFamily: 'var(--nn-font)'
+    }
+  }, onBack && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '16px 24px 0',
+      flex: 'none'
+    }
+  }, /*#__PURE__*/React.createElement(__ds_scope.BackButton, {
+    onClick: onBack,
+    label: backLabel
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minHeight: 0,
+      overflowY: 'auto',
+      padding: '16px 24px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap
+    }
+  }, children), footer && /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 'none',
+      padding: '12px 24px 16px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 12,
+      borderTop: '2px solid var(--nn-container)',
+      background: 'var(--nn-bg)'
+    }
+  }, footer));
+}
+Object.assign(__ds_scope, { Screen });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/shells/Screen.jsx", error: String((e && e.message) || e) }); }
+
+// components/text/Body.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-BODY. 22. Says the consequence, not the mechanism. */
+function Body({
+  children,
+  align = 'start',
+  strong = false
+}) {
+  return /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...T('body'),
+      fontWeight: strong ? 700 : 400,
+      margin: 0,
+      color: 'var(--nn-fg)',
+      textAlign: align === 'center' ? 'center' : 'left',
+      textWrap: 'pretty',
+      hyphens: 'none'
+    }
+  }, children);
+}
+Object.assign(__ds_scope, { Body });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/text/Body.jsx", error: String((e && e.message) || e) }); }
+
+// components/text/Help.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-HELP. 20, secondary color. A limit, an example, or a state. */
+function Help({
+  children,
+  tone = 'secondary',
+  align = 'start'
+}) {
+  const color = {
+    secondary: 'var(--nn-fg-secondary)',
+    danger: 'var(--nn-text-danger)',
+    ok: 'var(--nn-text-ok)',
+    default: 'var(--nn-fg)'
+  }[tone];
+  return /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...T('help'),
+      margin: 0,
+      color,
+      textAlign: align === 'center' ? 'center' : 'left',
+      textWrap: 'pretty',
+      hyphens: 'none'
+    }
+  }, children);
+}
+Object.assign(__ds_scope, { Help });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/text/Help.jsx", error: String((e && e.message) || e) }); }
+
+// components/text/ScreenHeader.jsx
+try { (() => {
+const T = r => ({
+  fontFamily: 'var(--nn-font)',
+  fontSize: `var(--nn-${r}-size)`,
+  lineHeight: `var(--nn-${r}-line)`,
+  fontWeight: `var(--nn-${r}-weight)`
+});
+/** C-HEADER. 32 bold. Centered on the PIN, left everywhere else. */
+function ScreenHeader({
+  children,
+  align = 'start',
+  eyebrow
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 4,
+      textAlign: align === 'center' ? 'center' : 'left'
+    }
+  }, eyebrow && /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...T('help'),
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, eyebrow), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      ...T('title'),
+      margin: 0,
+      color: 'var(--nn-fg)',
+      textWrap: 'balance',
+      hyphens: 'none'
+    }
+  }, children));
+}
+Object.assign(__ds_scope, { ScreenHeader });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/text/ScreenHeader.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/nonno-app/HelperScreens.jsx
+try { (() => {
+const NNf = window.NonnoLauncherDesignSystem_71753f;
+const F = {
+  ...NNf
+};
+const Label = ({
+  children
+}) => /*#__PURE__*/React.createElement("div", {
+  style: {
+    font: '700 var(--nn-help-size)/var(--nn-help-line) var(--nn-font)',
+    color: 'var(--nn-fg)',
+    marginTop: 8
+  }
+}, children);
+function PinScreen({
+  v,
+  setV,
+  back,
+  replace,
+  go
+}) {
+  const [pin, setPin] = React.useState('');
+  const [code, setCode] = React.useState('');
+  React.useEffect(() => {
+    setPin('');
+  }, [v]);
+  const add = d => setPin(p => (p + d).slice(0, 4));
+  const del = () => setPin(p => p.slice(0, -1));
+  if (v === 'recovery') {
+    return /*#__PURE__*/React.createElement(F.Screen, {
+      onBack: back,
+      footer: /*#__PURE__*/React.createElement(F.Button, {
+        onClick: () => replace('S-HELP')
+      }, "Ya lo anot\xE9")
+    }, /*#__PURE__*/React.createElement(F.ScreenHeader, {
+      align: "center"
+    }, "Anota este c\xF3digo"), /*#__PURE__*/React.createElement(F.Body, {
+      align: "center"
+    }, "Si olvidas el PIN, este c\xF3digo permite elegir otro. Se muestra una sola vez."), /*#__PURE__*/React.createElement(F.Code, {
+      label: "C\xF3digo de recuperaci\xF3n",
+      value: "48210937"
+    }), /*#__PURE__*/React.createElement(F.Help, {
+      align: "center"
+    }, "Escr\xEDbelo en papel y gu\xE1rdalo con tu familiar. No le saques foto."));
+  }
+  if (v === 'forgot') {
+    return /*#__PURE__*/React.createElement(F.Screen, {
+      onBack: () => setV('enter'),
+      footer: /*#__PURE__*/React.createElement(F.Button, {
+        onClick: () => setV('choose')
+      }, "Continuar")
+    }, /*#__PURE__*/React.createElement(F.ScreenHeader, {
+      align: "center"
+    }, "Escribe el c\xF3digo de recuperaci\xF3n"), /*#__PURE__*/React.createElement(F.Body, {
+      align: "center"
+    }, "Son los 8 d\xEDgitos que anotaste al elegir el PIN."), /*#__PURE__*/React.createElement(F.Field, {
+      code: true,
+      value: code,
+      onChange: setCode,
+      label: "C\xF3digo de 8 d\xEDgitos"
+    }), /*#__PURE__*/React.createElement(F.Note, {
+      tone: "info",
+      limit: "Esta pantalla no borra nada."
+    }, "Si tambi\xE9n lo perdiste: abre Ajustes de Android, luego Aplicaciones, Nonno, Almacenamiento, y borra el almacenamiento. Eso elimina los datos de Nonno en este tel\xE9fono."));
+  }
+  const t = {
+    choose: ['Elige un PIN', 'Elígelo con tu familiar. Lo necesitas para abrir Ayuda.'],
+    confirm: ['Escribe el PIN otra vez', 'Escribe el mismo PIN una vez más.'],
+    mismatch: ['Elige un PIN', 'Esos PIN no coinciden. Empieza de nuevo.'],
+    enter: ['Ingresa tu PIN', 'Solo tú y tu familiar de confianza lo conocen.'],
+    wrong: ['Ingresa tu PIN', 'Ese PIN no es correcto. Espera 30 segundos y vuelve a probar.']
+  }[v];
+  const err = v === 'mismatch' || v === 'wrong';
+  const next = () => {
+    if (pin.length < 4) return;
+    if (v === 'choose' || v === 'mismatch') return setV('confirm');
+    if (v === 'confirm') return setV('recovery');
+    if (pin === '0000') return setV('wrong');
+    replace('S-HELP');
+  };
+  const entering = v === 'enter' || v === 'wrong';
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      disabled: pin.length < 4,
+      onClick: next
+    }, "Continuar")
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, {
+    align: "center"
+  }, t[0]), err ? /*#__PURE__*/React.createElement(F.Help, {
+    tone: "danger",
+    align: "center"
+  }, t[1]) : /*#__PURE__*/React.createElement(F.Body, {
+    align: "center"
+  }, t[1]), (v === 'choose' || v === 'mismatch') && /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn"
+  }, "No hay PIN de f\xE1brica. Este PIN vive solo en este tel\xE9fono."), /*#__PURE__*/React.createElement(F.PinMask, {
+    filled: pin.length,
+    error: err && pin.length === 0
+  }), /*#__PURE__*/React.createElement(F.Keypad, {
+    onDigit: add,
+    onDelete: del
+  }), entering && /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => setV('forgot')
+  }, "Olvid\xE9 mi PIN"));
+}
+function HelpScreen({
+  v,
+  back,
+  go,
+  say
+}) {
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Ayuda y ajustes"), /*#__PURE__*/React.createElement(F.Button, {
+    onClick: () => go('S-OPTIONS', 'closed')
+  }, "Opciones"), /*#__PURE__*/React.createElement(Label, null, "Este tel\xE9fono"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Nonno como inicio",
+    value: v === 'missing' ? 'Ahora el inicio es otra app' : 'Nonno es el inicio',
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: v === 'missing' ? 'missing' : 'on'
+    }),
+    onClick: () => say('Abre el ajuste de inicio del teléfono.')
+  }), v === 'noset' && /*#__PURE__*/React.createElement(F.Help, {
+    tone: "danger"
+  }, "Este tel\xE9fono no tiene ese ajuste. B\xFAscalo en Ajustes, Apps, Apps predeterminadas."), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Revisar llamadas",
+    value: v === 'old' ? 'Esta versión de Android no lo permite' : 'Nonno revisa y avisa',
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: v === 'old' ? 'unavailable' : 'on'
+    }),
+    onClick: v === 'old' ? undefined : () => say('Pide el rol de filtro de llamadas.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Avisos",
+    value: "Para avisar de llamadas y apps nuevas",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "on"
+    }),
+    onClick: () => say('Pide el permiso de notificaciones.')
+  })), /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn",
+    title: "Nonno nunca rechaza una llamada."
+  }, "Avisa cuando una parece riesgosa. Las llamadas que ocultan el n\xFAmero no llegan a Nonno y suenan igual."), /*#__PURE__*/React.createElement(Label, null, "Para el familiar"), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => go('S-PIN', 'choose')
+  }, "Cambiar el PIN"), /*#__PURE__*/React.createElement(F.Help, null, "Versi\xF3n 0.1.0 (foss)"));
+}
+function OptionsScreen({
+  v,
+  setV,
+  back,
+  go,
+  say
+}) {
+  const [mode, setMode] = React.useState('basic');
+  const [lock, setLock] = React.useState(true);
+  const [size, setSize] = React.useState('normal');
+  const [theme, setTheme] = React.useState('system');
+  const [silence, setSilence] = React.useState(false);
+  const [dlv, setDlv] = React.useState('home');
+  const tog = k => () => setV(v === k ? 'closed' : k);
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    gap: 12
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Opciones"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--nn-note-warn-bg)',
+      borderRadius: 24,
+      padding: '8px 16px'
+    }
+  }, /*#__PURE__*/React.createElement(F.Help, {
+    tone: "default"
+  }, /*#__PURE__*/React.createElement("b", null, "Para revisar")), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "TikTok espera",
+    value: "No est\xE1 en el inicio",
+    onClick: () => go('S-NEWAPP', 'card')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Falta Contactos",
+    value: "Sin \xE9l no se silencia a nadie",
+    onClick: () => setV('status')
+  })), /*#__PURE__*/React.createElement(F.Section, {
+    title: "Inicio y apariencia",
+    summary: "B\xE1sico \xB7 texto normal",
+    open: v === 'home',
+    onToggle: tog('home')
+  }, /*#__PURE__*/React.createElement(F.Choice, {
+    value: mode,
+    onChange: setMode,
+    options: [{
+      value: 'basic',
+      label: 'Básico',
+      hint: 'Botones grandes'
+    }, {
+      value: 'classic',
+      label: 'Clásico',
+      hint: 'Íconos y páginas'
+    }]
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Botones del inicio",
+    value: "9 botones \xB7 Ayuda visible",
+    onClick: () => go('S-TILES')
+  }), /*#__PURE__*/React.createElement(F.SwitchRow, {
+    title: "Bloquear \xEDconos del cl\xE1sico",
+    help: "Encendido, los \xEDconos se quedan donde est\xE1n.",
+    checked: lock,
+    onChange: setLock
+  }), /*#__PURE__*/React.createElement(Label, null, "Tama\xF1o del texto"), /*#__PURE__*/React.createElement(F.Choice, {
+    value: size,
+    onChange: setSize,
+    options: [{
+      value: 'normal',
+      label: 'Normal'
+    }, {
+      value: 'l',
+      label: 'Grande'
+    }, {
+      value: 'xl',
+      label: 'Más grande'
+    }, {
+      value: 'xxl',
+      label: 'El más grande'
+    }]
+  }), /*#__PURE__*/React.createElement(Label, null, "Tema"), /*#__PURE__*/React.createElement(F.Choice, {
+    value: theme,
+    onChange: setTheme,
+    options: [{
+      value: 'system',
+      label: 'Del teléfono'
+    }, {
+      value: 'light',
+      label: 'Claro'
+    }, {
+      value: 'dark',
+      label: 'Oscuro'
+    }]
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Foto del inicio",
+    value: "Sin foto. Se queda en este tel\xE9fono.",
+    onClick: () => say('Abre el selector de fotos.')
+  })), /*#__PURE__*/React.createElement(F.Section, {
+    title: "Apps",
+    summary: "1 app nueva esperando",
+    needsLook: true,
+    open: v === 'apps',
+    onToggle: tog('apps')
+  }, /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Apps nuevas",
+    value: "TikTok",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "waiting"
+    }),
+    onClick: () => go('S-NEWAPP', 'card')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Apps del inicio",
+    value: "12 permitidas",
+    onClick: () => go('S-ALLOWED')
+  }), /*#__PURE__*/React.createElement(F.Help, null, "Play, Facebook, el navegador, Archivos y Ajustes muestran un aviso cada vez que se abren desde Nonno."), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Apps desconocidas",
+    value: "Abre el ajuste del tel\xE9fono",
+    onClick: () => say('Abre el ajuste de orígenes desconocidos.')
+  })), /*#__PURE__*/React.createElement(F.Section, {
+    title: "Llamadas",
+    summary: silence ? 'Las llamadas de riesgo pueden quedar en silencio' : 'Las llamadas de riesgo siguen sonando',
+    open: v === 'calls',
+    onToggle: tog('calls')
+  }, /*#__PURE__*/React.createElement(F.SwitchRow, {
+    title: "Silenciar riesgo",
+    help: "Las llamadas naranja y rojas suenan sin sonido. No se rechazan.",
+    checked: silence,
+    onChange: setSilence
+  }), /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn"
+  }, "Puede callar a un m\xE9dico o a un repartidor. Los contactos, los que siempre suenan y las emergencias siguen sonando."), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "N\xFAmeros para silenciar",
+    value: "2 n\xFAmeros",
+    onClick: () => go('S-SILENCE', 'list')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Siempre suenan",
+    value: "1 n\xFAmero",
+    onClick: () => go('S-SILENCE', 'list')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Llamadas quietas",
+    value: "3 esta semana",
+    onClick: () => go('S-SILENCE', 'list')
+  })), /*#__PURE__*/React.createElement(F.Section, {
+    title: "Entrega",
+    summary: "Cualquiera la abre",
+    open: v === 'delivery',
+    onToggle: tog('delivery')
+  }, /*#__PURE__*/React.createElement(F.Choice, {
+    columns: 1,
+    value: dlv,
+    onChange: setDlv,
+    options: [{
+      value: 'home',
+      label: 'Cualquiera la abre'
+    }, {
+      value: 'pin',
+      label: 'Pedir el PIN'
+    }, {
+      value: 'off',
+      label: 'Apagada'
+    }]
+  }), /*#__PURE__*/React.createElement(F.Help, null, "Apagada oculta el bot\xF3n y no acepta enlaces.")), /*#__PURE__*/React.createElement(F.Section, {
+    title: "Familia y PIN",
+    summary: "Hay un familiar emparejado",
+    open: v === 'family',
+    onToggle: tog('family')
+  }, /*#__PURE__*/React.createElement(F.Help, {
+    tone: "default"
+  }, "Familiar: +56 9 5555 0123"), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => go('S-PAIR', 'show')
+  }, "Ver emparejamiento"), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => go('S-PAIR', 'check')
+  }, "Comprobar c\xF3digo"), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => go('S-PIN', 'choose')
+  }, "Cambiar el PIN"), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "danger",
+    onClick: () => go('S-PAIR', 'unpair')
+  }, "Desemparejar")), /*#__PURE__*/React.createElement(F.Section, {
+    title: "Permisos y estado",
+    summary: "Falta: Contactos",
+    needsLook: true,
+    open: v === 'status',
+    onToggle: tog('status')
+  }, /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Avisos",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "on"
+    }),
+    onClick: () => say('Abre el permiso.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Ubicaci\xF3n",
+    value: "Solo al pedir ayuda",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "on"
+    }),
+    onClick: () => say('Abre el permiso.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Contactos",
+    value: "Para no silenciar a nadie guardado",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "missing"
+    }),
+    onClick: () => say('Pide el permiso de contactos.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Filtro de llamadas",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "on"
+    }),
+    onClick: () => say('Abre el rol.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Nonno como inicio",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "on"
+    }),
+    onClick: () => say('Abre el ajuste.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "App de tel\xE9fono",
+    value: "Tel\xE9fono",
+    onClick: () => say('Abre el ajuste.')
+  }), /*#__PURE__*/React.createElement(F.ValueRow, {
+    title: "Avisos legales",
+    onClick: () => say('Abre los avisos legales.')
+  })));
+}
+const TILE_LIST = ['Teléfono', 'Mensajes', 'Cámara', 'Fotos', 'Familia', 'Necesito ayuda', 'Espero una entrega', 'Espacio del teléfono', 'Ayuda'];
+function TilesScreen({
+  v,
+  back,
+  say
+}) {
+  const [tab, setTab] = React.useState(v === 'classic' ? 'classic' : 'order');
+  React.useEffect(() => setTab(v === 'classic' ? 'classic' : 'order'), [v]);
+  const hidden = v === 'hidden' ? ['Teléfono'] : [];
+  const shown = TILE_LIST.filter(t => !hidden.includes(t));
+  const fixed = ['Teléfono', 'Mensajes', 'Necesito ayuda', 'Ayuda'];
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    gap: 12
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Botones del inicio"), /*#__PURE__*/React.createElement(F.Choice, {
+    value: tab,
+    onChange: setTab,
+    options: [{
+      value: 'order',
+      label: 'Orden'
+    }, {
+      value: 'classic',
+      label: 'Página y fijas'
+    }]
+  }), hidden.length > 0 && /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn",
+    title: "Tel\xE9fono est\xE1 fuera del inicio."
+  }, "Desde Nonno no se puede marcar. Las llamadas que entran siguen sonando."), /*#__PURE__*/React.createElement("div", null, shown.map((t, i) => tab === 'order' ? /*#__PURE__*/React.createElement(F.ListRow, {
+    key: t,
+    title: t,
+    actions: [{
+      label: 'Subir',
+      disabled: i === 0
+    }, {
+      label: 'Bajar',
+      disabled: i === shown.length - 1
+    }, {
+      label: 'Ocultar',
+      onClick: () => say(t + ' sale del inicio. No se desinstala.')
+    }]
+  }) : /*#__PURE__*/React.createElement(F.ListRow, {
+    key: t,
+    title: t,
+    detail: fixed.includes(t) ? 'Fija, en todas las pantallas' : 'Pantalla 1',
+    actions: fixed.includes(t) ? [{
+      label: 'Quitar de fijas'
+    }] : [{
+      label: 'Fijar'
+    }, {
+      label: 'Mover a pantalla 2'
+    }]
+  }))), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Fuera del inicio"), hidden.length ? hidden.map(t => /*#__PURE__*/React.createElement(F.ListRow, {
+    key: t,
+    title: t,
+    actions: [{
+      label: 'Mostrar'
+    }]
+  })) : /*#__PURE__*/React.createElement(F.Help, null, "Todos los botones est\xE1n en el inicio."), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Agregar una app"), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "Facebook",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "neutral"
+    }, "Muestra un aviso al abrirse"),
+    actions: [{
+      label: 'Agregar'
+    }]
+  }), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "Calculadora",
+    actions: [{
+      label: 'Agregar'
+    }],
+    divider: false
+  }));
+}
+const ALLOWED = [['Teléfono', 'De fábrica', 'factory'], ['Mensajes', 'De fábrica', 'factory'], ['WhatsApp', 'Vino de Google Play', 'on'], ['Play Store', 'Vino con el teléfono', 'on', true], ['TikTok', 'Vino de Google Play', 'wait'], ['Calculadora', 'Vino con el teléfono', 'off']];
+function AllowedScreen({
+  v,
+  back,
+  say
+}) {
+  const [q, setQ] = React.useState(v === 'empty' ? 'zzz' : '');
+  const [on, setOn] = React.useState({
+    WhatsApp: true,
+    'Play Store': true
+  });
+  React.useEffect(() => setQ(v === 'empty' ? 'zzz' : ''), [v]);
+  const rows = ALLOWED.filter(r => r[0].toLowerCase().includes(q.toLowerCase()));
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    gap: 12
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Apps del inicio"), /*#__PURE__*/React.createElement(F.Body, null, "Encendida, la app puede verse en el inicio. Encender no la abre."), /*#__PURE__*/React.createElement(F.Field, {
+    label: "Buscar por nombre",
+    inputMode: "search",
+    value: q,
+    onChange: setQ
+  }), rows.length === 0 && /*#__PURE__*/React.createElement(F.Help, null, "Ninguna app tiene ese nombre."), rows.map(([n, origin, st, careful]) => {
+    const checked = st === 'factory' || !!on[n];
+    const chip = st === 'factory' ? /*#__PURE__*/React.createElement(F.Chip, {
+      state: "neutral"
+    }, "De f\xE1brica") : st === 'wait' && !on[n] ? /*#__PURE__*/React.createElement(F.Chip, {
+      state: "waiting"
+    }, "Esperando") : checked ? /*#__PURE__*/React.createElement(F.Chip, {
+      state: "on"
+    }, "En el inicio") : /*#__PURE__*/React.createElement(F.Chip, {
+      state: "unavailable"
+    }, "Fuera del inicio");
+    return /*#__PURE__*/React.createElement("div", {
+      key: n,
+      style: {
+        borderBottom: '2px solid var(--nn-container)',
+        paddingBottom: 8,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 6
+      }
+    }, /*#__PURE__*/React.createElement(F.SwitchRow, {
+      title: n,
+      help: origin,
+      checked: checked,
+      disabled: st === 'factory',
+      onChange: x => setOn(o => ({
+        ...o,
+        [n]: x
+      }))
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 6,
+        alignItems: 'center'
+      }
+    }, chip, careful && /*#__PURE__*/React.createElement(F.Chip, {
+      state: "neutral"
+    }, "Muestra un aviso"), st !== 'factory' && /*#__PURE__*/React.createElement("button", {
+      onClick: () => say('Abre el desinstalador del teléfono, que pregunta.'),
+      style: {
+        marginLeft: 'auto',
+        minHeight: 56,
+        padding: '8px 16px',
+        borderRadius: 999,
+        border: '2px solid var(--nn-text-danger)',
+        background: 'transparent',
+        color: 'var(--nn-text-danger)',
+        font: '700 var(--nn-help-size)/1 var(--nn-font)',
+        cursor: 'pointer'
+      }
+    }, "Quitar")));
+  }), /*#__PURE__*/React.createElement(F.Help, null, "Nonno no ve todas las apps del tel\xE9fono, a prop\xF3sito. Quitar abre la pantalla del tel\xE9fono, que pregunta antes de borrar."));
+}
+function NewAppScreen({
+  v,
+  setV,
+  back,
+  go,
+  say
+}) {
+  const [code, setCode] = React.useState(v === 'wrong' || v === 'locked' ? '123456' : '');
+  if (v === 'list') {
+    return /*#__PURE__*/React.createElement(F.Screen, {
+      onBack: back
+    }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Apps nuevas"), /*#__PURE__*/React.createElement(F.Body, null, "Estas apps no est\xE1n en el inicio. Rev\xEDsalas de una en una."), ['TikTok', 'Juego de cartas', 'Radio FM'].map(n => /*#__PURE__*/React.createElement(F.Button, {
+      key: n,
+      onClick: () => setV('card')
+    }, n)));
+  }
+  if (v === 'none') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Apps nuevas"), /*#__PURE__*/React.createElement(F.Body, null, "No hay apps nuevas en espera."), /*#__PURE__*/React.createElement(F.Help, null, "Cuando se instale una, aparece aqu\xED y en una notificaci\xF3n."));
+  const err = v === 'wrong' ? 'Ese código no es correcto.' : v === 'locked' ? 'Demasiados intentos. Espera un minuto y vuelve a probar.' : null;
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      disabled: v === 'nopin' || v === 'locked',
+      onClick: () => code.length >= 4 ? (say('TikTok queda permitida en el inicio.'), back()) : setV('wrong')
+    }, "Permitir esta app")
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement(F.AppMark, {
+    letter: "TikTok",
+    size: 64,
+    outlined: true
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "TikTok"), /*#__PURE__*/React.createElement(F.Help, null, "Vino de Google Play"))), /*#__PURE__*/React.createElement(F.Note, {
+    tone: "info",
+    limit: "Nonno no puede cerrarla ni impedir que se abra."
+  }, "No est\xE1 en el inicio. Puede abrirse sola desde otra app o una notificaci\xF3n."), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "danger",
+    onClick: () => say('Abre el desinstalador del teléfono.')
+  }, "Quitar esta app"), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => go('S-SEND', 'family')
+  }, "Avisar a mi familiar"), v === 'nopin' ? /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn"
+  }, "Primero hay que elegir un PIN en Ayuda. El c\xF3digo de recuperaci\xF3n no sirve aqu\xED.") : /*#__PURE__*/React.createElement(F.Field, {
+    code: true,
+    label: "PIN o c\xF3digo del familiar",
+    value: code,
+    onChange: setCode,
+    error: err,
+    help: "El PIN, o el c\xF3digo de 6 d\xEDgitos del tel\xE9fono del familiar."
+  }));
+}
+function PairScreen({
+  v,
+  setV,
+  back,
+  say
+}) {
+  const [num, setNum] = React.useState('');
+  const [c, setC] = React.useState('');
+  const step = n => /*#__PURE__*/React.createElement(F.Help, null, "Paso ", n, " de 3");
+  if (v === 'consent') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      onClick: () => setV('number')
+    }, "Estoy de acuerdo")
+  }, step(1), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Avisos con tu familiar"), /*#__PURE__*/React.createElement(F.Body, null, "Tu familiar podr\xE1 crear c\xF3digos de aprobaci\xF3n para este tel\xE9fono."), /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn"
+  }, "Nonno no env\xEDa mensajes solo. T\xFA pulsas Enviar en WhatsApp o en Mensajes. Nada se sube a un servidor."));
+  if (v === 'number') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: () => setV('consent'),
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      onClick: () => setV('show')
+    }, "Continuar")
+  }, step(2), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "N\xFAmero de tu familiar"), /*#__PURE__*/React.createElement(F.Field, {
+    label: "Con el c\xF3digo de pa\xEDs",
+    inputMode: "tel",
+    value: num,
+    onChange: setNum,
+    placeholder: "+56 9 5555 0123",
+    help: "Un n\xFAmero de 10 d\xEDgitos se guarda como de Estados Unidos."
+  }));
+  if (v === 'show') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      onClick: back
+    }, "Ya tiene el c\xF3digo")
+  }, step(3), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Mu\xE9strale esto a tu familiar"), /*#__PURE__*/React.createElement(F.QrBlock, {
+    secret: "K7QM2XWD"
+  }), /*#__PURE__*/React.createElement(F.Help, null, "Lo escribe en Nonno en su tel\xE9fono. Tambi\xE9n puede mirar el cuadrado."));
+  if (v === 'enter') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      onClick: () => say('Teléfono emparejado como familiar.')
+    }, "Emparejar este tel\xE9fono")
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Escribe el c\xF3digo de emparejamiento"), /*#__PURE__*/React.createElement(F.Field, {
+    code: true,
+    value: c,
+    onChange: setC,
+    label: "C\xF3digo del otro tel\xE9fono",
+    error: c.length === 8 && c.toUpperCase() !== 'K7QM2XWD' ? 'Ese código no coincide. Revisa cada letra.' : null
+  }));
+  if (v === 'approval') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "C\xF3digo de aprobaci\xF3n"), /*#__PURE__*/React.createElement(F.Body, null, "L\xE9elo en voz alta, o escr\xEDbelo en el otro tel\xE9fono."), /*#__PURE__*/React.createElement(F.Code, {
+    value: "582913",
+    groupSize: 3
+  }), /*#__PURE__*/React.createElement(F.Help, {
+    tone: "default"
+  }, "Sirve 9 minutos m\xE1s. Nonno no lo env\xEDa."), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => say('Nuevo código. El anterior también vale.')
+  }, "Crear otro c\xF3digo"));
+  if (v === 'check') {
+    const done = c.length === 6;
+    return /*#__PURE__*/React.createElement(F.Screen, {
+      onBack: back
+    }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Comprobar un c\xF3digo"), /*#__PURE__*/React.createElement(F.Field, {
+      code: true,
+      label: "C\xF3digo de 6 d\xEDgitos del familiar",
+      value: c,
+      onChange: setC
+    }), done && (c === '582913' ? /*#__PURE__*/React.createElement(F.Note, {
+      tone: "info",
+      title: "Ese c\xF3digo es v\xE1lido."
+    }, "Lo cre\xF3 el tel\xE9fono de tu familiar.") : /*#__PURE__*/React.createElement(F.Note, {
+      tone: "danger",
+      title: "Ese c\xF3digo no es v\xE1lido."
+    }, "P\xEDdele que cree otro.")));
+  }
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      variant: "danger",
+      onClick: () => say('Se quitó el emparejamiento.')
+    }, "Desemparejar")
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "\xBFQuitar el emparejamiento?"), /*#__PURE__*/React.createElement(F.Body, null, "Los c\xF3digos de aprobaci\xF3n de este emparejamiento dejar\xE1n de servir."), /*#__PURE__*/React.createElement(F.Note, {
+    tone: "warn"
+  }, "Familia y Necesito ayuda ya no tendr\xE1n a qui\xE9n escribir hasta emparejar de nuevo."));
+}
+function SilenceScreen({
+  v,
+  setV,
+  back,
+  say
+}) {
+  const [d, setD] = React.useState('30');
+  const until = {
+    '7': 'el 11 de diciembre',
+    '30': 'el 3 de enero',
+    '90': 'el 4 de marzo',
+    'x': 'que lo quites'
+  }[d];
+  const big = n => /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '700 var(--nn-title-size)/var(--nn-title-line) var(--nn-font)',
+      fontVariantNumeric: 'tabular-nums',
+      padding: '8px 0'
+    }
+  }, n);
+  if (v === 'confirm') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: () => setV('list'),
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      onClick: () => {
+        say('Número silenciado.');
+        setV('list');
+      }
+    }, "Silenciarlo")
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "\xBFSilenciar este n\xFAmero?"), big('+56 9 4444 1200'), /*#__PURE__*/React.createElement(F.Choice, {
+    value: d,
+    onChange: setD,
+    options: [{
+      value: '7',
+      label: '7 días'
+    }, {
+      value: '30',
+      label: '30 días'
+    }, {
+      value: '90',
+      label: '90 días'
+    }, {
+      value: 'x',
+      label: 'Hasta quitarlo'
+    }]
+  }), /*#__PURE__*/React.createElement(F.Body, {
+    strong: true
+  }, "Este n\xFAmero sonar\xE1 en silencio hasta ", until, ". Queda en las perdidas."), /*#__PURE__*/React.createElement(F.Help, null, "Los contactos, los que siempre suenan y las emergencias siguen sonando."));
+  if (v === 'contact') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: () => setV('list')
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "\xBFSilenciar este n\xFAmero?"), big('+56 2 2345 6789'), /*#__PURE__*/React.createElement(F.Body, null, "Es Marta (farmacia), un contacto guardado. Nonno no lo silencia."));
+  if (v === 'emergency') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: () => setV('list')
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "\xBFSilenciar este n\xFAmero?"), big('131'), /*#__PURE__*/React.createElement(F.Body, null, "Es un n\xFAmero de emergencia. Siempre suena."));
+  if (v === 'nocontacts') return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: () => setV('list'),
+    footer: /*#__PURE__*/React.createElement(F.Button, {
+      onClick: () => say('Pide el permiso de contactos.')
+    }, "Permitir contactos")
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Antes, los contactos"), /*#__PURE__*/React.createElement(F.Body, null, "Nonno necesita ver los contactos antes de silenciar un n\xFAmero. Si no, podr\xEDa silenciar a alguien guardado."));
+  return /*#__PURE__*/React.createElement(F.Screen, {
+    onBack: back,
+    gap: 12
+  }, /*#__PURE__*/React.createElement(F.ScreenHeader, null, "N\xFAmeros para silenciar"), /*#__PURE__*/React.createElement(F.Help, null, "Suenan sin sonido y quedan en las perdidas."), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "+56 9 4444 1200",
+    detail: "Desde el 2 de dic. \xB7 hasta el 1 de ene. \xB7 3 veces",
+    actions: [{
+      label: 'Quitar'
+    }]
+  }), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "+56 2 2987 0000",
+    detail: "Desde el 28 de nov. \xB7 hasta quitarlo \xB7 1 vez",
+    actions: [{
+      label: 'Quitar'
+    }]
+  }), /*#__PURE__*/React.createElement(F.Button, {
+    variant: "secondary",
+    onClick: () => setV('confirm')
+  }, "Agregar un n\xFAmero"), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Siempre suenan"), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "+56 2 2600 1000",
+    detail: "Cl\xEDnica",
+    actions: [{
+      label: 'Quitar'
+    }]
+  }), /*#__PURE__*/React.createElement(F.ScreenHeader, null, "Llamadas quietas"), /*#__PURE__*/React.createElement(F.Help, null, "Solo el n\xFAmero, el d\xEDa y el nivel. Nada sale del tel\xE9fono."), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "+56 9 4444 1200",
+    detail: "3 de diciembre",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "neutral"
+    }, "Riesgo")
+  }), /*#__PURE__*/React.createElement(F.ListRow, {
+    title: "+56 2 2987 0000",
+    detail: "1 de diciembre",
+    status: /*#__PURE__*/React.createElement(F.Chip, {
+      state: "neutral"
+    }, "Alerta"),
+    divider: false
+  }));
+}
+window.NONNO_SCREENS = Object.assign(window.NONNO_SCREENS || {}, {
+  'S-PIN': PinScreen,
+  'S-HELP': HelpScreen,
+  'S-OPTIONS': OptionsScreen,
+  'S-TILES': TilesScreen,
+  'S-ALLOWED': AllowedScreen,
+  'S-NEWAPP': NewAppScreen,
+  'S-PAIR': PairScreen,
+  'S-SILENCE': SilenceScreen
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/nonno-app/HelperScreens.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/nonno-app/HomeScreens.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const NNh = window.NonnoLauncherDesignSystem_71753f;
+const {
+  Clock,
+  Tile,
+  HelpDoor,
+  Backdrop,
+  Sheet,
+  HomeIcon,
+  Dock,
+  Slot,
+  PageDots,
+  Button,
+  Help
+} = NNh;
+function HomeBasic({
+  v,
+  go,
+  say,
+  setV
+}) {
+  const photo = v === 'photo',
+    delivery = v === 'delivery',
+    nohelp = v === 'nohelp';
+  const sys = n => () => say('Abre ' + n + ' del teléfono.');
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0
+    }
+  }, /*#__PURE__*/React.createElement(Backdrop, {
+    placeholder: photo
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      padding: '8px 16px 0',
+      gap: 12
+    }
+  }, /*#__PURE__*/React.createElement(Clock, {
+    onPhoto: photo,
+    time: "10:42",
+    weekday: "Jueves",
+    date: "4 de diciembre"
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minHeight: 0,
+      overflowY: 'auto',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 24,
+      paddingBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)',
+      gap: 8
+    }
+  }, delivery && /*#__PURE__*/React.createElement(Tile, {
+    label: "Entrega hasta las 14:30",
+    status: "El tel\xE9fono sigue sonando",
+    tone: "warning",
+    glyph: "delivery",
+    size: "wide",
+    onClick: () => go('S-DELIVERY', 'open')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Tel\xE9fono",
+    glyph: "phone",
+    tone: "action",
+    onClick: sys('Teléfono')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Mensajes",
+    glyph: "messages",
+    onClick: sys('Mensajes')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "C\xE1mara",
+    glyph: "camera",
+    onClick: sys('Cámara')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Fotos",
+    glyph: "photos",
+    onClick: sys('Fotos')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Familia",
+    glyph: "family",
+    onClick: () => go('S-FAMILY')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Necesito ayuda",
+    tone: "danger",
+    glyph: "sos",
+    onClick: () => go('S-SOS')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "WhatsApp",
+    onClick: sys('WhatsApp')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Play Store",
+    glyph: "store",
+    onClick: () => go('S-EDU', 'play')
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8
+    }
+  }, !delivery && /*#__PURE__*/React.createElement(Tile, {
+    label: "Espero una entrega",
+    tone: "quiet",
+    glyph: "delivery",
+    size: "row",
+    onClick: () => go('S-DELIVERY')
+  }), /*#__PURE__*/React.createElement(Tile, {
+    label: "Espacio del tel\xE9fono",
+    tone: "quiet",
+    glyph: "storage",
+    size: "row",
+    onClick: () => go('S-STORAGE')
+  }), nohelp ? /*#__PURE__*/React.createElement(HelpDoor, {
+    onClick: () => go('S-PIN', 'enter')
+  }) : /*#__PURE__*/React.createElement(Tile, {
+    label: "Ayuda",
+    tone: "quiet",
+    glyph: "help",
+    size: "row",
+    onClick: () => go('S-PIN', 'enter')
+  })))), v === 'missing' && /*#__PURE__*/React.createElement(Sheet, {
+    kind: "dialog",
+    title: "No se encontr\xF3 la app",
+    closeLabel: "Aceptar",
+    closeOnScrim: false,
+    onClose: () => setV('normal')
+  }, "Este tel\xE9fono todav\xEDa no tiene una app para esto. P\xEDdele ayuda a tu familiar."));
+}
+const CLASSIC_PAGES = [[{
+  l: 'Mensajes',
+  g: 'messages'
+}, {
+  l: 'Cámara',
+  g: 'camera'
+}, {
+  l: 'Fotos',
+  g: 'photos'
+}, {
+  l: 'Familia',
+  g: 'family'
+}, {
+  l: 'WhatsApp'
+}, {
+  l: 'Play Store',
+  g: 'store',
+  edu: 'play'
+}, {
+  l: 'Espacio del teléfono',
+  g: 'storage',
+  to: 'S-STORAGE'
+}, {
+  l: 'Espero una entrega',
+  g: 'delivery',
+  tone: 'warning',
+  to: 'S-DELIVERY'
+}], [{
+  l: 'Facebook',
+  edu: 'facebook'
+}, {
+  l: 'Calculadora',
+  g: 'calculator'
+}]];
+const CLASSIC_DOCK = [{
+  l: 'Teléfono',
+  g: 'phone',
+  tone: 'action'
+}, {
+  l: 'Necesito ayuda',
+  g: 'sos',
+  tone: 'danger',
+  to: 'S-SOS'
+}, {
+  l: 'Ayuda',
+  g: 'help',
+  tone: 'quiet',
+  to: 'S-PIN',
+  tv: 'enter'
+}];
+function HomeClassic({
+  v,
+  go,
+  say,
+  setV,
+  forceSheet
+}) {
+  const [page, setPage] = React.useState(0);
+  const photo = v === 'photo',
+    drag = v === 'drag',
+    hint = v === 'hint',
+    empty = v === 'empty';
+  const sheet = forceSheet || (v === 'menu' ? 'menu' : null);
+  const pages = empty ? [CLASSIC_PAGES[0], []] : CLASSIC_PAGES;
+  const p = Math.min(empty ? 1 : page, pages.length - 1);
+  const open = c => () => {
+    if (drag) return;
+    if (c.edu) return go('S-EDU', c.edu);
+    if (c.to) return go(c.to, c.tv);
+    say('Abre ' + c.l + '.');
+  };
+  const hold = React.useRef(null),
+    sx = React.useRef(null);
+  const down = e => {
+    sx.current = e.clientX;
+    if (e.target === e.currentTarget) hold.current = setTimeout(() => setV('menu'), 550);
+  };
+  const up = e => {
+    clearTimeout(hold.current);
+    const dx = e.clientX - (sx.current ?? e.clientX);
+    if (Math.abs(dx) > 50) setPage(x => Math.max(0, Math.min(pages.length - 1, x + (dx < 0 ? 1 : -1))));
+  };
+  const icon = (c, i, extra = {}) => /*#__PURE__*/React.createElement(HomeIcon, _extends({
+    key: c.l + i,
+    label: c.l,
+    glyph: c.g,
+    tone: c.tone || 'primary',
+    onPhoto: photo,
+    onClick: open(c)
+  }, extra));
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0
+    }
+  }, /*#__PURE__*/React.createElement(Backdrop, {
+    placeholder: photo
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      padding: '8px 16px 12px',
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement(Clock, {
+    onPhoto: photo,
+    size: "medium",
+    time: "10:42",
+    weekday: "Jueves",
+    date: "4 de diciembre"
+  }), /*#__PURE__*/React.createElement("div", {
+    onPointerDown: down,
+    onPointerUp: up,
+    onPointerLeave: () => clearTimeout(hold.current),
+    style: {
+      flex: 1,
+      minHeight: 0,
+      overflowY: drag ? 'hidden' : 'auto',
+      borderRadius: 24,
+      border: '2px ' + (drag ? 'dashed var(--nn-fill-primary)' : 'solid transparent'),
+      padding: 6,
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, minmax(0,1fr))',
+      gridAutoRows: 'min-content',
+      gap: '12px 4px',
+      alignContent: 'start',
+      touchAction: 'pan-y'
+    }
+  }, pages[p].length === 0 ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      gridColumn: '1 / -1',
+      paddingTop: 48
+    }
+  }, /*#__PURE__*/React.createElement(Help, {
+    align: "center"
+  }, "No hay nada en esta pantalla.")) : pages[p].map((c, i) => icon(c, i, drag && i === 2 ? {
+    ghost: true
+  } : {})), drag && /*#__PURE__*/React.createElement(Slot, {
+    height: 96,
+    label: "Lugar vac\xEDo en la p\xE1gina"
+  })), hint && /*#__PURE__*/React.createElement("div", {
+    style: {
+      alignSelf: 'center',
+      background: 'var(--nn-note-info-bg)',
+      color: 'var(--nn-note-info-fg)',
+      borderRadius: 12,
+      padding: '6px 14px',
+      font: '600 var(--nn-help-size)/var(--nn-help-line) var(--nn-font)',
+      textAlign: 'center'
+    }
+  }, "Mant\xE9n pulsado un \xEDcono para moverlo."), /*#__PURE__*/React.createElement(PageDots, {
+    count: pages.length,
+    active: p,
+    onSelect: setPage
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement(Dock, {
+    columns: 3,
+    dragging: drag,
+    onPhoto: photo
+  }, drag ? [icon(CLASSIC_DOCK[0], 0), icon(CLASSIC_DOCK[2], 2), /*#__PURE__*/React.createElement(Slot, {
+    key: "s1",
+    active: true,
+    height: 96,
+    label: "Lugar vac\xEDo en fijas"
+  })] : CLASSIC_DOCK.map((c, i) => icon(c, i))), drag && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: 222,
+      top: -40,
+      width: 84,
+      pointerEvents: 'none'
+    }
+  }, /*#__PURE__*/React.createElement(HomeIcon, {
+    label: "Fotos",
+    glyph: "photos",
+    lifted: true
+  })))), sheet && /*#__PURE__*/React.createElement(Sheet, {
+    title: "Esta pantalla",
+    onClose: () => setV(forceSheet ? v : 'rest'),
+    actions: /*#__PURE__*/React.createElement(React.Fragment, null, sheet !== 'last' && /*#__PURE__*/React.createElement(Button, {
+      variant: "secondary",
+      onClick: () => say('Se agregó la pantalla 3.')
+    }, "Agregar una pantalla"), /*#__PURE__*/React.createElement(Button, {
+      variant: "secondary",
+      onClick: () => say('Los íconos pasan a la pantalla anterior.')
+    }, "Quitar esta pantalla"))
+  }, sheet === 'last' ? 'Ya tienes el máximo de pantallas. Puedes quitar esta; sus íconos pasan a la anterior.' : 'Agrega una pantalla, o quita esta. Los íconos de la que quitas pasan a la anterior.'));
+}
+function OverlayScreen(props) {
+  if (props.v === 'dialog') return /*#__PURE__*/React.createElement(HomeBasic, _extends({}, props, {
+    v: "missing",
+    setV: () => props.say('Se cerró el diálogo.')
+  }));
+  return /*#__PURE__*/React.createElement(HomeClassic, _extends({}, props, {
+    v: "rest",
+    forceSheet: props.v,
+    setV: () => props.say('Se cerró el menú.')
+  }));
+}
+window.NONNO_SCREENS = Object.assign(window.NONNO_SCREENS || {}, {
+  'S-HOME-BASIC': HomeBasic,
+  'S-HOME-CLASSIC': HomeClassic,
+  'S-OVERLAY': OverlayScreen
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/nonno-app/HomeScreens.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/nonno-app/PersonScreens.jsx
+try { (() => {
+const NNp = window.NonnoLauncherDesignSystem_71753f;
+const P = {
+  ...NNp
+};
+function EduScreen({
+  v,
+  back,
+  home,
+  say
+}) {
+  const names = {
+    play: 'Play Store',
+    facebook: 'Facebook',
+    browser: 'Navegador',
+    files: 'Archivos',
+    settings: 'Ajustes',
+    missing: 'Play Store'
+  };
+  const name = names[v] || 'Play Store';
+  const missing = v === 'missing';
+  return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back,
+    footer: missing ? /*#__PURE__*/React.createElement(P.Button, {
+      variant: "secondary",
+      onClick: home
+    }, "Volver al inicio") : /*#__PURE__*/React.createElement(P.Button, {
+      onClick: () => say('Abre ' + name + '.')
+    }, "Abrir ", name)
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 8
+    }
+  }), /*#__PURE__*/React.createElement(P.ScreenHeader, {
+    eyebrow: "Vas a abrir"
+  }, name), /*#__PURE__*/React.createElement(P.Note, {
+    tone: "warn",
+    size: "large",
+    title: "Si un anuncio dice que el tel\xE9fono se va a llenar en minutos, es una estafa."
+  }, "No instales nada. Preg\xFAntale a tu familiar."), missing && /*#__PURE__*/React.createElement(P.Note, {
+    tone: "danger"
+  }, "Este tel\xE9fono no tiene esa app."));
+}
+function StorageScreen({
+  v,
+  back,
+  say
+}) {
+  const low = v === 'low';
+  const free = low ? 2 : 12,
+    total = 64;
+  return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(P.Button, {
+      onClick: () => say('Abre Almacenamiento en Ajustes.')
+    }, "Ver el espacio en Ajustes")
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Espacio del tel\xE9fono"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8,
+      padding: '8px 0'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      font: '700 var(--nn-code-size)/var(--nn-code-line) var(--nn-font)',
+      color: 'var(--nn-fg)'
+    }
+  }, free, " GB libres"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      font: '600 var(--nn-date-size)/var(--nn-date-line) var(--nn-font)',
+      color: 'var(--nn-fg-secondary)'
+    }
+  }, "de ", total, " GB"), /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      height: 16,
+      borderRadius: 8,
+      background: 'var(--nn-container)',
+      overflow: 'hidden',
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: (total - free) / total * 100 + '%',
+      height: '100%',
+      background: low ? 'var(--nn-fill-warning)' : 'var(--nn-fill-primary)'
+    }
+  })), low && /*#__PURE__*/React.createElement(P.Help, {
+    tone: "default"
+  }, "Queda poco. Las fotos y los videos son lo que m\xE1s ocupa.")), /*#__PURE__*/React.createElement(P.Body, null, "Nonno no borra archivos ni cierra apps. El tel\xE9fono limpia solo su memoria de trabajo."), /*#__PURE__*/React.createElement(P.Note, {
+    tone: "warn",
+    title: "Si un anuncio dice que el tel\xE9fono se va a llenar en minutos, es una estafa."
+  }, "No instales nada. Preg\xFAntale a tu familiar."));
+}
+function FamilyScreen({
+  v,
+  back,
+  go
+}) {
+  if (v === 'unpaired') {
+    return /*#__PURE__*/React.createElement(P.Screen, {
+      onBack: back
+    }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Familia"), /*#__PURE__*/React.createElement(P.Body, {
+      strong: true
+    }, "Todav\xEDa no hay un familiar emparejado."), /*#__PURE__*/React.createElement(P.Body, null, "P\xEDdele a quien te ayuda con el tel\xE9fono que abra Ayuda contigo. Lo hacen juntos, en el mismo lugar."));
+  }
+  return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(P.Button, {
+      onClick: () => go('S-SEND', 'family')
+    }, "Escribir a mi familiar")
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Familia"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--nn-container)',
+      borderRadius: 24,
+      padding: 20,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement(P.AppMark, {
+    glyph: "family",
+    size: 56
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2
+    }
+  }, /*#__PURE__*/React.createElement(P.Help, null, "Tu familiar"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      font: '600 var(--nn-label-size)/var(--nn-label-line) var(--nn-font)',
+      fontVariantNumeric: 'tabular-nums'
+    }
+  }, "+56 9 5555 0123"))), /*#__PURE__*/React.createElement(P.Body, null, "El mensaje se abre ya escrito. T\xFA lo env\xEDas."));
+}
+function SosScreen({
+  v,
+  back,
+  go
+}) {
+  if (v === 'unpaired') {
+    return /*#__PURE__*/React.createElement(P.Screen, {
+      onBack: back
+    }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Necesito ayuda"), /*#__PURE__*/React.createElement(P.Body, {
+      strong: true
+    }, "Todav\xEDa no hay un familiar emparejado."), /*#__PURE__*/React.createElement(P.Body, null, "P\xEDdele a quien te ayuda con el tel\xE9fono que lo empareje en Ayuda. Mientras tanto, usa Tel\xE9fono para llamar."), /*#__PURE__*/React.createElement(P.Help, null, "Esto no llama a emergencias."));
+  }
+  return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(P.Button, {
+      variant: "danger",
+      onClick: () => go('S-SEND', 'sos')
+    }, "Escribir mensaje de ayuda")
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Necesito ayuda"), /*#__PURE__*/React.createElement(P.Body, null, "Esto prepara un mensaje para tu familiar. T\xFA lo env\xEDas."), /*#__PURE__*/React.createElement(P.Note, {
+    tone: "warn"
+  }, "Si lo permites, el mensaje lleva un mapa aproximado de d\xF3nde est\xE1s."), /*#__PURE__*/React.createElement(P.Help, null, "Esto no llama a emergencias."));
+}
+function SendScreen({
+  v,
+  back,
+  say
+}) {
+  const msg = {
+    family: 'Llámame cuando puedas.',
+    sos: 'Necesito ayuda. Estoy aquí: maps.google.com/?q=-33.45,-70.66',
+    call: 'Recibí una llamada de un número que no conozco. Por favor llámame.',
+    noapp: 'Llámame cuando puedas.'
+  }[v];
+  return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Elige c\xF3mo enviarlo"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: '2px solid var(--nn-outline)',
+      borderRadius: 24,
+      padding: 16,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8,
+      background: 'var(--nn-raised)'
+    }
+  }, /*#__PURE__*/React.createElement(P.Help, null, "Para: tu familiar \xB7 +56 9 5555 0123"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      font: '400 var(--nn-body-size)/var(--nn-body-line) var(--nn-font)',
+      color: 'var(--nn-fg)'
+    }
+  }, "\xAB", msg, "\xBB"), /*#__PURE__*/React.createElement(P.Help, null, "Esto se va a enviar")), v === 'noapp' ? /*#__PURE__*/React.createElement(P.Note, {
+    tone: "danger"
+  }, "Este tel\xE9fono no tiene WhatsApp ni Mensajes. P\xEDdele ayuda a tu familiar.") : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(P.Button, {
+    onClick: () => say('Abre WhatsApp con el mensaje escrito.')
+  }, "WhatsApp"), /*#__PURE__*/React.createElement(P.Button, {
+    variant: "secondary",
+    onClick: () => say('Abre Mensajes con el texto escrito.')
+  }, "Mensaje de texto"), /*#__PURE__*/React.createElement(P.Help, null, "T\xFA pulsas Enviar en la otra app. Nonno no lo env\xEDa por ti.")));
+}
+function DeliveryScreen({
+  v,
+  setV,
+  back,
+  go,
+  say
+}) {
+  const [d, setD] = React.useState('2h');
+  if (v === 'open') {
+    return /*#__PURE__*/React.createElement(P.Screen, {
+      onBack: back,
+      footer: /*#__PURE__*/React.createElement(P.Button, {
+        variant: "secondary",
+        onClick: () => go('S-PIN', 'enter')
+      }, "Terminarla ahora")
+    }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Ventana de entrega"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 4
+      }
+    }, /*#__PURE__*/React.createElement(P.Help, null, "Abierta hasta las"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        font: '700 var(--nn-code-size)/var(--nn-code-line) var(--nn-font)'
+      }
+    }, "14:30")), /*#__PURE__*/React.createElement(P.Body, null, "Las llamadas siguen sonando."), /*#__PURE__*/React.createElement(P.Note, {
+      tone: "warn"
+    }, "Un repartidor nunca pide claves ni c\xF3digos."), /*#__PURE__*/React.createElement(P.Help, null, "Terminarla antes pide el PIN."));
+  }
+  if (v === 'off') return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "La ventana de entrega est\xE1 apagada"), /*#__PURE__*/React.createElement(P.Body, null, "Tu familiar la apag\xF3 en Opciones. Las llamadas suenan como siempre."));
+  if (v === 'nopin') return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Espero una entrega"), /*#__PURE__*/React.createElement(P.Body, null, "Para abrirla hace falta el PIN, y todav\xEDa no hay uno."), /*#__PURE__*/React.createElement(P.Help, null, "P\xEDdele a tu familiar que elija un PIN en Ayuda."));
+  if (v === 'link') return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(P.Button, {
+      onClick: back
+    }, "Listo")
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, null, "Ventana de entrega"), /*#__PURE__*/React.createElement(P.Body, {
+    strong: true
+  }, "La ventana de entrega est\xE1 abierta hasta las 14:30."), /*#__PURE__*/React.createElement(P.Body, null, "Tu familiar la envi\xF3. Las llamadas siguen sonando."));
+  const helper = v === 'helper';
+  const opts1 = [{
+    value: '1h',
+    label: '1 hora',
+    hint: 'Hasta las 11:42'
+  }, {
+    value: '2h',
+    label: '2 horas',
+    hint: 'Hasta las 12:42'
+  }, {
+    value: '4h',
+    label: '4 horas',
+    hint: 'Hasta las 14:42'
+  }];
+  return /*#__PURE__*/React.createElement(P.Screen, {
+    onBack: back,
+    footer: /*#__PURE__*/React.createElement(P.Button, {
+      onClick: () => helper ? say('Abre Compartir con el enlace nonno://delivery.') : setV('open')
+    }, helper ? 'Enviar la ventana' : 'Abrir la ventana')
+  }, /*#__PURE__*/React.createElement(P.ScreenHeader, {
+    eyebrow: helper ? 'Para el teléfono de tu familiar' : undefined
+  }, "\xBFPor cu\xE1nto tiempo?"), /*#__PURE__*/React.createElement(P.Note, {
+    tone: "warn"
+  }, "El tel\xE9fono sigue sonando. Un repartidor nunca pide claves ni c\xF3digos."), /*#__PURE__*/React.createElement(P.Help, {
+    tone: "default"
+  }, "Un rato"), /*#__PURE__*/React.createElement(P.Choice, {
+    value: d,
+    onChange: setD,
+    options: opts1
+  }), /*#__PURE__*/React.createElement(P.Help, {
+    tone: "default"
+  }, "Todo el d\xEDa"), /*#__PURE__*/React.createElement(P.Choice, {
+    columns: 1,
+    value: d,
+    onChange: setD,
+    options: [{
+      value: 'day',
+      label: 'Hasta la noche',
+      hint: 'Hasta las 23:59'
+    }]
+  }), helper && /*#__PURE__*/React.createElement(P.Help, null, "Esto escribe un mensaje con un enlace. T\xFA pulsas Enviar. Solo funciona en el tel\xE9fono emparejado."));
+}
+function NotifStage({
+  children
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      opacity: .35,
+      pointerEvents: 'none'
+    }
+  }, /*#__PURE__*/React.createElement(window.NONNO_SCREENS.S_HOME_PREVIEW, null)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      background: 'var(--nn-scrim)'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: 12,
+      right: 12,
+      top: 12,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 12
+    }
+  }, children));
+}
+function NotifCall({
+  v,
+  go,
+  say
+}) {
+  const t = {
+    verde: ['Llamada esperada', 'Tu entrega sigue abierta hasta las 14:30. Un repartidor nunca pide claves ni códigos.'],
+    amarillo: ['Número que no tienes guardado', 'Puede ser un repartidor. Nunca des claves ni códigos.'],
+    naranja: ['Esta llamada tiene señales de estafa', 'Nunca des claves ni códigos.'],
+    rojo: ['Esto parece una estafa', 'Nunca des claves, códigos ni dinero.']
+  }[v];
+  return /*#__PURE__*/React.createElement(NotifStage, null, /*#__PURE__*/React.createElement(P.Notification, {
+    level: v,
+    title: t[0],
+    text: t[1],
+    actions: [{
+      label: 'Es un repartidor',
+      onClick: () => say('Ese número pesa menos durante la ventana.')
+    }, {
+      label: 'No lo conozco',
+      onClick: () => go('S-SEND', 'call')
+    }]
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: 'var(--nn-raised)',
+      borderRadius: 24,
+      padding: 16,
+      font: '400 18px/24px var(--nn-font)',
+      color: 'var(--nn-on-raised)',
+      opacity: .9
+    }
+  }, "La llamada sigue sonando en la pantalla del tel\xE9fono."));
+}
+function NotifApp({
+  v,
+  go
+}) {
+  return /*#__PURE__*/React.createElement(NotifStage, null, v === 'many' ? /*#__PURE__*/React.createElement(P.Notification, {
+    title: "Se instalaron 3 apps nuevas",
+    text: "No est\xE1n en el inicio. Toca para revisarlas.",
+    onClick: () => go('S-NEWAPP', 'list')
+  }) : /*#__PURE__*/React.createElement(P.Notification, {
+    title: "TikTok no est\xE1 en el inicio",
+    text: "Se instal\xF3 hoy. Toca para decidir.",
+    onClick: () => go('S-NEWAPP', 'card')
+  }));
+}
+window.NONNO_SCREENS = Object.assign(window.NONNO_SCREENS || {}, {
+  'S-EDU': EduScreen,
+  'S-STORAGE': StorageScreen,
+  'S-FAMILY': FamilyScreen,
+  'S-SOS': SosScreen,
+  'S-SEND': SendScreen,
+  'S-DELIVERY': DeliveryScreen,
+  'S-NOTIF-CALL': NotifCall,
+  'S-NOTIF-APP': NotifApp,
+  S_HOME_PREVIEW: () => React.createElement(window.NONNO_SCREENS['S-HOME-BASIC'], {
+    v: 'normal',
+    go() {},
+    say() {},
+    setV() {}
+  })
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/nonno-app/PersonScreens.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/nonno-app/Shell.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const {
+  useState,
+  useEffect
+} = React;
+const kitTag = {
+  queda: ['Se queda', '#E7E2D6', '#14213D'],
+  cambia: ['Cambia', '#E7F3F8', '#0B4F6C'],
+  funde: ['Se funde', '#FFF4D6', '#5A4300'],
+  nueva: ['Nueva', '#DDF1E6', '#0A6B3F']
+};
+function KitPhone({
+  theme,
+  scale,
+  children,
+  onHome,
+  onBack,
+  toast
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 384,
+      flex: 'none',
+      background: '#0B1220',
+      borderRadius: 44,
+      padding: 12,
+      boxShadow: '0 24px 60px rgba(20,33,61,.28)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    "data-theme": theme,
+    "data-nn": true,
+    style: {
+      '--nn-text-scale': scale,
+      width: 360,
+      height: 800,
+      borderRadius: 32,
+      overflow: 'hidden',
+      display: 'flex',
+      flexDirection: 'column',
+      background: 'var(--nn-bg)',
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 28,
+      flex: 'none',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: '0 20px',
+      font: '600 14px/1 var(--nn-font)',
+      color: 'var(--nn-fg)',
+      background: 'var(--nn-bg)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "10:42"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      opacity: .7
+    }
+  }, "4G \xB7 82 %")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minHeight: 0,
+      position: 'relative'
+    }
+  }, children), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 36,
+      flex: 'none',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 56,
+      background: 'var(--nn-bg)',
+      borderTop: '1px solid var(--nn-container)'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: onBack,
+    title: "Atr\xE1s del sistema",
+    style: kitNavBtn
+  }, "\u25C1 Atr\xE1s"), /*#__PURE__*/React.createElement("button", {
+    onClick: onHome,
+    title: "Inicio del tel\xE9fono",
+    style: kitNavBtn
+  }, "\u25CB Inicio")), toast && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: 24,
+      right: 24,
+      bottom: 52,
+      background: '#14213D',
+      color: '#FFFCF5',
+      borderRadius: 16,
+      padding: '12px 16px',
+      font: '500 16px/22px var(--nn-font)',
+      zIndex: 90,
+      textAlign: 'center'
+    }
+  }, toast)));
+}
+const kitNavBtn = {
+  background: 'transparent',
+  border: 0,
+  color: 'var(--nn-fg-secondary)',
+  font: '600 13px/1 var(--nn-font)',
+  cursor: 'pointer',
+  padding: '8px 10px'
+};
+function KitNotes({
+  id,
+  v,
+  setV,
+  open,
+  setOpen
+}) {
+  const n = window.NONNO_NOTES[id];
+  if (!n) return null;
+  const h = {
+    font: '700 12px/16px var(--nn-font)',
+    letterSpacing: '.08em',
+    textTransform: 'uppercase',
+    color: '#43506B',
+    margin: '16px 0 6px'
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: '1 1 280px',
+      maxWidth: 460,
+      font: '400 13px/19px var(--nn-font)',
+      color: '#14213D'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '600 13px/16px var(--nn-font)',
+      color: '#43506B'
+    }
+  }, id, " \xB7 ", n.shell), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      font: '700 20px/26px var(--nn-font)',
+      margin: '2px 0 6px'
+    }
+  }, n.title), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'auto 1fr',
+      gap: '4px 12px'
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "Qui\xE9n"), /*#__PURE__*/React.createElement("span", null, n.who), /*#__PURE__*/React.createElement("b", null, "Acci\xF3n"), /*#__PURE__*/React.createElement("span", null, n.main)), /*#__PURE__*/React.createElement("div", {
+    style: h
+  }, "Estados"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 6
+    }
+  }, n.variants.map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    onClick: () => setV(k),
+    style: {
+      font: '600 12px/16px var(--nn-font)',
+      padding: '5px 10px',
+      borderRadius: 999,
+      cursor: 'pointer',
+      border: '2px solid ' + (v === k ? '#0B4F6C' : '#C9C2B2'),
+      background: v === k ? '#0B4F6C' : '#FFFCF5',
+      color: v === k ? '#FFFCF5' : '#14213D'
+    }
+  }, l))), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setOpen(!open),
+    style: {
+      marginTop: 16,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6,
+      font: '700 12px/16px var(--nn-font)',
+      padding: '6px 12px',
+      borderRadius: 8,
+      cursor: 'pointer',
+      border: '2px solid #14213D',
+      background: open ? '#14213D' : 'transparent',
+      color: open ? '#FFFCF5' : '#14213D'
+    }
+  }, open ? 'Ocultar notas' : 'Ver notas', " \xB7 piezas, reglas", n.flags.length ? ' · ' + n.flags.length + ' por confirmar' : ''), open && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: h
+  }, "Piezas, de arriba abajo"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 8
+    }
+  }, n.pieces.map(([c, tag, t], i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '72px 1fr',
+      gap: 8,
+      alignItems: 'start'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      font: '700 11px/14px var(--nn-font)',
+      padding: '3px 6px',
+      borderRadius: 6,
+      background: kitTag[tag][1],
+      color: kitTag[tag][2],
+      textAlign: 'center'
+    }
+  }, kitTag[tag][0]), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, c), t ? ' — ' + t : '')))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...h,
+      color: '#A61B1B'
+    }
+  }, "No cambia (comportamiento del brief)"), /*#__PURE__*/React.createElement("ul", {
+    style: {
+      margin: 0,
+      paddingLeft: 18,
+      color: '#A61B1B'
+    }
+  }, n.rules.map((r, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, r))), n.flags.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...h,
+      color: '#A61B1B'
+    }
+  }, "Toca una regla roja \xB7 por confirmar"), n.flags.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      border: '2px solid #A61B1B',
+      background: '#FBEAEA',
+      color: '#7A1414',
+      borderRadius: 10,
+      padding: '8px 10px',
+      marginBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement("b", null, "! "), f)))));
+}
+function KitApp() {
+  const saved = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('nonno-kit-v2') || '{}');
+    } catch (e) {
+      return {};
+    }
+  })();
+  const [stack, setStack] = useState(saved.stack || [['S-HOME-BASIC', 'normal']]);
+  const [theme, setTheme] = useState(saved.theme || 'light');
+  const [scale, setScale] = useState(1);
+  const [notes, setNotes] = useState(!!saved.notes);
+  const [toast, setToast] = useState(null);
+  const [app, setApp] = useState({
+    paired: true
+  });
+  useEffect(() => {
+    localStorage.setItem('nonno-kit-v2', JSON.stringify({
+      stack,
+      theme,
+      notes
+    }));
+  }, [stack, theme, notes]);
+  const [id, v] = stack[stack.length - 1];
+  const first = s => window.NONNO_NOTES[s].variants[0][0];
+  const say = t => {
+    setToast(t);
+    clearTimeout(window.__kt);
+    window.__kt = setTimeout(() => setToast(null), 2200);
+  };
+  const nav = {
+    v,
+    app,
+    setApp,
+    say,
+    setV: nv => setStack(s => [...s.slice(0, -1), [id, nv]]),
+    go: (s, nv) => setStack(st => [...st, [s, nv || first(s)]]),
+    replace: (s, nv) => setStack(st => [...st.slice(0, -1), [s, nv || first(s)]]),
+    back: () => setStack(st => st.length > 1 ? st.slice(0, -1) : st),
+    home: () => setStack([[app.mode === 'classic' ? 'S-HOME-CLASSIC' : 'S-HOME-BASIC', app.mode === 'classic' ? 'rest' : 'normal']])
+  };
+  const isHome = id.startsWith('S-HOME');
+  const Comp = window.NONNO_SCREENS[id];
+  const jump = s => setStack(s.startsWith('S-HOME') ? [[s, first(s)]] : [['S-HOME-BASIC', 'normal'], [s, first(s)]]);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 28,
+      padding: 24,
+      alignItems: 'start',
+      minHeight: '100vh',
+      boxSizing: 'border-box',
+      background: '#EFE8D8'
+    }
+  }, /*#__PURE__*/React.createElement("nav", {
+    style: {
+      width: 190,
+      flex: 'none',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 4,
+      font: '500 13px/17px var(--nn-font)',
+      color: '#14213D'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "../../assets/brand/nonno-icon.svg",
+    alt: "",
+    style: {
+      width: 36,
+      height: 36,
+      borderRadius: 10
+    }
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '700 18px/22px var(--nn-font)'
+    }
+  }, "Nonno"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: '#43506B'
+    }
+  }, "Recomposici\xF3n de UX"))), window.NONNO_ORDER.map(([g, ids]) => /*#__PURE__*/React.createElement("div", {
+    key: g,
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2,
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '700 11px/16px var(--nn-font)',
+      letterSpacing: '.08em',
+      textTransform: 'uppercase',
+      color: '#43506B',
+      margin: '6px 0 4px'
+    }
+  }, g), ids.map(s => /*#__PURE__*/React.createElement("button", {
+    key: s,
+    onClick: () => jump(s),
+    style: {
+      textAlign: 'left',
+      border: 0,
+      borderRadius: 10,
+      padding: '4px 8px',
+      cursor: 'pointer',
+      background: s === id ? '#14213D' : 'transparent',
+      color: s === id ? '#FFFCF5' : '#14213D',
+      font: 'inherit'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      opacity: .65,
+      fontSize: 11,
+      display: 'block'
+    }
+  }, s), window.NONNO_NOTES[s].title)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '700 11px/16px var(--nn-font)',
+      letterSpacing: '.08em',
+      textTransform: 'uppercase',
+      color: '#43506B',
+      margin: '6px 0 4px'
+    }
+  }, "Vista"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 4
+    }
+  }, [['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    onClick: () => setTheme(k),
+    style: kitSeg(theme === k)
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 4,
+      marginTop: 4
+    }
+  }, [1, 1.25, 1.5, 1.75].map(k => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    onClick: () => setScale(k),
+    style: kitSeg(scale === k)
+  }, k === 1 ? '1×' : k + '×'))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: '#43506B',
+      marginTop: 4
+    }
+  }, "Tama\xF1o de texto de Nonno")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'sticky',
+      top: 28,
+      flex: 'none'
+    }
+  }, /*#__PURE__*/React.createElement(KitPhone, {
+    theme: theme,
+    scale: scale,
+    toast: toast,
+    onHome: nav.home,
+    onBack: () => isHome ? say('Atrás no sale de Nonno.') : nav.back()
+  }, Comp ? /*#__PURE__*/React.createElement(Comp, _extends({
+    key: id
+  }, nav)) : null)), /*#__PURE__*/React.createElement(KitNotes, {
+    id: id,
+    v: v,
+    setV: nav.setV,
+    open: notes,
+    setOpen: setNotes
+  }));
+}
+const kitSeg = on => ({
+  flex: 1,
+  font: '600 13px/16px var(--nn-font)',
+  padding: '7px 6px',
+  borderRadius: 8,
+  cursor: 'pointer',
+  border: '2px solid ' + (on ? '#14213D' : '#C9C2B2'),
+  background: on ? '#14213D' : 'transparent',
+  color: on ? '#FFFCF5' : '#14213D'
+});
+Object.assign(window, {
+  KitApp
+});
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/nonno-app/Shell.jsx", error: String((e && e.message) || e) }); }
+
+// ui_kits/nonno-app/ds-fallback.js
+try { (() => {
+// Preview-only: if the compiled _ds_bundle.js is not there yet, build the same namespace from the component sources.
+(function () {
+  var NS = 'NonnoLauncherDesignSystem_71753f';
+  if (window[NS]) return;
+  var base = document.currentScript.getAttribute('data-base') || '../..';
+  var files = ['core/Glyph', 'core/AppMark', 'text/ScreenHeader', 'text/Body', 'text/Help', 'actions/Button', 'actions/BackButton', 'actions/HelpDoor', 'feedback/Note', 'feedback/Chip', 'feedback/Sheet', 'forms/Field', 'forms/Choice', 'forms/SwitchRow', 'forms/Section', 'forms/ValueRow', 'forms/ListRow', 'pin/Keypad', 'pin/PinMask', 'pin/Code', 'pin/QrBlock', 'home/Clock', 'home/Tile', 'home/HomeIcon', 'home/Dock', 'home/Slot', 'home/PageDots', 'home/Backdrop', 'shells/Screen', 'shells/Notification'];
+  var src = '',
+    all = [];
+  files.forEach(function (f) {
+    var x = new XMLHttpRequest();
+    x.open('GET', base + '/components/' + f + '.jsx', false);
+    x.send();
+    var t = x.responseText;
+    var names = [];
+    t.replace(/export function (\w+)/g, function (_, n) {
+      names.push(n);
+    });
+    all = all.concat(names);
+    t = t.replace(/^import .*$/mg, '').replace(/export function/g, 'function');
+    src += 'const {' + names.join(',') + '} = (function(){' + t + '\nreturn {' + names.join(',') + '};})();\n';
+  });
+  src += 'window.' + NS + ' = {' + all.join(',') + '};';
+  (0, eval)(Babel.transform(src, {
+    presets: ['react']
+  }).code);
+})();
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/nonno-app/ds-fallback.js", error: String((e && e.message) || e) }); }
+
+// ui_kits/nonno-app/notes.js
+try { (() => {
+// Recomposition notes per S-. tag: queda | cambia | funde | nueva.
+// rules = comportamiento del brief (rojo), unchanged. flags = ideas propias que tocan una regla roja: por confirmar.
+window.NONNO_NOTES = {
+  'S-HOME-BASIC': {
+    title: 'Inicio básico',
+    who: 'Persona',
+    shell: 'SH-HOME-BASIC',
+    main: 'Abrir una app o una acción con un toque.',
+    variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
+    pieces: [['C-BACKDROP', 'queda', 'Crema, oscuro o foto local. Con foto, los botones ya son opacos: solo el reloj necesita pastilla.'], ['C-CLOCK', 'cambia', 'Hora 72; día y fecha en 28, cada uno en su línea. Fijo arriba, menos aire debajo para que la primera fila se vea entera.'], ['C-TILE', 'cambia', 'Tres pesos. Grilla de dos por fila para lo de todos los días: Teléfono en verde de acción (marcar), Mensajes, Cámara, Fotos, Familia, y Necesito ayuda en rojo. Debajo, separadas 24, filas tranquilas de 72 con borde: Espero una entrega, Espacio del teléfono, Ayuda.'], ['C-TILE ancho', 'funde', 'Con la entrega abierta, su botón sube a una fila ámbar ancha arriba de la grilla: «Entrega hasta las 14:30». El estado se ve desde el inicio sin entrar.'], ['C-HELPDOOR', 'queda', 'Mismo trazo que las filas tranquilas, para que no parezca un error.'], ['C-DIALOG', 'funde', 'Pasa a la pieza única de SH-OVERLAY (diálogo centrado, botón Aceptar).']],
+    rules: ['No hay arrastre. Un toque abre.', 'Sin Volver ni gesto escondido.', 'Atrás del sistema no sale de Nonno.', 'El botón de inicio del teléfono vuelve a esta grilla.', 'Si Ayuda no está, queda C-HELPDOOR.', 'Fuente al 200 %: nombres enteros, se desplaza.'],
+    flags: ['Las filas tranquilas fijan un grupo por tipo de botón. Hoy el familiar ordena todo libremente; con esta idea ordena dentro de cada grupo. Toca «El familiar reordena en Opciones»: por confirmar.']
+  },
+  'S-HOME-CLASSIC': {
+    title: 'Inicio clásico',
+    who: 'Persona, y quien ordena los íconos',
+    shell: 'SH-HOME-CLASSIC',
+    main: 'Abrir una app con un toque. Mover íconos es del familiar.',
+    variants: [['rest', 'Quieto'], ['drag', 'Arrastrando'], ['hint', 'Primera vez sin bloqueo'], ['menu', 'Menú de páginas'], ['photo', 'Con foto'], ['empty', 'Página vacía']],
+    pieces: [['C-BACKDROP + C-CLOCK', 'queda', 'Reloj fijo, en 56 para dejar sitio a la página.'], ['C-ICON', 'queda', 'Marca de 64, nombre de 20 en hasta dos líneas, sin puntos suspensivos.'], ['C-DOTS', 'queda', 'Encima de la zona fija. El activo más ancho. Cada punto es un blanco de 56.'], ['C-DOCK', 'cambia', 'Bandeja visible en reposo (tono contenedor, radio 24). Así no se confunde con la última fila. Al arrastrar, borde discontinuo; sin título.'], ['C-SLOT', 'queda', 'Discontinuo, del alto de la celda. Se tiñe cuando el dedo está encima.'], ['Pista de mover', 'nueva', 'Una sola vez, cuando el familiar apaga el bloqueo: una línea sobre los puntos «Mantén pulsado un ícono para moverlo». Desaparece con el primer movimiento. No es texto permanente.'], ['C-PAGEMENU', 'funde', 'Es la misma hoja que C-DIALOG (SH-OVERLAY). Tocar fuera cierra.'], ['C-HELPDOOR', 'queda', 'Si Ayuda no está, debajo de la zona fija.']],
+    rules: ['El dedo es el punto donde cae el ícono.', 'La zona fija no se va al desplazar.', 'Al borde horizontal se cambia de página.', 'TalkBack: fijar, quitar, anterior, siguiente.', 'Bloqueo encendido: no se arrastra ni abre el menú; un toque abre.', 'Los nombres no se cortan.'],
+    flags: []
+  },
+  'S-EDU': {
+    title: 'Aviso antes de una app cuidadosa',
+    who: 'Persona, cada vez',
+    shell: 'SH-FORM',
+    main: 'Leer una frase y abrir la app.',
+    variants: [['play', 'Play Store'], ['facebook', 'Facebook'], ['browser', 'Navegador'], ['files', 'Archivos'], ['settings', 'Ajustes'], ['missing', 'La app no está']],
+    pieces: [['C-BACK', 'queda', 'Arriba, fijo.'], ['C-HEADER', 'cambia', '«Vas a abrir» en 20 encima, y el nombre de la app como título. La persona sabe dónde está antes de leer el aviso.'], ['C-NOTE-WARN', 'cambia', 'Tamaño grande (22). Primera frase en negrita, la lección. Segunda, qué hacer. Este es el patrón para todos los avisos de la persona.'], ['C-BUTTON-PRIMARY', 'cambia', '«Abrir Play Store», con el nombre. Fijo abajo (SH-FORM) para que no se pierda con fuente grande y el aviso quede antes en la lectura.'], ['Error', 'cambia', 'Si la app no está: C-NOTE de peligro con «Este teléfono no tiene esa app» y el botón pasa a «Volver al inicio», en vez de un Abrir que no hace nada.']],
+    rules: ['No bloquea.', 'No pide PIN.', 'No dice que Nonno impide la instalación.', 'Se muestra cada vez. No hay «no volver a mostrar».'],
+    flags: []
+  },
+  'S-PIN': {
+    title: 'PIN',
+    who: 'Familiar; quien entra a Ayuda',
+    shell: 'SH-FORM + C-KEYPAD',
+    main: 'Escribir el PIN y seguir.',
+    variants: [['choose', 'Elegir'], ['confirm', 'Confirmar'], ['mismatch', 'No coinciden'], ['recovery', 'Anotar código'], ['enter', 'Ingresar'], ['wrong', 'PIN incorrecto'], ['forgot', 'Olvidé mi PIN']],
+    pieces: [['C-BACK', 'queda', ''], ['C-HEADER + C-BODY', 'queda', 'Centrados. Cambian con el paso.'], ['C-NOTE-WARN', 'cambia', 'Solo al elegir: «No hay PIN de fábrica. Este PIN vive solo en este teléfono.» Al ingresar no se repite.'], ['C-MASK', 'cambia', 'Cuatro cajas de 56 con un punto. Se ve cuántos faltan sin contar círculos pequeños.'], ['C-KEYPAD', 'queda', 'Teclas de 72.'], ['C-CODE', 'cambia', 'El código de 8 es su propio momento: papel discontinuo, dos líneas de 4, y «Ya lo anoté» fijo. Parece algo que se copia, no un PIN más.'], ['C-BUTTON-SECONDARY', 'queda', '«Olvidé mi PIN», solo al ingresar.'], ['C-BUTTON-PRIMARY', 'queda', 'Fijo abajo: Continuar, o Ya lo anoté.']],
+    rules: ['No hay PIN por defecto. 0000 no sirve.', 'El PIN no se muestra ni sale del teléfono.', 'El botón de abajo no se pierde con fuente grande.', 'Esta pantalla no borra datos.', 'Varios fallos esperan cada vez más.'],
+    flags: []
+  },
+  'S-HELP': {
+    title: 'Ayuda y ajustes',
+    who: 'Familiar, después del PIN',
+    shell: 'SH-SCREEN',
+    main: 'Ir a Opciones.',
+    variants: [['ok', 'Todo listo'], ['missing', 'Falta el inicio'], ['old', 'Android 9'], ['noset', 'Sin ajuste de inicio']],
+    pieces: [['C-BUTTON-PRIMARY Opciones', 'cambia', 'Arriba, la única acción principal.'], ['Bloque «Este teléfono»', 'funde', '«Nonno como inicio», filtro de llamadas y avisos pasan a filas C-VALUE con C-CHIP. El estado se lee sin un párrafo.'], ['C-BODY + C-NOTE-WARN + C-HELP', 'funde', 'Llamadas en una nota: qué hace, que nunca rechaza y que los números ocultos no se revisan.'], ['C-BUTTON-SECONDARY Cambiar el PIN', 'queda', 'En el bloque del familiar.'], ['Versión', 'queda', 'Al final, en secundario.']],
+    rules: ['No decir que Nonno revisa números ocultos.', 'No rechazar llamadas desde aquí.', 'Android anterior a 10: se dice y no hay botón inútil.'],
+    flags: []
+  },
+  'S-OPTIONS': {
+    title: 'Opciones',
+    who: 'Familiar',
+    shell: 'SH-SCREEN de C-SECTION',
+    main: 'Encontrar un grupo y cambiar algo.',
+    variants: [['closed', 'Todo cerrado'], ['home', 'Inicio abierto'], ['apps', 'Apps abierto'], ['calls', 'Llamadas abierto'], ['delivery', 'Entrega abierto'], ['family', 'Familia abierto'], ['status', 'Permisos abierto']],
+    pieces: [['«Para revisar»', 'nueva', 'Arriba, solo si hay algo pendiente: una C-VALUE por cosa, que abre su grupo. Lo urgente no queda en el quinto grupo.'], ['C-SECTION', 'cambia', 'Los seis siguen. Cerrado: título y resumen de una línea. «! Mira esto» con borde de peligro.'], ['C-NOTE-INFO', 'cambia', 'Explicación, ejemplo y límite dejan de ir juntos. Dentro de un grupo queda una línea C-HELP por control. El límite va en C-NOTE-WARN solo cuando cambia una llamada o una app.'], ['C-VALUE', 'queda', 'Para las pantallas hijas: Botones del inicio, Apps del inicio, Números…'], ['C-SWITCH / C-CHOICE', 'queda', '']],
+    rules: ['Silenciar nace apagado y dice que no se rechaza.', 'Un contacto no se silencia. Sin contactos no calla a nadie.', 'Orígenes desconocidos abre el ajuste del sistema.', 'Quitar la foto no borra el inicio.', 'La persona no llega aquí sin PIN.', 'Se recuerda qué grupo estaba abierto.'],
+    flags: []
+  },
+  'S-TILES': {
+    title: 'Botones del inicio',
+    who: 'Familiar',
+    shell: 'SH-LIST',
+    main: 'Ordenar y ocultar botones.',
+    variants: [['order', 'Orden'], ['classic', 'Página y fijas'], ['hidden', 'Teléfono oculto']],
+    pieces: [['Selector Orden / Clásico', 'nueva', 'C-CHOICE arriba. «Orden» es la lista de siempre. «Página y fijas» solo pesa si el inicio es Clásico.'], ['C-ROW', 'cambia', 'En Orden: nombre y Subir, Bajar, Ocultar. En Clásico: nombre, «Pantalla 1» o «Fija», y Fijar / Mover. Una fila ya no mezcla las dos cosas.'], ['C-NOTE-WARN', 'cambia', 'Aparece junto a Teléfono o Ayuda cuando están ocultos, con la consecuencia. No pide confirmar.'], ['Ocultos', 'queda', 'Sección con Mostrar. Vacía: una frase.'], ['Agregar app', 'queda', 'Las cuidadosas dicen «Muestra un aviso al abrirse».']],
+    rules: ['Ocultar no desinstala.', 'Si Ayuda se oculta, C-HELPDOOR sigue.', 'Sin Teléfono no se marca desde Nonno; se avisa sin confirmación extra.', 'TalkBack puede subir y bajar la fila.'],
+    flags: []
+  },
+  'S-ALLOWED': {
+    title: 'Apps en la pantalla de inicio',
+    who: 'Familiar',
+    shell: 'SH-SCREEN con lista',
+    main: 'Encender o apagar una app.',
+    variants: [['list', 'Lista'], ['empty', 'Sin resultados']],
+    pieces: [['C-BODY', 'cambia', 'Una frase: «Encendida, la app puede verse en el inicio. Encender no la abre.» El resto pasa a C-HELP al final.'], ['C-FIELD búsqueda', 'queda', ''], ['C-ROW', 'cambia', 'Marca, nombre, origen y un C-CHIP: «En el inicio», «Esperando», «De fábrica». «Muestra un aviso» como segundo chip. Interruptor a la derecha. Quitar como botón de texto en peligro.'], ['«Nonno no ve todas»', 'queda', 'Una línea, a propósito.']],
+    rules: ['Encender no abre la app.', 'Quitar abre el desinstalador del sistema.', 'Nonno no impide instalar.', 'Teléfono, Mensajes, Cámara y Fotos no se apagan.', 'App nueva: apagada hasta que se enciende.'],
+    flags: []
+  },
+  'S-NEWAPP': {
+    title: 'App nueva',
+    who: 'Familiar',
+    shell: 'SH-FORM',
+    main: 'Permitir o no una app nueva.',
+    variants: [['card', 'Ficha'], ['wrong', 'Código mal'], ['locked', '5 fallos'], ['nopin', 'Sin PIN'], ['list', 'Varias apps'], ['none', 'Ninguna']],
+    pieces: [['Nombre y origen', 'cambia', 'Primero, grandes: marca de 64, nombre como título, «Vino de Google Play».'], ['C-NOTE-INFO', 'funde', 'Lo que pasa y el límite en una nota: «No está en el inicio. Puede abrirse sola; Nonno no puede cerrarla.»'], ['C-FIELD', 'queda', 'PIN o código de 6, en modo código.'], ['C-BUTTON-PRIMARY Permitir', 'queda', 'Fijo abajo.'], ['C-BUTTON-DANGER Quitar · SECONDARY Avisar', 'queda', 'Debajo de la nota, antes del campo. Quitar no pide PIN.']],
+    rules: ['Permitir pide un secreto. Quitar no.', 'El aviso lleva nombre y origen de la app.', 'Nonno no cierra la app.', 'El código de recuperación no sirve aquí.', 'A los cinco fallos, un minuto de espera.'],
+    flags: []
+  },
+  'S-STORAGE': {
+    title: 'Espacio del teléfono',
+    who: 'Persona',
+    shell: 'SH-FORM',
+    main: 'Saber cuánto espacio queda.',
+    variants: [['ok', 'Hay espacio'], ['low', 'Poco espacio']],
+    pieces: [['Cifra', 'cambia', '«12 GB libres» en 48 y «de 64 GB» debajo. Una barra opcional con el texto al lado; la cifra sola ya se entiende.'], ['C-BODY', 'queda', '«Nonno no borra archivos ni cierra apps.»'], ['C-NOTE-WARN', 'nueva', 'El mismo aviso de S-EDU sobre anuncios de «el teléfono se llena». Es el patrón de aviso.'], ['C-BUTTON-PRIMARY', 'cambia', '«Ver el espacio en Ajustes», por lo que la persona va a ver.']],
+    rules: ['No hay botón de limpiar, optimizar ni acelerar.'],
+    flags: []
+  },
+  'S-FAMILY': {
+    title: 'Familia',
+    who: 'Persona',
+    shell: 'SH-FORM',
+    main: 'Escribirle al familiar.',
+    variants: [['paired', 'Con familiar'], ['unpaired', 'Sin familiar']],
+    pieces: [['Número', 'cambia', 'En una tarjeta, en 26, con «Tu familiar» encima.'], ['C-BUTTON-PRIMARY', 'queda', '«Escribir a mi familiar», fijo abajo.'], ['Estado vacío', 'cambia', 'Dice a quién pedírselo: «Pídele a quien te ayuda con el teléfono que abra Ayuda contigo.» Sin botón: aquí no se empareja.']],
+    rules: ['Desde aquí no se empareja ni se pide PIN.', 'Emparejado o no: no hay tercer estado.'],
+    flags: []
+  },
+  'S-SOS': {
+    title: 'Necesito ayuda',
+    who: 'Persona',
+    shell: 'SH-FORM',
+    main: 'Preparar un mensaje de ayuda.',
+    variants: [['paired', 'Con familiar'], ['unpaired', 'Sin familiar']],
+    pieces: [['C-HEADER', 'queda', ''], ['C-BODY', 'cambia', 'Más corto: «Esto prepara un mensaje para tu familiar. Tú lo envías.»'], ['C-NOTE-WARN', 'cambia', 'Ubicación en una frase: «Si lo permites, el mensaje lleva un mapa aproximado.»'], ['C-HELP', 'nueva', '«Esto no llama a emergencias.» Dicho, no escondido.'], ['C-BUTTON-DANGER', 'cambia', 'Fijo abajo, la única acción. Ya no compite con el título.']],
+    rules: ['No envía solo.', 'No es una llamada de emergencia ni marca al 911.', 'Sin permiso de ubicación, el borrador sale igual.'],
+    flags: []
+  },
+  'S-SEND': {
+    title: 'Elige cómo enviarlo',
+    who: 'Persona',
+    shell: 'SH-SCREEN',
+    main: 'Elegir WhatsApp o Mensajes.',
+    variants: [['family', 'Mensaje de familia'], ['sos', 'Mensaje de ayuda'], ['call', 'Llamada desconocida'], ['noapp', 'Sin apps']],
+    pieces: [['Para + mensaje', 'cambia', '«Para: tu familiar» y el texto en una tarjeta crema con borde: «Esto se va a enviar». Separado de los canales.'], ['C-BUTTON-PRIMARY WhatsApp', 'queda', ''], ['C-BUTTON-SECONDARY Mensajes', 'queda', ''], ['C-HELP', 'queda', '«Tú pulsas Enviar en la otra app.» Debajo de los botones.']],
+    rules: ['Nonno no tiene permiso de SMS.', 'No envía en silencio.'],
+    flags: []
+  },
+  'S-PAIR': {
+    title: 'Emparejar',
+    who: 'Familiar, en Opciones',
+    shell: 'SH-SCREEN / SH-FORM',
+    main: 'Un paso por pantalla.',
+    variants: [['consent', 'Consentimiento'], ['number', 'Número'], ['show', 'Mostrar QR'], ['enter', 'Escribir código'], ['approval', 'Código de aprobación'], ['check', 'Comprobar'], ['unpair', 'Desemparejar']],
+    pieces: [['Paso N de 3', 'nueva', 'C-HELP arriba del título en el flujo de la persona: consentimiento, número, mostrar.'], ['C-QR', 'cambia', 'Momento «mostrar»: QR de 240 y el secreto en dos líneas grandes. Título «Muéstrale esto a tu familiar».'], ['C-CODE 6 dígitos', 'cambia', 'Momento «dictar»: dos líneas de 3, cuenta de 10 minutos en texto, «Crear otro código». Hecho para leer en voz alta.'], ['C-FIELD', 'queda', 'Número y código. Error en texto.'], ['Desemparejar', 'queda', 'Pantalla propia, qué se pierde, C-BUTTON-DANGER.']],
+    rules: ['El secreto no se envía.', 'No hay permiso de cámara.', '10 dígitos se guardan como número de EE. UU.', 'El código anterior también vale.'],
+    flags: []
+  },
+  'S-SILENCE': {
+    title: 'Números y llamadas quietas',
+    who: 'Familiar',
+    shell: 'SH-SCREEN / SH-FORM',
+    main: 'Decidir a quién callar y por cuánto.',
+    variants: [['list', 'Listas'], ['confirm', 'Confirmar'], ['contact', 'Es un contacto'], ['emergency', 'Emergencia'], ['nocontacts', 'Sin permiso de contactos']],
+    pieces: [['Confirmar', 'cambia', 'El número en 32, una C-CHOICE de duración (30 días elegido) y una frase que resume: «Este número sonará en silencio hasta el 3 de enero. Queda en las perdidas.»'], ['C-BUTTON-PRIMARY', 'queda', '«Silenciarlo», fijo.'], ['Contacto / emergencia', 'cambia', 'Sin elección de duración y sin botón: solo la frase y Volver.'], ['C-ROW', 'queda', 'Número, desde, hasta, veces, Quitar.'], ['Registro', 'queda', 'Sin borrar en la fila.']],
+    rules: ['Una emergencia no se silencia.', 'Un contacto guardado no se silencia.', 'Sin contactos no se silencia a nadie.', 'Quitar es reversible.', 'El registro no sale del teléfono.'],
+    flags: []
+  },
+  'S-DELIVERY': {
+    title: 'Espero una entrega',
+    who: 'Persona; familiar para política y enlace',
+    shell: 'SH-FORM',
+    main: 'Abrir la ventana por un tiempo.',
+    variants: [['pick', 'Elegir'], ['open', 'En curso'], ['off', 'Apagada'], ['nopin', 'Pide PIN y no hay'], ['helper', 'Teléfono del familiar'], ['link', 'Enlace abierto']],
+    pieces: [['C-CHOICE', 'cambia', 'Las cuatro duraciones dejan de ser cuatro botones principales. Dos grupos: «Un rato» (1, 2 y 4 horas) y «Todo el día» (hasta la noche). Cada una dice a qué hora termina.'], ['C-BUTTON-PRIMARY', 'nueva', '«Abrir la ventana», fijo. Una sola acción principal.'], ['C-NOTE-WARN', 'queda', '«El teléfono sigue sonando. Un repartidor nunca pide claves.»'], ['En curso', 'cambia', 'Hora de fin en 48. «Terminarla ahora» secundario, pide PIN. El inicio muestra el mismo estado.']],
+    rules: ['La llamada sigue sonando.', 'Terminar antes pide PIN; sin PIN, termina sola.', 'Enlace mal firmado, vencido o largo no cambia nada.', 'Apagada también rechaza el enlace.'],
+    flags: ['Elegir y después confirmar suma un toque respecto de hoy (un toque abría). No toca una regla roja, pero cambia la velocidad: confirmar con el familiar.']
+  },
+  'S-NOTIF-CALL': {
+    title: 'Aviso de llamada',
+    who: 'Persona, durante la llamada',
+    shell: 'SH-NOTIF',
+    main: 'Leer el nivel y seguir con la llamada.',
+    variants: [['verde', 'Verde'], ['amarillo', 'Amarillo'], ['naranja', 'Naranja'], ['rojo', 'Rojo']],
+    pieces: [['Nivel en palabras', 'cambia', 'Esperada, Aviso, Alerta o Riesgo, escrito en la cabecera. El color acompaña.'], ['Título', 'cambia', 'Dice qué es la llamada, no el número.'], ['Acciones', 'cambia', '«Es un repartidor» en relleno tonal, «No lo conozco» con borde. Se distinguen por forma, no por color.']],
+    rules: ['La llamada ya está permitida antes de tocar.', 'Silenciar solo si el familiar lo encendió; nunca contacto ni emergencia.', 'Número oculto: no hay aviso.', 'No muestra el número.'],
+    flags: []
+  },
+  'S-NOTIF-APP': {
+    title: 'App nueva instalada',
+    who: 'Familiar',
+    shell: 'SH-NOTIF',
+    main: 'Tocar para decidir.',
+    variants: [['one', 'Una app'], ['many', 'Varias apps']],
+    pieces: [['Texto', 'cambia', 'Título con el nombre de la app; texto «No está en el inicio. Toca para decidir.»'], ['Varias', 'queda', 'Una notificación que abre la lista de S-NEWAPP.']],
+    rules: ['No instala ni desinstala desde la notificación.', 'Sin permiso de notificaciones, la app igual queda fuera y se ve en Opciones.'],
+    flags: []
+  },
+  'S-OVERLAY': {
+    title: 'Menú de páginas y diálogo',
+    who: 'Quien usa el clásico; cualquiera si falta una app',
+    shell: 'SH-OVERLAY',
+    main: 'Una decisión corta con cierre visible.',
+    variants: [['menu', 'Menú de páginas'], ['last', 'Máximo de páginas'], ['dialog', 'App ausente']],
+    pieces: [['Sheet', 'funde', 'C-PAGEMENU y C-DIALOG son la misma pieza: fondo atenuado, panel elevado, título, texto, acciones y un botón de cierre con borde al final.'], ['Acciones', 'queda', 'Agregar se esconde al máximo; Quitar se esconde con una sola pantalla.']],
+    rules: ['Se cierra con un botón.', 'Tocar fuera del menú de páginas también cierra.', 'No hay gesto secreto.'],
+    flags: []
+  }
+};
+window.NONNO_ORDER = [['Persona', ['S-HOME-BASIC', 'S-HOME-CLASSIC', 'S-EDU', 'S-STORAGE', 'S-FAMILY', 'S-SOS', 'S-SEND', 'S-DELIVERY']], ['Familiar', ['S-PIN', 'S-HELP', 'S-OPTIONS', 'S-TILES', 'S-ALLOWED', 'S-NEWAPP', 'S-PAIR', 'S-SILENCE']], ['Fuera de pantalla', ['S-NOTIF-CALL', 'S-NOTIF-APP', 'S-OVERLAY']]];
+})(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/nonno-app/notes.js", error: String((e && e.message) || e) }); }
+
+__ds_ns.BackButton = __ds_scope.BackButton;
+
+__ds_ns.Button = __ds_scope.Button;
+
+__ds_ns.HelpDoor = __ds_scope.HelpDoor;
+
+__ds_ns.AppMark = __ds_scope.AppMark;
+
+__ds_ns.Glyph = __ds_scope.Glyph;
+
+__ds_ns.Chip = __ds_scope.Chip;
+
+__ds_ns.Note = __ds_scope.Note;
+
+__ds_ns.Sheet = __ds_scope.Sheet;
+
+__ds_ns.Choice = __ds_scope.Choice;
+
+__ds_ns.Field = __ds_scope.Field;
+
+__ds_ns.ListRow = __ds_scope.ListRow;
+
+__ds_ns.Section = __ds_scope.Section;
+
+__ds_ns.SwitchRow = __ds_scope.SwitchRow;
+
+__ds_ns.ValueRow = __ds_scope.ValueRow;
+
+__ds_ns.Backdrop = __ds_scope.Backdrop;
+
+__ds_ns.Clock = __ds_scope.Clock;
+
+__ds_ns.Dock = __ds_scope.Dock;
+
+__ds_ns.HomeIcon = __ds_scope.HomeIcon;
+
+__ds_ns.PageDots = __ds_scope.PageDots;
+
+__ds_ns.Slot = __ds_scope.Slot;
+
+__ds_ns.Tile = __ds_scope.Tile;
+
+__ds_ns.Code = __ds_scope.Code;
+
+__ds_ns.Keypad = __ds_scope.Keypad;
+
+__ds_ns.PinMask = __ds_scope.PinMask;
+
+__ds_ns.QrBlock = __ds_scope.QrBlock;
+
+__ds_ns.Notification = __ds_scope.Notification;
+
+__ds_ns.Screen = __ds_scope.Screen;
+
+__ds_ns.Body = __ds_scope.Body;
+
+__ds_ns.Help = __ds_scope.Help;
+
+__ds_ns.ScreenHeader = __ds_scope.ScreenHeader;
+
+})();

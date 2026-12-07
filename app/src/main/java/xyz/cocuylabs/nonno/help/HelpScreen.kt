@@ -1,21 +1,36 @@
 package xyz.cocuylabs.nonno.help
 
+import android.Manifest
+import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.callscreening.CallCheckSection
+import xyz.cocuylabs.nonno.ui.ChipState
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
+import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
 
 @Composable
 fun HelpScreen(
@@ -25,32 +40,72 @@ fun HelpScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val home = context.isNonnoHome()
+    var alertsOn by remember {
+        mutableStateOf(
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED,
+        )
+    }
+    val alerts =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            alertsOn = granted
+        }
     NonnoScreen(modifier, onBack = onBack) {
         ScreenHeader(stringResource(R.string.help_title))
-        WideButton(
-            stringResource(R.string.help_set_home),
+        WideButton(stringResource(R.string.help_options), onOptions)
+        Text(
+            stringResource(R.string.help_this_phone),
+            style = NonnoType.help.copy(fontWeight = FontWeight.Bold),
+        )
+        ValueRow(
+            label = stringResource(R.string.help_set_home),
+            value = stringResource(if (home) R.string.help_home_now else R.string.help_home_other),
+            chip = if (home) ChipState.ON else ChipState.MISSING,
             onClick = {
                 try {
                     context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
                 } catch (_: ActivityNotFoundException) {
-                    // No home settings screen on this device; nothing else to do.
+                    // This phone has no home-app setting. The row still says so.
                 }
             },
         )
-        WideButton(stringResource(R.string.pin_change), onChangePin, filled = false)
-        WideButton(stringResource(R.string.help_options), onOptions)
         CallCheckSection()
-        Text(stringResource(R.string.help_calls_note), style = MaterialTheme.typography.bodyLarge)
-        DisclaimerNote(stringResource(R.string.notice_calls))
-        Text(
+        ValueRow(
+            label = stringResource(R.string.help_alerts),
+            value = stringResource(R.string.help_alerts_value),
+            chip = if (alertsOn) ChipState.ON else ChipState.MISSING,
+            onClick =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !alertsOn) {
+                    { alerts.launch(Manifest.permission.POST_NOTIFICATIONS) }
+                } else {
+                    null
+                },
+        )
+        DisclaimerNote(
             text = stringResource(R.string.help_calls_hidden),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            title = stringResource(R.string.help_calls_note),
         )
         Text(
+            stringResource(R.string.help_for_helper),
+            style = NonnoType.help.copy(fontWeight = FontWeight.Bold),
+        )
+        WideButton(stringResource(R.string.pin_change), onChangePin, filled = false)
+        Text(
             text = stringResource(R.string.help_version, BuildConfig.VERSION_NAME, BuildConfig.DISTRIBUTION),
-            style = MaterialTheme.typography.bodyMedium,
+            style = NonnoType.help,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+private fun android.content.Context.isNonnoHome(): Boolean {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        val roles = getSystemService(RoleManager::class.java) ?: return false
+        return roles.isRoleAvailable(RoleManager.ROLE_HOME) && roles.isRoleHeld(RoleManager.ROLE_HOME)
+    }
+    val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+    val resolved = packageManager.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)
+    return resolved?.activityInfo?.packageName == packageName
 }

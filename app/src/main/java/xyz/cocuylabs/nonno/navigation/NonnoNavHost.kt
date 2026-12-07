@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -24,6 +25,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.serialization.Serializable
 import xyz.cocuylabs.nonno.AppContainer
+import xyz.cocuylabs.nonno.MainActivity
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.AllowedAppsScreen
 import xyz.cocuylabs.nonno.apps.CarefulApp
@@ -162,6 +164,14 @@ data class CarefulKey(
 @Composable
 fun NonnoNavHost(container: AppContainer) {
     val backStack = rememberNavBackStack(HomeKey)
+    val returnHome = (LocalContext.current.findActivity() as? MainActivity)?.returnHome?.intValue ?: 0
+    LaunchedEffect(returnHome) {
+        if (returnHome == 0) return@LaunchedEffect
+        while (backStack.size > 1) backStack.removeLastOrNull()
+    }
+    // The system back button must not uncover the previous app. NavDisplay only
+    // takes Back while a screen is stacked on the grid.
+    BackHandler(enabled = backStack.size <= 1) {}
 
     NavDisplay(
         backStack = backStack,
@@ -243,7 +253,7 @@ fun NonnoNavHost(container: AppContainer) {
                         classicLayout = layout,
                         classicDragLocked = classicDragLocked,
                         fixedLayout = fixedLayout,
-                        pageLayout = pageLayout,
+                        pageLayout = pageLayout.count,
                         onClassicDrop = { id, drop ->
                             container.familySettings.applyClassicDrop(id, drop, extras)
                         },
@@ -252,6 +262,12 @@ fun NonnoNavHost(container: AppContainer) {
                         },
                         onRemovePage = { index ->
                             container.familySettings.removeClassicPageAt(extras, index)
+                        },
+                        onDiscardEmptyTail = {
+                            container.familySettings.discardEmptyTail(extras)
+                        },
+                        onClassicPlaces = { places ->
+                            container.familySettings.noteClassicPlaces(places, extras)
                         },
                     )
                 }
@@ -654,16 +670,7 @@ private fun OptionsRoute(
         onRemoveApp = { packageName -> container.appDirectory.uninstall(packageName) },
         onHomeMode = viewModel::setHomeMode,
         onClassicDragLocked = viewModel::setClassicDragLocked,
-        onPageLayout = { layout ->
-            val factory = container.appDirectory.factoryPackages()
-            val extras =
-                container.quarantineStore
-                    .state()
-                    .approved
-                    .filter { it !in factory }
-                    .toSet()
-            viewModel.setPageLayout(layout, extras)
-        },
+        onPageLayout = viewModel::setPageLayout,
         onFixedLayout = { layout ->
             val factory = container.appDirectory.factoryPackages()
             val extras =

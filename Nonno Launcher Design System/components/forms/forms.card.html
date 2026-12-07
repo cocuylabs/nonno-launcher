@@ -1,0 +1,28 @@
+<!-- @dsCard group="Components" viewport="700x620" name="Formularios y filas" subtitle="C-FIELD, C-CHOICE, C-SWITCH, C-SECTION, C-VALUE, C-ROW" -->
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--nn-bg)}.lbl{font:600 13px/16px var(--nn-font);color:var(--nn-fg-secondary);letter-spacing:.02em;margin-bottom:6px}</style>
+</head><body class="nn-root"><div id="root"></div>
+<script type="text/babel">
+const NN = window.NonnoLauncherDesignSystem_71753f;
+const L = ({t, children, style}) => <div style={style}><div className="lbl">{t}</div>{children}</div>;
+
+const { Field, Choice, SwitchRow, Section, ValueRow, ListRow, Chip, AppMark } = NN;
+function App(){const [m,setM]=React.useState('basic');const [s,setS]=React.useState(false);const [q,setQ]=React.useState('');
+return <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:24,padding:24}}>
+<div style={{display:'flex',flexDirection:'column',gap:14}}>
+<L t="C-FIELD"><Field label="Buscar por nombre" value={q} onChange={setQ} placeholder="WhatsApp" /></L>
+<L t="C-FIELD · código con error"><Field code value="1234" error="Ese código no es correcto." /></L>
+<L t="C-CHOICE"><Choice value={m} onChange={setM} options={[{value:'basic',label:'Básico'},{value:'classic',label:'Clásico'}]} /></L>
+</div>
+<div style={{display:'flex',flexDirection:'column',gap:10}}>
+<L t="C-SWITCH"><SwitchRow title="Silenciar riesgo" help="Nace apagado. Ninguna llamada se rechaza." checked={s} onChange={setS} /></L>
+<L t="C-SECTION · mira esto"><Section title="Apps" summary="1 app nueva esperando" needsLook /></L>
+<L t="C-VALUE"><ValueRow title="Contactos" value="Para no silenciar a nadie guardado" status={<Chip state="missing"/>} /></L>
+<L t="C-ROW"><ListRow mark={<AppMark letter="W"/>} title="WhatsApp" detail="Vino de Google Play" status={<Chip state="on">En el inicio</Chip>} divider={false} /></L>
+</div></div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

@@ -45,9 +45,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
@@ -60,6 +62,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.CarefulApp
 import xyz.cocuylabs.nonno.home.FixedLayout
+import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.ui.ActionRow
 import xyz.cocuylabs.nonno.ui.ChipState
 import xyz.cocuylabs.nonno.ui.ChoiceCard
@@ -74,7 +77,9 @@ import xyz.cocuylabs.nonno.ui.StatusChip
 import xyz.cocuylabs.nonno.ui.SwitchRow
 import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
@@ -111,7 +116,7 @@ internal fun OptionsScreen(
     onHomeMode: (HomeMode) -> Unit,
     onClassicDragLocked: (Boolean) -> Unit,
     onFixedLayout: (FixedLayout) -> Unit,
-    onPageLayout: (FixedLayout) -> Unit,
+    onPageLayout: (PageColumns) -> Unit,
     hasPhoto: Boolean,
     onPickPhoto: (Uri) -> Boolean,
     onRemovePhoto: () -> Unit,
@@ -176,6 +181,36 @@ internal fun OptionsScreen(
     NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.options_title))
 
+        if (pendingApps.isNotEmpty() || !contactsOn) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(Radius.card))
+                        .background(LocalNonnoSurfaces.current.warning)
+                        .padding(horizontal = Space.md, vertical = Space.xs),
+            ) {
+                Text(
+                    stringResource(R.string.options_review),
+                    style = NonnoType.help.copy(fontWeight = FontWeight.Bold),
+                )
+                pendingApps.forEach { (_, label) ->
+                    ValueRow(
+                        label = stringResource(R.string.options_review_app, label),
+                        value = stringResource(R.string.options_review_app_value),
+                        onClick = { onToggleSection(OptionsViewModel.SECTION_APPS) },
+                    )
+                }
+                if (!contactsOn) {
+                    ValueRow(
+                        label = stringResource(R.string.options_review_contacts),
+                        value = stringResource(R.string.options_review_contacts_value),
+                        onClick = { onToggleSection(OptionsViewModel.SECTION_STATUS) },
+                    )
+                }
+            }
+        }
+
         OptionsSection(
             title = stringResource(R.string.options_group_home),
             summary =
@@ -221,7 +256,7 @@ internal fun OptionsScreen(
                 explanation = stringResource(R.string.classic_page_layout_body),
                 example = stringResource(R.string.example_page),
             )
-            LayoutChoices(selected = state.pageLayout, onSelect = onPageLayout)
+            ColumnChoices(selected = state.pageLayout, onSelect = onPageLayout)
             Text(stringResource(R.string.classic_fixed_layout_title), style = MaterialTheme.typography.titleLarge)
             InfoNote(
                 explanation = stringResource(R.string.classic_fixed_layout_body),
@@ -617,10 +652,14 @@ internal fun RemovePairScreen(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    NonnoScreen(modifier, onBack = onBack) {
+    NonnoForm(
+        modifier = modifier,
+        onBack = onBack,
+        bottom = { DangerAction(stringResource(R.string.options_remove_confirm), onRemove) },
+    ) {
         ScreenTitle(stringResource(R.string.options_remove_title))
-        Text(stringResource(R.string.options_remove_body), style = MaterialTheme.typography.bodyLarge)
-        DangerAction(stringResource(R.string.options_remove_confirm), onRemove)
+        Text(stringResource(R.string.options_remove_body), style = NonnoType.body)
+        DisclaimerNote(stringResource(R.string.options_remove_lost))
     }
 }
 
@@ -637,15 +676,17 @@ internal fun SilenceListScreen(
     val now = System.currentTimeMillis()
     NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.options_numbers))
-        Text(stringResource(R.string.options_numbers_body), style = MaterialTheme.typography.bodyLarge)
-        if (bans.isEmpty()) {
-            Text(stringResource(R.string.options_numbers_empty), style = MaterialTheme.typography.bodyLarge)
-        }
+        Text(stringResource(R.string.options_numbers_body), style = NonnoType.help)
         bans.forEach { ban ->
-            Text(ban.e164, style = MaterialTheme.typography.titleLarge)
-            Text(banSince(ban.bannedAtMillis), style = MaterialTheme.typography.bodyLarge)
-            Text(banUntil(ban, now), style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(R.string.ban_count, ban.silencedCount), style = MaterialTheme.typography.bodyLarge)
+            Text(ban.e164, style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
+            Text(
+                listOf(
+                    banSince(ban.bannedAtMillis),
+                    banUntil(ban, now),
+                    stringResource(R.string.ban_count, ban.silencedCount),
+                ).joinToString(" · "),
+                style = NonnoType.help,
+            )
             WideButton(stringResource(R.string.ban_remove), { onRemove(ban.e164) }, filled = false)
         }
         WideButton(stringResource(R.string.options_numbers_add), onAdd)
@@ -725,52 +766,92 @@ internal fun SilenceConfirmScreen(
             ContactBook.lookup(context, e164)
         }
     var span by remember { mutableStateOf(BanSpan.MONTH) }
-    NonnoScreen(modifier, onBack = onBack) {
-        ScreenTitle(stringResource(R.string.ban_confirm_title))
-        Text(e164, style = MaterialTheme.typography.headlineMedium)
-        when {
-            emergency -> {
-                Text(stringResource(R.string.ban_emergency), style = MaterialTheme.typography.bodyLarge)
+    val numberStyle = NonnoType.title.copy(fontFeatureSettings = "tnum")
+    when {
+        emergency -> {
+            NonnoScreen(modifier, onBack = onBack) {
+                ScreenTitle(stringResource(R.string.ban_confirm_title))
+                Text(e164, style = numberStyle)
+                Text(stringResource(R.string.ban_emergency), style = NonnoType.body)
             }
+        }
 
-            match is ContactMatch.Named -> {
-                Text(stringResource(R.string.ban_contact, match.name), style = MaterialTheme.typography.bodyLarge)
+        match is ContactMatch.Named -> {
+            NonnoScreen(modifier, onBack = onBack) {
+                ScreenTitle(stringResource(R.string.ban_confirm_title))
+                Text(e164, style = numberStyle)
+                Text(stringResource(R.string.ban_contact, match.name), style = NonnoType.body)
             }
+        }
 
-            !contactsGranted || match is ContactMatch.Unknown -> {
-                Text(stringResource(R.string.ban_need_contacts), style = MaterialTheme.typography.bodyLarge)
-                if (!contactsGranted) {
-                    WideButton(stringResource(R.string.ban_allow_contacts), {
-                        contactsLauncher.launch(Manifest.permission.READ_CONTACTS)
-                    })
+        !contactsGranted || match is ContactMatch.Unknown -> {
+            NonnoForm(
+                modifier = modifier,
+                onBack = onBack,
+                bottom = {
+                    if (!contactsGranted) {
+                        WideButton(stringResource(R.string.ban_allow_contacts), {
+                            contactsLauncher.launch(Manifest.permission.READ_CONTACTS)
+                        })
+                    }
+                },
+            ) {
+                ScreenTitle(stringResource(R.string.ban_confirm_title))
+                Text(e164, style = numberStyle)
+                Text(stringResource(R.string.ban_need_contacts), style = NonnoType.body)
+            }
+        }
+
+        else -> {
+            val until =
+                if (span == BanSpan.FOREVER) {
+                    stringResource(R.string.ban_summary_forever)
+                } else {
+                    stringResource(
+                        R.string.ban_summary,
+                        formatDay(BanList.untilMillis(System.currentTimeMillis(), span)),
+                    )
                 }
-            }
-
-            else -> {
+            NonnoForm(
+                modifier = modifier,
+                onBack = onBack,
+                bottom = { WideButton(stringResource(R.string.ban_save), { onSave(span) }) },
+            ) {
+                ScreenTitle(stringResource(R.string.ban_confirm_title))
+                Text(e164, style = numberStyle)
                 if (onAllowList) {
-                    Text(stringResource(R.string.ban_leaves_allow), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.ban_leaves_allow), style = NonnoType.body)
                 }
-                WideButton(
-                    stringResource(R.string.ban_days_7),
-                    { span = BanSpan.WEEK },
-                    filled = span == BanSpan.WEEK,
+                ChoiceCards(
+                    listOf(
+                        ChoiceCard(
+                            stringResource(R.string.ban_days_7),
+                            span == BanSpan.WEEK,
+                            { span = BanSpan.WEEK },
+                        ),
+                        ChoiceCard(
+                            stringResource(R.string.ban_days_30),
+                            span == BanSpan.MONTH,
+                            { span = BanSpan.MONTH },
+                        ),
+                        ChoiceCard(
+                            stringResource(R.string.ban_days_90),
+                            span == BanSpan.QUARTER,
+                            { span = BanSpan.QUARTER },
+                        ),
+                        ChoiceCard(
+                            stringResource(R.string.ban_forever),
+                            span == BanSpan.FOREVER,
+                            { span = BanSpan.FOREVER },
+                        ),
+                    ),
                 )
-                WideButton(
-                    stringResource(R.string.ban_days_30),
-                    { span = BanSpan.MONTH },
-                    filled = span == BanSpan.MONTH,
+                Text(until, style = NonnoType.body.copy(fontWeight = FontWeight.Bold))
+                Text(
+                    stringResource(R.string.ban_still),
+                    style = NonnoType.help,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                WideButton(
-                    stringResource(R.string.ban_days_90),
-                    { span = BanSpan.QUARTER },
-                    filled = span == BanSpan.QUARTER,
-                )
-                WideButton(
-                    stringResource(R.string.ban_forever),
-                    { span = BanSpan.FOREVER },
-                    filled = span == BanSpan.FOREVER,
-                )
-                WideButton(stringResource(R.string.ban_save), { onSave(span) })
             }
         }
     }
@@ -789,9 +870,6 @@ internal fun AlwaysRingScreen(
     NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.whitelist_title))
         Text(stringResource(R.string.whitelist_body), style = MaterialTheme.typography.bodyLarge)
-        if (numbers.isEmpty()) {
-            Text(stringResource(R.string.options_numbers_empty), style = MaterialTheme.typography.bodyLarge)
-        }
         numbers.forEach { number ->
             Text(number, style = MaterialTheme.typography.titleLarge)
             WideButton(stringResource(R.string.ban_remove), { onRemove(number) }, filled = false)
@@ -811,14 +889,11 @@ internal fun QuietLogScreen(
     NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.log_title))
         Text(stringResource(R.string.log_body), style = MaterialTheme.typography.bodyLarge)
-        if (calls.isEmpty()) {
-            Text(stringResource(R.string.log_empty), style = MaterialTheme.typography.bodyLarge)
-        }
         calls.forEach { call ->
-            Text(call.e164, style = MaterialTheme.typography.titleLarge)
-            Text(formatDay(call.atMillis), style = MaterialTheme.typography.bodyLarge)
+            Text(call.e164, style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
+            Text(formatDay(call.atMillis), style = NonnoType.help)
             levelLabel(call.level)?.let { label ->
-                Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+                StatusChip(ChipState.NEUTRAL, label = stringResource(label))
             }
         }
     }
@@ -970,7 +1045,49 @@ private fun textSizeName(size: TextSize): Int =
         TextSize.LARGEST -> R.string.text_size_largest
     }
 
-/** Four pictures of the grid. The name stays under each picture. */
+/** Column count for a classic screen. Rows are however many fit. */
+@Composable
+private fun ColumnChoices(
+    selected: PageColumns,
+    onSelect: (PageColumns) -> Unit,
+) {
+    ChoiceCards(
+        PageColumns.entries.map { columns ->
+            ChoiceCard(
+                label = pluralStringResource(R.plurals.classic_page_columns, columns.count, columns.count),
+                selected = selected == columns,
+                onClick = { onSelect(columns) },
+                drawing = { ColumnPreview(columns.count, selected == columns) },
+            )
+        },
+    )
+}
+
+@Composable
+private fun ColumnPreview(
+    count: Int,
+    selected: Boolean,
+) {
+    val mark = MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier = Modifier.height(MinTouchTarget).clearAndSetSemantics {},
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(count) {
+            val cell = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
+            Box(
+                if (selected) {
+                    cell.background(mark)
+                } else {
+                    cell.border(width = Stroke, color = mark, shape = RoundedCornerShape(6.dp))
+                },
+            )
+        }
+    }
+}
+
+/** Four pictures of the fixed-app grid. The name stays under each picture. */
 @Composable
 private fun LayoutChoices(
     selected: FixedLayout,
@@ -979,10 +1096,10 @@ private fun LayoutChoices(
     ChoiceCards(
         FixedLayout.entries.map { layout ->
             ChoiceCard(
-                stringResource(fixedLayoutName(layout)),
-                selected == layout,
-                { onSelect(layout) },
-                { LayoutPreview(layout, selected == layout) },
+                label = stringResource(fixedLayoutName(layout)),
+                selected = selected == layout,
+                onClick = { onSelect(layout) },
+                drawing = { LayoutPreview(layout, selected == layout) },
             )
         },
     )

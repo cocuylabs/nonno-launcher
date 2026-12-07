@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shield mark, drawn inside the adaptive-icon safe zone so it still reads at 48dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/nonno_icon_cream"
+        android:pathData="M54,26 L76,36 L76,52 C76,66 66,76 54,84 C42,76 32,66 32,52 L32,36 Z" />
+</vector>

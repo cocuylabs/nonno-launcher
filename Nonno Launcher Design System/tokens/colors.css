@@ -1,0 +1,46 @@
+/* Nonno palette. Base values copied from app/src/main/java/.../ui/theme/Color.kt. All text/background pairs are WCAG AA or better. */
+:root{
+--nn-cream:#FFFCF5;--nn-navy:#14213D;--nn-navy-secondary:#43506B;--nn-primary:#0B4F6C;--nn-action:#0A6B3F;--nn-danger:#A61B1B;--nn-warning:#FFD166;--nn-night:#0F1B2E;
+--nn-cream-container:#F3ECDC;--nn-cream-outline:#6B7690;--nn-cream-group-bottom:#F3EBDD;--nn-cream-raised:#FFFEFB;
+--nn-tint-info:#E7F3F8;--nn-tint-warning:#FFF4D6;--nn-tint-danger:#FBEAEA;
+--nn-night-primary:#8CCBE6;--nn-night-action:#7FD9A8;--nn-night-danger:#FFB4AB;--nn-night-container:#1B2B45;--nn-night-outline:#9AA6C0;--nn-night-text-secondary:#C3CBDB;
+--nn-night-info:#173246;--nn-night-warning:#3A3118;--nn-night-danger-surface:#3E2426;--nn-night-raised:#243656;
+
+/* Semantic roles — light (default). Components read only these. */
+--nn-bg:var(--nn-cream);--nn-fg:var(--nn-navy);--nn-fg-secondary:var(--nn-navy-secondary);
+--nn-container:var(--nn-cream-container);--nn-outline:var(--nn-cream-outline);
+--nn-group-top:var(--nn-cream);--nn-group-bottom:var(--nn-cream-group-bottom);
+--nn-selected:var(--nn-cream-container);
+--nn-raised:var(--nn-cream-raised);--nn-on-raised:var(--nn-navy);
+--nn-fill-primary:var(--nn-primary);--nn-on-primary:var(--nn-cream);
+--nn-fill-action:var(--nn-action);--nn-on-action:var(--nn-cream);
+--nn-fill-danger:var(--nn-danger);--nn-on-danger:var(--nn-cream);
+--nn-fill-warning:var(--nn-warning);--nn-on-warning-fill:var(--nn-navy);
+--nn-fill-quiet:var(--nn-cream-container);--nn-on-quiet:var(--nn-navy);
+--nn-note-info-bg:var(--nn-tint-info);--nn-note-info-fg:var(--nn-navy);
+--nn-note-warn-bg:var(--nn-tint-warning);--nn-note-warn-fg:var(--nn-navy);--nn-note-warn-mark:var(--nn-warning);
+--nn-note-danger-bg:var(--nn-tint-danger);--nn-note-danger-fg:var(--nn-danger);
+--nn-text-danger:var(--nn-danger);--nn-text-ok:var(--nn-action);
+--nn-logo-plate:var(--nn-cream);--nn-logo-ink:var(--nn-navy);
+--nn-scrim:rgba(15,27,46,.56);
+--nn-link:var(--nn-primary);
+}
+/* Dark — set data-theme="dark" on any ancestor. Raised surfaces change tone; no shadow. */
+[data-theme="dark"]{
+--nn-bg:var(--nn-night);--nn-fg:var(--nn-cream);--nn-fg-secondary:var(--nn-night-text-secondary);
+--nn-container:var(--nn-night-container);--nn-outline:var(--nn-night-outline);
+--nn-group-top:var(--nn-night-container);--nn-group-bottom:var(--nn-night-container);
+--nn-selected:var(--nn-night-raised);
+--nn-raised:var(--nn-night-raised);--nn-on-raised:var(--nn-cream);
+--nn-fill-primary:var(--nn-night-primary);--nn-on-primary:var(--nn-night);
+--nn-fill-action:var(--nn-night-action);--nn-on-action:var(--nn-night);
+--nn-fill-danger:var(--nn-night-danger);--nn-on-danger:var(--nn-night);
+--nn-fill-warning:var(--nn-warning);--nn-on-warning-fill:var(--nn-navy);
+--nn-fill-quiet:var(--nn-night-container);--nn-on-quiet:var(--nn-cream);
+--nn-note-info-bg:var(--nn-night-info);--nn-note-info-fg:var(--nn-cream);
+--nn-note-warn-bg:var(--nn-night-warning);--nn-note-warn-fg:var(--nn-cream);
+--nn-note-danger-bg:var(--nn-night-danger-surface);--nn-note-danger-fg:var(--nn-cream);
+--nn-text-danger:var(--nn-night-danger);--nn-text-ok:var(--nn-night-action);
+--nn-scrim:rgba(0,0,0,.64);
+--nn-link:var(--nn-night-primary);
+}
