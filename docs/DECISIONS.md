@@ -525,3 +525,12 @@ Decisión de JC. Commits `0f94cbf` y el siguiente.
 - «Bloquear íconos del clásico» **nace encendido** (antes nacía apagado): nada de esto está disponible hasta que el familiar lo apaga en Opciones, detrás del PIN. `CRITICAL.md` regla 12 actualizada.
 - Permiso nuevo `REQUEST_DELETE_PACKAGES` (normal, sin diálogo): Android lo exige desde la versión 9 para pedir una desinstalación. El «Quitar» de apps nuevas ya lo necesitaba.
 - Probado en emulador: el menú de fondo y el selector de fotos. El arrastre a las zonas no se pudo automatizar (los gestos sintéticos de adb no levantan íconos); falta probarlo con el dedo.
+
+## 2026-12-07 — 0.1.0 enviada a revisión de Google (producción)
+
+Decisión de JC, después de probarla en su teléfono.
+
+- Build: AAB firmado con la clave de subida (`~/.config/nonno/`, fuera del repo), desde `c5d5cd6` (etiqueta `v0.1.0`), código de versión 1. Sin los cambios sin commitear de otra sesión.
+- Prueba interna activa con la lista «Nonno - prueba interna» (3 cuentas). Enlace: https://play.google.com/apps/internaltest/4701266924238069270
+- Producción: 177 países (los mismos con precio), notas en en/es/pt, publicación **automática** al aprobarse (publicación administrada desactivada). Enviada a revisión el 2026-12-07.
+- JC aceptó publicar con pendientes: revisión del abogado, marca frente a ButApps, tramo del 15 %, capturas en inglés y portugués, `phone-3.png` con el ícono viejo. Se corrigen con actualizaciones.
