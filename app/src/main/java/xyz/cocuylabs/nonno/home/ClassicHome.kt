@@ -1,6 +1,10 @@
 package xyz.cocuylabs.nonno.home
 
+import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -69,6 +73,7 @@ import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -80,11 +85,13 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.NonnoSheet
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.dashedBorder
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
+import xyz.cocuylabs.nonno.ui.theme.StrokeSelected
 import kotlin.math.roundToInt
 
 @Composable
@@ -102,7 +109,19 @@ internal fun ClassicBoard(
     onDiscardEmptyTail: () -> Unit = {},
     onPlaces: (Int) -> Unit = {},
     pagerHeight: Dp? = null,
+    editActions: ClassicEditActions? = null,
 ) {
+    // Only an unlocked home can remove, uninstall, or change the photo. The lock lives behind the PIN.
+    val edit = editActions.takeIf { !locked }
+    val editState = rememberUpdatedState(edit)
+    var removeZone by remember { mutableStateOf<Rect?>(null) }
+    var uninstallZone by remember { mutableStateOf<Rect?>(null) }
+    val removeZoneState = rememberUpdatedState(removeZone)
+    val uninstallZoneState = rememberUpdatedState(uninstallZone)
+    val photoPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) editState.value?.onPickPhoto?.invoke(uri)
+        }
     val pagerState = rememberPagerState { pages.size.coerceAtLeast(1) }
     val scope = rememberCoroutineScope()
     val slots = remember { SnapshotStateMap<String, ClassicSlot>() }
@@ -310,8 +329,21 @@ internal fun ClassicBoard(
                         val onFixed = point != null && zone?.containsPoint(point) == true
                         val spawned = spawnedPage
                         spawnedPage = -1
+                        val actions = editState.value
+                        val target =
+                            if (actions != null && id != null && point != null && finished) {
+                                editTarget(point, removeZoneState.value, uninstallZoneState.value)
+                            } else {
+                                null
+                            }
+                        removeZone = null
+                        uninstallZone = null
+                        if (actions != null && id != null) {
+                            if (target == EditTarget.REMOVE) actions.onHide(id)
+                            if (target == EditTarget.UNINSTALL && actions.canUninstall(id)) actions.onUninstall(id)
+                        }
                         val drop =
-                            if (id != null && point != null && (finished || onFixed)) {
+                            if (target == null && id != null && point != null && (finished || onFixed)) {
                                 HomeTiles.resolveDrop(point.x, point.y, currentPage, id, currentSlots, zone)
                             } else {
                                 null
@@ -435,6 +467,7 @@ internal fun ClassicBoard(
                             },
                 ) { index ->
                     PageGrid(
+                        edit = edit,
                         cells = shownPages.getOrNull(index).orEmpty(),
                         page = index,
                         pageCount = shownPages.size,
@@ -557,6 +590,7 @@ internal fun ClassicBoard(
                                         onDrop = onDrop,
                                         iconSize = mark,
                                         modifier = Modifier.width(cell).fillMaxHeight(),
+                                        edit = edit,
                                     )
                                 }
                                 repeat(columns - row.size) { index ->
@@ -609,6 +643,17 @@ internal fun ClassicBoard(
                         }.semantics { hideFromAccessibility() },
             )
         }
+        val dragged = draggingId
+        if (edit != null && dragged != null) {
+            EditTargets(
+                canUninstall = edit.canUninstall(dragged),
+                overRemove = point != null && removeZone?.contains(point) == true,
+                overUninstall = point != null && uninstallZone?.contains(point) == true,
+                onRemoveBounds = { removeZone = it },
+                onUninstallBounds = { uninstallZone = it },
+                modifier = Modifier.align(Alignment.TopCenter).zIndex(1f),
+            )
+        }
         if (pageMenu) {
             BackHandler { pageMenu = false }
             PageMenu(
@@ -623,6 +668,22 @@ internal fun ClassicBoard(
                     pageMenu = false
                     onRemovePage(page)
                 },
+                onChangePhoto =
+                    edit?.let {
+                        {
+                            pageMenu = false
+                            photoPicker.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                            )
+                        }
+                    },
+                onRemovePhoto =
+                    edit?.takeIf { onPhoto }?.let { actions ->
+                        {
+                            pageMenu = false
+                            actions.onRemovePhoto()
+                        }
+                    },
                 onClose = { pageMenu = false },
             )
         }
@@ -674,6 +735,7 @@ internal fun classicRowCount(
 
 @Composable
 private fun PageGrid(
+    edit: ClassicEditActions?,
     cells: List<HomeCell>,
     page: Int,
     pageCount: Int,
@@ -727,6 +789,7 @@ private fun PageGrid(
                             onDrop = onDrop,
                             iconSize = icon,
                             modifier = Modifier.weight(1f),
+                            edit = edit,
                         )
                     }
                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -783,6 +846,8 @@ private fun PageMenu(
     onAdd: () -> Unit,
     onRemove: () -> Unit,
     onClose: () -> Unit,
+    onChangePhoto: (() -> Unit)? = null,
+    onRemovePhoto: (() -> Unit)? = null,
 ) {
     val atMax = !canAdd
     NonnoSheet(
@@ -792,6 +857,16 @@ private fun PageMenu(
         actions = {
             if (canAdd) WideButton(stringResource(R.string.classic_add_screen), onAdd, filled = false)
             if (canRemove) WideButton(stringResource(R.string.classic_remove_this), onRemove, filled = false)
+            if (onChangePhoto !=
+                null
+            ) {
+                WideButton(stringResource(R.string.classic_photo_change), onChangePhoto, filled = false)
+            }
+            if (onRemovePhoto !=
+                null
+            ) {
+                WideButton(stringResource(R.string.classic_photo_remove), onRemovePhoto, filled = false)
+            }
         },
     ) {
         Text(
@@ -817,8 +892,11 @@ private fun MovableIcon(
     slots: SnapshotStateMap<String, ClassicSlot>,
     onDrop: (String, ClassicDrop) -> Unit,
     iconSize: Dp,
+    edit: ClassicEditActions? = null,
 ) {
     val fix = stringResource(R.string.classic_fix)
+    val removeLabel = stringResource(R.string.classic_drop_remove)
+    val uninstallLabel = stringResource(R.string.classic_drop_uninstall)
     val unfix = stringResource(R.string.classic_unfix)
     val previous = stringResource(R.string.classic_previous)
     val next = stringResource(R.string.classic_next)
@@ -875,6 +953,20 @@ private fun MovableIcon(
                                 }
                         }
                     }
+                    if (edit != null) {
+                        actions +=
+                            CustomAccessibilityAction(removeLabel) {
+                                edit.onHide(cell.id)
+                                true
+                            }
+                        if (edit.canUninstall(cell.id)) {
+                            actions +=
+                                CustomAccessibilityAction(uninstallLabel) {
+                                    edit.onUninstall(cell.id)
+                                    true
+                                }
+                        }
+                    }
                     customActions = actions
                 },
     )
@@ -903,5 +995,91 @@ private fun rememberLabelWordWidth(): (String) -> Float {
             }
         }
         measure
+    }
+}
+
+/** What an unlocked classic home can do beyond moving icons. */
+class ClassicEditActions(
+    val onHide: (String) -> Unit,
+    val canUninstall: (String) -> Boolean,
+    val onUninstall: (String) -> Unit,
+    val onPickPhoto: (Uri) -> Unit,
+    val onRemovePhoto: () -> Unit,
+)
+
+private enum class EditTarget { REMOVE, UNINSTALL }
+
+private fun editTarget(
+    point: Offset,
+    remove: Rect?,
+    uninstall: Rect?,
+): EditTarget? =
+    when {
+        remove?.contains(point) == true -> EditTarget.REMOVE
+        uninstall?.contains(point) == true -> EditTarget.UNINSTALL
+        else -> null
+    }
+
+/** Drop zones at the top of the screen while an icon is lifted. Text labels, no hidden meaning. */
+@Composable
+private fun EditTargets(
+    canUninstall: Boolean,
+    overRemove: Boolean,
+    overUninstall: Boolean,
+    onRemoveBounds: (Rect?) -> Unit,
+    onUninstallBounds: (Rect?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    DisposableEffect(Unit) {
+        onDispose {
+            onRemoveBounds(null)
+            onUninstallBounds(null)
+        }
+    }
+    Row(
+        modifier = modifier.fillMaxWidth().padding(Space.xs),
+        horizontalArrangement = Arrangement.spacedBy(Space.xs),
+    ) {
+        EditTarget(
+            label = stringResource(R.string.classic_drop_remove),
+            danger = false,
+            over = overRemove,
+            onBounds = onRemoveBounds,
+            modifier = Modifier.weight(1f),
+        )
+        if (canUninstall) {
+            EditTarget(
+                label = stringResource(R.string.classic_drop_uninstall),
+                danger = true,
+                over = overUninstall,
+                onBounds = onUninstallBounds,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun EditTarget(
+    label: String,
+    danger: Boolean,
+    over: Boolean,
+    onBounds: (Rect?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val container = if (danger) colors.errorContainer else colors.surfaceVariant
+    val content = if (danger) colors.onErrorContainer else colors.onSurfaceVariant
+    Box(
+        modifier =
+            modifier
+                .heightIn(min = Measure.touch)
+                .background(container, RoundedCornerShape(Radius.field))
+                .border(if (over) StrokeSelected else Stroke, content, RoundedCornerShape(Radius.field))
+                .onGloballyPositioned { onBounds(it.boundsInRoot()) }
+                .padding(horizontal = Space.sm, vertical = Space.xs),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = NonnoType.body, color = content, textAlign = TextAlign.Center)
     }
 }

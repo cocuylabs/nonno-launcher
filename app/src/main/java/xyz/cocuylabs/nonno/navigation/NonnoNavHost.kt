@@ -60,6 +60,7 @@ import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.help.HelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
+import xyz.cocuylabs.nonno.home.ClassicEditActions
 import xyz.cocuylabs.nonno.home.HomeScreen
 import xyz.cocuylabs.nonno.home.HomeTile
 import xyz.cocuylabs.nonno.home.HomeTiles
@@ -218,6 +219,17 @@ fun NonnoNavHost(container: AppContainer) {
                         remember(storedTiles, extras, fixedLayout) {
                             HomeTiles.reconcile(storedTiles, extras, fixedLayout.capacity)
                         }
+                    val resolver = LocalContext.current.contentResolver
+                    val classicEdit =
+                        remember(extras, resolver) {
+                            ClassicEditActions(
+                                onHide = { id -> container.familySettings.hideHomeTile(id, extras) },
+                                canUninstall = { id -> HomeTiles.packageOf(id) in extras },
+                                onUninstall = { id -> HomeTiles.packageOf(id)?.let(container.appDirectory::uninstall) },
+                                onPickPhoto = { uri -> container.homeBackground.save(resolver, uri) },
+                                onRemovePhoto = { container.homeBackground.clear() },
+                            )
+                        }
                     val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
                     val appLabels =
                         remember(layout.order) {
@@ -270,6 +282,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onClassicPlaces = { places ->
                             container.familySettings.noteClassicPlaces(places)
                         },
+                        classicEdit = classicEdit,
                     )
                 }
                 entry<PinKey> {

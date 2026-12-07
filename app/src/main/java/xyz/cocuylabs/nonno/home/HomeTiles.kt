@@ -132,6 +132,10 @@ object HomeTiles {
 
     fun appId(packageName: String): String = APP_PREFIX + packageName
 
+    /** The package behind an app icon, or null for Nonno's own buttons. */
+    fun packageOf(id: String): String? =
+        id.takeIf { it.startsWith(APP_PREFIX) }?.removePrefix(APP_PREFIX)?.takeIf { it.isNotEmpty() }
+
     fun reconcile(
         stored: StoredHomeTiles,
         extraPackages: Set<String>,

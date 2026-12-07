@@ -114,6 +114,7 @@ fun HomeScreen(
     onRemovePage: (Int) -> Unit = {},
     onDiscardEmptyTail: () -> Unit = {},
     onClassicPlaces: (Int) -> Unit = {},
+    classicEdit: ClassicEditActions? = null,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         HomeBackdrop(background)
@@ -138,6 +139,7 @@ fun HomeScreen(
                 onRemovePage = onRemovePage,
                 onDiscardEmptyTail = onDiscardEmptyTail,
                 onPlaces = onClassicPlaces,
+                edit = classicEdit,
             )
         } else {
             Column(
@@ -364,6 +366,7 @@ private fun ClassicColumn(
     onRemovePage: (Int) -> Unit,
     onDiscardEmptyTail: () -> Unit,
     onPlaces: (Int) -> Unit,
+    edit: ClassicEditActions?,
 ) {
     val context = LocalContext.current
     val pages =
@@ -427,6 +430,7 @@ private fun ClassicColumn(
             onDiscardEmptyTail = onDiscardEmptyTail,
             onPlaces = onPlaces,
             modifier = Modifier.fillMaxWidth().weight(1f),
+            editActions = edit,
         )
         if (HomeTiles.HELP !in layout.order) {
             HelpDoor(onHelp)

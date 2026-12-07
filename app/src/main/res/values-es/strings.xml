@@ -259,6 +259,10 @@
     <string name="classic_add_screen">Agregar una pantalla</string>
     <string name="classic_remove_screen">Quitar la última pantalla</string>
     <string name="classic_remove_this">Quitar esta pantalla</string>
+    <string name="classic_drop_remove">Quitar del inicio</string>
+    <string name="classic_drop_uninstall">Desinstalar</string>
+    <string name="classic_photo_change">Cambiar la foto de fondo</string>
+    <string name="classic_photo_remove">Quitar la foto de fondo</string>
     <string name="classic_pages_title">Esta pantalla</string>
     <string name="classic_pages_body">Agrega una pantalla, o quita esta. Los íconos de la pantalla que quitas pasan a la anterior.</string>
     <string name="classic_pages_close">Cerrar</string>

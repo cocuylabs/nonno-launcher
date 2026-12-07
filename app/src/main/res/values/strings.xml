@@ -260,6 +260,10 @@
     <string name="classic_add_screen">Add a screen</string>
     <string name="classic_remove_screen">Remove the last screen</string>
     <string name="classic_remove_this">Remove this screen</string>
+    <string name="classic_drop_remove">Remove from home</string>
+    <string name="classic_drop_uninstall">Uninstall</string>
+    <string name="classic_photo_change">Change the home photo</string>
+    <string name="classic_photo_remove">Remove the home photo</string>
     <string name="classic_pages_title">This screen</string>
     <string name="classic_pages_body">Add a screen, or remove this one. Icons from a removed screen move to the screen before it.</string>
     <string name="classic_pages_close">Close</string>

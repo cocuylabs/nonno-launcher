@@ -259,6 +259,10 @@
     <string name="classic_add_screen">Adicionar uma tela</string>
     <string name="classic_remove_screen">Remover a última tela</string>
     <string name="classic_remove_this">Remover esta tela</string>
+    <string name="classic_drop_remove">Tirar da tela inicial</string>
+    <string name="classic_drop_uninstall">Desinstalar</string>
+    <string name="classic_photo_change">Trocar a foto de fundo</string>
+    <string name="classic_photo_remove">Tirar a foto de fundo</string>
     <string name="classic_pages_title">Esta tela</string>
     <string name="classic_pages_body">Adicione uma tela ou remova esta. Os ícones da tela removida passam para a anterior.</string>
     <string name="classic_pages_close">Fechar</string>
