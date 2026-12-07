@@ -1,10 +1,14 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Nonno Launcher
 
 Open-source Android launcher for older adults (anti-scam, anti-malicious apps, accessibility, trusted family helper). Solo project by JC Mujica (Cocuy Labs). Parent defaults live in `~/Code/jc/CLAUDE.md`.
 
 ## Before you start
 
-Read `docs/NEXT.md` first, then `docs/DECISIONS.md` and `docs/PLAN.md`. Those files are the source of truth from the planning chat. Do not contradict them. Also read `docs/CRITICAL.md`: 14 critical rules (user safety first, never a dead end, fail open, emergency calls always reachable) that no feature may break.
+Read `docs/NEXT.md` first, then `docs/DECISIONS.md` and `docs/PLAN.md`. Those files are the source of truth from the planning chat. Do not contradict them. Also read `docs/CRITICAL.md`: 14 critical rules (user safety first, never a dead end, fail open, emergency calls always reachable) that no feature may break. When two of them clash, the lower number wins. The docs are written in Spanish. `docs/UX-RECOMPOSITION.md` maps each screen to its redesign, and `docs/TEXTOS-REVISION.md` lists user-facing copy still waiting for legal review.
 
 ## Differences from the other projects
 
@@ -12,14 +16,26 @@ This is **native Android (Kotlin + Jetpack Compose)**, not Expo/Next.js: a launc
 
 ## Build & run
 
-Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.versions.toml`), single module `:app`. JDK 17+, Android SDK with platform `android-37.2`.
+Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.versions.toml`), single module `:app`. JDK 17+, Android SDK with platform `android-37.2`. `minSdk` 26.
 
 - Debug build: `./gradlew assemblePlayDebug` (or `assembleFossDebug`).
-- Tests: `./gradlew testPlayDebugUnitTest`. Lint: `./gradlew lintPlayDebug` (warnings are errors).
+- Tests: `./gradlew testPlayDebugUnitTest`. Single class or method: `./gradlew testPlayDebugUnitTest --tests "xyz.cocuylabs.nonno.help.PinHasherTest"` (append `.methodName` for one test). JVM-only unit tests; `unitTests.isReturnDefaultValues = true`.
+- Lint: `./gradlew lintPlayDebug`. Warnings are errors, and `app/lint.xml` makes `MissingTranslation` and `HardcodedText` errors.
+- Kotlin compiler warnings are errors too (`allWarningsAsErrors`): an unused parameter or deprecated API fails the build.
 - Format: `./gradlew spotlessApply` (ktlint, config in `.editorconfig`); CI runs `spotlessCheck`.
+- CI (`.github/workflows/ci.yml`) runs spotlessCheck, unit tests, and lint for **both** flavors, then assembles debug and unsigned R8 release for both. Run `foss` too when a change touches flavor-specific code.
 - Release (R8 on): `./gradlew assemblePlayRelease`. Signing reads git-ignored `keystore.properties` (see `keystore.properties.example`); without it the APK is unsigned.
-- Package: `xyz.cocuylabs.nonno`. Flavors (dimension `distribution`): `play` (official) and `foss`, same features, no paywalled functionality.
+- Package: `xyz.cocuylabs.nonno`. Flavors (dimension `distribution`): `play` (official) and `foss`, same features, no paywalled functionality. `BuildConfig.DISTRIBUTION` tells them apart.
 - Stack: Compose Material 3, Navigation 3, ViewModel + StateFlow, manual DI (`AppContainer`). No network permission, no analytics.
+
+## Architecture
+
+- **Startup:** `NonnoApp` builds one `AppContainer`, then starts `AppWatch` (package-change watcher that quarantines new apps) and re-schedules delivery-window alarms. Everything that needs state reaches it through `(application as NonnoApp).container`.
+- **State:** each store (`HashedPinStore`, `PairingStore`, `FamilySettings`, `QuarantineStore`, `DeliveryWindowStore`, `HomeBackground`, ...) wraps private `SharedPreferences` and exposes flows. No database. Stores must tolerate corrupt or missing values (CRITICAL rule 6).
+- **UI:** a single `MainActivity` (HOME + LAUNCHER intent filters, `singleTask`) hosts `NonnoNavHost`. Routes are `@Serializable` `NavKey`s declared in `navigation/NonnoNavHost.kt`; each `entry<Key>` builds its ViewModel with `viewModelFactory { initializer { ... } }` from container fields. Home is the root: Back there does nothing, and the system Home button bumps `MainActivity.returnHome` to pop the stack back to the grid. Add a screen by adding a key and an entry there.
+- **Other entry points** (all in the manifest): `NonnoCallScreeningService` (must return within 5 s and fail open via `runCatching`; the scoring itself is the pure, tested `CallRiskScorer`), `CallWarningReceiver` (notification actions), `FamilyAlertActivity`, `NewAppActivity` (new-app quarantine decision), `DeliveryLinkActivity` (`nonno://delivery` deep link), `DeliveryAlarmReceiver` (also on boot).
+- **Screen shell:** build screens on `ui/NonnoScreen` and the shared pieces in `ui/NonnoComponents.kt`. Sizes and gaps come from `ui/theme/Tokens.kt` (`Space`, `Radius`, `Measure`), not raw `dp`. Text scale is capped at 2× (`FontScale.kt`).
+- **Feature flags:** `ui/theme/UxFlags` holds redesign ideas that change a product rule; they stay off until JC confirms them.
 
 ## Workflow
 
@@ -27,7 +43,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 - Conventional commits (`feat:` / `fix:` / `chore:` / `docs:` ...). Sign off with `-s` (DCO).
 - The repo is [github.com/cocuylabs/nonno-launcher](https://github.com/cocuylabs/nonno-launcher) (public, `cocuylabs` org). Do not push until JC asks for that push.
 - Ship fast; tests only for tricky logic (call-risk scoring, pairing/QR, approval flow, PIN).
-- Strict Kotlin, no hardcoded strings (English source in `values/`, plus `values-es/` and `values-pt-rBR/`).
+- Strict Kotlin (no `!!`), no hardcoded strings (English source in `values/`, plus `values-es/` and `values-pt-rBR/`).
 
 ## Product rules (do not break)
 
@@ -42,16 +58,18 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 
 Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, secondary `#43506B`, primary `#0B4F6C`, action `#0A6B3F`, danger `#A61B1B`, warning `#FFD166`, dark background `#0F1B2E`. Logo: shield variant of the second "n" ("no-no"). Sketches live in `design/`.
 
+`Nonno Launcher Design System/` is a JSX/HTML design kit (components, guidelines, icons) used as the visual reference. It is not compiled into the app; its `SKILL.md` covers prototyping with it.
+
 ## Where things are
 
-- `app/src/main/java/xyz/cocuylabs/nonno/` code: `home/` (launcher screen), `help/` (PIN gate + help), `callscreening/` (`NonnoCallScreeningService` + pure `CallRiskScorer`), `apps/` (launching real apps), `navigation/`, `ui/theme/`, `clock/`.
+- `app/src/main/java/xyz/cocuylabs/nonno/` code: `home/` (basic and classic home layouts, tiles, background photo), `help/` (PIN gate + help), `family/` (pairing, Options, SOS, messages, silenced numbers), `callscreening/` (`NonnoCallScreeningService` + pure `CallRiskScorer`), `apps/` (launching real apps, quarantine, careful-app notice, storage), `delivery/` (delivery window), `navigation/`, `ui/` (screen shell, components, `theme/`), `clock/`.
 - `app/src/main/res/` strings in `values/` (English source), `values-es/`, `values-pt-rBR/`; font in `font/`.
-- `app/src/test/` unit tests (risk scoring, PIN logic).
+- `app/src/test/` unit tests, one package per feature.
 - `.github/workflows/ci.yml` CI, `.github/dependabot.yml`.
 - `docs/` — start with `NEXT.md`, then `DECISIONS.md` and `PLAN.md`. `design/` logo sketches. `store-listing/` Google Play texts per locale (`en-US`, `es-419`, `pt-BR`).
 - `third_party/` licenses of bundled assets (Atkinson Hyperlegible Next, OFL).
 
-## Known placeholders (must not ship)
+## Current behavior (keep consistent)
 
 - The PIN is chosen on the phone and stored as a salted hash (`HashedPinStore`). There is no default PIN.
 - The family tile opens a paired helper, or explains that pairing is in Help. Call warnings are notifications. The service always allows the call, and silences only after an explicit opt-in.
