@@ -1,51 +1,68 @@
 # Privacy policy — Nonno Launcher
 
-_Draft written by the product manager on 2026-12-04. Not legal advice. JC reviews and approves before it is published or linked from Google Play._
+Effective date: 7 December 2026.
 
-**Short version:** Nonno Launcher does not collect, send, or sell your data. The app has no Internet permission and no servers. Everything it knows stays on this phone.
+**Short version:** Nonno Launcher does not collect, send, sell, or share your data. The app has no Internet permission and no servers. Everything it knows stays on this phone, and Cocuy Labs never receives it.
+
+## Who is responsible
+
+Nonno Launcher is made by Cocuy Labs. Contact: hello@cocuylabs.xyz. Because the app sends nothing to us, Cocuy Labs does not hold any personal data from inside the app.
 
 ## What Nonno stores on the phone
 
-- **Settings the family helper chooses:** home mode, allowed apps, tile order, text size, theme, delivery-window options, and similar.
-- **The PIN, as a hash.** The PIN is never stored in plain text. A recovery code is shown once and only its hash is kept.
-- **A paired family member's name and phone number**, and a random secret created when you pair in person. Nothing is sent to anyone when you pair.
-- **A list of silenced numbers** the helper chose, and a local log of the last calls Nonno silenced (number, date, level; at most 100). You can remove entries.
-- **A reduced copy of the home photo** you pick, in Nonno's private folder. Turning the photo off deletes it.
-- **Which apps were already installed**, so a new app can wait for the helper's approval.
+All of this is kept in Nonno's private storage on the phone, where other apps cannot read it.
 
-None of this is included in Android backups (`allowBackup` is off), and none of it leaves the phone.
+- **Settings the family helper chooses:** home mode, allowed and hidden apps, button order, text size, theme, call-warning and silence options, and delivery-window options.
+- **The PIN, as a salted hash.** The PIN is never stored in plain text. A recovery code is shown once and only its hash is kept. Nonno also counts wrong tries, to make guessing slower.
+- **The paired family member's phone number**, and a random secret created when you pair in person. Nothing is sent to anyone when you pair.
+- **Recent incoming call numbers** with their time (at most 100; numbers older than one hour are dropped when the next call comes in): to notice the same number calling again and again, or many numbers that start the same way.
+- **Numbers you marked as "It's a delivery"**, for 24 hours, so their next call is not warned about.
+- **Silenced and always-ring numbers** the helper chose, and a log of the last calls Nonno silenced (number, date, warning level; at most 100). You can remove entries.
+- **A reduced copy of the home photo** you pick. Turning the photo off deletes it.
+- **Which apps are installed and which ones the helper allowed**, so a new app can wait for approval.
+- **The phone's two-letter country code**, read from the SIM (see below).
+
+None of this is included in Android backups or device-to-device transfers, and none of it leaves the phone.
 
 ## What Nonno reads, and why
 
-- **Incoming call numbers** (call-screening role): to show a warning and, only if the helper turned it on, to silence a suspicious call. The score is calculated on the phone. A call is never rejected by default. Hidden numbers are not seen by any screening app.
-- **Contacts** (optional permission): only to avoid silencing a saved contact. Names are not copied or sent anywhere.
-- **Approximate location** (optional permission): only after you tap "I need help", to add a map link to a message. You press Send yourself.
-- **Notifications** (optional permission): to show the call warning and delivery-window reminders.
-- **The list of launchable apps:** to build the home screen and the allowed-apps list.
-- **The phone's country** (from the SIM card, or from the mobile network if there is no SIM; no permission needed): to tell a local call from an international one, to recognize local emergency numbers, and to read a phone number typed without a country code. Only the two-letter country code is kept, on the phone.
+- **Incoming call numbers** (call-screening role, which you turn on): to show a warning and, only if the helper turned it on, to silence a suspicious call. The check runs on the phone. A call is never rejected. Calls that hide their number are not seen by any screening app.
+- **Contacts** (optional permission): only to check whether a number is saved, so a saved contact is never silenced or warned about, and to show the helper if a number is saved. Contacts are not copied or sent anywhere.
+- **Approximate location** (optional permission): only after you tap "I need help", to add a map link to a message. You press Send yourself. If you say no, the message still works without a map.
+- **Notifications** (optional permission): to show call warnings, new-app notices, and delivery-window reminders.
+- **The list of installed apps that can be opened:** to build the home screen and notice new apps.
+- **The phone's country** (from the SIM card, or from the mobile network if there is no SIM; no permission needed): to tell a local call from an international one, to recognize local emergency numbers, and to read a phone number typed without a country code.
 
-Nonno does **not** read your messages, WhatsApp, Facebook, SMS, or your call history, and does not use accessibility services.
+Nonno does **not** read your messages, WhatsApp, Facebook, SMS, or call history, and does not use accessibility services.
 
 ## Messages you send
 
-When Nonno helps write a message to your family (help request, "I don't know this number", a delivery-window link), it opens your own messaging app with the text filled in. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handle that message under their own privacy terms.
+When Nonno helps write a message to your family (help request, "I don't know this number", a delivery-window link), it opens your own messaging app with the text filled in. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
+
+## Buying the app
+
+Nonno is bought through Google Play. Google handles the payment under its own privacy policy. Cocuy Labs receives the sales reports that Google Play gives every developer, not anything from inside the app.
 
 ## Sharing and sale
 
-Nonno shares nothing with the developers or anyone else, because it has no way to send data off the phone. There is no analytics, advertising, or crash-reporting service.
+Nonno shares nothing with Cocuy Labs or anyone else, because it has no way to send data off the phone. There is no analytics, advertising, or crash-reporting service. We do not sell or share personal information.
+
+## Your rights and choices
+
+Wherever you live, you can see, change, or delete what Nonno saved, directly on the phone. The helper can remove silenced numbers, the photo, and the pairing inside the app. Clearing Nonno's storage in Android settings, or uninstalling it, deletes everything. Because Cocuy Labs holds no data from the app, there is nothing for us to export or delete, but you can write to hello@cocuylabs.xyz with any question.
+
+## Security
+
+Everything stays in Nonno's private storage. The PIN and recovery code are stored only as salted hashes, and Help, Options, and the pairing settings are behind the PIN.
 
 ## Children
 
 Nonno is made for older adults and their families and is not directed at children.
 
-## Your control
-
-Uninstalling Nonno or clearing its storage in Android settings deletes everything it saved. Inside the app, the helper can remove silenced numbers, the photo, and the pairing.
-
 ## Changes
 
-If a future version needs to send data (for example, an optional backup), this policy will change first and the app will ask for consent. The history is in this repository.
+If a future version needs to send data (for example, an optional backup), this policy will change first and the app will ask for consent before anything is sent. The full history of this policy is public at https://github.com/cocuylabs/nonno-launcher.
 
 ## Contact
 
-Cocuy Labs — `[contact email: JC to confirm]`. Open source: https://github.com/cocuylabs/nonno-launcher
+Cocuy Labs — hello@cocuylabs.xyz. Source code: https://github.com/cocuylabs/nonno-launcher
