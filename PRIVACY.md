@@ -22,6 +22,7 @@ None of this is included in Android backups (`allowBackup` is off), and none of 
 - **Approximate location** (optional permission): only after you tap "I need help", to add a map link to a message. You press Send yourself.
 - **Notifications** (optional permission): to show the call warning and delivery-window reminders.
 - **The list of launchable apps:** to build the home screen and the allowed-apps list.
+- **The phone's country** (from the SIM card, or from the mobile network if there is no SIM; no permission needed): to tell a local call from an international one, to recognize local emergency numbers, and to read a phone number typed without a country code. Only the two-letter country code is kept, on the phone.
 
 Nonno does **not** read your messages, WhatsApp, Facebook, SMS, or your call history, and does not use accessibility services.
 
