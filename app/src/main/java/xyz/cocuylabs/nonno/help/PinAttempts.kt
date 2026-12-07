@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import xyz.cocuylabs.nonno.apps.AttemptGate
 
-/** Wrong PIN and recovery tries. Kept apart from the PIN record, which is cleared on every save. */
+/** Wrong tries for one kind of code. Kept apart from the PIN record, which is cleared on every save. */
 interface PinAttemptStore {
     fun read(): AttemptGate
 
@@ -13,8 +13,9 @@ interface PinAttemptStore {
 
 internal class SharedPrefsPinAttemptStore(
     context: Context,
+    prefsName: String,
 ) : PinAttemptStore {
-    private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val prefs = context.applicationContext.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
 
     // A corrupt value must not lock the person out of Help: it reads as no failures.
     override fun read(): AttemptGate =
@@ -34,10 +35,13 @@ internal class SharedPrefsPinAttemptStore(
         }
     }
 
-    private companion object {
-        const val PREFS_NAME = "nonno_pin_attempts"
-        const val KEY_FAILURES = "failures"
-        const val KEY_LOCKED_UNTIL = "locked_until"
-        const val KEY_LOCKOUTS = "lockouts"
+    companion object {
+        const val PIN_PREFS = "nonno_pin_attempts"
+
+        // CRITICAL rule 7: a PIN lockout must never block the way out, so the recovery code counts apart.
+        const val RECOVERY_PREFS = "nonno_recovery_attempts"
+        private const val KEY_FAILURES = "failures"
+        private const val KEY_LOCKED_UNTIL = "locked_until"
+        private const val KEY_LOCKOUTS = "lockouts"
     }
 }

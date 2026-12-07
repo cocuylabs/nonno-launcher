@@ -742,6 +742,7 @@ private fun PinRoute(
                             container.pinStore,
                             replacing,
                             container.pinAttempts,
+                            container.recoveryAttempts,
                         )
                     }
                 },

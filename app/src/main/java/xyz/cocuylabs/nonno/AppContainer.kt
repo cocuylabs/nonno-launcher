@@ -28,7 +28,9 @@ class AppContainer(
     val appLauncher: AppLauncher = PackageManagerAppLauncher(appContext)
 
     val pinStore: PinStore = HashedPinStore(SharedPrefsPinRecordStore(appContext))
-    val pinAttempts: PinAttemptStore = SharedPrefsPinAttemptStore(appContext)
+    val pinAttempts: PinAttemptStore = SharedPrefsPinAttemptStore(appContext, SharedPrefsPinAttemptStore.PIN_PREFS)
+    val recoveryAttempts: PinAttemptStore =
+        SharedPrefsPinAttemptStore(appContext, SharedPrefsPinAttemptStore.RECOVERY_PREFS)
     val pairingStore: PairingStore = SharedPrefsPairingStore(appContext)
     val familySettings: FamilySettings = FamilySettings(appContext)
     val homeBackground: HomeBackground = HomeBackground(appContext)

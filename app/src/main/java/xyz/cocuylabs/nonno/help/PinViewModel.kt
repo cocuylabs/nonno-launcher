@@ -43,6 +43,7 @@ class PinViewModel(
     private val store: PinStore,
     replacing: Boolean,
     private val attempts: PinAttemptStore,
+    private val recoveryAttempts: PinAttemptStore,
     private val clock: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
     private val _state =
@@ -50,7 +51,7 @@ class PinViewModel(
             PinUiState(
                 step = if (store.hasPin() && !replacing) PinStep.Unlock else PinStep.Choose,
                 replacing = replacing,
-            ).withLock(attempts.read(), clock()),
+            ).let { it.withLock(gateFor(it.step).read(), clock()) },
         )
     val state: StateFlow<PinUiState> = _state.asStateFlow()
 
@@ -120,7 +121,7 @@ class PinViewModel(
                     if (current.digits.length < PIN_LENGTH) {
                         current
                     } else {
-                        guarded(current, store::verifyPin, PinError.WrongPin) {
+                        guarded(current, attempts, store::verifyPin, PinError.WrongPin) {
                             current.copy(done = true, digits = "", error = null)
                         }
                     }
@@ -130,7 +131,8 @@ class PinViewModel(
                     if (current.digits.length < RECOVERY_LENGTH) {
                         current
                     } else {
-                        guarded(current, store::verifyRecovery, PinError.WrongRecovery) {
+                        guarded(current, recoveryAttempts, store::verifyRecovery, PinError.WrongRecovery) {
+                            attempts.write(attempts.read().succeeded())
                             current.copy(
                                 step = PinStep.Choose,
                                 digits = "",
@@ -150,24 +152,31 @@ class PinViewModel(
 
     /** Called when the wait has passed, so the screen stops saying it is locked. */
     fun onLockEnded() {
-        _state.updateValue { it.withLock(attempts.read(), clock()) }
+        _state.updateValue { it.withLock(gateFor(it.step).read(), clock()) }
     }
+
+    private fun gateFor(step: PinStep): PinAttemptStore =
+        when (step) {
+            PinStep.EnterRecovery -> recoveryAttempts
+            else -> attempts
+        }
 
     private fun guarded(
         current: PinUiState,
+        gates: PinAttemptStore,
         verify: (String) -> Boolean,
         wrong: PinError,
         onRight: () -> PinUiState,
     ): PinUiState {
         val now = clock()
-        val gate = attempts.read()
+        val gate = gates.read()
         if (gate.locked(now)) return current.copy(digits = "").withLock(gate, now)
         if (verify(current.digits)) {
-            attempts.write(gate.succeeded())
+            gates.write(gate.succeeded())
             return onRight()
         }
         val next = gate.failed(now)
-        attempts.write(next)
+        gates.write(next)
         return current.copy(digits = "", error = wrong).withLock(next, now)
     }
 
@@ -176,7 +185,9 @@ class PinViewModel(
             if (current.step != PinStep.Unlock) {
                 current
             } else {
-                current.copy(step = PinStep.EnterRecovery, digits = "", error = null)
+                current
+                    .copy(step = PinStep.EnterRecovery, digits = "", error = null)
+                    .withLock(recoveryAttempts.read(), clock())
             }
         }
     }
@@ -201,7 +212,7 @@ class PinViewModel(
                 }
 
                 PinStep.EnterRecovery -> {
-                    current.copy(step = PinStep.Unlock, digits = "", error = null)
+                    current.copy(step = PinStep.Unlock, digits = "", error = null).withLock(attempts.read(), clock())
                 }
 
                 PinStep.Choose -> {
