@@ -45,12 +45,18 @@ class QuarantineStore(
         setAllowed(packageName, allowed = true)
     }
 
-    fun gate(): AttemptGate = AttemptGate(prefs.getInt(KEY_FAILURES, 0), prefs.getLong(KEY_LOCKED_UNTIL, 0))
+    fun gate(): AttemptGate =
+        AttemptGate(
+            failures = prefs.getInt(KEY_FAILURES, 0),
+            lockedUntilMillis = prefs.getLong(KEY_LOCKED_UNTIL, 0),
+            lockouts = prefs.getInt(KEY_LOCKOUTS, 0),
+        )
 
     fun saveGate(gate: AttemptGate) {
         prefs.edit {
             putInt(KEY_FAILURES, gate.failures)
             putLong(KEY_LOCKED_UNTIL, gate.lockedUntilMillis)
+            putInt(KEY_LOCKOUTS, gate.lockouts)
         }
     }
 
@@ -70,5 +76,6 @@ class QuarantineStore(
         const val KEY_APPROVED = "approved"
         const val KEY_FAILURES = "approval_failures"
         const val KEY_LOCKED_UNTIL = "approval_locked_until"
+        const val KEY_LOCKOUTS = "approval_lockouts"
     }
 }

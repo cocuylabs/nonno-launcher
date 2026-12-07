@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import xyz.cocuylabs.nonno.apps.AttemptGate
 
 enum class PinStep {
     Choose,
@@ -17,6 +18,7 @@ enum class PinError {
     WrongPin,
     Mismatch,
     WrongRecovery,
+    Locked,
 }
 
 data class PinUiState(
@@ -28,24 +30,27 @@ data class PinUiState(
     val cameFromRecovery: Boolean = false,
     val replacing: Boolean = false,
     val done: Boolean = false,
+    val lockedUntilMillis: Long = 0,
 ) {
     /** Avoid leaking the PIN or the recovery code into logs. */
     override fun toString(): String =
         "PinUiState(step=$step, digits=${digits.length}, pending=${pendingPin.length}, " +
             "error=$error, recovery=${recoveryCode?.length}, cameFromRecovery=$cameFromRecovery, " +
-            "replacing=$replacing, done=$done)"
+            "replacing=$replacing, done=$done, lockedUntil=$lockedUntilMillis)"
 }
 
 class PinViewModel(
     private val store: PinStore,
     replacing: Boolean,
+    private val attempts: PinAttemptStore,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
     private val _state =
         MutableStateFlow(
             PinUiState(
                 step = if (store.hasPin() && !replacing) PinStep.Unlock else PinStep.Choose,
                 replacing = replacing,
-            ),
+            ).withLock(attempts.read(), clock()),
         )
     val state: StateFlow<PinUiState> = _state.asStateFlow()
 
@@ -56,7 +61,7 @@ class PinViewModel(
             if (current.done || current.digits.length >= max) {
                 current
             } else {
-                current.copy(digits = current.digits + digit, error = null)
+                current.copy(digits = current.digits + digit, error = current.lockedError())
             }
         }
     }
@@ -68,7 +73,7 @@ class PinViewModel(
             ) {
                 current
             } else {
-                current.copy(digits = current.digits.dropLast(1), error = null)
+                current.copy(digits = current.digits.dropLast(1), error = current.lockedError())
             }
         }
     }
@@ -112,20 +117,20 @@ class PinViewModel(
                 }
 
                 PinStep.Unlock -> {
-                    when {
-                        current.digits.length < PIN_LENGTH -> current
-                        store.verifyPin(current.digits) -> current.copy(done = true, digits = "", error = null)
-                        else -> current.copy(digits = "", error = PinError.WrongPin)
+                    if (current.digits.length < PIN_LENGTH) {
+                        current
+                    } else {
+                        guarded(current, store::verifyPin, PinError.WrongPin) {
+                            current.copy(done = true, digits = "", error = null)
+                        }
                     }
                 }
 
                 PinStep.EnterRecovery -> {
-                    when {
-                        current.digits.length < RECOVERY_LENGTH -> {
-                            current
-                        }
-
-                        store.verifyRecovery(current.digits) -> {
+                    if (current.digits.length < RECOVERY_LENGTH) {
+                        current
+                    } else {
+                        guarded(current, store::verifyRecovery, PinError.WrongRecovery) {
                             current.copy(
                                 step = PinStep.Choose,
                                 digits = "",
@@ -134,10 +139,6 @@ class PinViewModel(
                                 replacing = true,
                             )
                         }
-
-                        else -> {
-                            current.copy(digits = "", error = PinError.WrongRecovery)
-                        }
                     }
                 }
 
@@ -145,6 +146,29 @@ class PinViewModel(
                     current
                 }
             }
+    }
+
+    /** Called when the wait has passed, so the screen stops saying it is locked. */
+    fun onLockEnded() {
+        _state.updateValue { it.withLock(attempts.read(), clock()) }
+    }
+
+    private fun guarded(
+        current: PinUiState,
+        verify: (String) -> Boolean,
+        wrong: PinError,
+        onRight: () -> PinUiState,
+    ): PinUiState {
+        val now = clock()
+        val gate = attempts.read()
+        if (gate.locked(now)) return current.copy(digits = "").withLock(gate, now)
+        if (verify(current.digits)) {
+            attempts.write(gate.succeeded())
+            return onRight()
+        }
+        val next = gate.failed(now)
+        attempts.write(next)
+        return current.copy(digits = "", error = wrong).withLock(next, now)
     }
 
     fun onForgot() {
@@ -220,6 +244,19 @@ class PinViewModel(
         value = transform(value)
     }
 }
+
+private fun PinUiState.withLock(
+    gate: AttemptGate,
+    nowMillis: Long,
+): PinUiState =
+    when {
+        gate.locked(nowMillis) -> copy(error = PinError.Locked, lockedUntilMillis = gate.lockedUntilMillis)
+        error == PinError.Locked -> copy(error = null, lockedUntilMillis = 0)
+        else -> copy(lockedUntilMillis = 0)
+    }
+
+/** Typing clears a wrong-PIN message, but the lock message stays until the wait is over. */
+private fun PinUiState.lockedError(): PinError? = error.takeIf { it == PinError.Locked }
 
 private fun PinStep.maxDigits(): Int? =
     when (this) {

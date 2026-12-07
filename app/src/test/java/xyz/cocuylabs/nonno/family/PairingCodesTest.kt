@@ -84,6 +84,15 @@ class ApprovalCodesTest {
         assertFalse(ApprovalCodes.matches(secret, "12345", now))
         assertEquals("", ApprovalCodes.code("nope", now))
     }
+
+    @Test
+    fun aHelperClockAFewSecondsAheadStillMatches() {
+        val now = ApprovalCodes.WINDOW_MILLIS * 6 - 10_000L
+        val ahead = ApprovalCodes.code(secret, now + 15_000L)
+        val twoAhead = ApprovalCodes.code(secret, now + (2 * ApprovalCodes.WINDOW_MILLIS))
+        assertTrue(ApprovalCodes.matches(secret, ahead, now))
+        assertFalse(ApprovalCodes.matches(secret, twoAhead, now))
+    }
 }
 
 class HelperNumbersTest {

@@ -199,7 +199,7 @@
     <string name="apps_tell">Avisar meu familiar</string>
     <string name="apps_tell_body">Um app novo foi instalado: %1$s. Ele veio de %2$s. Por favor, veja isso comigo.</string>
     <string name="apps_wrong">Esse código não está certo.</string>
-    <string name="apps_locked">Tentativas demais. Espere um minuto e tente de novo.</string>
+    <string name="locked_until">Tentativas demais. Próxima tentativa: %1$s.</string>
     <string name="apps_need_pin">Primeiro escolha um PIN em Ajuda. O código de recuperação não serve aqui. Depois de emparelhar, o código de 6 dígitos de quem ajuda também serve.</string>
     <string name="apps_settings_body">Estes apps ficam fora da tela inicial. Permitir adiciona um no Básico e no Clássico. Remover abre o desinstalador do telefone. O Nonno não consegue fechar um app que abre sozinho.</string>
     <string name="apps_notice_one">Foi instalado hoje. Toque para decidir.</string>
@@ -268,6 +268,7 @@
     <string name="classic_page_layout_body">Quantas colunas cada tela do clássico usa. Leva as fileiras que couberem. Com texto grande há menos colunas para o nome ficar inteiro.</string>
     <plurals name="classic_page_columns">
         <item quantity="one">%d coluna</item>
+        <item quantity="many">%d colunas</item>
         <item quantity="other">%d colunas</item>
     </plurals>
     <string name="classic_fixed_layout_body">Ficam em todas as telas do clássico. Se você escolhe menos, os ícones que sobram voltam para uma tela. Se quiser mais de quatro, use duas fileiras. Com texto grande há menos colunas para o nome ficar inteiro.</string>

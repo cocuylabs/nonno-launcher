@@ -54,7 +54,7 @@ internal fun DeliveryHoursScreen(
         onBack = onBack,
         bottom = {
             WideButton(stringResource(R.string.delivery_open_action), onClick = {
-                store.start(DeliveryLinks.untilFor(selected, now))
+                store.start(DeliveryLinks.untilFor(selected, System.currentTimeMillis()))
                 onDone()
             })
         },

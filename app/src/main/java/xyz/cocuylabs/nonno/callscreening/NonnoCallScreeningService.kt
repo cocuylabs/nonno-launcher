@@ -28,7 +28,7 @@ class NonnoCallScreeningService : CallScreeningService() {
 
     private data class QuietChoice(
         val quiet: CallQuiet,
-        val savedContact: Boolean,
+        val contact: ContactMatch? = null,
     )
 
     override fun onScreenCall(callDetails: Call.Details) {
@@ -56,23 +56,38 @@ class NonnoCallScreeningService : CallScreeningService() {
                 scoredRisk to deliveryUntil
             }.getOrNull()
         val scored = risk?.first
-        val now = System.currentTimeMillis()
-        val prefs = BanPrefs(this)
+        val ring = QuietChoice(CallQuiet.RING)
+        // CRITICAL rules 5 and 6: a corrupt pref or a failed lookup must still answer, and ring.
         val choice =
             if (scored == null) {
-                QuietChoice(CallQuiet.RING, savedContact = false)
+                ring
             } else {
-                decide(prefs, scored.level, digits, now)
+                runCatching { decide(BanPrefs(this), scored.level, digits, System.currentTimeMillis()) }
+                    .getOrDefault(ring)
             }
         respondToCall(callDetails, response(choice.quiet != CallQuiet.RING))
         if (choice.quiet == CallQuiet.QUIET_BAN && scored != null) {
             val levelName = scored.level.name
-            val saved = runCatching { prefs.recordBanSilence(digits, levelName, System.currentTimeMillis()) }
+            val saved = runCatching { BanPrefs(this).recordBanSilence(digits, levelName, System.currentTimeMillis()) }
             if (saved.isFailure) Log.i(TAG, "quiet log was not saved")
         }
         val shown = risk ?: return
         Log.i(TAG, "incoming call risk=${shown.first.level} score=${shown.first.score}")
-        if (!choice.savedContact) CallWarningNotifier.show(this, shown.first, digits, shown.second)
+        // The phone already rings, so this lookup does not delay the call.
+        val warn =
+            runCatching {
+                val contact = choice.contact ?: ContactBook.lookup(this, digits)
+                warnsAbout(
+                    risk = shown.first,
+                    savedContact = contact is ContactMatch.Named,
+                    whitelisted = BanPrefs(this).whitelist().any { HelperNumbers.sameDigits(it, digits) },
+                    emergency = HelperNumbers.isEmergency(digits),
+                )
+            }.getOrDefault(shown.first.warns)
+        if (warn) {
+            val warned = runCatching { CallWarningNotifier.show(this, shown.first, digits, shown.second) }
+            if (warned.isFailure) Log.i(TAG, "call warning was not shown")
+        }
     }
 
     /**
@@ -98,7 +113,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                 digits = digits,
                 now = now,
             )
-        if (preview == CallQuiet.RING) return QuietChoice(CallQuiet.RING, savedContact = false)
+        if (preview == CallQuiet.RING) return QuietChoice(CallQuiet.RING)
         val match = ContactBook.lookup(this, digits)
         val quiet =
             quietCall(
@@ -112,7 +127,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                 digits = digits,
                 now = now,
             )
-        return QuietChoice(quiet, savedContact = match is ContactMatch.Named)
+        return QuietChoice(quiet, match)
     }
 
     private fun Call.Details.verification(): CallerVerification =

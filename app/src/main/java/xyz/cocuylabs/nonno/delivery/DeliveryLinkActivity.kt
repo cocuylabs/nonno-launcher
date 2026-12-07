@@ -20,7 +20,10 @@ class DeliveryLinkActivity : ComponentActivity() {
         val secret = container.pairingStore.record()?.secret
         val accepted = request != null && secret != null && DeliveryLinks.accepts(secret, request, now)
         val blocked = container.familySettings.deliveryStart.value == DeliveryStart.OFF
-        if (accepted && !blocked) container.deliveryWindows.start(request.untilMillis)
+        // A link only extends the window. Ending it early asks for the PIN, so an older link must not shorten it.
+        val current = container.deliveryWindows.currentUntil(now)
+        val shownUntil = if (accepted) maxOf(current, request.untilMillis) else current
+        if (accepted && !blocked && request.untilMillis > current) container.deliveryWindows.start(request.untilMillis)
         val message =
             when {
                 blocked -> {
@@ -30,7 +33,7 @@ class DeliveryLinkActivity : ComponentActivity() {
                 accepted -> {
                     getString(
                         R.string.delivery_link_ok,
-                        formatDeliveryTime(request.untilMillis, resources.configuration.locales[0]),
+                        formatDeliveryTime(shownUntil, resources.configuration.locales[0]),
                     )
                 }
 

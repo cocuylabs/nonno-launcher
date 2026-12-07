@@ -97,9 +97,9 @@ internal fun ClassicBoard(
     onDrop: (String, ClassicDrop) -> Unit,
     onAddPage: (Int) -> Unit,
     onRemovePage: (Int) -> Unit,
+    modifier: Modifier = Modifier,
     onDiscardEmptyTail: () -> Unit = {},
     onPlaces: (Int) -> Unit = {},
-    modifier: Modifier = Modifier,
     pagerHeight: Dp? = null,
 ) {
     val pagerState = rememberPagerState { pages.size.coerceAtLeast(1) }

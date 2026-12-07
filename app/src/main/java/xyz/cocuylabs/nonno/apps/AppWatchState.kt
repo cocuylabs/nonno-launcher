@@ -50,16 +50,21 @@ fun reconcileApps(
     val arrived = present - state.known
     return AppWatchState(
         seeded = true,
-        known = state.known + present,
+        // An uninstalled app is forgotten, so installing it again sends it back to the queue.
+        known = present,
         pending = (state.pending + arrived) intersect present,
         approved = state.approved intersect present,
     )
 }
 
-/** Five wrong codes lock approval for one minute. The code is what allows a new app. */
+/**
+ * Five wrong codes lock for one minute. Each later lock doubles the wait, up to 30 minutes,
+ * so a 4-digit PIN cannot be guessed while someone talks the person through it.
+ */
 data class AttemptGate(
     val failures: Int = 0,
     val lockedUntilMillis: Long = 0,
+    val lockouts: Int = 0,
 ) {
     fun locked(nowMillis: Long): Boolean = nowMillis < lockedUntilMillis
 
@@ -70,13 +75,9 @@ data class AttemptGate(
     ): AttemptGate {
         if (locked(nowMillis)) return this
         val next = failures + 1
-        return if (next >=
-            limit
-        ) {
-            AttemptGate(failures = 0, lockedUntilMillis = nowMillis + lockMillis)
-        } else {
-            copy(failures = next)
-        }
+        if (next < limit) return copy(failures = next)
+        val wait = (lockMillis shl lockouts.coerceIn(0, MAX_DOUBLINGS)).coerceAtMost(MAX_LOCK_MILLIS)
+        return AttemptGate(failures = 0, lockedUntilMillis = nowMillis + wait, lockouts = lockouts + 1)
     }
 
     fun succeeded(): AttemptGate = AttemptGate()
@@ -84,5 +85,7 @@ data class AttemptGate(
     private companion object {
         const val FAILURE_LIMIT = 5
         const val LOCK_MILLIS = 60_000L
+        const val MAX_LOCK_MILLIS = 30 * 60_000L
+        const val MAX_DOUBLINGS = 5
     }
 }

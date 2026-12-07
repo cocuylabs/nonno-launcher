@@ -13,16 +13,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.Hyphens
+import kotlinx.coroutines.delay
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.ApprovalCodes
 import xyz.cocuylabs.nonno.family.MessageIntents
 import xyz.cocuylabs.nonno.family.PairingStore
@@ -126,12 +130,18 @@ private fun NewAppDetail(
                 stringResource(R.string.apps_origin_unknown)
             }
         }
-    var code by remember { mutableStateOf("") }
-    var wrong by remember { mutableStateOf(false) }
-    var cannotSend by remember { mutableStateOf(false) }
+    // Keyed to the app, so a code typed for one app never approves the next one.
+    var code by remember(packageName) { mutableStateOf("") }
+    var wrong by remember(packageName) { mutableStateOf(false) }
+    var cannotSend by remember(packageName) { mutableStateOf(false) }
     var gate by remember { mutableStateOf(store.gate()) }
-    val now = System.currentTimeMillis()
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val locked = gate.locked(now)
+    LaunchedEffect(gate.lockedUntilMillis) {
+        val wait = gate.lockedUntilMillis - System.currentTimeMillis()
+        if (wait > 0) delay(wait)
+        now = System.currentTimeMillis()
+    }
     val context = LocalContext.current
     val record = pairing.record()
     val helper = record?.takeIf { it.role == PhoneRole.HOME }?.helperE164
@@ -152,6 +162,7 @@ private fun NewAppDetail(
                     }
                     val accepted = acceptsApproval(pinStore, pairing, code, System.currentTimeMillis())
                     if (accepted) {
+                        code = ""
                         store.saveGate(fresh.succeeded())
                         store.approve(packageName)
                         NewAppNotifier.cancel(context)
@@ -221,7 +232,10 @@ private fun NewAppDetail(
             )
             if (locked) {
                 Text(
-                    stringResource(R.string.apps_locked),
+                    stringResource(
+                        R.string.locked_until,
+                        formatDeliveryTime(gate.lockedUntilMillis, LocalConfiguration.current.locales[0]),
+                    ),
                     style = NonnoType.body,
                     color = MaterialTheme.colorScheme.error,
                 )

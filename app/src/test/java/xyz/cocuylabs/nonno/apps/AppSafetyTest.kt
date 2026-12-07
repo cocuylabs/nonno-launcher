@@ -59,6 +59,15 @@ class AppWatchStateTest {
         val next = reconcileApps(waiting, installed = emptySet(), selfPackage = "xyz.cocuylabs.nonno")
         assertTrue(next.pending.isEmpty())
     }
+
+    @Test
+    fun aReinstalledAppWaitsForApprovalAgain() {
+        val approved = AppWatchState(seeded = true, known = setOf("com.whatsapp"), approved = setOf("com.whatsapp"))
+        val removed = reconcileApps(approved, installed = emptySet(), selfPackage = "xyz.cocuylabs.nonno")
+        val back = reconcileApps(removed, installed = setOf("com.whatsapp"), selfPackage = "xyz.cocuylabs.nonno")
+        assertEquals(setOf("com.whatsapp"), back.pending)
+        assertTrue(back.approved.isEmpty())
+    }
 }
 
 class AttemptGateTest {
@@ -72,6 +81,20 @@ class AttemptGateTest {
         assertFalse(gate.locked(61_000))
         assertEquals(gate, gate.failed(nowMillis = 1_000))
         assertEquals(AttemptGate(), gate.succeeded())
+    }
+
+    @Test
+    fun eachLockDoublesTheWaitUpToHalfAnHour() {
+        var gate = AttemptGate()
+        var now = 0L
+        val waits =
+            (1..8).map {
+                repeat(5) { gate = gate.failed(now) }
+                val wait = gate.lockedUntilMillis - now
+                now = gate.lockedUntilMillis
+                wait / 60_000L
+            }
+        assertEquals(listOf(1L, 2L, 4L, 8L, 16L, 30L, 30L, 30L), waits)
     }
 }
 

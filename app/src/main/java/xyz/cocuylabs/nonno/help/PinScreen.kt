@@ -19,12 +19,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.ui.BackButton
 import xyz.cocuylabs.nonno.ui.ButtonContentPadding
 import xyz.cocuylabs.nonno.ui.ButtonLabel
@@ -48,10 +51,16 @@ fun PinScreen(
     onRecoveryAcknowledged: () -> Unit,
     onDone: () -> Unit,
     onBack: () -> Unit,
+    onLockEnded: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LaunchedEffect(state.done) {
         if (state.done) onDone()
+    }
+    LaunchedEffect(state.lockedUntilMillis) {
+        if (state.lockedUntilMillis == 0L) return@LaunchedEffect
+        delay((state.lockedUntilMillis - System.currentTimeMillis()).coerceAtLeast(0))
+        onLockEnded()
     }
     val (titleRes, hintRes) = copyFor(state)
 
@@ -157,10 +166,28 @@ private fun DigitEntry(
     Text(
         text =
             when (state.error) {
-                PinError.WrongPin -> stringResource(R.string.pin_wrong)
-                PinError.Mismatch -> stringResource(R.string.pin_mismatch)
-                PinError.WrongRecovery -> stringResource(R.string.pin_recovery_wrong)
-                null -> ""
+                PinError.WrongPin -> {
+                    stringResource(R.string.pin_wrong)
+                }
+
+                PinError.Mismatch -> {
+                    stringResource(R.string.pin_mismatch)
+                }
+
+                PinError.WrongRecovery -> {
+                    stringResource(R.string.pin_recovery_wrong)
+                }
+
+                PinError.Locked -> {
+                    stringResource(
+                        R.string.locked_until,
+                        formatDeliveryTime(state.lockedUntilMillis, LocalConfiguration.current.locales[0]),
+                    )
+                }
+
+                null -> {
+                    ""
+                }
             },
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.error,

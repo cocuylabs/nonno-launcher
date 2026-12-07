@@ -735,7 +735,16 @@ private fun PinRoute(
     val viewModel: PinViewModel =
         viewModel(
             key = if (replacing) "change-pin" else "unlock-pin",
-            factory = viewModelFactory { initializer { PinViewModel(container.pinStore, replacing) } },
+            factory =
+                viewModelFactory {
+                    initializer {
+                        PinViewModel(
+                            container.pinStore,
+                            replacing,
+                            container.pinAttempts,
+                        )
+                    }
+                },
         )
     val state by viewModel.state.collectAsState()
     PinScreen(
@@ -750,5 +759,6 @@ private fun PinRoute(
             onDone()
         },
         onBack = { if (!viewModel.onBack()) onLeave() },
+        onLockEnded = viewModel::onLockEnded,
     )
 }

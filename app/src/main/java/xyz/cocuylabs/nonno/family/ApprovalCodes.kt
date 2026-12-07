@@ -6,7 +6,8 @@ import javax.crypto.spec.SecretKeySpec
 
 /**
  * Six-digit approval codes derived from the pairing secret.
- * The app shows the code; it never sends it. The current and previous 10-minute windows match.
+ * The app shows the code; it never sends it. The current and previous 10-minute windows match,
+ * and so does the next one: the code is made on the helper's phone, whose clock may run ahead.
  */
 internal object ApprovalCodes {
     const val LENGTH = 6
@@ -33,8 +34,7 @@ internal object ApprovalCodes {
         if (typed.length != LENGTH) return false
         val bytes = secretBytes(secret) ?: return false
         val window = Math.floorDiv(nowMillis, windowMillis)
-        return constantTimeEquals(typed, digits(bytes, window)) ||
-            constantTimeEquals(typed, digits(bytes, window - 1))
+        return (window - 1..window + 1).any { constantTimeEquals(typed, digits(bytes, it)) }
     }
 
     private fun secretBytes(secret: String): ByteArray? =

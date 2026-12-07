@@ -201,7 +201,7 @@
     <string name="apps_tell">Tell my helper</string>
     <string name="apps_tell_body">A new app was installed: %1$s. It came from %2$s. Please look at it with me.</string>
     <string name="apps_wrong">That code is not right.</string>
-    <string name="apps_locked">Too many tries. Wait one minute, then try again.</string>
+    <string name="locked_until">Too many tries. Next try: %1$s.</string>
     <string name="apps_need_pin">Choose a PIN in Help first. The recovery code does not work here. After pairing, the 6-digit helper code also works.</string>
     <string name="apps_settings_body">These apps are off the home screen. Allow adds one to Basic and Classic. Remove opens the phone uninstaller. Nonno cannot close an app that opens by itself.</string>
     <string name="apps_notice_one">It was installed today. Tap to decide.</string>
