@@ -60,6 +60,8 @@
     <string name="call_action_delivery">É um entregador</string>
     <string name="call_action_unknown">Não conheço</string>
     <string name="help_version">Versão %1$s (%2$s)</string>
+    <string name="help_privacy">Política de privacidade</string>
+    <string name="privacy_policy_url">https://cocuylabs.xyz/pt/nonno/privacy-policy/</string>
     <string name="help_options">Opções</string>
 
     <string name="pair_consent_title">Avisos com seu familiar</string>

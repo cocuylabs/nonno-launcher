@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.callscreening.CallCheckSection
@@ -97,6 +98,8 @@ fun HelpScreen(
             style = NonnoType.help.copy(fontWeight = FontWeight.Bold),
         )
         WideButton(stringResource(R.string.pin_change), onChangePin, filled = false)
+        val privacyUrl = stringResource(R.string.privacy_policy_url)
+        WideButton(stringResource(R.string.help_privacy), { context.openPrivacyPolicy(privacyUrl) }, filled = false)
         Image(
             painterResource(R.drawable.nonno_wordmark),
             contentDescription = stringResource(R.string.app_name),
@@ -108,6 +111,15 @@ fun HelpScreen(
             style = NonnoType.help,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+// Nonno has no Internet permission: the browser opens the page, Nonno never loads it.
+private fun android.content.Context.openPrivacyPolicy(url: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+    } catch (_: ActivityNotFoundException) {
+        // No browser on this phone. The Play listing links the same page.
     }
 }
 

@@ -1,6 +1,6 @@
 # Privacy policy — Nonno Launcher
 
-Effective date: 7 December 2026.
+Effective date: 7 December 2026. Published at https://cocuylabs.xyz/nonno/privacy-policy/ (also in [Spanish](https://cocuylabs.xyz/es/nonno/privacy-policy/) and [Portuguese](https://cocuylabs.xyz/pt/nonno/privacy-policy/)). This file is the source.
 
 **Short version:** Nonno Launcher does not collect, send, sell, or share your data. The app has no Internet permission and no servers. Everything it knows stays on this phone, and Cocuy Labs never receives it.
 
@@ -16,7 +16,7 @@ All of this is kept in Nonno's private storage on the phone, where other apps ca
 - **The PIN, as a salted hash.** The PIN is never stored in plain text. A recovery code is shown once and only its hash is kept. Nonno also counts wrong tries, to make guessing slower.
 - **The paired family member's phone number**, and a random secret created when you pair in person. Nothing is sent to anyone when you pair.
 - **Recent incoming call numbers** with their time (at most 100; numbers older than one hour are dropped when the next call comes in): to notice the same number calling again and again, or many numbers that start the same way.
-- **Numbers you marked as "It's a delivery"**, for 24 hours, so their next call is not warned about.
+- **Numbers you marked as "It is a delivery"**, for 24 hours, so their next call is not warned about.
 - **Silenced and always-ring numbers** the helper chose, and a log of the last calls Nonno silenced (number, date, warning level; at most 100). You can remove entries.
 - **A reduced copy of the home photo** you pick. Turning the photo off deletes it.
 - **Which apps are installed and which ones the helper allowed**, so a new app can wait for approval.
@@ -37,7 +37,7 @@ Nonno does **not** read your messages, WhatsApp, Facebook, SMS, or call history,
 
 ## Messages you send
 
-When Nonno helps write a message to your family (help request, "I don't know this number", a delivery-window link), it opens your own messaging app with the text filled in. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
+When Nonno helps write a message to your family (help request, "I don't know them", a delivery-window link), it opens your own messaging app with the text filled in. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
 
 ## Buying the app
 
