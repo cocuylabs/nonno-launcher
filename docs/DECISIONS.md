@@ -502,3 +502,15 @@ Decisión de JC. Guardado en Play Console (Cocuy Labs, Nonno Launcher, app de pa
 - Sin RevenueCat ni compras dentro de la app: el cobro es la compra de la app en Play, sin código (ver la entrada del 2026-12-03). RevenueCat necesitaría internet, y Nonno no tiene ese permiso.
 
 **Pendiente de JC en Play Console** (Administrar cuenta → Configuración de las apps de Play): el perfil de pagos no se pudo ver («Requisitos que faltan para acceder a esta página»). Revisar que esté activo con los datos fiscales de Chile; confirmar la inscripción en el tramo del 15 % (si no, la comisión es 30 % y el neto baja de US$2); agregar la cuenta de JC en «Prueba de licencias» para una compra de prueba con el primer build de prueba interna.
+
+## 2026-12-07 — Play Console: ficha y declaraciones
+
+Hecho en Play Console (Cocuy Labs, `xyz.cocuylabs.nonno`), todo en borrador, sin publicar. 13 de 14 tareas de configuración.
+
+- Ficha: títulos y descripciones breves con palabras de búsqueda (en-US «Nonno: Easy Phone for Seniors», es-419 «Nonno: celular fácil y seguro», pt-BR «Nonno: celular fácil e seguro»). Ícono, gráfico destacado navy y 4 capturas en en-US; es-419 y pt-BR las heredan. Recursos de IA: sin etiquetar (decisión de JC).
+- Tienda: categoría Personalización; contacto público `hello@cocuylabs.xyz` (el mismo de It's a Trash).
+- Declaraciones: privacidad (`PRIVACY.md` en GitHub), sin anuncios, sin ID de publicidad, público 18+, seguridad de los datos «no recopila ni comparte», no es app gubernamental, sin funciones financieras ni de salud, comerciante (heredado de la cuenta).
+- Detalles de acceso: sin usuario ni contraseña; nota en inglés para el revisor sobre el PIN que se elige al abrir Ayuda. Compartir con socios de Google: apagado.
+- Cuenta de servicio `nonno-play-publisher` con acceso solo a Nonno (presencia en Play Store). Clave fuera del repo en `~/.config/nonno/`. `fastlane supply` no sube imágenes hasta que haya un primer build.
+
+**Pendiente de JC:** aceptar las Condiciones de IARC en «Clasificación del contenido» (Claude no puede aceptar términos); crear la clave de subida y `keystore.properties` para el primer AAB; quitar la línea de borrador de `PRIVACY.md` cuando la apruebe.
