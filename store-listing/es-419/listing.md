@@ -6,15 +6,15 @@ Límites: título 30 caracteres, descripción breve 80, descripción completa 40
 
 ## Título
 
-Nonno Launcher
+Nonno: celular fácil y seguro
 
-14 caracteres.
+29 caracteres.
 
 ## Descripción breve
 
-Nonno dice que no. Tú decides qué entra. Nonno avisa.
+Celular simple para adultos mayores: letra grande y avisos de estafas.
 
-53 caracteres.
+70 caracteres.
 
 ## Descripción completa
 

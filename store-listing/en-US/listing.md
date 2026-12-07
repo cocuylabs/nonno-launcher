@@ -6,15 +6,15 @@ Limits: title 30 characters, short description 80, full description 4000. Counts
 
 ## Title
 
-Nonno Launcher
+Nonno: Easy Phone for Seniors
 
-14 characters.
+29 characters.
 
 ## Short description
 
-Nonno says no. You decide what comes in. Nonno warns.
+A simple home screen for seniors: big text, scam call warnings, a family helper.
 
-53 characters.
+80 characters.
 
 ## Full description
 
