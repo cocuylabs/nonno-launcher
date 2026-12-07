@@ -421,10 +421,12 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<SosKey> {
+                    val tiles by container.familySettings.homeTiles.collectAsState()
                     SosScreen(
                         pairing = container.pairingStore,
                         onBack = { backStack.removeLastOrNull() },
                         onWrite = { body -> backStack.add(SendKey(body)) },
+                        phoneOnHome = HomeTiles.PHONE !in tiles.hidden,
                     )
                 }
                 entry<SendKey> { key ->

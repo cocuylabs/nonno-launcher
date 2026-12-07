@@ -24,6 +24,7 @@ internal fun SosScreen(
     pairing: PairingStore,
     onBack: () -> Unit,
     onWrite: (String) -> Unit,
+    phoneOnHome: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val record = pairing.record()
@@ -40,7 +41,9 @@ internal fun SosScreen(
         NonnoScreen(modifier, onBack = onBack) {
             ScreenHeader(stringResource(R.string.sos_title))
             Text(stringResource(R.string.sos_no_helper), style = NonnoType.body.copy(fontWeight = FontWeight.Bold))
-            Text(stringResource(R.string.sos_no_helper_body), style = NonnoType.body)
+            // CRITICAL rule 4: never point to a Phone button the helper took off the home screen.
+            val body = if (phoneOnHome) R.string.sos_no_helper_body else R.string.sos_no_helper_body_no_phone
+            Text(stringResource(body), style = NonnoType.body)
             Text(stringResource(R.string.sos_not_emergency), style = NonnoType.help)
         }
         return

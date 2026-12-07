@@ -385,6 +385,7 @@
     <string name="family_unpaired_body">Peça a quem ajuda você com o telefone para abrir a Ajuda com você. Vocês fazem isso juntos, no mesmo lugar.</string>
     <string name="family_your_helper">Seu familiar</string>
     <string name="sos_no_helper_body">Peça a quem ajuda você com o telefone para emparelhar na Ajuda. Enquanto isso, use o Telefone para ligar.</string>
+    <string name="sos_no_helper_body_no_phone">Peça a quem ajuda você com o telefone para emparelhar na Ajuda.</string>
     <string name="sos_not_emergency">Isto não liga para emergências.</string>
     <string name="notice_location_short">Se você permitir, a mensagem leva um mapa aproximado de onde você está.</string>
     <string name="send_for">Para: seu familiar · %1$s</string>

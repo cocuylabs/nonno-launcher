@@ -407,7 +407,7 @@ nonno-launcher/
 └── CONTRIBUTING.md       # Incluye DCO
 ```
 
-El directorio `server/` no forma parte del MVP. `PRIVACY.md` y `SECURITY.md` todavía no existen. Nunca subir el keystore ni las claves de firma.
+El directorio `server/` no forma parte del MVP. `PRIVACY.md` y `SECURITY.md` existen; la política se publica en `cocuylabs.xyz/nonno/privacy-policy/` (en, es, pt-BR). Nunca subir el keystore ni las claves de firma.
 
 Idiomas: nativo en inglés (`values/`), con español (`values-es/`) y portugués de Brasil (`values-pt-rBR/`). Nada de strings hardcodeados.
 
@@ -490,7 +490,7 @@ Esto es un resumen informativo y no reemplaza la asesoría de un abogado, sobre 
 
 ## 13. Roadmap
 
-Actualizado el 3 de diciembre de 2026 (America/Santiago). Las fechas son **estimaciones** según el ritmo del primer día y dependen del tiempo de JC y de poder probar en los teléfonos de los papás (viven en EE. UU.). No son compromisos.
+Actualizado el 3 de diciembre de 2026 (America/Santiago); el estado más reciente está en `NEXT.md` y `DECISIONS.md`. Las fechas son **estimaciones** según el ritmo del primer día y dependen del tiempo de JC y de poder probar en los teléfonos de los papás (viven en EE. UU.). No son compromisos.
 
 | Fase | Fechas estimadas | Entregable |
 | --- | --- | --- |
@@ -518,10 +518,10 @@ Pendiente:
 
 - [ ] Fase 3 restante (JC, 2026-12-04): tokens de diseño y orden visual de todas las pantallas entran en el 1.0 (ver `DECISIONS.md`); puede sumar unos días a esta fase. Además: el máximo de mosaicos (propuesta de 6 a 8) lo confirma JC. Ya están el modo Clásico, la foto de fondo fija, la lista de apps permitidas, los botones del inicio configurables, el tema, los números a silenciar con duración y salvaguardas, los permisos y las apps por defecto.
 - [ ] Revisar TMview, TSDR y el buscador oficial de INAPI; aclarar el conflicto con ButApps.
-- [ ] `PRIVACY.md` y `SECURITY.md`.
+- [x] `PRIVACY.md` y `SECURITY.md` (2026-12-07).
 - [ ] Probar `CallScreeningService` en los teléfonos de los papás (Google Phone y Samsung Phone), incluida una llamada oculta, y en 3 marcas más.
 - [ ] Probar `LauncherApps.Callback` e `InstallSourceInfo` instalando una app desde Play y otra desde un APK.
-- [ ] Inscribirse en el tramo de comisión del 15%, cargar datos fiscales de Chile y fijar precios locales para un neto de US$2.
+- [ ] Inscribirse en el tramo de comisión del 15% y cargar datos fiscales de Chile. Los precios ya están fijados (2026-12-07, ver `DECISIONS.md`).
 - [ ] Confirmar en una compra de prueba de Play cómo se desglosan comisión e IVA en Chile, EE. UU. y un país de la UE.
 - [ ] Consultar con un abogado el texto de consentimiento y el de la pantalla educativa.
 - [ ] Verificación de desarrollador de Google (enero de 2027).

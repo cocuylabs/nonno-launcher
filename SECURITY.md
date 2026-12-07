@@ -1,7 +1,5 @@
 # Security policy
 
-_Draft written by the product manager on 2026-12-04. JC confirms the contact before publishing._
-
 Nonno Launcher is used by older adults, so a security bug can have real consequences. Thank you for reporting one responsibly.
 
 ## Reporting a vulnerability
@@ -9,7 +7,7 @@ Nonno Launcher is used by older adults, so a security bug can have real conseque
 Please **do not open a public issue** for a security problem.
 
 - Use GitHub's private vulnerability reporting on this repository (Security tab, "Report a vulnerability"), **if it is enabled**; or
-- Write to `[security contact email: JC to confirm]` with steps to reproduce, the Android version and the build (`play` or `foss`).
+- Write to hello@cocuylabs.xyz with steps to reproduce, the Android version and the build (`play` or `foss`).
 
 We aim to reply within 7 days and to fix confirmed issues in the next release. We will credit you if you want.
 

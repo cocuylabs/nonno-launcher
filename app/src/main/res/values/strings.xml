@@ -385,6 +385,7 @@
     <string name="family_unpaired_body">Ask the person who helps you with the phone to open Help with you. You do it together, in the same place.</string>
     <string name="family_your_helper">Your helper</string>
     <string name="sos_no_helper_body">Ask the person who helps you with the phone to pair in Help. Until then, use Phone to call.</string>
+    <string name="sos_no_helper_body_no_phone">Ask the person who helps you with the phone to pair in Help.</string>
     <string name="sos_not_emergency">This does not call emergency services.</string>
     <string name="notice_location_short">If you allow it, the message includes an approximate map of where you are.</string>
     <string name="send_for">To: your helper · %1$s</string>
