@@ -505,7 +505,7 @@ Decisión de JC. Guardado en Play Console (Cocuy Labs, Nonno Launcher, app de pa
 
 ## 2026-12-07 — Play Console: ficha y declaraciones
 
-Hecho en Play Console (Cocuy Labs, `xyz.cocuylabs.nonno`), todo en borrador, sin publicar. 13 de 14 tareas de configuración.
+Hecho en Play Console (Cocuy Labs, `xyz.cocuylabs.nonno`), todo en borrador, sin publicar. Configuración inicial completa (14 de 14).
 
 - Ficha: títulos y descripciones breves con palabras de búsqueda (en-US «Nonno: Easy Phone for Seniors», es-419 «Nonno: celular fácil y seguro», pt-BR «Nonno: celular fácil e seguro»). Ícono, gráfico destacado navy y 4 capturas en en-US; es-419 y pt-BR las heredan. Recursos de IA: sin etiquetar (decisión de JC).
 - Tienda: categoría Personalización; contacto público `hello@cocuylabs.xyz` (el mismo de It's a Trash).
@@ -513,4 +513,6 @@ Hecho en Play Console (Cocuy Labs, `xyz.cocuylabs.nonno`), todo en borrador, sin
 - Detalles de acceso: sin usuario ni contraseña; nota en inglés para el revisor sobre el PIN que se elige al abrir Ayuda. Compartir con socios de Google: apagado.
 - Cuenta de servicio `nonno-play-publisher` con acceso solo a Nonno (presencia en Play Store). Clave fuera del repo en `~/.config/nonno/`. `fastlane supply` no sube imágenes hasta que haya un primer build.
 
-**Pendiente de JC:** aceptar las Condiciones de IARC en «Clasificación del contenido» (Claude no puede aceptar términos); crear la clave de subida y `keystore.properties` para el primer AAB; quitar la línea de borrador de `PRIVACY.md` cuando la apruebe.
+- Clasificación del contenido (IARC, aceptada por indicación de JC): «el resto de los tipos de app», todo «No» (sin contenido sensible, sin interacción entre usuarios, sin contenido en línea, sin compras, no comparte ubicación precisa: la ubicación es aproximada y la envía la persona). Resultado: todas las edades (ESRB Everyone, ClassInd L).
+
+**Pendiente de JC:** crear la clave de subida y `keystore.properties` para el primer AAB; quitar la línea de borrador de `PRIVACY.md` cuando la apruebe.
