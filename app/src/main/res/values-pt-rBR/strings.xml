@@ -255,7 +255,7 @@
     <string name="tiles_add">Adicionar</string>
     <string name="tiles_drag">Arrastar para mover</string>
     <string name="classic_lock_title">Bloquear ícones do clássico</string>
-    <string name="classic_lock_body">Desligado, arraste um ícone para movê-lo. Mantenha pressionada uma parte vazia para adicionar ou remover uma tela. Ligado, eles ficam no lugar.</string>
+    <string name="classic_lock_body">Desligado, arraste um ícone para movê-lo, tirá-lo da tela inicial ou desinstalá-lo. Mantenha pressionada uma parte vazia para adicionar ou remover uma tela ou trocar a foto. Ligado, nada se mexe. Vem ligado.</string>
     <string name="classic_add_screen">Adicionar uma tela</string>
     <string name="classic_remove_screen">Remover a última tela</string>
     <string name="classic_remove_this">Remover esta tela</string>
@@ -369,7 +369,7 @@
     <string name="example_delivery">Enquanto a janela está aberta, uma ligação desconhecida tem pontuação mais baixa. Ela ainda toca.</string>
     <string name="example_pair">Você emparelha na mesma sala. Nada é enviado.</string>
     <string name="example_location">A mensagem de ajuda pode ter um link do mapa só se você permitir a localização e apertar Enviar.</string>
-    <string name="example_lock">Ligue antes de entregar o telefone e os ícones ficam onde você deixou.</string>
+    <string name="example_lock">Desligue para arrumar a tela inicial e ligue de novo antes de entregar o telefone.</string>
     <string name="example_page">Quatro colunas em um telefone largo. Com texto grande, três ou menos para cada nome ficar inteiro.</string>
     <string name="example_fixed">Telefone e Ajuda podem ficar em todas as telas. Os outros ícones acompanham as páginas.</string>
     <string name="options_theme_body">Claro, escuro ou igual ao telefone.</string>

@@ -516,3 +516,12 @@ Hecho en Play Console (Cocuy Labs, `xyz.cocuylabs.nonno`), todo en borrador, sin
 - Clasificación del contenido (IARC, aceptada por indicación de JC): «el resto de los tipos de app», todo «No» (sin contenido sensible, sin interacción entre usuarios, sin contenido en línea, sin compras, no comparte ubicación precisa: la ubicación es aproximada y la envía la persona). Resultado: todas las edades (ESRB Everyone, ClassInd L).
 
 **Pendiente de JC:** crear la clave de subida y `keystore.properties` para el primer AAB; quitar la línea de borrador de `PRIVACY.md` cuando la apruebe.
+
+## 2026-12-07 — Inicio clásico editable en el lugar, bloqueado por defecto
+
+Decisión de JC. Commits `0f94cbf` y el siguiente.
+
+- Con el inicio desbloqueado, al levantar un ícono aparecen arriba «Quitar del inicio» y «Desinstalar». Quitar lo oculta (se recupera en Opciones). Desinstalar abre la confirmación de Android y solo se ofrece para apps que el familiar aprobó, no para botones de Nonno ni apps de fábrica. La pulsación larga en el fondo suma «Cambiar la foto de fondo» y «Quitar la foto de fondo». TalkBack tiene las mismas acciones.
+- «Bloquear íconos del clásico» **nace encendido** (antes nacía apagado): nada de esto está disponible hasta que el familiar lo apaga en Opciones, detrás del PIN. `CRITICAL.md` regla 12 actualizada.
+- Permiso nuevo `REQUEST_DELETE_PACKAGES` (normal, sin diálogo): Android lo exige desde la versión 9 para pedir una desinstalación. El «Quitar» de apps nuevas ya lo necesitaba.
+- Probado en emulador: el menú de fondo y el selector de fotos. El arrastre a las zonas no se pudo automatizar (los gestos sintéticos de adb no levantan íconos); falta probarlo con el dedo.

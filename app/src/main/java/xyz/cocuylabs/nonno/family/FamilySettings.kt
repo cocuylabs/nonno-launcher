@@ -34,7 +34,9 @@ class FamilySettings(
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
     private val _homeTiles = MutableStateFlow(readHomeTiles())
     private val _homeMode = MutableStateFlow(readHomeMode())
-    private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, false))
+
+    // Starts locked: removing or uninstalling from the home needs the helper to unlock it behind the PIN.
+    private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, true))
     private val _fixedLayout = MutableStateFlow(readFixedLayout())
     private var screenPinLimit: Int = FixedLayout.LINE_4.capacity
     private val _pageLayout = MutableStateFlow(readPageColumns())

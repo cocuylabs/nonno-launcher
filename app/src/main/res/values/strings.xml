@@ -256,7 +256,7 @@
     <string name="tiles_add">Add</string>
     <string name="tiles_drag">Drag to move</string>
     <string name="classic_lock_title">Lock classic icons</string>
-    <string name="classic_lock_body">Off, drag an icon to move it. Hold an empty part of the screen to add or remove a screen. On, the icons stay.</string>
+    <string name="classic_lock_body">Off, drag an icon to move it, remove it from home, or uninstall it. Hold an empty part of the screen to add or remove a screen or change the photo. On, nothing moves. It starts on.</string>
     <string name="classic_add_screen">Add a screen</string>
     <string name="classic_remove_screen">Remove the last screen</string>
     <string name="classic_remove_this">Remove this screen</string>
@@ -369,7 +369,7 @@
     <string name="example_delivery">While the window is open, an unknown call scores lower. It still rings.</string>
     <string name="example_pair">You pair in the same room. Nothing is uploaded.</string>
     <string name="example_location">The help message can include a map link only after you allow location and press Send.</string>
-    <string name="example_lock">Turn it on before you hand the phone over, and the icons stay where you left them.</string>
+    <string name="example_lock">Turn it off to arrange the home, and on again before you hand the phone over.</string>
     <string name="example_page">Four columns on a wide phone. With large text, three or fewer so each name stays whole.</string>
     <string name="example_fixed">Phone and Help can stay on every screen. The other icons move with the pages.</string>
     <string name="options_theme_body">Light, dark, or the same as the phone.</string>
