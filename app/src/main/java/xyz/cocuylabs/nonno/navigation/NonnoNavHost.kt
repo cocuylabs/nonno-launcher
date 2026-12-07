@@ -268,7 +268,7 @@ fun NonnoNavHost(container: AppContainer) {
                             container.familySettings.discardEmptyTail(extras)
                         },
                         onClassicPlaces = { places ->
-                            container.familySettings.noteClassicPlaces(places, extras)
+                            container.familySettings.noteClassicPlaces(places)
                         },
                     )
                 }

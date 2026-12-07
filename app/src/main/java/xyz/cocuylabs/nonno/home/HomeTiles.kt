@@ -242,20 +242,21 @@ object HomeTiles {
         return after.copy(pages = pages, pageCount = pages.size)
     }
 
-    /** Puts pins that no longer fit the row back on the last screen, in the same order. */
-    fun releaseExtraPins(
-        layout: StoredHomeTiles,
-        pinLimit: Int,
-    ): StoredHomeTiles {
-        val limit = pinLimit.coerceIn(1, MAX_PINNED)
-        if (layout.pinned.size <= limit) return layout
-        val kept = layout.pinned.take(limit)
-        val overflow = layout.pinned.drop(limit)
-        val pages = filledPages(layout).map { page -> page.filter { it !in overflow }.toMutableList() }.toMutableList()
-        if (pages.isEmpty()) pages.add(mutableListOf())
-        pages[pages.lastIndex].addAll(overflow)
-        val parked = parkPhone(pages.map { it.toList() }, kept)
-        return layout.copy(pinned = kept, pages = parked, pageCount = parked.size)
+    /**
+     * What the screen shows when big text leaves fewer dock places than the helper chose:
+     * the pins that fit stay in the dock, the rest appear at the end of the last screen.
+     * Display only. The saved choice is untouched, so the icons return when the text shrinks.
+     */
+    fun <T> fitDock(
+        pages: List<List<T>>,
+        pinned: List<T>,
+        places: Int,
+    ): Pair<List<List<T>>, List<T>> {
+        val limit = places.coerceIn(1, MAX_PINNED)
+        if (pinned.size <= limit) return pages to pinned
+        val overflow = pinned.drop(limit)
+        val shownPages = if (pages.isEmpty()) listOf(overflow) else pages.dropLast(1) + listOf(pages.last() + overflow)
+        return shownPages to pinned.take(limit)
     }
 
     fun applyDrop(

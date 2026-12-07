@@ -214,15 +214,9 @@ class FamilySettings(
         }
     }
 
-    /** The row draws fewer places than the saved choice when the screen is narrow. */
-    fun noteClassicPlaces(
-        places: Int,
-        extraPackages: Set<String>,
-    ) {
-        val fitted = places.coerceIn(1, _fixedLayout.value.capacity)
-        screenPinLimit = fitted
-        if (_homeTiles.value.pinned.size <= fitted) return
-        editHomeTiles(extraPackages) { layout -> HomeTiles.releaseExtraPins(layout, fitted) }
+    /** The dock draws fewer places than the saved choice when the text is big. Never saved. */
+    fun noteClassicPlaces(places: Int) {
+        screenPinLimit = places.coerceIn(1, _fixedLayout.value.capacity)
     }
 
     private fun readDeliveryStart(): DeliveryStart =

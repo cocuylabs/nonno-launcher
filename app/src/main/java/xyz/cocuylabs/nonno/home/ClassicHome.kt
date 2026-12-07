@@ -68,6 +68,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -115,6 +116,9 @@ internal fun ClassicBoard(
     var frozenDots by remember { mutableStateOf(0.dp) }
     var freezeDots by remember { mutableStateOf(false) }
     var dockPlaces by remember(fixedLayout) { mutableIntStateOf(fixedLayout.capacity) }
+    val wordWidth = rememberLabelWordWidth()
+    // Big text leaves fewer dock places: show the rest on the last screen, keep the saved choice.
+    val (shownPages, shownPinned) = HomeTiles.fitDock(pages, pinned, dockPlaces)
     var pageMenu by remember { mutableStateOf(false) }
     var boardOrigin by remember { mutableStateOf(Offset.Zero) }
     var draggingId by remember { mutableStateOf<String?>(null) }
@@ -122,22 +126,22 @@ internal fun ClassicBoard(
     var origin by remember { mutableStateOf<ClassicSlot?>(null) }
     var finger by remember { mutableStateOf<Offset?>(null) }
     val page = pagerState.currentPage
-    val showPinned = pinned.isNotEmpty() || draggingId != null
-    val dragging = pages.flatten().plus(pinned).firstOrNull { it.id == draggingId }
+    val showPinned = shownPinned.isNotEmpty() || draggingId != null
+    val dragging = shownPages.flatten().plus(shownPinned).firstOrNull { it.id == draggingId }
     val pageState = rememberUpdatedState(page)
-    val countState = rememberUpdatedState(pages.size)
+    val countState = rememberUpdatedState(shownPages.size)
     val onDropState = rememberUpdatedState(onDrop)
     val onDiscardState = rememberUpdatedState(onDiscardEmptyTail)
     val onHoldState = rememberUpdatedState { if (!locked) pageMenu = true }
     val haptic = LocalHapticFeedback.current
     val hapticState = rememberUpdatedState(haptic)
-    val cellsState = rememberUpdatedState((pages.flatten() + pinned).associateBy { it.id })
+    val cellsState = rememberUpdatedState((shownPages.flatten() + shownPinned).associateBy { it.id })
     val pinnedZoneState = rememberUpdatedState(pinnedZone)
     val boardOriginState = rememberUpdatedState(boardOrigin)
     val workspaceState = rememberUpdatedState(workspace)
     val edgePx = with(LocalDensity.current) { Space.xxl.toPx() }
     val edgePxState = rememberUpdatedState(edgePx)
-    val screenOf = stringResource(R.string.classic_screen_of, page + 1, pages.size)
+    val screenOf = stringResource(R.string.classic_screen_of, page + 1, shownPages.size)
     val addLabel = stringResource(R.string.classic_add_screen)
     val removeLabel = stringResource(R.string.classic_remove_this)
     val fixedLabel = stringResource(R.string.classic_fixed)
@@ -151,16 +155,16 @@ internal fun ClassicBoard(
         }
     }
 
-    LaunchedEffect(pages.size, followNewPage) {
-        if (followNewPage in pages.indices) {
+    LaunchedEffect(shownPages.size, followNewPage) {
+        if (followNewPage in shownPages.indices) {
             pagerState.scrollToPage(followNewPage)
             followNewPage = -1
-        } else if (pagerState.currentPage > pages.lastIndex) {
-            pagerState.scrollToPage(pages.lastIndex.coerceAtLeast(0))
+        } else if (pagerState.currentPage > shownPages.lastIndex) {
+            pagerState.scrollToPage(shownPages.lastIndex.coerceAtLeast(0))
         }
     }
 
-    LaunchedEffect(draggingId, dragOffset, page, pages.size) {
+    LaunchedEffect(draggingId, dragOffset, page, shownPages.size) {
         if (draggingId == null) {
             addedThisDrag = false
             edgeReady = false
@@ -195,12 +199,12 @@ internal fun ClassicBoard(
         // scrollToPage stays in the follow effect. Doing it here gets cancelled as soon
         // as currentPage changes, so the pager snaps back and the other edge cannot return.
         if (edge == ClassicEdge.NEXT) {
-            if (page < pages.lastIndex) {
+            if (page < shownPages.lastIndex) {
                 followNewPage = page + 1
-            } else if (!addedThisDrag && pages.size < HomeTiles.MAX_PAGES) {
+            } else if (!addedThisDrag && shownPages.size < HomeTiles.MAX_PAGES) {
                 addedThisDrag = true
-                spawnedPage = pages.size
-                followNewPage = pages.size
+                spawnedPage = shownPages.size
+                followNewPage = shownPages.size
                 onAddPage(page)
             }
         } else if (page > 0) {
@@ -395,7 +399,7 @@ internal fun ClassicBoard(
                 val dotsSpace =
                     if (freezeDots) {
                         frozenDots
-                    } else if (pages.size > 1) {
+                    } else if (shownPages.size > 1) {
                         MinTouchTarget
                     } else {
                         0.dp
@@ -431,10 +435,10 @@ internal fun ClassicBoard(
                             },
                 ) { index ->
                     PageGrid(
-                        cells = pages.getOrNull(index).orEmpty(),
+                        cells = shownPages.getOrNull(index).orEmpty(),
                         page = index,
-                        pageCount = pages.size,
-                        pinnedCount = pinned.size,
+                        pageCount = shownPages.size,
+                        pinnedCount = shownPinned.size,
                         pinLimit = dockPlaces,
                         pageColumns = pageColumns,
                         locked = locked,
@@ -446,7 +450,7 @@ internal fun ClassicBoard(
                     )
                 }
                 PageDots(
-                    count = pages.size,
+                    count = shownPages.size,
                     current = page,
                     onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
                     modifier = Modifier.align(Alignment.BottomCenter),
@@ -513,6 +517,7 @@ internal fun ClassicBoard(
                             chosenColumns = fixedLayout.columns,
                             names = pinned.map { it.label },
                             textInsetDp = if (onPhoto) 12f else 0f,
+                            wordWidthDp = wordWidth,
                         )
                     val places = (columns * fixedLayout.rows).coerceIn(1, fixedLayout.capacity)
                     if (dockPlaces != places) dockPlaces = places
@@ -529,7 +534,7 @@ internal fun ClassicBoard(
                         } else {
                             null
                         }
-                    val rows = pinned.chunked(columns).ifEmpty { listOf(emptyList()) }
+                    val rows = shownPinned.chunked(columns).ifEmpty { listOf(emptyList()) }
                     Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                         rows.forEach { row ->
                             Row(
@@ -540,9 +545,9 @@ internal fun ClassicBoard(
                                     MovableIcon(
                                         cell = icon,
                                         page = 0,
-                                        pageCount = pages.size,
+                                        pageCount = shownPages.size,
                                         pinned = true,
-                                        pinnedCount = pinned.size,
+                                        pinnedCount = shownPinned.size,
                                         pinLimit = places,
                                         locked = locked,
                                         onPhoto = onPhoto,
@@ -607,8 +612,8 @@ internal fun ClassicBoard(
         if (pageMenu) {
             BackHandler { pageMenu = false }
             PageMenu(
-                canAdd = pages.size < HomeTiles.MAX_PAGES,
-                canRemove = pages.size > 1,
+                canAdd = shownPages.size < HomeTiles.MAX_PAGES,
+                canRemove = shownPages.size > 1,
                 onAdd = {
                     pageMenu = false
                     followNewPage = page + 1
@@ -690,6 +695,7 @@ private fun PageGrid(
                 chosenColumns = pageColumns,
                 names = cells.map { it.label },
                 textInsetDp = if (onPhoto) 12f else 0f,
+                wordWidthDp = rememberLabelWordWidth(),
             )
         val icon = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
         Column(
@@ -872,4 +878,30 @@ private fun MovableIcon(
                     customActions = actions
                 },
     )
+}
+
+/**
+ * Real width of one word in the icon-name font, in dp, at the current text size.
+ * The average-letter guess let "Messages" break into "Message / s" on a 411 dp phone.
+ */
+@Composable
+private fun rememberLabelWordWidth(): (String) -> Float {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val style = NonnoType.iconName
+    return remember(measurer, density, style) {
+        val cache = HashMap<String, Float>()
+        val measure: (String) -> Float = { word ->
+            cache.getOrPut(word) {
+                with(density) {
+                    measurer
+                        .measure(word, style, softWrap = false, maxLines = 1)
+                        .size.width
+                        .toDp()
+                        .value
+                }
+            }
+        }
+        measure
+    }
 }

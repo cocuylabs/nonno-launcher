@@ -39,7 +39,8 @@ internal fun labelWidthDp(
 
 /**
  * True when [name] sits in [textWidthDp] on at most two lines
- * and no word is broken in the middle.
+ * and no word is broken in the middle. [wordWidthDp] is the real width of a word in the
+ * label font, already scaled; without it an average letter width is used.
  */
 internal fun nameFits(
     name: String,
@@ -48,17 +49,19 @@ internal fun nameFits(
     fontScale: Float = 1f,
     maxLines: Int = 2,
     em: Float = LABEL_EM,
+    wordWidthDp: ((String) -> Float)? = null,
 ): Boolean {
     if (textWidthDp <= 0f) return false
     val words = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (words.isEmpty()) return true
     val scale = fontScale.coerceAtLeast(1f)
     val space = fontSizeSp * scale * em * 0.33f
-    if (words.any { labelWidthDp(it, fontSizeSp, scale, em) > textWidthDp }) return false
+    val widthOf = wordWidthDp ?: { word -> labelWidthDp(word, fontSizeSp, scale, em) }
+    if (words.any { widthOf(it) > textWidthDp }) return false
     var lines = 1
     var used = 0f
     for (word in words) {
-        val width = labelWidthDp(word, fontSizeSp, scale, em)
+        val width = widthOf(word)
         if (used == 0f) {
             used = width
         } else if (used + space + width <= textWidthDp) {
@@ -96,6 +99,7 @@ internal fun visibleColumns(
     textInsetDp: Float = 0f,
     minIconDp: Float = ICON_MIN_DP,
     em: Float = LABEL_EM,
+    wordWidthDp: ((String) -> Float)? = null,
 ): Int {
     val chosen = chosenColumns.coerceAtLeast(1)
     val scale = fontScale.coerceAtLeast(1f)
@@ -103,7 +107,7 @@ internal fun visibleColumns(
         val cell = cellWidthDp(availableWidthDp, columns, gapDp)
         if (cell < minIconDp) continue
         val text = cell - textInsetDp - LABEL_SAFETY_DP
-        if (names.all { nameFits(it, text, fontSizeSp, scale, em = em) }) return columns
+        if (names.all { nameFits(it, text, fontSizeSp, scale, em = em, wordWidthDp = wordWidthDp) }) return columns
     }
     return 1
 }

@@ -88,4 +88,20 @@ class GridColumnsTest {
         assertEquals(3, narrow)
         assertTrue(cellWidthDp(200f, narrow) >= ICON_MIN_DP)
     }
+
+    @Test
+    fun aMeasuredWordWiderThanTheGuessDropsAColumn() {
+        val guessed =
+            visibleColumns(availableWidthDp = 363f, fontScale = 1f, chosenColumns = 4, names = listOf("Messages"))
+        val measured =
+            visibleColumns(
+                availableWidthDp = 363f,
+                fontScale = 1f,
+                chosenColumns = 4,
+                names = listOf("Messages"),
+                wordWidthDp = { word -> word.length * 20f * 0.56f },
+            )
+        assertEquals(4, guessed)
+        assertEquals(3, measured)
+    }
 }

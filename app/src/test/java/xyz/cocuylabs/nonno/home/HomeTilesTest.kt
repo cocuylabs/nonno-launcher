@@ -118,9 +118,24 @@ class HomeTilesTest {
         listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS, HomeTiles.FAMILY).forEach { id ->
             layout = HomeTiles.applyDrop(layout, id, ClassicDrop.Pin)
         }
-        val fitted = HomeTiles.releaseExtraPins(layout, 3)
-        assertEquals(listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS), fitted.pinned)
-        assertEquals(true, HomeTiles.FAMILY in fitted.pages.flatten())
+        val (pages, dock) = HomeTiles.fitDock(layout.pages, layout.pinned, 3)
+        assertEquals(listOf(HomeTiles.MESSAGES, HomeTiles.CAMERA, HomeTiles.PHOTOS), dock)
+        assertEquals(HomeTiles.FAMILY, pages.last().last())
+        assertEquals(4, layout.pinned.size)
+    }
+
+    @Test
+    fun theDockGetsItsIconsBackWhenTheTextShrinks() {
+        var layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
+        listOf(HomeTiles.MESSAGES, HomeTiles.PHOTOS).forEach { id ->
+            layout = HomeTiles.applyDrop(layout, id, ClassicDrop.Pin)
+        }
+        val (bigPages, bigDock) = HomeTiles.fitDock(layout.pages, layout.pinned, 1)
+        assertEquals(1, bigDock.size)
+        assertEquals(layout.pages.flatten().size + 1, bigPages.flatten().size)
+        val (pages, dock) = HomeTiles.fitDock(layout.pages, layout.pinned, 4)
+        assertEquals(layout.pinned, dock)
+        assertEquals(layout.pages, pages)
     }
 
     @Test
