@@ -14,3 +14,10 @@ google-services.json
 .env
 .env.*
 !.env.example
+.kotlin/
+
+# Play Console service account key for fastlane supply: never commit it.
+*service-account*.json
+play-store-key*.json
+fastlane/*.json
+fastlane/report.xml
