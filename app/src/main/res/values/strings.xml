@@ -68,7 +68,7 @@
     <string name="pair_consent_body">Your helper will be able to make approval codes for this phone.</string>
     <string name="pair_consent_agree">I agree</string>
     <string name="pair_number_title">Your helper phone number</string>
-    <string name="pair_number_hint">Type it with the country code, like +1 202 555 0123. A 10-digit number is saved as a US number.</string>
+    <string name="pair_number_hint">Type it with the country code, like +1 202 555 0123. A number without it uses the country of this phone.</string>
     <string name="pair_number_invalid">That number does not look right. Check the country code.</string>
     <string name="pair_show_title">Show this to your helper</string>
     <string name="pair_show_hint">They type this code into Nonno on their phone. They can also look at the square.</string>

@@ -700,6 +700,8 @@ internal fun SilenceAddScreen(
     onSave: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+    val region = remember { HomeRegion.numberRegion(context) }
     var raw by remember { mutableStateOf("") }
     var invalid by remember { mutableStateOf(false) }
     NonnoForm(
@@ -707,7 +709,7 @@ internal fun SilenceAddScreen(
         onBack = onBack,
         bottom = {
             WideButton(stringResource(R.string.pin_confirm), onClick = {
-                val e164 = HelperNumbers.toE164(raw)
+                val e164 = HelperNumbers.toE164(raw, region)
                 if (e164 == null) invalid = true else onSave(e164)
             })
         },
@@ -758,7 +760,7 @@ internal fun SilenceConfirmScreen(
             }
         }
     RefreshOnResume { contactsGranted = context.hasContacts() }
-    val emergency = remember(e164) { HelperNumbers.isEmergency(e164) }
+    val emergency = remember(e164) { HelperNumbers.isEmergency(e164, HomeRegion.numberRegion(context)) }
     val match =
         if (emergency || !contactsGranted) {
             null

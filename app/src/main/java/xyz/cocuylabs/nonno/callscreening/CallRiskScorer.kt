@@ -13,7 +13,7 @@ import java.time.LocalTime
  * The suspect list itself is not shipped in this version.
  */
 class CallRiskScorer(
-    private val homeCallingCode: String = "1",
+    private val homeCallingCode: String?,
 ) {
     fun score(signal: CallSignal): CallRisk {
         if (signal.inContacts == true) {
@@ -72,9 +72,11 @@ class CallRiskScorer(
         return CallRisk(level, reasons, points, warns = true)
     }
 
+    // An unknown home country must not turn every local call orange.
     private fun isForeign(raw: String): Boolean {
+        val home = homeCallingCode ?: return false
         val country = internationalCallingCode(raw) ?: return false
-        return country.toString() != homeCallingCode
+        return country.toString() != home
     }
 
     private fun isNight(time: LocalTime): Boolean = !time.isBefore(NIGHT_START) || time.isBefore(MORNING)

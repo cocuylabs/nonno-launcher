@@ -41,6 +41,20 @@ class CallRiskScorerTest {
     }
 
     @Test
+    fun aBrazilianPhoneTreatsLocalCallsAsLocal() {
+        val risk = CallRiskScorer(homeCallingCode = "55").score(CallSignal("+5511912345678", time = day))
+        assertEquals(RiskLevel.YELLOW, risk.level)
+        assertFalse(RiskReason.INTERNATIONAL_NUMBER in risk.reasons)
+    }
+
+    @Test
+    fun unknownHomeCountryNeverAddsInternationalPoints() {
+        val risk = CallRiskScorer(homeCallingCode = null).score(CallSignal("+56912345678", time = day))
+        assertEquals(RiskLevel.YELLOW, risk.level)
+        assertEquals(0, risk.score)
+    }
+
+    @Test
     fun internationalPrefix00IsForeign() {
         val risk = scorer.score(CallSignal("00442079460958", time = day))
         assertEquals(RiskLevel.ORANGE, risk.level)

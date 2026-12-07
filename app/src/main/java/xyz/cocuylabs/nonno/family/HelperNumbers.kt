@@ -4,7 +4,7 @@ import com.google.i18n.phonenumbers.NumberParseException
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.ShortNumberInfo
 
-/** Turns what the helper typed into E.164. A national number uses the US region (JC's parents). */
+/** Turns what the helper typed into E.164. A national number uses the given region; US when the phone never said. */
 internal object HelperNumbers {
     const val DEFAULT_REGION = "US"
     private const val MIN_SHARED_DIGITS = 10

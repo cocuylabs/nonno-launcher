@@ -469,3 +469,13 @@ Decisión de JC. Commit `d9f9b65`, sin push.
 - Se borró `uploads/` porque solo tenía copias: el brief (idéntico a `design/nonno-ux-brief.pdf`), la wordmark (idéntica a `design/system/assets/brand/`) y una captura suelta. El `readme.md` y el `BUILD_PROMPT.md` del kit, y `CLAUDE.md`, ya apuntan a los archivos que quedan.
 - Si el kit se vuelve a exportar desde la herramienta de diseño, debe ir a `design/system/` para no recrear la carpeta vieja.
 - No se convierte en skill de Claude Code: su readme pide textos nuevos en español, y la app tiene el inglés como idioma base.
+
+## 2026-12-07 — País del teléfono desde la SIM
+
+Decisión de JC. Sustituye el código de país fijo en `+1` (EE. UU.).
+
+- `HomeRegion` lee el país de la SIM y, si no hay, el de la red (`TelephonyManager`, sin permisos). Guarda el último valor bueno para que quitar la SIM o el modo avión no lo pierdan.
+- Puntaje: el +2 de «número internacional» compara con el código de ese país. Si el país no se conoce, ese +2 no se suma. Así una llamada local en Brasil ya no sale naranja.
+- Números de emergencia: se reconocen con el país del teléfono (por ejemplo, 190 en Brasil). 911, 112, 988 y 999 siguen sonando siempre.
+- Un número escrito sin código de país (familiar o silenciar) usa el país del teléfono, y EE. UU. si nunca se supo. El texto de ayuda `pair_number_hint` cambió en en, es y pt-BR: ya no dice que 10 dígitos se guardan como número de EE. UU. Conviene sumarlo a `TEXTOS-REVISION.md`.
+- No hay opción en Opciones para cambiar el país a mano; queda para más adelante si hace falta.

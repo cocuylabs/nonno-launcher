@@ -11,6 +11,7 @@ import xyz.cocuylabs.nonno.family.CallQuiet
 import xyz.cocuylabs.nonno.family.ContactBook
 import xyz.cocuylabs.nonno.family.ContactMatch
 import xyz.cocuylabs.nonno.family.HelperNumbers
+import xyz.cocuylabs.nonno.family.HomeRegion
 import xyz.cocuylabs.nonno.family.quietCall
 import java.time.LocalTime
 
@@ -24,8 +25,6 @@ import java.time.LocalTime
  * Hidden numbers are not delivered to this service, so they are not scored.
  */
 class NonnoCallScreeningService : CallScreeningService() {
-    private val scorer = CallRiskScorer()
-
     private data class QuietChoice(
         val quiet: CallQuiet,
         val contact: ContactMatch? = null,
@@ -35,6 +34,8 @@ class NonnoCallScreeningService : CallScreeningService() {
         // The phone does not ring until this returns, and it must stay under 5 seconds.
         val number = callDetails.handle?.schemeSpecificPart
         val digits = number.orEmpty().filter { it.isDigit() }
+        val region = HomeRegion.current(this)
+        val emergencyRegion = region ?: HelperNumbers.DEFAULT_REGION
         val risk =
             runCatching {
                 val now = System.currentTimeMillis()
@@ -42,7 +43,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                 val deliveryUntil = (application as NonnoApp).container.deliveryWindows.currentUntil(now)
                 val (repeated, cluster) = if (digits.isEmpty()) false to false else log.observe(digits, now)
                 val scoredRisk =
-                    scorer.score(
+                    CallRiskScorer(HomeRegion.callingCode(region)).score(
                         CallSignal(
                             number = number,
                             verification = callDetails.verification(),
@@ -62,8 +63,15 @@ class NonnoCallScreeningService : CallScreeningService() {
             if (scored == null) {
                 ring
             } else {
-                runCatching { decide(BanPrefs(this), scored.level, digits, System.currentTimeMillis()) }
-                    .getOrDefault(ring)
+                runCatching {
+                    decide(
+                        BanPrefs(this),
+                        scored.level,
+                        digits,
+                        System.currentTimeMillis(),
+                        emergencyRegion,
+                    )
+                }.getOrDefault(ring)
             }
         respondToCall(callDetails, response(choice.quiet != CallQuiet.RING))
         if (choice.quiet == CallQuiet.QUIET_BAN && scored != null) {
@@ -81,7 +89,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                     risk = shown.first,
                     savedContact = contact is ContactMatch.Named,
                     whitelisted = BanPrefs(this).whitelist().any { HelperNumbers.sameDigits(it, digits) },
-                    emergency = HelperNumbers.isEmergency(digits),
+                    emergency = HelperNumbers.isEmergency(digits, emergencyRegion),
                 )
             }.getOrDefault(shown.first.warns)
         if (warn) {
@@ -99,8 +107,9 @@ class NonnoCallScreeningService : CallScreeningService() {
         level: RiskLevel,
         digits: String,
         now: Long,
+        emergencyRegion: String,
     ): QuietChoice {
-        val emergency = HelperNumbers.isEmergency(digits)
+        val emergency = HelperNumbers.isEmergency(digits, emergencyRegion)
         val preview =
             quietCall(
                 risky = prefs.silenceRisky(),

@@ -66,7 +66,7 @@
     <string name="pair_consent_body">Seu familiar poderá criar códigos de aprovação para este telefone.</string>
     <string name="pair_consent_agree">Eu concordo</string>
     <string name="pair_number_title">Número do seu familiar</string>
-    <string name="pair_number_hint">Escreva com o código do país, como +1 202 555 0123. Um número de 10 dígitos é salvo como número dos Estados Unidos.</string>
+    <string name="pair_number_hint">Escreva com o código do país, como +1 202 555 0123. Um número sem código usa o país deste telefone.</string>
     <string name="pair_number_invalid">Esse número não parece certo. Confira o código do país.</string>
     <string name="pair_show_title">Mostre isto ao seu familiar</string>
     <string name="pair_show_hint">A pessoa escreve este código no Nonno do telefone dela. Também pode olhar o quadrado.</string>

@@ -50,6 +50,7 @@ internal class PairViewModel(
     private val mode: PairMode,
     private val clock: () -> Long = { System.currentTimeMillis() },
     private val newSecret: () -> String = { PairingPayload.newSecret() },
+    private val numberRegion: () -> String = { HelperNumbers.DEFAULT_REGION },
 ) : ViewModel() {
     private val _state = MutableStateFlow(initial())
     val state: StateFlow<PairUiState> = _state.asStateFlow()
@@ -66,7 +67,7 @@ internal class PairViewModel(
 
     fun onNumberContinue() {
         val step = _state.value.step as? PairStep.HelperNumber ?: return
-        val e164 = HelperNumbers.toE164(step.raw)
+        val e164 = HelperNumbers.toE164(step.raw, numberRegion())
         if (e164 == null) {
             _state.update { it.copy(step = step.copy(invalid = true)) }
             return

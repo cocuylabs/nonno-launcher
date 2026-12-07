@@ -44,6 +44,7 @@ import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
 import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.family.HomeMode
+import xyz.cocuylabs.nonno.family.HomeRegion
 import xyz.cocuylabs.nonno.family.OptionsScreen
 import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.family.PairMode
@@ -703,10 +704,20 @@ private fun PairRoute(
     mode: PairMode,
     onLeave: () -> Unit,
 ) {
+    val context = LocalContext.current.applicationContext
     val viewModel: PairViewModel =
         viewModel(
             key = "pair-$mode",
-            factory = viewModelFactory { initializer { PairViewModel(container.pairingStore, mode) } },
+            factory =
+                viewModelFactory {
+                    initializer {
+                        PairViewModel(
+                            container.pairingStore,
+                            mode,
+                            numberRegion = { HomeRegion.numberRegion(context) },
+                        )
+                    }
+                },
         )
     val state by viewModel.state.collectAsState()
     PairScreen(
