@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -542,10 +543,13 @@ internal fun StatusChip(
         }
         Text(
             text,
-            style = NonnoType.help.copy(hyphens = Hyphens.None, fontWeight = FontWeight.SemiBold),
+            style =
+                NonnoType.help.copy(
+                    hyphens = Hyphens.None,
+                    fontWeight = FontWeight.SemiBold,
+                    lineBreak = LineBreak.Heading,
+                ),
             color = foreground,
-            maxLines = 1,
-            softWrap = false,
         )
     }
 }

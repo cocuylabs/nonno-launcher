@@ -30,6 +30,21 @@ internal object HelperNumbers {
         return util.format(parsed, PhoneNumberUtil.PhoneNumberFormat.E164)
     }
 
+    /**
+     * A stored number as people read it, in groups: "+1 650 253 0000". Spaces, not hyphens:
+     * Android will not break after a hyphen between digits, so large text split a group.
+     */
+    fun display(e164: String): String {
+        val util = PhoneNumberUtil.getInstance()
+        return runCatching {
+            util.format(
+                util.parse(e164, DEFAULT_REGION),
+                PhoneNumberUtil.PhoneNumberFormat.INTERNATIONAL,
+            )
+        }.getOrDefault(e164)
+            .replace('-', ' ')
+    }
+
     /** True when both digit strings are the same number, even if one includes the country code. */
     fun sameDigits(
         stored: String,

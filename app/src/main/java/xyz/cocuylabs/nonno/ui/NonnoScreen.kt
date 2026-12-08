@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -111,7 +112,10 @@ fun BackButton(
     }
 }
 
-/** One line, centered. A label that wraps inside a button leaves the last word stranded. */
+/**
+ * Centered. A long label wraps between words into balanced lines, so the last word is not left
+ * alone and nothing is cut off with an ellipsis at large text sizes or in longer languages.
+ */
 @Composable
 fun ButtonLabel(
     text: String,
@@ -122,11 +126,8 @@ fun ButtonLabel(
     Text(
         text = text,
         modifier = if (fillWidth) modifier.fillMaxWidth() else modifier,
-        style = NonnoType.button.copy(hyphens = Hyphens.None),
+        style = NonnoType.button.copy(hyphens = Hyphens.None, lineBreak = LineBreak.Heading),
         textAlign = textAlign,
-        maxLines = 1,
-        softWrap = false,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 

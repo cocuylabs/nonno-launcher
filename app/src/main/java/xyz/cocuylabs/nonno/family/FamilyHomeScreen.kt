@@ -85,7 +85,10 @@ internal fun FamilyHomeScreen(
                     style = NonnoType.help,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(record.helperE164, style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
+                Text(
+                    HelperNumbers.display(record.helperE164),
+                    style = NonnoType.label.copy(fontFeatureSettings = "tnum"),
+                )
             }
         }
     }

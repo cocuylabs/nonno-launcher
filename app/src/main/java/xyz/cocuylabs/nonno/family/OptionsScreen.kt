@@ -731,7 +731,7 @@ internal fun SilenceListScreen(
         ScreenTitle(stringResource(R.string.options_numbers))
         Text(stringResource(R.string.options_numbers_body), style = NonnoType.help)
         bans.forEach { ban ->
-            Text(ban.e164, style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
+            Text(HelperNumbers.display(ban.e164), style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
             Text(
                 listOf(
                     banSince(ban.bannedAtMillis),
@@ -826,7 +826,7 @@ internal fun SilenceConfirmScreen(
         emergency -> {
             NonnoScreen(modifier, onBack = onBack) {
                 ScreenTitle(stringResource(R.string.ban_confirm_title))
-                Text(e164, style = numberStyle)
+                Text(HelperNumbers.display(e164), style = numberStyle)
                 Text(stringResource(R.string.ban_emergency), style = NonnoType.body)
             }
         }
@@ -834,7 +834,7 @@ internal fun SilenceConfirmScreen(
         match is ContactMatch.Named -> {
             NonnoScreen(modifier, onBack = onBack) {
                 ScreenTitle(stringResource(R.string.ban_confirm_title))
-                Text(e164, style = numberStyle)
+                Text(HelperNumbers.display(e164), style = numberStyle)
                 Text(stringResource(R.string.ban_contact, match.name), style = NonnoType.body)
             }
         }
@@ -852,7 +852,7 @@ internal fun SilenceConfirmScreen(
                 },
             ) {
                 ScreenTitle(stringResource(R.string.ban_confirm_title))
-                Text(e164, style = numberStyle)
+                Text(HelperNumbers.display(e164), style = numberStyle)
                 Text(stringResource(R.string.ban_need_contacts), style = NonnoType.body)
             }
         }
@@ -873,7 +873,7 @@ internal fun SilenceConfirmScreen(
                 bottom = { WideButton(stringResource(R.string.ban_save), { onSave(span) }) },
             ) {
                 ScreenTitle(stringResource(R.string.ban_confirm_title))
-                Text(e164, style = numberStyle)
+                Text(HelperNumbers.display(e164), style = numberStyle)
                 if (onAllowList) {
                     Text(stringResource(R.string.ban_leaves_allow), style = NonnoType.body)
                 }
@@ -926,7 +926,7 @@ internal fun AlwaysRingScreen(
         ScreenTitle(stringResource(R.string.whitelist_title))
         Text(stringResource(R.string.whitelist_body), style = MaterialTheme.typography.bodyLarge)
         numbers.forEach { number ->
-            Text(number, style = MaterialTheme.typography.titleLarge)
+            Text(HelperNumbers.display(number), style = MaterialTheme.typography.titleLarge)
             WideButton(stringResource(R.string.ban_remove), { onRemove(number) }, filled = false)
         }
         WideButton(stringResource(R.string.options_numbers_add), onAdd)
@@ -945,7 +945,7 @@ internal fun QuietLogScreen(
         ScreenTitle(stringResource(R.string.log_title))
         Text(stringResource(R.string.log_body), style = MaterialTheme.typography.bodyLarge)
         calls.forEach { call ->
-            Text(call.e164, style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
+            Text(HelperNumbers.display(call.e164), style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
             Text(formatDay(call.atMillis), style = NonnoType.help)
             levelLabel(call.level)?.let { label ->
                 StatusChip(ChipState.NEUTRAL, label = stringResource(label))

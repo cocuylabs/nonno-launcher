@@ -107,9 +107,16 @@ class ApprovalCodesTest {
 
 class HelperNumbersTest {
     @Test
+    fun aStoredNumberReadsInGroups() {
+        assertEquals("+1 650 253 0000", HelperNumbers.display("+16502530000"))
+        assertEquals("+55 11 91234 5678", HelperNumbers.display("+5511912345678"))
+        assertEquals("not a number", HelperNumbers.display("not a number"))
+    }
+
+    @Test
     fun nationalUsNumberBecomesE164() {
         assertEquals("+16502530000", HelperNumbers.toE164("6502530000"))
-        assertEquals("+16502530000", HelperNumbers.toE164("+1 650-253-0000"))
+        assertEquals("+16502530000", HelperNumbers.toE164("+1 650 253 0000"))
         assertEquals("+16502530000", HelperNumbers.toE164("0016502530000"))
     }
 
