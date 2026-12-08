@@ -27,8 +27,11 @@ internal fun SpecialAccessList(
     apps: List<AccessApp>,
     trusted: Set<String>,
     onTrust: (String, Boolean) -> Unit,
+    onChecklist: () -> Unit,
 ) {
     val context = LocalContext.current
+    InfoNote(explanation = stringResource(R.string.checklist_intro))
+    ActionRow(stringResource(R.string.checklist_title), onChecklist)
     Text(stringResource(R.string.access_title), style = MaterialTheme.typography.titleLarge)
     InfoNote(
         explanation = stringResource(R.string.access_body),

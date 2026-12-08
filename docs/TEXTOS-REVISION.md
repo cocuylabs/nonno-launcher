@@ -368,3 +368,83 @@ Nonno dice que estas apps pueden leer mi pantalla o mis notificaciones: %1$s. Re
 - one: %d app con acceso especial por revisar
 - many: %d apps con acceso especial por revisar
 - other: %d apps con acceso especial por revisar
+
+## `checklist_title`
+
+Lista de protección
+
+## `checklist_intro`
+
+Ajustes fuera de Nonno que ayudan contra las estafas por mensaje de texto, WhatsApp, llamadas y páginas web. Marca cada uno cuando esté hecho.
+
+## `checklist_limit`
+
+Nonno no lee los mensajes de texto ni WhatsApp, y no puede comprobar estos ajustes por ti. Las marcas son solo tus notas, guardadas en este teléfono.
+
+## `checklist_progress`
+
+Hechos: %1$d de %2$d
+
+## `checklist_spam_title`
+
+Protección contra spam en Mensajes
+
+## `checklist_spam_body`
+
+Abre la app de mensajes de este teléfono (Mensajes de Google o Mensajes de Samsung). En sus ajustes, activa la protección o el bloqueo de spam. El nombre cambia según la app y la versión.
+
+## `checklist_open_messages`
+
+Abrir Mensajes
+
+## `checklist_carrier_title`
+
+La app de protección de llamadas de la compañía
+
+## `checklist_carrier_body`
+
+Muchas compañías tienen una app gratis que marca o bloquea las llamadas de spam. Pregúntale a la compañía (por ejemplo, Cricket) o busca su nombre en Play Store. Nonno no la instala.
+
+## `checklist_play_title`
+
+Google Play Protect encendido
+
+## `checklist_play_body`
+
+Abre Play Store, toca la foto del perfil y luego Play Protect. En sus ajustes, activa el análisis de apps con Play Protect.
+
+## `checklist_chrome_title`
+
+Navegación segura mejorada en Chrome
+
+## `checklist_chrome_body`
+
+En Chrome, toca los tres puntos, luego Configuración, Privacidad y seguridad, Navegación segura, y elige Protección mejorada.
+
+## `checklist_unknown_title`
+
+Chrome, Archivos y WhatsApp no pueden instalar apps
+
+## `checklist_unknown_body`
+
+En el ajuste, abre Chrome, Archivos y WhatsApp uno por uno y apaga «Permitir de esta fuente». Nonno no puede cambiarlo por ti.
+
+## `checklist_open_unknown`
+
+Abrir el ajuste
+
+## `checklist_number_title`
+
+El número del familiar con el código de país
+
+## `checklist_number_body`
+
+Guarda al familiar en los Contactos de este teléfono con + y el código de país, por ejemplo +56 para Chile. Sin eso, las llamadas y los mensajes pueden ir a otro país.
+
+## `checklist_number_now`
+
+Nonno tiene: %1$s
+
+## `checklist_number_none`
+
+Todavía no hay un familiar emparejado. Se empareja en Opciones, en Familia y PIN.

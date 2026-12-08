@@ -473,4 +473,24 @@
     <string name="access_notice_title">An app can see what is on your phone</string>
     <string name="access_notice_body">If you turned this on yourself, that is fine. If someone on the phone asked you to, it is a scam: hang up and call your family. Nonno did not turn anything off.</string>
     <string name="access_tell_body">Nonno says these apps can read my screen or my notifications: %1$s. Please look at it with me.</string>
+    <string name="checklist_title">Protection checklist</string>
+    <string name="checklist_intro">Settings outside Nonno that help against scams by text message, WhatsApp, calls and websites. Tick each one when it is done.</string>
+    <string name="checklist_limit">Nonno does not read text messages or WhatsApp, and it cannot check these settings for you. The ticks are only your own notes, kept on this phone.</string>
+    <string name="checklist_progress">Done: %1$d of %2$d</string>
+    <string name="checklist_spam_title">Spam protection in Messages</string>
+    <string name="checklist_spam_body">Open the Messages app on this phone (Google Messages or Samsung Messages). In its settings, turn on spam protection or spam blocking. The name changes by app and version.</string>
+    <string name="checklist_open_messages">Open Messages</string>
+    <string name="checklist_carrier_title">The carrier\'s call-protection app</string>
+    <string name="checklist_carrier_body">Many carriers have a free app that marks or blocks spam calls. Ask the carrier (for example, Cricket) or search for its name in Play Store. Nonno does not install it.</string>
+    <string name="checklist_play_title">Google Play Protect on</string>
+    <string name="checklist_play_body">Open Play Store, tap the profile picture, then Play Protect. In its settings, turn on scanning apps with Play Protect.</string>
+    <string name="checklist_chrome_title">Enhanced Safe Browsing in Chrome</string>
+    <string name="checklist_chrome_body">In Chrome, tap the three dots, then Settings, Privacy and security, Safe Browsing, and choose Enhanced protection.</string>
+    <string name="checklist_unknown_title">Chrome, Files and WhatsApp cannot install apps</string>
+    <string name="checklist_unknown_body">In the setting, open Chrome, Files and WhatsApp one at a time and turn off “Allow from this source”. Nonno cannot change it for you.</string>
+    <string name="checklist_open_unknown">Open the setting</string>
+    <string name="checklist_number_title">The helper\'s number with the country code</string>
+    <string name="checklist_number_body">Save the helper in this phone\'s Contacts with + and the country code, for example +56 for Chile. Without it, calls and texts can go to the wrong country.</string>
+    <string name="checklist_number_now">Nonno has: %1$s</string>
+    <string name="checklist_number_none">No helper is paired yet. Pair in Options, under Family and PIN.</string>
 </resources>

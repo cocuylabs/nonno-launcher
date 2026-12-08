@@ -477,4 +477,24 @@
     <string name="access_notice_title">Um app pode ver o que há no seu telefone</string>
     <string name="access_notice_body">Se foi você quem ativou, tudo bem. Se alguém no telefone pediu, é golpe: desligue e ligue para sua família. O Nonno não desligou nada.</string>
     <string name="access_tell_body">O Nonno diz que estes apps podem ler minha tela ou minhas notificações: %1$s. Por favor, veja isso comigo.</string>
+    <string name="checklist_title">Lista de proteção</string>
+    <string name="checklist_intro">Ajustes fora do Nonno que ajudam contra golpes por mensagem de texto, WhatsApp, ligações e sites. Marque cada um quando estiver feito.</string>
+    <string name="checklist_limit">O Nonno não lê as mensagens de texto nem o WhatsApp, e não pode verificar esses ajustes por você. As marcas são só suas anotações, guardadas neste telefone.</string>
+    <string name="checklist_progress">Feitos: %1$d de %2$d</string>
+    <string name="checklist_spam_title">Proteção contra spam no Mensagens</string>
+    <string name="checklist_spam_body">Abra o app de mensagens deste telefone (Mensagens do Google ou Mensagens da Samsung). Nas configurações, ative a proteção ou o bloqueio de spam. O nome muda conforme o app e a versão.</string>
+    <string name="checklist_open_messages">Abrir Mensagens</string>
+    <string name="checklist_carrier_title">O app de proteção de chamadas da operadora</string>
+    <string name="checklist_carrier_body">Muitas operadoras têm um app grátis que marca ou bloqueia ligações de spam. Pergunte à operadora (por exemplo, a Cricket) ou procure o nome dela na Play Store. O Nonno não o instala.</string>
+    <string name="checklist_play_title">Google Play Protect ativado</string>
+    <string name="checklist_play_body">Abra a Play Store, toque na foto do perfil e depois em Play Protect. Nas configurações, ative a verificação de apps com o Play Protect.</string>
+    <string name="checklist_chrome_title">Navegação segura reforçada no Chrome</string>
+    <string name="checklist_chrome_body">No Chrome, toque nos três pontos, depois em Configurações, Privacidade e segurança, Navegação segura, e escolha Proteção reforçada.</string>
+    <string name="checklist_unknown_title">Chrome, Arquivos e WhatsApp não podem instalar apps</string>
+    <string name="checklist_unknown_body">No ajuste, abra Chrome, Arquivos e WhatsApp um de cada vez e desative «Permitir desta fonte». O Nonno não pode mudar isso por você.</string>
+    <string name="checklist_open_unknown">Abrir o ajuste</string>
+    <string name="checklist_number_title">O número do familiar com o código do país</string>
+    <string name="checklist_number_body">Salve o familiar nos Contatos deste telefone com + e o código do país, por exemplo +56 para o Chile. Sem isso, as ligações e mensagens podem ir para outro país.</string>
+    <string name="checklist_number_now">O Nonno tem: %1$s</string>
+    <string name="checklist_number_none">Ainda não há um familiar pareado. O pareamento fica em Opções, em Família e PIN.</string>
 </resources>

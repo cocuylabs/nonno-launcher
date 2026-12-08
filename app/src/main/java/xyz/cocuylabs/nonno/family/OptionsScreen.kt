@@ -100,6 +100,7 @@ internal fun OptionsScreen(
     accessApps: List<AccessApp>,
     trustedApps: Set<String>,
     onTrustApp: (String, Boolean) -> Unit,
+    onChecklist: () -> Unit,
     classicFit: ClassicFit?,
     onRefresh: () -> Unit,
     onPairHome: () -> Unit,
@@ -511,7 +512,15 @@ internal fun OptionsScreen(
             needsLook = untrustedAccess.isNotEmpty(),
             onClick = { onToggleSection(OptionsViewModel.SECTION_SAFETY) },
         ) {
-            SpecialAccessList(apps = accessApps, trusted = trustedApps, onTrust = onTrustApp)
+            SpecialAccessList(
+                apps = accessApps,
+                trusted = trustedApps,
+                onTrust = onTrustApp,
+                onChecklist = {
+                    onRememberSection(OptionsViewModel.SECTION_SAFETY)
+                    onChecklist()
+                },
+            )
         }
 
         OptionsSection(

@@ -23,6 +23,18 @@ internal class SafetyStore(
         _trusted.value = next
     }
 
+    private val _checked = MutableStateFlow(ChecklistItem.fromStored(readSet(KEY_CHECKED)))
+    val checked: StateFlow<Set<ChecklistItem>> = _checked.asStateFlow()
+
+    fun setChecked(
+        item: ChecklistItem,
+        done: Boolean,
+    ) {
+        val next = if (done) _checked.value + item else _checked.value - item
+        prefs.edit { putStringSet(KEY_CHECKED, next.map { it.name }.toSet()) }
+        _checked.value = next
+    }
+
     fun noticed(): Set<String> = readSet(KEY_NOTICED)
 
     fun saveNoticed(packages: Set<String>) {
@@ -36,5 +48,6 @@ internal class SafetyStore(
         const val PREFS = "nonno_safety"
         const val KEY_TRUSTED = "access_trusted"
         const val KEY_NOTICED = "access_noticed"
+        const val KEY_CHECKED = "checklist_done"
     }
 }

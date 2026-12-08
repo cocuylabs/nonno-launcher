@@ -57,6 +57,7 @@ import xyz.cocuylabs.nonno.family.PairMode
 import xyz.cocuylabs.nonno.family.PairScreen
 import xyz.cocuylabs.nonno.family.PairViewModel
 import xyz.cocuylabs.nonno.family.PhoneRole
+import xyz.cocuylabs.nonno.family.ProtectionChecklistScreen
 import xyz.cocuylabs.nonno.family.QuietLogScreen
 import xyz.cocuylabs.nonno.family.RemovePairScreen
 import xyz.cocuylabs.nonno.family.SendMessageScreen
@@ -167,6 +168,9 @@ data object DeliverySendKey : NavKey
 
 @Serializable
 data object AccessNoticeKey : NavKey
+
+@Serializable
+data object ChecklistKey : NavKey
 
 @Serializable
 data class CarefulKey(
@@ -348,6 +352,7 @@ fun NonnoNavHost(container: AppContainer) {
                                 // The settings screen is missing on this phone. The button stays.
                             }
                         },
+                        onChecklist = { backStack.add(ChecklistKey) },
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
@@ -567,6 +572,16 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
+                entry<ChecklistKey> {
+                    val checked by container.safetyStore.checked.collectAsState()
+                    val record = container.pairingStore.record()
+                    ProtectionChecklistScreen(
+                        checked = checked,
+                        helperE164 = record?.takeIf { it.role == PhoneRole.HOME }?.helperE164,
+                        onCheck = container.safetyStore::setChecked,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
                 entry<AccessNoticeKey> {
                     val apps = remember { container.accessWatch.untrusted() }
                     if (apps.isEmpty()) {
@@ -657,6 +672,7 @@ private fun OptionsRoute(
     onHomeTiles: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     onUnknownSource: (String) -> Unit,
+    onChecklist: () -> Unit,
     onBack: () -> Unit,
 ) {
     val sources =
@@ -686,6 +702,7 @@ private fun OptionsRoute(
         accessApps = accessApps,
         trustedApps = trusted,
         onTrustApp = container.safetyStore::setTrusted,
+        onChecklist = onChecklist,
         classicFit = classicFit,
         onRefresh = viewModel::refresh,
         onPairHome = onPairHome,
