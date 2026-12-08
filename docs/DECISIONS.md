@@ -653,3 +653,13 @@ Decisiones de JC del 2026-12-08. Commits `73b27ad` a `c10ea50` y el siguiente. L
 - **«Enviar el estado del teléfono a mi familia»:** en Ayuda y también en Familia, **sin PIN**. Sin números ni ubicación; la persona pulsa Enviar.
 - **Play (criterio de Claude, a confirmar si Play pregunta):** no hace falta declarar los `<queries>` nuevos ni el uso de accesibilidad, porque Nonno no declara un `AccessibilityService`: solo lee la lista. La sección de seguridad de los datos no cambia: Nonno no envía nada; el estado lo manda la persona desde WhatsApp o Mensajes.
 - **Textos:** Claude los revisó por honestidad (no es asesoría legal); siguen pendientes de abogado en `TEXTOS-REVISION.md`. Los avisos de estafa excluyen a la familia («si alguien que no es de tu familia…»), porque JC puede pedir instalar AnyDesk para ayudar.
+
+## 2026-12-08 — Flags de UX encendidos, 0.2.0 y publicación de 0.1.0
+
+Decisiones de JC del 2026-12-08.
+
+- **`UxFlags.quietHomeRows` encendido:** en el inicio Básico, Entrega, Espacio del teléfono y Ayuda van en filas tranquilas bajo la grilla. El familiar ya no puede poner esos tres dentro de la grilla; el resto se ordena igual.
+- **`UxFlags.deliveryConfirm` encendido:** la ventana de entrega se abre en dos pasos: elegir la duración (2 horas marcada) y pulsar «Abrir la ventana». La llamada sigue sonando.
+- **0.2.0 (código 2)** con notas de versión en en-US, es-419 y pt-BR (`fastlane/.../changelogs/2.txt`). JC arma, firma y sube el AAB.
+- **0.1.0 se publica sola** al aprobarse, aunque falten el abogado y la marca (ButApps). Se corrige con actualizaciones.
+- La etiqueta `v0.1.0` ya estaba en GitHub (apunta a `c5d5cd6`).
