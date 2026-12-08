@@ -498,7 +498,7 @@
     <string name="checklist_number_now">Nonno tiene: %1$s</string>
     <string name="checklist_number_none">Todavía no hay un familiar emparejado. Se empareja en Opciones, en Familia y PIN.</string>
     <string name="status_send">Enviar el estado del teléfono a mi familia</string>
-    <string name="status_consent">Este mensaje no lleva números de teléfono ni ubicación.</string>
+    <string name="status_consent">Este mensaje no lleva números de teléfono ni ubicación. No se envía nada hasta que pulses Enviar.</string>
     <string name="status_line_title">Estado del teléfono, según Nonno</string>
     <string name="status_line_version">Nonno: %1$s</string>
     <string name="status_line_android">Android: %1$s</string>

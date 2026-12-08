@@ -494,7 +494,7 @@
     <string name="checklist_number_now">Nonno has: %1$s</string>
     <string name="checklist_number_none">No helper is paired yet. Pair in Options, under Family and PIN.</string>
     <string name="status_send">Send phone status to my family</string>
-    <string name="status_consent">This message has no phone numbers and no location.</string>
+    <string name="status_consent">This message has no phone numbers and no location. Nothing is sent until you press Send.</string>
     <string name="status_line_title">Phone status from Nonno</string>
     <string name="status_line_version">Nonno: %1$s</string>
     <string name="status_line_android">Android: %1$s</string>

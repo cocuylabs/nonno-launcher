@@ -455,7 +455,7 @@ Enviar el estado del teléfono a mi familia
 
 ## `status_consent`
 
-Este mensaje no lleva números de teléfono ni ubicación.
+Este mensaje no lleva números de teléfono ni ubicación. No se envía nada hasta que pulses Enviar.
 
 ## `status_line_title`
 

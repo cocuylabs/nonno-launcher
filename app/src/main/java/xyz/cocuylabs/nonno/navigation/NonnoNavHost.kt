@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.ContextWrapper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -12,8 +14,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -252,21 +256,14 @@ fun NonnoNavHost(container: AppContainer) {
                                     app.packageName to label
                                 }.toMap()
                         }
-                    val notice by container.accessWatch.notice.collectAsState()
-                    if (notice.isNotEmpty()) {
-                        val record = container.pairingStore.record()
-                        BackHandler(onBack = container.accessWatch::dismiss)
-                        AccessNoticeScreen(
-                            apps = notice,
-                            canTell = record?.role == PhoneRole.HOME && record.helperE164 != null,
-                            onTell = { body ->
-                                container.accessWatch.dismiss()
-                                backStack.add(SendKey(body))
-                            },
-                            onClose = container.accessWatch::dismiss,
-                        )
-                    } else {
+                    val pending by container.accessWatch.notice.collectAsState()
+                    val trusted by container.safetyStore.trusted.collectAsState()
+                    // A Trust tap in Options takes effect at once, without waiting for the next resume.
+                    val notice = pending.filterNot { it.packageName in trusted }
+                    Box(Modifier.fillMaxSize()) {
                         HomeScreen(
+                            // TalkBack must not wander onto the grid behind the notice.
+                            modifier = if (notice.isEmpty()) Modifier else Modifier.clearAndSetSemantics {},
                             state = state,
                             tiles = tiles,
                             appLabels = appLabels,
@@ -306,6 +303,19 @@ fun NonnoNavHost(container: AppContainer) {
                             onClassicFit = container.familySettings::noteClassicFit,
                             classicEdit = classicEdit,
                         )
+                        if (notice.isNotEmpty()) {
+                            val record = container.pairingStore.record()
+                            BackHandler(onBack = container.accessWatch::dismiss)
+                            AccessNoticeScreen(
+                                apps = notice,
+                                canTell = record?.role == PhoneRole.HOME && record.helperE164 != null,
+                                onTell = { body ->
+                                    container.accessWatch.dismiss()
+                                    backStack.add(SendKey(body))
+                                },
+                                onClose = container.accessWatch::dismiss,
+                            )
+                        }
                     }
                 }
                 entry<PinKey> {

@@ -123,6 +123,7 @@
 
         <activity
             android:name=".apps.NewAppActivity"
+            android:excludeFromRecents="true"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
