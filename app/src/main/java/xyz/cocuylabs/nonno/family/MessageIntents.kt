@@ -10,20 +10,25 @@ import androidx.core.net.toUri
 internal object MessageIntents {
     private val WHATSAPP_PACKAGES = listOf("com.whatsapp", "com.whatsapp.w4b")
 
+    /**
+     * Keeps the `+`. Without it a text app reads `56…` as a number in its own country,
+     * so a message from a US phone to a Chilean helper never arrives.
+     */
+    fun smsAddress(e164: String): String = "+" + e164.filter { it.isDigit() }
+
+    /** wa.me wants the full international number as bare digits, with no `+`. */
+    fun whatsAppDigits(e164: String): String = e164.filter { it.isDigit() }
+
     fun sms(
         e164: String,
         body: String,
-    ): Intent {
-        val digits = e164.filter { it.isDigit() }
-        return Intent(Intent.ACTION_SENDTO, "smsto:$digits".toUri()).putExtra("sms_body", body)
-    }
+    ): Intent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", smsAddress(e164), null)).putExtra("sms_body", body)
 
     fun whatsApp(
         e164: String,
         body: String,
     ): Intent {
-        val digits = e164.filter { it.isDigit() }
-        val uri = "https://wa.me/$digits?text=${Uri.encode(body)}".toUri()
+        val uri = "https://wa.me/${whatsAppDigits(e164)}?text=${Uri.encode(body)}".toUri()
         return Intent(Intent.ACTION_VIEW, uri)
     }
 
