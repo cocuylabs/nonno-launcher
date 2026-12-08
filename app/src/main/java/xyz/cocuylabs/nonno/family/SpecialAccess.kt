@@ -50,19 +50,17 @@ internal object SpecialAccess {
     ): List<AccessApp> = apps.filterNot { it.packageName in trusted }
 
     /**
-     * Which untrusted apps the person has not been told about yet, and what to remember afterwards.
-     * An app that lost its access is forgotten, so turning it on again shows the notice again.
+     * Which untrusted apps the person has not been told about yet. An app that lost its access is
+     * forgotten, so turning it on again shows the notice again. Apps are added to the noticed set
+     * only once the person closes the notice, so a notice cut short comes back.
      */
     fun review(
         untrusted: Set<String>,
         noticed: Set<String>,
-    ): AccessReview {
-        val fresh = untrusted - noticed
-        return AccessReview(toShow = fresh, nextNoticed = (noticed intersect untrusted) + fresh)
-    }
+    ): AccessReview = AccessReview(toShow = untrusted - noticed, stillNoticed = noticed intersect untrusted)
 }
 
 internal data class AccessReview(
     val toShow: Set<String>,
-    val nextNoticed: Set<String>,
+    val stillNoticed: Set<String>,
 )

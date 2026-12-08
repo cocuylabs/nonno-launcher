@@ -455,7 +455,7 @@ Enviar el estado del teléfono a mi familia
 
 ## `status_consent`
 
-Nonno anota lo que ve en este teléfono: su versión y sus ajustes, las apps con acceso especial, el espacio libre y la versión de Android. No lleva números de teléfono ni ubicación. No se envía nada hasta que pulses Enviar.
+Este mensaje no lleva números de teléfono ni ubicación.
 
 ## `status_line_title`
 

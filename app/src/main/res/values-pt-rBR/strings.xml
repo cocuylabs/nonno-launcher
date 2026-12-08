@@ -498,7 +498,7 @@
     <string name="checklist_number_now">O Nonno tem: %1$s</string>
     <string name="checklist_number_none">Ainda não há um familiar pareado. O pareamento fica em Opções, em Família e PIN.</string>
     <string name="status_send">Enviar o estado do telefone para minha família</string>
-    <string name="status_consent">O Nonno anota o que vê neste telefone: a versão e as configurações dele, os apps com acesso especial, o espaço livre e a versão do Android. Não leva números de telefone nem localização. Nada é enviado até você tocar em Enviar.</string>
+    <string name="status_consent">Esta mensagem não leva números de telefone nem localização.</string>
     <string name="status_line_title">Estado do telefone, segundo o Nonno</string>
     <string name="status_line_version">Nonno: %1$s</string>
     <string name="status_line_android">Android: %1$s</string>

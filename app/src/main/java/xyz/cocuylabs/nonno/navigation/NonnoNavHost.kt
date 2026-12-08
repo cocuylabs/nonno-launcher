@@ -6,19 +6,14 @@ import android.content.ContextWrapper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -168,9 +163,6 @@ data object DeliveryEndKey : NavKey
 data object DeliverySendKey : NavKey
 
 @Serializable
-data object AccessNoticeKey : NavKey
-
-@Serializable
 data object ChecklistKey : NavKey
 
 @Serializable
@@ -248,11 +240,6 @@ fun NonnoNavHost(container: AppContainer) {
                                 onRemovePhoto = { container.homeBackground.clear() },
                             )
                         }
-                    OnResume {
-                        if (backStack.lastOrNull() == HomeKey && container.accessWatch.takeFresh()) {
-                            backStack.add(AccessNoticeKey)
-                        }
-                    }
                     val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
                     val appLabels =
                         remember(layout.order) {
@@ -265,46 +252,61 @@ fun NonnoNavHost(container: AppContainer) {
                                     app.packageName to label
                                 }.toMap()
                         }
-                    HomeScreen(
-                        state = state,
-                        tiles = tiles,
-                        appLabels = appLabels,
-                        onAppTile = viewModel::onAppTile,
-                        onFamilyTile = { backStack.add(FamilyKey) },
-                        onSos = { backStack.add(SosKey) },
-                        onStorage = { backStack.add(StorageKey) },
-                        onDelivery = { backStack.add(DeliveryKey) },
-                        onExtraApp = { packageName ->
-                            val kind = container.appDirectory.carefulKind(packageName)
-                            if (kind != null) {
-                                backStack.add(CarefulKey(kind.name))
-                            } else if (!container.appDirectory.launchPackage(packageName)) {
-                                viewModel.showMissing()
-                            }
-                        },
-                        onHelp = { backStack.add(PinKey) },
-                        onDialogDismissed = viewModel::onDialogDismissed,
-                        background = background,
-                        classic = homeMode == HomeMode.CLASSIC,
-                        classicLayout = layout,
-                        classicDragLocked = classicDragLocked,
-                        fixedLayout = fixedLayout,
-                        pageLayout = pageLayout.count,
-                        onClassicDrop = { id, drop ->
-                            container.familySettings.applyClassicDrop(id, drop, extras)
-                        },
-                        onAddPage = { index ->
-                            container.familySettings.addClassicPageAfter(extras, index)
-                        },
-                        onRemovePage = { index ->
-                            container.familySettings.removeClassicPageAt(extras, index)
-                        },
-                        onDiscardEmptyTail = {
-                            container.familySettings.discardEmptyTail(extras)
-                        },
-                        onClassicFit = container.familySettings::noteClassicFit,
-                        classicEdit = classicEdit,
-                    )
+                    val notice by container.accessWatch.notice.collectAsState()
+                    if (notice.isNotEmpty()) {
+                        val record = container.pairingStore.record()
+                        BackHandler(onBack = container.accessWatch::dismiss)
+                        AccessNoticeScreen(
+                            apps = notice,
+                            canTell = record?.role == PhoneRole.HOME && record.helperE164 != null,
+                            onTell = { body ->
+                                container.accessWatch.dismiss()
+                                backStack.add(SendKey(body))
+                            },
+                            onClose = container.accessWatch::dismiss,
+                        )
+                    } else {
+                        HomeScreen(
+                            state = state,
+                            tiles = tiles,
+                            appLabels = appLabels,
+                            onAppTile = viewModel::onAppTile,
+                            onFamilyTile = { backStack.add(FamilyKey) },
+                            onSos = { backStack.add(SosKey) },
+                            onStorage = { backStack.add(StorageKey) },
+                            onDelivery = { backStack.add(DeliveryKey) },
+                            onExtraApp = { packageName ->
+                                val kind = container.appDirectory.carefulKind(packageName)
+                                if (kind != null) {
+                                    backStack.add(CarefulKey(kind.name))
+                                } else if (!container.appDirectory.launchPackage(packageName)) {
+                                    viewModel.showMissing()
+                                }
+                            },
+                            onHelp = { backStack.add(PinKey) },
+                            onDialogDismissed = viewModel::onDialogDismissed,
+                            background = background,
+                            classic = homeMode == HomeMode.CLASSIC,
+                            classicLayout = layout,
+                            classicDragLocked = classicDragLocked,
+                            fixedLayout = fixedLayout,
+                            pageLayout = pageLayout.count,
+                            onClassicDrop = { id, drop ->
+                                container.familySettings.applyClassicDrop(id, drop, extras)
+                            },
+                            onAddPage = { index ->
+                                container.familySettings.addClassicPageAfter(extras, index)
+                            },
+                            onRemovePage = { index ->
+                                container.familySettings.removeClassicPageAt(extras, index)
+                            },
+                            onDiscardEmptyTail = {
+                                container.familySettings.discardEmptyTail(extras)
+                            },
+                            onClassicFit = container.familySettings::noteClassicFit,
+                            classicEdit = classicEdit,
+                        )
+                    }
                 }
                 entry<PinKey> {
                     PinRoute(
@@ -604,20 +606,6 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
-                entry<AccessNoticeKey> {
-                    val apps = remember { container.accessWatch.untrusted() }
-                    if (apps.isEmpty()) {
-                        LaunchedEffect(Unit) { backStack.removeLastOrNull() }
-                    } else {
-                        val record = container.pairingStore.record()
-                        AccessNoticeScreen(
-                            apps = apps,
-                            canTell = record?.role == PhoneRole.HOME && record.helperE164 != null,
-                            onTell = { body -> backStack.add(SendKey(body)) },
-                            onClose = { backStack.removeLastOrNull() },
-                        )
-                    }
-                }
                 entry<CarefulKey> { key ->
                     val app = remember(key.app) { runCatching { CarefulApp.valueOf(key.app) }.getOrNull() }
                     if (app == null) {
@@ -652,20 +640,6 @@ private fun optionsViewModel(container: AppContainer): OptionsViewModel {
                 }
             },
     )
-}
-
-@Composable
-private fun OnResume(action: () -> Unit) {
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val latest by rememberUpdatedState(action)
-    DisposableEffect(lifecycle) {
-        val observer =
-            LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_RESUME) latest()
-            }
-        lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
-    }
 }
 
 private fun Context.findActivity(): ComponentActivity {

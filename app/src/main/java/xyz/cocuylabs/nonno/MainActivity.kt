@@ -40,6 +40,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        (application as NonnoApp).container.appWatch.refresh(announce = true)
+        val container = (application as NonnoApp).container
+        container.appWatch.refresh(announce = true)
+        container.accessWatch.refresh()
     }
 }

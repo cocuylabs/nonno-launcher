@@ -12,6 +12,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.Hyphens
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.ActionRow
 import xyz.cocuylabs.nonno.ui.InfoNote
@@ -121,20 +124,37 @@ private fun openAccessSettings(
     }
 }
 
-/** Re-checked whenever the home screen comes back. Any failure means "nothing to show" (CRITICAL 6). */
+/** Re-checked each time Nonno comes to the front. Any failure means "nothing to show" (CRITICAL 6). */
 internal class AccessWatch(
     private val context: Context,
     private val store: SafetyStore,
 ) {
+    private val _notice = MutableStateFlow<List<AccessApp>>(emptyList())
+
+    /** Apps to tell the person about now; empty when there is nothing new. */
+    val notice: StateFlow<List<AccessApp>> = _notice.asStateFlow()
+
     fun all(): List<AccessApp> = runCatching { specialAccessApps(context) }.getOrDefault(emptyList())
 
     fun untrusted(): List<AccessApp> = SpecialAccess.untrusted(all(), store.trusted.value)
 
-    /** True once per newly flagged app; remembers it so the notice does not repeat. */
-    fun takeFresh(): Boolean =
-        runCatching {
-            val review = SpecialAccess.review(untrusted().map { it.packageName }.toSet(), store.noticed())
-            store.saveNoticed(review.nextNoticed)
-            review.toShow.isNotEmpty()
-        }.getOrDefault(false)
+    fun refresh() {
+        try {
+            val untrusted = untrusted()
+            val review = SpecialAccess.review(untrusted.map { it.packageName }.toSet(), store.noticed())
+            store.saveNoticed(review.stillNoticed)
+            _notice.value = if (review.toShow.isEmpty()) emptyList() else untrusted
+        } catch (_: RuntimeException) {
+            _notice.value = emptyList()
+        }
+    }
+
+    fun dismiss() {
+        try {
+            store.saveNoticed(store.noticed() + _notice.value.map { it.packageName })
+        } catch (_: RuntimeException) {
+            // Not saved: the notice may show once more. Never worse than missing it.
+        }
+        _notice.value = emptyList()
+    }
 }

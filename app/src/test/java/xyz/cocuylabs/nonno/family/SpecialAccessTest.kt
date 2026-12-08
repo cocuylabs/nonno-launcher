@@ -78,11 +78,19 @@ class SpecialAccessTest {
     fun theNoticeShowsEachAppOnceAndAgainAfterItLostAccess() {
         val first = SpecialAccess.review(untrusted = setOf("a"), noticed = emptySet())
         assertEquals(setOf("a"), first.toShow)
-        val again = SpecialAccess.review(untrusted = setOf("a"), noticed = first.nextNoticed)
+        val dismissed = first.stillNoticed + first.toShow
+        val again = SpecialAccess.review(untrusted = setOf("a"), noticed = dismissed)
         assertTrue(again.toShow.isEmpty())
-        val gone = SpecialAccess.review(untrusted = emptySet(), noticed = again.nextNoticed)
-        assertTrue(gone.nextNoticed.isEmpty())
-        val back = SpecialAccess.review(untrusted = setOf("a"), noticed = gone.nextNoticed)
+        val gone = SpecialAccess.review(untrusted = emptySet(), noticed = again.stillNoticed)
+        assertTrue(gone.stillNoticed.isEmpty())
+        val back = SpecialAccess.review(untrusted = setOf("a"), noticed = gone.stillNoticed)
         assertEquals(setOf("a"), back.toShow)
+    }
+
+    @Test
+    fun aNoticeThatWasNeverClosedComesBack() {
+        val first = SpecialAccess.review(untrusted = setOf("a"), noticed = emptySet())
+        val next = SpecialAccess.review(untrusted = setOf("a"), noticed = first.stillNoticed)
+        assertEquals(setOf("a"), next.toShow)
     }
 }

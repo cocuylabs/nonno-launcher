@@ -93,7 +93,7 @@ internal fun ProtectionChecklistScreen(
                             if (helperE164 == null) {
                                 stringResource(R.string.checklist_number_none)
                             } else {
-                                stringResource(R.string.checklist_number_now, helperE164)
+                                stringResource(R.string.checklist_number_now, HelperNumbers.display(helperE164))
                             },
                             style = NonnoType.body,
                         )
