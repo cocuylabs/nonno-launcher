@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A bin: remove the app from the phone. Drawn for Nonno. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#A61B1B"
+        android:pathData="M9,2h6v2h5v2H4V4h5z" />
+    <path
+        android:fillColor="#A61B1B"
+        android:fillType="evenOdd"
+        android:pathData="M5,8h14l-1.2,12.2A2,2 0,0 1,15.8 22H8.2A2,2 0,0 1,6.2 20.2zM9,11v8h1.6v-8zM13.4,11v8H15v-8z" />
+</vector>

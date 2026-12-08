@@ -5,6 +5,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,9 +56,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -65,6 +73,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
@@ -72,7 +81,9 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -85,6 +96,8 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.NonnoSheet
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.dashedBorder
+import xyz.cocuylabs.nonno.ui.theme.Elevation
+import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
@@ -494,6 +507,18 @@ internal fun ClassicBoard(
                     onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
+                val dragged = draggingId
+                // Drawn over the bottom of the page, right above the fixed row. Putting them in the
+                // column would push the fixed row down mid-drag and the release would miss it.
+                EditTargets(
+                    visible = edit != null && dragged != null,
+                    canUninstall = edit != null && dragged != null && edit.canUninstall(dragged),
+                    overRemove = point != null && removeZone?.contains(point) == true,
+                    overUninstall = point != null && uninstallZone?.contains(point) == true,
+                    onRemoveBounds = { removeZone = it },
+                    onUninstallBounds = { uninstallZone = it },
+                    modifier = Modifier.align(Alignment.BottomCenter).zIndex(1f),
+                )
                 if (pageEdge != ClassicEdge.NONE && row != null && area != null) {
                     val bandTop = (row.top - area.top).coerceAtLeast(0f)
                     val bandHeight = (row.bottom - row.top).coerceAtLeast(0f)
@@ -647,17 +672,6 @@ internal fun ClassicBoard(
                                 (from.top + dragOffset.y - boardOrigin.y).roundToInt(),
                             )
                         }.semantics { hideFromAccessibility() },
-            )
-        }
-        val dragged = draggingId
-        if (edit != null && dragged != null) {
-            EditTargets(
-                canUninstall = edit.canUninstall(dragged),
-                overRemove = point != null && removeZone?.contains(point) == true,
-                overUninstall = point != null && uninstallZone?.contains(point) == true,
-                onRemoveBounds = { removeZone = it },
-                onUninstallBounds = { uninstallZone = it },
-                modifier = Modifier.align(Alignment.TopCenter).zIndex(1f),
             )
         }
         if (pageMenu) {
@@ -1040,9 +1054,10 @@ private fun editTarget(
         else -> null
     }
 
-/** Drop zones at the top of the screen while an icon is lifted. Text labels, no hidden meaning. */
+/** Drop zones between the page and the fixed row while an icon is lifted. Icon and words, no hidden meaning. */
 @Composable
 private fun EditTargets(
+    visible: Boolean,
     canUninstall: Boolean,
     overRemove: Boolean,
     overUninstall: Boolean,
@@ -1050,56 +1065,105 @@ private fun EditTargets(
     onUninstallBounds: (Rect?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    DisposableEffect(Unit) {
-        onDispose {
-            onRemoveBounds(null)
-            onUninstallBounds(null)
-        }
-    }
-    Row(
-        modifier = modifier.fillMaxWidth().padding(Space.xs),
-        horizontalArrangement = Arrangement.spacedBy(Space.xs),
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = fadeIn() + slideInVertically { it / 2 },
+        exit = fadeOut(),
     ) {
-        EditTarget(
-            label = stringResource(R.string.classic_drop_remove),
-            danger = false,
-            over = overRemove,
-            onBounds = onRemoveBounds,
-            modifier = Modifier.weight(1f),
-        )
-        if (canUninstall) {
+        DisposableEffect(Unit) {
+            onDispose {
+                onRemoveBounds(null)
+                onUninstallBounds(null)
+            }
+        }
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+                    .padding(vertical = Space.xs),
+            horizontalArrangement = Arrangement.spacedBy(Space.sm),
+        ) {
             EditTarget(
-                label = stringResource(R.string.classic_drop_uninstall),
-                danger = true,
-                over = overUninstall,
-                onBounds = onUninstallBounds,
-                modifier = Modifier.weight(1f),
+                label = stringResource(R.string.classic_drop_remove),
+                icon = R.drawable.ic_drop_remove,
+                danger = false,
+                over = overRemove,
+                onBounds = onRemoveBounds,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
+            if (canUninstall) {
+                EditTarget(
+                    label = stringResource(R.string.classic_drop_uninstall),
+                    icon = R.drawable.ic_drop_uninstall,
+                    danger = true,
+                    over = overUninstall,
+                    onBounds = onUninstallBounds,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+            }
         }
     }
 }
 
+/**
+ * A raised card from the design system. Under the finger it fills in (danger fills red)
+ * and grows a little, so the drop target is clear without relying on color alone.
+ */
 @Composable
 private fun EditTarget(
     label: String,
+    icon: Int,
     danger: Boolean,
     over: Boolean,
     onBounds: (Rect?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val surfaces = LocalNonnoSurfaces.current
     val colors = MaterialTheme.colorScheme
-    val container = if (danger) colors.errorContainer else colors.surfaceVariant
-    val content = if (danger) colors.onErrorContainer else colors.onSurfaceVariant
-    Box(
+    val accent = if (danger) colors.error else colors.primary
+    val container =
+        when {
+            over && danger -> colors.error
+            over -> surfaces.selected
+            danger -> surfaces.danger
+            else -> surfaces.raised
+        }
+    val content =
+        when {
+            over && danger -> colors.onError
+            danger -> colors.error
+            else -> surfaces.onRaised
+        }
+    val scale by animateFloatAsState(if (over) 1.04f else 1f, label = "dropTargetScale")
+    val shape = RoundedCornerShape(Radius.card)
+    Column(
         modifier =
             modifier
-                .heightIn(min = Measure.touch)
-                .background(container, RoundedCornerShape(Radius.field))
-                .border(if (over) StrokeSelected else Stroke, content, RoundedCornerShape(Radius.field))
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }.heightIn(min = Measure.row)
+                .shadow(Elevation.raised, shape)
+                .background(container, shape)
+                .border(if (over) StrokeSelected else Stroke, accent, shape)
                 .onGloballyPositioned { onBounds(it.boundsInRoot()) }
-                .padding(horizontal = Space.sm, vertical = Space.xs),
-        contentAlignment = Alignment.Center,
+                .padding(horizontal = Space.sm, vertical = Space.sm),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.xxs, Alignment.CenterVertically),
     ) {
-        Text(label, style = NonnoType.body, color = content, textAlign = TextAlign.Center)
+        Image(
+            painter = painterResource(icon),
+            contentDescription = null,
+            modifier = Modifier.size(Measure.mark),
+            colorFilter = ColorFilter.tint(content),
+        )
+        Text(
+            label,
+            style = NonnoType.body.copy(fontWeight = FontWeight.Bold, hyphens = Hyphens.None),
+            color = content,
+            textAlign = TextAlign.Center,
+        )
     }
 }
