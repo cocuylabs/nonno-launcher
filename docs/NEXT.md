@@ -322,3 +322,39 @@ Para alinear a JC y al PM. Detalle de esta ronda en `DECISIONS.md` («Observado 
 12. Okay de JC para commitear estas notas y, cuando lo pida, para el push.
 
 **Fuera del 1.0 (ya decidido):** gestos extra y buscador, rotación de fotos, respaldo sin backend, `ROLE_DIALER` y números ocultos, backend.
+
+## Estado actual, 2026-12-07 10:35 (HEAD `5de1303`) — PM
+
+Reemplaza el resumen de las 09:30 («HEAD `de005ac`»). Detalle en `DECISIONS.md` («Observado (Claude)» y «Revisión del PM: publicación y cambios»). Claude Code editó este archivo antes; no toqué lo suyo.
+
+**Publicado:** GitHub (`cocuylabs/nonno-launcher`, público, GPL-3.0) está en `c1efbde`, subido a las 09:00:31. CI de ese push **en rojo** (lint, arreglado en local). Sin tags ni releases. **Local, sin push:** 11 commits (`d7477e8`, `de005ac`, `d9f9b65`, `1810cd5`, `9d8ec0e`, `833d7c0`, `d02622c`, `39b76e7`, `441b91c`, `4cecf64`, `5de1303`). Play: precios guardados; app en borrador; sin AAB ni keystore en el repo.
+
+**Build de las 10:30:** verde. 128 tests, lint playDebug sin avisos, APK release play y foss sin firmar (`/tmp/nonno_check6.log`). Árbol limpio.
+
+**Resuelto en esta tanda:** kit en `design/system/`; recupero del PIN con su propio contador; ventana de aprobación acotada (~21 min); país por SIM; marca final y wordmark; precios de Play; imágenes de ficha y fastlane.
+
+**Abierto (hecho en el repo / falta):**
+
+1. **Push:** JC decide si sube los 11 commits (arregla el CI rojo).
+2. **Pruebas físicas:** teléfonos de los papás, 3 marcas más, 100/150/200 %, oscuro, pt-BR; recientes y Atrás (`MainActivity.kt:22`, `AndroidManifest.xml:74-75`, `NonnoNavHost.kt`); recupero del PIN con bloqueo.
+3. `sos_no_helper_body` (`values*/strings.xml:385`): quitar «usa Teléfono».
+4. Copy legal: `TEXTOS-REVISION.md` (entrega, llamadas es, silenciar, `ban_summary`, `call_warning_green`, `pair_number_hint`).
+5. `GridColumns.kt:21`: `LABEL_EM` 0,51 y su comentario.
+6. Valores sueltos (27 `N.dp`), `NonnoScreen.kt:129` `Ellipsis`, `NonnoType` 9 roles.
+7. `PRIVACY.md:50` y `SECURITY.md:12`: correos.
+8. Capturas de ficha: iguales en los 3 idiomas, en español, con fecha del 4 de diciembre (`fastlane/metadata/android/*/images/phoneScreenshots/`); rehacer por idioma.
+9. Play Console: perfil de pagos, inscripción al 15 %, licencia de prueba; subir el primer build interno (necesita keystore y firma).
+10. Marca: ButApps, TMview, TSDR, INAPI; titular de la cuenta (Cocuy Labs, según Play Console).
+11. `PLAN.md:410`, `:493`, `:513`, §13: desfasados (PRIVACY/SECURITY, «3 de diciembre»). El PM no los reescribe.
+12. `UxFlags.quietHomeRows` y `deliveryConfirm`, banner de entrega, verde de Teléfono, «Ejemplo:» vs «Por ejemplo,».
+13. Historial público de `c1efbde` con `uploads/` y PDF: sin datos sensibles; solo borrar si JC lo pide (reescribe historia).
+
+## Estado actual, 2026-12-08 08:30 (HEAD `d504f80`) — PM
+
+- **GitHub:** `origin/main` = `c5d5cd6`; local va 1 commit adelante (solo docs). CI en verde. `v0.1.0` solo local. Sin tags ni releases en GitHub.
+- **Play:** 0.1.0 (`versionCode 1`) enviada a revisión de producción el 7 dic, publicación automática. Prueba interna activa. Origen: `DECISIONS.md` (no verificado en Play Console).
+- **Build (08:17):** `BUILD SUCCESSFUL`; lint sin problemas; 131 pruebas sin fallas (`testPlayDebugUnitTest` salió de caché).
+- **Árbol sin commitear:** `HomeScreen.kt` (reloj en una línea) y `Type.kt` (`displayLarge` 96 sp) de otra sesión; no están en el AAB.
+- **Resuelto:** SOS sin «usa Teléfono»; contactos de PRIVACY/SECURITY; CI en rojo; política de privacidad publicada; PLAN §10.
+- **Abierto:** prueba de recientes/`finishAndRemoveTask` (documentar el resultado); `TEXTOS-REVISION.md` con abogado; capturas por idioma (`fastlane/metadata/android/*/images/`); `README.md:15` y `PLAN.md` §13 desfasados; ButApps/TMview/TSDR/INAPI; tramo del 15 %; probar en los teléfonos de los papás; arrastre del clásico con el dedo; historial con `uploads/`.
+- **JC decide:** pausar o no la publicación automática; push de `d504f80` y `v0.1.0`; qué hacer con los cambios sin commitear; `UxFlags`.

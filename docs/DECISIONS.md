@@ -503,6 +503,70 @@ Decisión de JC. Guardado en Play Console (Cocuy Labs, Nonno Launcher, app de pa
 
 **Pendiente de JC en Play Console** (Administrar cuenta → Configuración de las apps de Play): el perfil de pagos no se pudo ver («Requisitos que faltan para acceder a esta página»). Revisar que esté activo con los datos fiscales de Chile; confirmar la inscripción en el tramo del 15 % (si no, la comisión es 30 % y el neto baja de US$2); agregar la cuenta de JC en «Prueba de licencias» para una compra de prueba con el primer build de prueba interna.
 
+## 2026-12-07 — Observado (Claude): commits `d9f9b65` a `5de1303` (9 commits, sin push)
+
+Commits locales de Claude Code, todos de 2026-12-07 entre 09:22 y 10:07 (hora de Chile), firmados `-s`. **Ninguno está en GitHub**: `origin/main` sigue en `c1efbde`. Decisiones y cambios que el PM vio en el código o en sus propias entradas, y que no estaban registrados por el PM:
+
+- **Kit en `design/system/` (`d9f9b65`):** la carpeta con espacios se movió y `uploads/` se borró (eran copias). Ya registrado por Claude arriba. Pero `c1efbde` está en GitHub con el kit viejo, incluido `uploads/pasted-1796599433557-0.png` (una captura del kit, sin datos personales) y `uploads/nonno-ux-brief.pdf`: borrar los archivos en un commit nuevo no los saca del historial público.
+- **Recuperación del PIN (`9d8ec0e`):** el código de recuperación tiene su propio contador y espera creciente; un código correcto limpia el bloqueo del PIN. Corrige el riesgo (b) que dejé en la revisión anterior (CRITICAL 7) en el código; falta probarlo en teléfono.
+- **Código de aprobación (`833d7c0`):** la ventana siguiente solo vale en el último minuto antes de empezar (`MAX_SKEW_MILLIS = 60 s`); un código dura unos 21 minutos como máximo y nunca menos de 10. Corrige el riesgo (c) de mi revisión anterior (30 minutos).
+- **País del teléfono desde la SIM (`d02622c`):** `HomeRegion` (SIM, luego red, último valor bueno). Sustituye el `+1` fijo. Si el país no se sabe, el puntaje no suma «número internacional». Las emergencias usan el país del teléfono (`190` en Brasil, por ejemplo). Texto `pair_number_hint` cambió en los tres idiomas.
+- **Marca final (`39b76e7`, `441b91c`):** escudo con la «n» calada; ícono adaptativo y de notificación (`ic_stat_nonno`); wordmark al pie de Ayuda; README con wordmark.
+- **Precios en Play (`4cecf64`):** base US$2,35; Chile CLP 2.690 a mano; app aún en borrador. Falta el perfil de pagos (JC no pudo verlo) y la inscripción al 15 %.
+- **Imágenes de la ficha (`5de1303`):** `design/brand/store/` y `fastlane/metadata/android/{en-US,es-419,pt-BR}/images/` (gráfico destacado, ícono, 4 capturas). `.gitignore` bloquea llaves de cuenta de servicio de fastlane.
+
+## 2026-12-07 — Revisión del PM: publicación y cambios (2026-12-07)
+
+Revisado a las 10:24–10:35 (hora de Chile), sobre `5de1303`. Árbol limpio (0 archivos modificados). Claude Code y `cursor-agent` tenían procesos abiertos en la Mac; no había `.git/index.lock` ni build de Gradle activo (solo el daemon ocioso), por eso corrí el build. Nada modifica el árbol salvo `build/`, que git ignora.
+
+**Qué significa «publicando» (solo lecturas: `git ls-remote`, `gh repo view`, `gh run list`, `gh release list`, `gh api`):**
+
+- El repo `github.com/cocuylabs/nonno-launcher` es **público**, licencia GPL-3.0. `origin/main` = `c1efbde`. El último push fue el 2026-12-07 09:00:31 (hora de Chile): subió `c1efbde` («recompose screens…», el commit que mezclaba kit, docs y código). No hay tags ni releases.
+- Los 9 commits posteriores (`d9f9b65` a `5de1303`) y `de005ac`, `d7477e8` **siguen solo en local**: 11 commits adelante de `origin/main`. Es decir, hoy no se publicó nada después de las 09:00.
+- **CI del push `c1efbde`: falló** (job `build`, paso Lint: los 3 errores de lint que `de005ac` arregló, `lintFossDebug`). El CI anterior (`436ec9c`, 2026-12-04) pasó. Mientras no se haga push de `de005ac` en adelante, GitHub mostrará `main` en rojo.
+- «Publicando» también puede ser Play: hay precios guardados en Play Console y capturas para fastlane, pero **no hay AAB ni keystore** en el árbol (`keystore.properties.example` es solo la plantilla) y la app sigue en borrador en Play. No hay fastlane con clave ni `Appfile`: solo `metadata/.../images`. No hay evidencia de subida a Play.
+
+**Sensible expuesto:**
+
+- No hay keystore, `.jks`, `.aab`, `google-services.json` ni llaves de cuenta de servicio en el árbol ni en el historial (busqué por nombre). `.gitignore` ya bloquea las de fastlane.
+- No hay teléfonos ni nombres de los padres de JC en código, tests ni imágenes. Los números de prueba son ficticios (`+13055550100`, `+56912345678`; `+16502530000` es un número genérico de EE. UU.). `docs/PLAN.md` dice «los papás de JC viven en EE. UU. y usan Google Phone y Samsung Phone»: dato personal ligero, ya público en GitHub.
+- **Sí está público el kit viejo con `uploads/` y el PDF** en `c1efbde` (historial). Contenido revisado: una captura de tarjetas del kit y el brief de UX; nada personal. Quitarlos del historial exige reescribir historia y push forzado: no lo hago sin okay de JC. Mi recomendación: dejarlo, porque no contiene datos sensibles.
+- Las 4 capturas de la ficha son composiciones de diseño (sin datos reales). Son **idénticas en en-US, es-419 y pt-BR** (mismo hash) y están en español (por ejemplo «Botones grandes. Solo lo que tu familiar eligió.»): la ficha en inglés y en portugués mostraría capturas en español. Y la captura 1 dice «Jueves 4 de diciembre», una fecha pasada.
+- Las firmas de commit llevan `jcmujica@gmail.com` (público en el historial). No lo cambié.
+
+**Build** (`/tmp/nonno_check6.log`): `./gradlew cleanTestPlayDebugUnitTest testPlayDebugUnitTest lintPlayDebug assemblePlayRelease assembleFossRelease` → **BUILD SUCCESSFUL en 56 s**, 137 tareas (48 ejecutadas, 9 de caché, 80 al día). Tests: **128**, 0 fallos, 0 errores, 0 omitidos (eran 118). Lint playDebug: «No issues found». APK release sin firmar de play y foss. No corrí `lintFossDebug`.
+
+**Cambios principales desde `de005ac`:** marca final y wordmark; país por SIM (`HomeRegion.kt`, puntaje y emergencias); recuperación del PIN con su propio contador; ventana de aprobación acotada; kit movido a `design/system/`; README con wordmark; precios de Play; imágenes de ficha y fastlane. Tests nuevos: `HomeRegionTest` y más casos de PIN, aprobación y puntaje.
+
+**Contra CRITICAL y decisiones fijas:** manifiesto sin INTERNET ni permisos prohibidos (notificaciones, arranque, ubicación aproximada, contactos); `setRejectCall(false)`; tope 2× sin cambios; GPL-3.0 (GitHub lo detecta); paquete `xyz.cocuylabs.nonno` sin cambios; strings 413 / 412 / 412 antes y sin cambios de claves ahora (no volví a contar). No hay build de pago fuera de Play ni nada que cobre en la app. La grilla no cambió.
+
+**Pendientes: resueltos**
+
+1. Kit en la raíz: movido a `design/system/` (`d9f9b65`), con la salvedad del historial público.
+2. CI/lint: ya pasa en local (`de005ac`); falta el push para verlo en GitHub.
+3. Riesgos (b) y (c) de mi revisión anterior: recupero del PIN y ventana del código, corregidos en código.
+4. País fijo `+1`: reemplazado por la SIM.
+5. Marca final y wordmark en la app.
+6. Precios en Play guardados.
+
+**Pendientes: siguen abiertos (con archivo)**
+
+1. `MainActivity.kt:22` (`finishAndRemoveTask()`), `AndroidManifest.xml:74-75` (`clearTaskOnLaunch`, `excludeFromRecents`), `NonnoNavHost.kt` (`BackHandler`): sin cambios ni pruebas en teléfono.
+2. `sos_no_helper_body` (`values*/strings.xml:385`, `SosScreen.kt:43`): sigue diciendo «usa Teléfono para llamar».
+3. Copy de `TEXTOS-REVISION.md` sin tocar: `notice_delivery`, `notice_calls` es, `example_silence`, `ban_summary`, `call_warning_green`; además `pair_number_hint` cambió y Claude pide sumarlo.
+4. `LABEL_EM` 0,51 en `GridColumns.kt:21`: el comentario sigue diciendo que está «por encima» de «Messages» ≈ 0,53, lo que es falso.
+5. dp sueltos: 27 ocurrencias de `N.dp` fuera de `ui/theme/` (`NonnoComponents.kt`, `NonnoScreen.kt`, `HomeScreen.kt`, `HomeTilesScreen.kt`, `ClassicHome.kt`, `OptionsScreen.kt`, `PinScreen.kt`).
+6. `Ellipsis` en `NonnoScreen.kt:129` (etiqueta de botón); `NonnoType` con 9 roles frente a los 6 acordados.
+7. Contactos de `PRIVACY.md:50` y `SECURITY.md:12`: siguen «JC to confirm».
+8. `PLAN.md:410` aún dice que `PRIVACY.md` y `SECURITY.md` no existen; `PLAN.md:493` y `:513` siguen en «3 de diciembre» (§13). El README ya tiene la wordmark, pero no menciona privacidad ni seguridad.
+9. Capturas de la ficha: idénticas en tres idiomas y en español (ver arriba).
+10. `UxFlags.quietHomeRows` y `deliveryConfirm` apagados; sin decisión de JC.
+11. Faltan pruebas en teléfono (papás, 3 marcas más, 100/150/200 %, oscuro, pt-BR).
+
+**Estado del 1.0:** el código está completo según el alcance; el build y los 128 tests están verdes en local. No se puede publicar todavía: faltan pruebas en teléfonos reales, revisión legal del copy, contactos de PRIVACY y SECURITY, capturas de ficha por idioma, perfil de pagos e inscripción al 15 % en Play, marca (ButApps, TMview, TSDR, INAPI) y el push de los 11 commits (el CI de GitHub está en rojo hasta entonces).
+
+**Decisiones de JC:** si hace push de los 11 commits; si deja el kit viejo en el historial público; si las capturas se rehacen por idioma; correo de contacto; `quietHomeRows` y `deliveryConfirm`; texto de SOS; revisión legal; perfil de pagos de Play.
+
 ## 2026-12-07 — Play Console: ficha y declaraciones
 
 Hecho en Play Console (Cocuy Labs, `xyz.cocuylabs.nonno`), todo en borrador, sin publicar. Configuración inicial completa (14 de 14).
@@ -542,6 +606,40 @@ Decisión de JC. La opción decía «4 columnas» o «Dos filas de 4» y el tel�
 - Fila fija: ahora es «Una fila» o «Dos filas», cada una «hasta 4 por fila». Las columnas son las que caben. Las opciones viejas de 2 columnas pasan a una o dos filas.
 - El inicio mide cuántos caben (en el dock y en las pantallas) y Opciones lo muestra: el dibujo de cada opción pinta lo que se ve y en punteado lo que no cabe, y una frase dice «En este teléfono, con este tamaño de letra, caben N». Una cantidad de columnas que no cabe queda apagada con el motivo en texto; la elegida antes sigue visible.
 - La segunda fila del dock aparece cuando hay más fijos de los que caben en una.
+
+## 2026-12-08 — Observado (Claude/Cursor): commits `d504f80` y anteriores desde `5de1303`
+
+Cambios que el PM vio entre `5de1303` y `d504f80` (12 commits, 7 dic 10:32–20:09, hora de Chile). Lo que figura aquí lo registró Claude en sus propias entradas o se ve en el código; el PM no lo decidió.
+
+- **Inicio clásico editable en el lugar, bloqueado por defecto (`0f94cbf`, `c5d5cd6`, decisión de JC):** «Bloquear íconos del clásico» **nace encendido**. Desbloqueado (detrás del PIN), se puede quitar del inicio, pedir la desinstalación (confirmación de Android; solo apps que el familiar aprobó, `canUninstall = packageOf(id) in extras`) y cambiar o quitar la foto. `CRITICAL.md` regla 12 reescrita. Permiso nuevo `REQUEST_DELETE_PACKAGES`. **Contraste:** compatible con la regla 4 (riesgo aceptado: Teléfono y Ayuda se pueden quitar), pero el arrastre sigue sin probarse con el dedo (Claude lo dice).
+- **Dock del familiar y nombres enteros (`9abb4ac`):** `HomeTiles.fitDock` solo ajusta lo que se ve; la elección guardada no cambia. `wordWidthDp` mide el ancho real de la palabra con `TextMeasurer`, en vez del `LABEL_EM` fijo.
+- **SOS sin «usa Teléfono» (`b760e4d`):** `sos_no_helper_body_no_phone` en en/es/pt-BR; se usa cuando Teléfono está oculto del inicio. Cierra la regla 4 en ese texto.
+- **Política de privacidad (`70d8d79`, `b6ee82c`, `923507d`):** `PRIVACY.md` aprobada, fecha vigente 7 dic 2026, publicada en `cocuylabs.xyz/nonno/privacy-policy/` (en/es/pt). Enlace desde Ayuda: abre el navegador; Nonno sigue sin permiso de Internet. Contacto: `hello@cocuylabs.xyz` (también en `SECURITY.md`).
+- **Play Console (`dc61414`, `c2df241`, `499d26d`):** ficha con palabras de búsqueda, declaraciones, clasificación IARC (todas las edades), configuración inicial 14/14. Cuenta de servicio con la clave fuera del repo.
+- **0.1.0 enviada a revisión de producción (`d504f80`, decisión de JC):** AAB firmado, `versionCode 1`, desde `c5d5cd6` (etiqueta `v0.1.0`, solo local). 177 países, **publicación automática al aprobarse**. JC aceptó publicar con pendientes: abogado, ButApps, tramo del 15 %, capturas en inglés y portugués, `phone-3.png` con el ícono viejo.
+- **Cambios sin commitear de otra sesión (visto 08:16, hora de Chile):** `HomeScreen.kt` (reloj en una línea que se ajusta al ancho con `clockThatFits`; fecha con día de la semana en una línea) y `Type.kt` (`displayLarge` de 72 a 96 sp). No estaban en el AAB (Claude lo anotó). **Contraste:** el reloj usa un tamaño mayor que el piso de 20 sp, sin problema; falta probarlo al 200 % de fuente.
+
+## 2026-12-08 — Revisión del PM: estado 2026-12-08
+
+Revisado a las 08:15–08:30 (hora de Chile), sobre `d504f80` más 2 archivos de código sin commitear de otra sesión. Solo lecturas y un build; no hice push, commit ni mensajes. No había `.git/index.lock` ni Gradle ni git en curso antes del build; Claude y Cursor tenían procesos abiertos.
+
+**Push y CI (`git ls-remote`, `gh run list`, `gh api`):**
+- `origin/main` = `c5d5cd6` (19:33 del 7 dic). Local `d504f80` va **1 commit adelante** (solo docs). Los 11 commits locales de ayer **ya se subieron**, en varios pushes entre las 10:32 y las 19:33. `v0.1.0` existe solo en local: GitHub no tiene tags ni releases.
+- **CI en verde** en los 8 últimos pushes, incluido `c5d5cd6` (job `build`, 5 min 27 s). El rojo de `c1efbde` quedó atrás.
+- **Sensible:** no hay keystore, `.jks`, `.aab`, claves de cuenta de servicio ni contraseñas en el árbol ni en el historial (por nombre y por contenido; `build.gradle.kts` y `keystore.properties.example` solo traen las llaves y «change-me»). Los correos del repo son `hello@cocuylabs.xyz` (público a propósito) y `jcmujica@gmail.com` en las firmas de commit (ya anotado). Sigue público el kit viejo con `uploads/` en el historial de `c1efbde`: sin decidir.
+
+**Play:** 0.1.0 en revisión de producción desde el 7 dic, con publicación automática. Prueba interna activa. No pude abrir Play Console: lo anterior sale de los docs. Capturas de la ficha: las 4 de `es-419` son idénticas (md5) a las de `en-US` (en español, no por idioma); `phone-3.png` con ícono viejo (JC lo aceptó).
+
+**Builds** (`/tmp/nonno_check7.log`, 08:17): `BUILD SUCCESSFUL in 59s`; `lintPlayDebug`: «No issues found»; `assemblePlayRelease` y `assembleFossRelease` bien. Pruebas `testPlayDebugUnitTest`: 131, 0 fallas, 0 omitidas, pero esa tarea salió **FROM-CACHE**, no se volvió a ejecutar. Ayer eran 128. Los APK de release de este build no son el AAB subido.
+
+**Pendientes:**
+- Resueltos: SOS «usa Teléfono» (`SosScreen.kt`, 3 idiomas); contactos de `PRIVACY.md` y `SECURITY.md`; `PLAN.md` §10 («existen PRIVACY y SECURITY») y casilla de la lista.
+- Abiertos: `finishAndRemoveTask` / recientes (`MainActivity.kt:22`, `AndroidManifest.xml:76-77`; JC probó 0.1.0 en su teléfono, pero no hay constancia escrita); copy de `docs/TEXTOS-REVISION.md` (sin cambios desde `c1efbde`; `notice_delivery`, `notice_calls`, `example_silence`, `ban_summary`, `call_warning_green` siguen igual); `LABEL_EM` 0,51 (`GridColumns.kt`; el valor no cambió, pero ahora el ancho se mide con `wordWidthDp`, que lo hace menos crítico); capturas por idioma; `README.md:15` dice «nothing on Play yet»; `PLAN.md` §13 sigue con la fase 5 «16 ene a fines de enero» y «Prueba cerrada y lanzamiento 1.0», cuando 0.1.0 ya está en revisión; ButApps/TMview/TSDR/INAPI; abogado; tramo del 15 %.
+- Valores dp sueltos y `NonnoType` con más de 6 roles: no los revisé de nuevo.
+
+**Estado del 1.0:** 0.1.0 está en revisión de Google y se publicará sola al aprobarse. Antes de la aprobación hay que revisar: abogado, marca, prueba en los teléfonos de los papás, filtro de llamadas.
+
+**JC decide:** (1) si pausa la publicación automática hasta cerrar el abogado y la marca (JC aceptó publicar con pendientes; este punto solo lo recuerda); (2) hacer push de `d504f80` y de la etiqueta `v0.1.0`; (3) commitear o descartar `HomeScreen.kt`/`Type.kt`; (4) `UxFlags` (`quietHomeRows`, `deliveryConfirm`); (5) reescribir el historial para quitar `uploads/`; (6) capturas por idioma.
 
 ## 2026-12-08 — Seguridad: control remoto, acceso especial, lista de protección y estado del teléfono
 
