@@ -358,3 +358,13 @@ Reemplaza el resumen de las 09:30 («HEAD `de005ac`»). Detalle en `DECISIONS.md
 - **Resuelto:** SOS sin «usa Teléfono»; contactos de PRIVACY/SECURITY; CI en rojo; política de privacidad publicada; PLAN §10.
 - **Abierto:** prueba de recientes/`finishAndRemoveTask` (documentar el resultado); `TEXTOS-REVISION.md` con abogado; capturas por idioma (`fastlane/metadata/android/*/images/`); `README.md:15` y `PLAN.md` §13 desfasados; ButApps/TMview/TSDR/INAPI; tramo del 15 %; probar en los teléfonos de los papás; arrastre del clásico con el dedo; historial con `uploads/`.
 - **JC decide:** pausar o no la publicación automática; push de `d504f80` y `v0.1.0`; qué hacer con los cambios sin commitear; `UxFlags`.
+
+## Pendientes de JC, 2026-12-08 (Claude)
+
+Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
+
+1. **Comisión del 15 %:** inscribirse en Play Console en el programa de comisión reducida (15 % sobre el primer millón de dólares al año). La ayuda de Play Console lo explica bajo «comisiones de servicio». Claude no puede hacerlo.
+2. **0.2.0:** armar, firmar y subir el AAB (código 2). Las notas de versión están en `fastlane/metadata/android/*/changelogs/2.txt`.
+3. **Capturas nuevas:** subirlas con `fastlane supply` (solo imágenes; ver `design/brand/README.md`). Son 5 por idioma.
+4. **Abogado:** textos de `docs/TEXTOS-REVISION.md` (incluida la sección del 2026-12-08) y el registro de «Nonno» en clase 9 (ver `DECISIONS.md`).
+5. **Prueba en los teléfonos de los papás:** TalkBack, tema oscuro, un SMS real a Chile, AnyDesk instalado de verdad desde Play.
