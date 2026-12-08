@@ -451,4 +451,7 @@
     <string name="ban_summary">Este número sonará en silencio hasta %1$s. Queda en las perdidas.</string>
     <string name="ban_summary_forever">Este número sonará en silencio hasta que lo quites. Queda en las perdidas.</string>
     <string name="ban_still">Los contactos, los que siempre suenan y las emergencias siguen sonando.</string>
+    <string name="apps_remote_title">%1$s puede dejar que alguien controle tu teléfono</string>
+    <string name="apps_remote_warning">Esta app deja que otra persona controle tu teléfono. Si alguien por teléfono te pidió instalarla, es una estafa. Cuelga y llama a tu familia.</string>
+    <string name="apps_remote_tell_body">Se instaló una app de control remoto: %1$s. Vino de %2$s. Con ella alguien podría controlar mi teléfono. Llámame, por favor.</string>
 </resources>

@@ -274,3 +274,19 @@ Un número de la clínica marcado para que siempre suene no se silencia, aunque 
 
 La lista muestra las llamadas que Nonno dejó en silencio. No muestra todas las llamadas.
 
+
+# Textos de seguridad, 2026-12-08 (Claude)
+
+Textos nuevos de esta ronda: apps de control remoto, apps con acceso especial, lista de protección y estado del teléfono. Mismo criterio: no prometen que Nonno detecte o bloquee todo, y dicen lo que Nonno no puede hacer.
+
+## `apps_remote_title`
+
+%1$s puede dejar que alguien controle tu teléfono
+
+## `apps_remote_warning`
+
+Esta app deja que otra persona controle tu teléfono. Si alguien por teléfono te pidió instalarla, es una estafa. Cuelga y llama a tu familia.
+
+## `apps_remote_tell_body`
+
+Se instaló una app de control remoto: %1$s. Vino de %2$s. Con ella alguien podría controlar mi teléfono. Llámame, por favor.

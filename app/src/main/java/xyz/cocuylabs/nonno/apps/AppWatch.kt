@@ -38,10 +38,15 @@ internal class AppWatch(
         }
         val arrived = pending - before
         if (announce && arrived.isNotEmpty()) {
-            val name = directory.describe(arrived.first())?.label ?: context.getString(R.string.apps_unknown_name)
+            val remote = arrived.firstOrNull(RemoteControlApps::matches)
+            val name =
+                directory.describe(remote ?: arrived.first())?.label ?: context.getString(R.string.apps_unknown_name)
             val title: String
             val text: String
-            if (arrived.size == 1) {
+            if (remote != null) {
+                title = context.getString(R.string.apps_remote_title, name)
+                text = context.getString(R.string.apps_remote_warning)
+            } else if (arrived.size == 1) {
                 title = context.getString(R.string.apps_notice_title_one, name)
                 text = context.getString(R.string.apps_notice_one)
             } else {

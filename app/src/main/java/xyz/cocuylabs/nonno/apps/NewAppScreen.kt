@@ -38,6 +38,7 @@ import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.NoteSize
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.Measure
@@ -146,7 +147,9 @@ private fun NewAppDetail(
     val record = pairing.record()
     val helper = record?.takeIf { it.role == PhoneRole.HOME }?.helperE164
     val canUseCode = pinStore.hasPin() || record != null
-    val tell = stringResource(R.string.apps_tell_body, label, origin)
+    val remote = RemoteControlApps.matches(packageName)
+    val tell =
+        stringResource(if (remote) R.string.apps_remote_tell_body else R.string.apps_tell_body, label, origin)
     NonnoForm(
         modifier = modifier,
         onBack = onBack,
@@ -190,6 +193,13 @@ private fun NewAppDetail(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+        if (remote) {
+            DangerNote(
+                text = stringResource(R.string.apps_remote_warning),
+                title = stringResource(R.string.apps_remote_title, label),
+                size = NoteSize.LARGE,
+            )
         }
         InfoNote(
             explanation = stringResource(R.string.apps_note_body),

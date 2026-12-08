@@ -448,4 +448,7 @@
     <string name="ban_summary">This number will ring in silence until %1$s. It stays in missed calls.</string>
     <string name="ban_summary_forever">This number will ring in silence until you remove it. It stays in missed calls.</string>
     <string name="ban_still">Saved contacts, numbers that always ring, and emergency numbers still ring.</string>
+    <string name="apps_remote_title">%1$s can let someone control your phone</string>
+    <string name="apps_remote_warning">This app lets another person control your phone. If someone on the phone asked you to install it, it is a scam. Hang up and call your family.</string>
+    <string name="apps_remote_tell_body">A remote-control app was installed: %1$s. It came from %2$s. Someone could control my phone with it. Please call me.</string>
 </resources>

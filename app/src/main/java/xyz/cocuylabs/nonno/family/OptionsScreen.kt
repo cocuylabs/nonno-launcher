@@ -61,6 +61,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.CarefulApp
+import xyz.cocuylabs.nonno.apps.RemoteControlApps
 import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
@@ -69,6 +70,7 @@ import xyz.cocuylabs.nonno.ui.ChipState
 import xyz.cocuylabs.nonno.ui.ChoiceCard
 import xyz.cocuylabs.nonno.ui.ChoiceCards
 import xyz.cocuylabs.nonno.ui.DangerAction
+import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoForm
@@ -342,6 +344,9 @@ internal fun OptionsScreen(
                 )
                 pendingApps.forEach { (packageName, label) ->
                     Text(label, style = MaterialTheme.typography.titleLarge)
+                    if (RemoteControlApps.matches(packageName)) {
+                        DangerNote(stringResource(R.string.apps_remote_title, label))
+                    }
                     ActionRow(stringResource(R.string.apps_allow)) { onApproveApp(packageName) }
                     DangerAction(stringResource(R.string.apps_remove)) { onRemoveApp(packageName) }
                 }
