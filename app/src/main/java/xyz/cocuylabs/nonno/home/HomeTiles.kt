@@ -18,9 +18,7 @@ enum class FixedLayout(
     val rows: Int,
 ) {
     LINE_4(columns = 4, rows = 1),
-    GRID_2(columns = 2, rows = 2),
     GRID_4(columns = 4, rows = 2),
-    LINE_2(columns = 2, rows = 1),
     ;
 
     val capacity: Int get() = columns * rows
@@ -29,9 +27,23 @@ enum class FixedLayout(
         fun fromName(
             raw: String?,
             fallback: FixedLayout = LINE_4,
-        ): FixedLayout = entries.firstOrNull { it.name == raw } ?: fallback
+        ): FixedLayout =
+            when (raw) {
+                // The fixed row used to offer two columns. Rows are the only choice now; columns are what fits.
+                "LINE_2" -> LINE_4
+
+                "GRID_2" -> GRID_4
+
+                else -> entries.firstOrNull { it.name == raw } ?: fallback
+            }
     }
 }
+
+/** What the classic home measured: icons per dock row and columns per screen that fit right now. */
+data class ClassicFit(
+    val dockColumns: Int,
+    val pageColumns: Int,
+)
 
 /** How many columns a classic screen uses. Rows are however many fit. */
 enum class PageColumns(

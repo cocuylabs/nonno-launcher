@@ -277,11 +277,25 @@
         <item quantity="many">%d columnas</item>
         <item quantity="other">%d columnas</item>
     </plurals>
-    <string name="classic_fixed_layout_body">Se quedan en todas las pantallas del clásico. Si eliges menos, los íconos que sobran vuelven a una pantalla. Si quieres más de cuatro, usa dos filas. Con texto grande hay menos columnas para que el nombre quede entero.</string>
-    <string name="classic_fixed_line_4">Una fila de 4</string>
-    <string name="classic_fixed_grid_2">Dos filas de 2</string>
-    <string name="classic_fixed_grid_4">Dos filas de 4</string>
-    <string name="classic_fixed_line_2">Una fila de 2</string>
+    <string name="classic_fixed_layout_body">Se quedan en todas las pantallas del clásico. Cada fila lleva hasta 4 íconos, los que quepan para que cada nombre se lea entero. Con dos filas se quedan más.</string>
+    <string name="classic_fixed_line_4">Una fila</string>
+    <string name="classic_fixed_grid_4">Dos filas</string>
+    <string name="classic_fixed_hint">Hasta 4 por fila</string>
+    <plurals name="classic_fit_dock">
+        <item quantity="one">En este teléfono, con este tamaño de letra, cabe %d ícono por fila.</item>
+        <item quantity="many">En este teléfono, con este tamaño de letra, caben %d íconos por fila.</item>
+        <item quantity="other">En este teléfono, con este tamaño de letra, caben %d íconos por fila.</item>
+    </plurals>
+    <plurals name="classic_fit_page">
+        <item quantity="one">En este teléfono, con este tamaño de letra, cabe %d columna por pantalla.</item>
+        <item quantity="many">En este teléfono, con este tamaño de letra, caben %d columnas por pantalla.</item>
+        <item quantity="other">En este teléfono, con este tamaño de letra, caben %d columnas por pantalla.</item>
+    </plurals>
+    <plurals name="classic_fit_hint">
+        <item quantity="one">Con esta letra cabe %d</item>
+        <item quantity="many">Con esta letra caben %d</item>
+        <item quantity="other">Con esta letra caben %d</item>
+    </plurals>
     <string name="classic_screen">Pantalla %1$d</string>
     <string name="classic_screen_of">Pantalla %1$d de %2$d</string>
     <string name="classic_previous">Anterior</string>

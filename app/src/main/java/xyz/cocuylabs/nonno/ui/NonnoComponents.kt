@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -259,6 +260,8 @@ internal data class ChoiceCard(
     val onClick: () -> Unit,
     val hint: String? = null,
     val drawing: @Composable () -> Unit = {},
+    /** Off when the choice cannot work on this phone right now. The hint says why, so color is not the only signal. */
+    val enabled: Boolean = true,
 )
 
 @Composable
@@ -277,17 +280,27 @@ private fun ChoiceCardView(
                 .clip(shape)
                 .background(if (choice.selected) surfaces.selected else Color.Transparent)
                 .border(width = border, color = color, shape = shape)
-                .selectable(selected = choice.selected, role = Role.RadioButton, onClick = choice.onClick)
-                .padding(Space.sm),
+                .selectable(
+                    selected = choice.selected,
+                    enabled = choice.enabled,
+                    role = Role.RadioButton,
+                    onClick = choice.onClick,
+                ).padding(Space.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Space.xs),
     ) {
-        choice.drawing()
-        Text(
-            choice.label,
-            style = NonnoType.body.copy(hyphens = Hyphens.None),
-            textAlign = TextAlign.Center,
-        )
+        Column(
+            modifier = Modifier.graphicsLayer { alpha = if (choice.enabled) 1f else DISABLED_ALPHA },
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Space.xs),
+        ) {
+            choice.drawing()
+            Text(
+                choice.label,
+                style = NonnoType.body.copy(hyphens = Hyphens.None),
+                textAlign = TextAlign.Center,
+            )
+        }
         if (choice.hint != null) {
             Text(
                 choice.hint,
@@ -860,3 +873,5 @@ private fun SheetPanel(
         }
     }
 }
+
+private const val DISABLED_ALPHA = 0.45f

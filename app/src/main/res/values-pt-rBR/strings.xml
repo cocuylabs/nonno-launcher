@@ -277,11 +277,25 @@
         <item quantity="many">%d colunas</item>
         <item quantity="other">%d colunas</item>
     </plurals>
-    <string name="classic_fixed_layout_body">Ficam em todas as telas do clássico. Se você escolhe menos, os ícones que sobram voltam para uma tela. Se quiser mais de quatro, use duas fileiras. Com texto grande há menos colunas para o nome ficar inteiro.</string>
-    <string name="classic_fixed_line_4">Uma fileira de 4</string>
-    <string name="classic_fixed_grid_2">Duas fileiras de 2</string>
-    <string name="classic_fixed_grid_4">Duas fileiras de 4</string>
-    <string name="classic_fixed_line_2">Uma fileira de 2</string>
+    <string name="classic_fixed_layout_body">Ficam em todas as telas do clássico. Cada fileira leva até 4 ícones, os que couberem para cada nome ficar inteiro. Com duas fileiras ficam mais.</string>
+    <string name="classic_fixed_line_4">Uma fileira</string>
+    <string name="classic_fixed_grid_4">Duas fileiras</string>
+    <string name="classic_fixed_hint">Até 4 por fileira</string>
+    <plurals name="classic_fit_dock">
+        <item quantity="one">Neste telefone, com este tamanho de letra, cabe %d ícone por fileira.</item>
+        <item quantity="many">Neste telefone, com este tamanho de letra, cabem %d ícones por fileira.</item>
+        <item quantity="other">Neste telefone, com este tamanho de letra, cabem %d ícones por fileira.</item>
+    </plurals>
+    <plurals name="classic_fit_page">
+        <item quantity="one">Neste telefone, com este tamanho de letra, cabe %d coluna por tela.</item>
+        <item quantity="many">Neste telefone, com este tamanho de letra, cabem %d colunas por tela.</item>
+        <item quantity="other">Neste telefone, com este tamanho de letra, cabem %d colunas por tela.</item>
+    </plurals>
+    <plurals name="classic_fit_hint">
+        <item quantity="one">Com esta letra cabe %d</item>
+        <item quantity="many">Com esta letra cabem %d</item>
+        <item quantity="other">Com esta letra cabem %d</item>
+    </plurals>
     <string name="classic_screen">Tela %1$d</string>
     <string name="classic_screen_of">Tela %1$d de %2$d</string>
     <string name="classic_previous">Anterior</string>

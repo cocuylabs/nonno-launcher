@@ -197,9 +197,17 @@ class HomeTilesTest {
                 )
         }
         assertEquals(8, layout.pinned.size)
-        val smaller = HomeTiles.reconcile(layout, packages, FixedLayout.LINE_2.capacity)
-        assertEquals(layout.pinned.take(2), smaller.pinned)
-        assertEquals(true, layout.pinned.drop(2).all { it in smaller.pages.flatten() })
+        val smaller = HomeTiles.reconcile(layout, packages, FixedLayout.LINE_4.capacity)
+        assertEquals(layout.pinned.take(4), smaller.pinned)
+        assertEquals(true, layout.pinned.drop(4).all { it in smaller.pages.flatten() })
+    }
+
+    @Test
+    fun anOldTwoColumnFixedChoiceBecomesRows() {
+        assertEquals(FixedLayout.LINE_4, FixedLayout.fromName("LINE_2"))
+        assertEquals(FixedLayout.GRID_4, FixedLayout.fromName("GRID_2"))
+        assertEquals(FixedLayout.GRID_4, FixedLayout.fromName("GRID_4"))
+        assertEquals(FixedLayout.LINE_4, FixedLayout.fromName(null))
     }
 
     @Test

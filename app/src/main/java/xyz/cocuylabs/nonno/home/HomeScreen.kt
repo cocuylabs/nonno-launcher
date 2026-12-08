@@ -113,7 +113,7 @@ fun HomeScreen(
     onAddPage: (Int) -> Unit = {},
     onRemovePage: (Int) -> Unit = {},
     onDiscardEmptyTail: () -> Unit = {},
-    onClassicPlaces: (Int) -> Unit = {},
+    onClassicFit: (ClassicFit) -> Unit = {},
     classicEdit: ClassicEditActions? = null,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
@@ -138,7 +138,7 @@ fun HomeScreen(
                 onAddPage = onAddPage,
                 onRemovePage = onRemovePage,
                 onDiscardEmptyTail = onDiscardEmptyTail,
-                onPlaces = onClassicPlaces,
+                onFit = onClassicFit,
                 edit = classicEdit,
             )
         } else {
@@ -365,7 +365,7 @@ private fun ClassicColumn(
     onAddPage: (Int) -> Unit,
     onRemovePage: (Int) -> Unit,
     onDiscardEmptyTail: () -> Unit,
-    onPlaces: (Int) -> Unit,
+    onFit: (ClassicFit) -> Unit,
     edit: ClassicEditActions?,
 ) {
     val context = LocalContext.current
@@ -428,7 +428,7 @@ private fun ClassicColumn(
             onAddPage = onAddPage,
             onRemovePage = onRemovePage,
             onDiscardEmptyTail = onDiscardEmptyTail,
-            onPlaces = onPlaces,
+            onFit = onFit,
             modifier = Modifier.fillMaxWidth().weight(1f),
             editActions = edit,
         )

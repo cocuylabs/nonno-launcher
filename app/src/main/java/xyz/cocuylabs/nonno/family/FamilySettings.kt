@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import xyz.cocuylabs.nonno.home.ClassicDrop
+import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PageColumns
@@ -39,6 +40,7 @@ class FamilySettings(
     private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, true))
     private val _fixedLayout = MutableStateFlow(readFixedLayout())
     private var screenPinLimit: Int = FixedLayout.LINE_4.capacity
+    private val _classicFit = MutableStateFlow<ClassicFit?>(null)
     private val _pageLayout = MutableStateFlow(readPageColumns())
     private val _textSize = MutableStateFlow(readTextSize())
 
@@ -54,6 +56,9 @@ class FamilySettings(
     /** Off until the helper turns it on. While it is on, classic icons stay where they are. */
     val classicDragLocked: StateFlow<Boolean> = _classicDragLocked.asStateFlow()
     val fixedLayout: StateFlow<FixedLayout> = _fixedLayout.asStateFlow()
+
+    /** Null until the classic home has been drawn once. */
+    val classicFit: StateFlow<ClassicFit?> = _classicFit.asStateFlow()
     val pageLayout: StateFlow<PageColumns> = _pageLayout.asStateFlow()
     val textSize: StateFlow<TextSize> = _textSize.asStateFlow()
 
@@ -217,8 +222,10 @@ class FamilySettings(
     }
 
     /** The dock draws fewer places than the saved choice when the text is big. Never saved. */
-    fun noteClassicPlaces(places: Int) {
-        screenPinLimit = places.coerceIn(1, _fixedLayout.value.capacity)
+    fun noteClassicFit(fit: ClassicFit) {
+        val layout = _fixedLayout.value
+        screenPinLimit = (fit.dockColumns * layout.rows).coerceIn(1, layout.capacity)
+        _classicFit.value = fit
     }
 
     private fun readDeliveryStart(): DeliveryStart =

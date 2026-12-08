@@ -534,3 +534,11 @@ Decisión de JC, después de probarla en su teléfono.
 - Prueba interna activa con la lista «Nonno - prueba interna» (3 cuentas). Enlace: https://play.google.com/apps/internaltest/4701266924238069270
 - Producción: 177 países (los mismos con precio), notas en en/es/pt, publicación **automática** al aprobarse (publicación administrada desactivada). Enviada a revisión el 2026-12-07.
 - JC aceptó publicar con pendientes: revisión del abogado, marca frente a ButApps, tramo del 15 %, capturas en inglés y portugués, `phone-3.png` con el ícono viejo. Se corrigen con actualizaciones.
+
+## 2026-12-08 — Opciones del clásico alineadas con lo que cabe
+
+Decisión de JC. La opción decía «4 columnas» o «Dos filas de 4» y el teléfono mostraba 3 (los nombres se miden con la fuente real para no partirse).
+
+- Fila fija: ahora es «Una fila» o «Dos filas», cada una «hasta 4 por fila». Las columnas son las que caben. Las opciones viejas de 2 columnas pasan a una o dos filas.
+- El inicio mide cuántos caben (en el dock y en las pantallas) y Opciones lo muestra: el dibujo de cada opción pinta lo que se ve y en punteado lo que no cabe, y una frase dice «En este teléfono, con este tamaño de letra, caben N». Una cantidad de columnas que no cabe queda apagada con el motivo en texto; la elegida antes sigue visible.
+- La segunda fila del dock aparece cuando hay más fijos de los que caben en una.

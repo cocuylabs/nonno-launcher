@@ -277,11 +277,22 @@
         <item quantity="one">%d column</item>
         <item quantity="other">%d columns</item>
     </plurals>
-    <string name="classic_fixed_layout_body">These stay on every classic screen. A smaller choice puts the extra icons back on a screen. Use two rows when more than four should stay. Large text uses fewer columns so a name stays whole.</string>
-    <string name="classic_fixed_line_4">One row of 4</string>
-    <string name="classic_fixed_grid_2">Two rows of 2</string>
-    <string name="classic_fixed_grid_4">Two rows of 4</string>
-    <string name="classic_fixed_line_2">One row of 2</string>
+    <string name="classic_fixed_layout_body">These stay on every classic screen. Each row holds up to 4 icons, as many as fit so each name stays whole. Two rows keep more icons.</string>
+    <string name="classic_fixed_line_4">One row</string>
+    <string name="classic_fixed_grid_4">Two rows</string>
+    <string name="classic_fixed_hint">Up to 4 per row</string>
+    <plurals name="classic_fit_dock">
+        <item quantity="one">On this phone, with this text size, %d icon fits in a row.</item>
+        <item quantity="other">On this phone, with this text size, %d icons fit in a row.</item>
+    </plurals>
+    <plurals name="classic_fit_page">
+        <item quantity="one">On this phone, with this text size, %d column fits on a screen.</item>
+        <item quantity="other">On this phone, with this text size, %d columns fit on a screen.</item>
+    </plurals>
+    <plurals name="classic_fit_hint">
+        <item quantity="one">Only %d fits with this text size</item>
+        <item quantity="other">Only %d fit with this text size</item>
+    </plurals>
     <string name="classic_screen">Screen %1$d</string>
     <string name="classic_screen_of">Screen %1$d of %2$d</string>
     <string name="classic_previous">Previous</string>

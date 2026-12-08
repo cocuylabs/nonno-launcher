@@ -107,7 +107,7 @@ internal fun ClassicBoard(
     onRemovePage: (Int) -> Unit,
     modifier: Modifier = Modifier,
     onDiscardEmptyTail: () -> Unit = {},
-    onPlaces: (Int) -> Unit = {},
+    onFit: (ClassicFit) -> Unit = {},
     pagerHeight: Dp? = null,
     editActions: ClassicEditActions? = null,
 ) {
@@ -136,6 +136,10 @@ internal fun ClassicBoard(
     var freezeDots by remember { mutableStateOf(false) }
     var dockPlaces by remember(fixedLayout) { mutableIntStateOf(fixedLayout.capacity) }
     val wordWidth = rememberLabelWordWidth()
+    var dockFit by remember { mutableIntStateOf(FixedLayout.LINE_4.columns) }
+    var pageFit by remember { mutableIntStateOf(PageColumns.FOUR.count) }
+    val allNames = remember(pages, pinned) { (pages.flatten() + pinned).map { it.label } }
+    LaunchedEffect(dockFit, pageFit) { onFit(ClassicFit(dockFit, pageFit)) }
     // Big text leaves fewer dock places: show the rest on the last screen, keep the saved choice.
     val (shownPages, shownPinned) = HomeTiles.fitDock(pages, pinned, dockPlaces)
     var pageMenu by remember { mutableStateOf(false) }
@@ -480,6 +484,8 @@ internal fun ClassicBoard(
                         armedId = hoverId,
                         slots = slots,
                         onDrop = onDrop,
+                        fitNames = allNames,
+                        onPageFit = { if (pageFit != it) pageFit = it },
                     )
                 }
                 PageDots(
@@ -554,7 +560,7 @@ internal fun ClassicBoard(
                         )
                     val places = (columns * fixedLayout.rows).coerceIn(1, fixedLayout.capacity)
                     if (dockPlaces != places) dockPlaces = places
-                    LaunchedEffect(places) { onPlaces(places) }
+                    if (dockFit != columns) dockFit = columns
                     val mark = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
                     val cell = (maxWidth - Space.xs * (columns - 1)) / columns
                     val zone = pinnedZone
@@ -748,8 +754,22 @@ private fun PageGrid(
     armedId: String?,
     slots: SnapshotStateMap<String, ClassicSlot>,
     onDrop: (String, ClassicDrop) -> Unit,
+    fitNames: List<String> = emptyList(),
+    onPageFit: (Int) -> Unit = {},
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val wordWidth = rememberLabelWordWidth()
+        // Options shows how many columns fit for every name on every screen, not just the chosen count.
+        val fit =
+            visibleColumns(
+                availableWidthDp = maxWidth.value,
+                fontScale = LocalDensity.current.fontScale,
+                chosenColumns = PageColumns.FOUR.count,
+                names = fitNames,
+                textInsetDp = if (onPhoto) 12f else 0f,
+                wordWidthDp = wordWidth,
+            )
+        LaunchedEffect(fit) { onPageFit(fit) }
         val columns =
             visibleColumns(
                 availableWidthDp = maxWidth.value,
@@ -757,7 +777,7 @@ private fun PageGrid(
                 chosenColumns = pageColumns,
                 names = cells.map { it.label },
                 textInsetDp = if (onPhoto) 12f else 0f,
-                wordWidthDp = rememberLabelWordWidth(),
+                wordWidthDp = wordWidth,
             )
         val icon = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
         Column(

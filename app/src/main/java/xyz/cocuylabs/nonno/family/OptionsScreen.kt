@@ -61,6 +61,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.CarefulApp
+import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.ui.ActionRow
@@ -77,6 +78,7 @@ import xyz.cocuylabs.nonno.ui.StatusChip
 import xyz.cocuylabs.nonno.ui.SwitchRow
 import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.dashedBorder
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
@@ -93,6 +95,7 @@ import java.time.format.FormatStyle
 @Composable
 internal fun OptionsScreen(
     state: OptionsUiState,
+    classicFit: ClassicFit?,
     onRefresh: () -> Unit,
     onPairHome: () -> Unit,
     onPairHelper: () -> Unit,
@@ -256,13 +259,23 @@ internal fun OptionsScreen(
                 explanation = stringResource(R.string.classic_page_layout_body),
                 example = stringResource(R.string.example_page),
             )
-            ColumnChoices(selected = state.pageLayout, onSelect = onPageLayout)
+            ColumnChoices(selected = state.pageLayout, onSelect = onPageLayout, fit = classicFit?.pageColumns)
+            if (classicFit != null) {
+                FitNote(
+                    pluralStringResource(R.plurals.classic_fit_page, classicFit.pageColumns, classicFit.pageColumns),
+                )
+            }
             Text(stringResource(R.string.classic_fixed_layout_title), style = MaterialTheme.typography.titleLarge)
             InfoNote(
                 explanation = stringResource(R.string.classic_fixed_layout_body),
                 example = stringResource(R.string.example_fixed),
             )
-            LayoutChoices(selected = state.fixedLayout, onSelect = onFixedLayout)
+            LayoutChoices(selected = state.fixedLayout, onSelect = onFixedLayout, fit = classicFit?.dockColumns)
+            if (classicFit != null) {
+                FitNote(
+                    pluralStringResource(R.plurals.classic_fit_dock, classicFit.dockColumns, classicFit.dockColumns),
+                )
+            }
             InfoNote(
                 explanation = stringResource(R.string.tiles_body),
                 example = stringResource(R.string.example_tiles),
@@ -1052,14 +1065,19 @@ private fun textSizeName(size: TextSize): Int =
 private fun ColumnChoices(
     selected: PageColumns,
     onSelect: (PageColumns) -> Unit,
+    fit: Int?,
 ) {
     ChoiceCards(
         PageColumns.entries.map { columns ->
+            val fits = fit == null || columns.count <= fit
             ChoiceCard(
                 label = pluralStringResource(R.plurals.classic_page_columns, columns.count, columns.count),
                 selected = selected == columns,
                 onClick = { onSelect(columns) },
-                drawing = { ColumnPreview(columns.count, selected == columns) },
+                hint = if (fits) null else pluralStringResource(R.plurals.classic_fit_hint, fit, fit),
+                drawing = { ColumnPreview(columns.count, fit, selected == columns) },
+                // A saved choice that no longer fits stays visible, so the helper sees what is set.
+                enabled = fits || selected == columns,
             )
         },
     )
@@ -1068,32 +1086,49 @@ private fun ColumnChoices(
 @Composable
 private fun ColumnPreview(
     count: Int,
+    fit: Int?,
     selected: Boolean,
 ) {
-    val mark = MaterialTheme.colorScheme.onSurface
     Row(
         modifier = Modifier.height(MinTouchTarget).clearAndSetSemantics {},
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(Space.xs, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        repeat(count) {
-            val cell = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
-            Box(
-                if (selected) {
-                    cell.background(mark)
-                } else {
-                    cell.border(width = Stroke, color = mark, shape = RoundedCornerShape(6.dp))
-                },
-            )
-        }
+        PreviewRow(count = count, fit = fit, selected = selected)
     }
 }
 
-/** Four pictures of the fixed-app grid. The name stays under each picture. */
+/**
+ * The cells the home really draws are solid or outlined. Cells the chosen count asks for
+ * but that do not fit with this text size are dashed, so the picture matches the phone.
+ */
+@Composable
+private fun PreviewRow(
+    count: Int,
+    fit: Int?,
+    selected: Boolean,
+) {
+    val mark = MaterialTheme.colorScheme.onSurface
+    val shown = if (fit == null) count else minOf(count, fit)
+    val shape = RoundedCornerShape(Radius.label)
+    repeat(count) { index ->
+        val cell = Modifier.size(PREVIEW_CELL).clip(shape)
+        Box(
+            when {
+                index >= shown -> cell.dashedBorder(Stroke, mark, Radius.label)
+                selected -> cell.background(mark)
+                else -> cell.border(width = Stroke, color = mark, shape = shape)
+            },
+        )
+    }
+}
+
+/** One or two fixed rows. Each row holds up to four, as many as fit. */
 @Composable
 private fun LayoutChoices(
     selected: FixedLayout,
     onSelect: (FixedLayout) -> Unit,
+    fit: Int?,
 ) {
     ChoiceCards(
         FixedLayout.entries.map { layout ->
@@ -1101,7 +1136,8 @@ private fun LayoutChoices(
                 label = stringResource(fixedLayoutName(layout)),
                 selected = selected == layout,
                 onClick = { onSelect(layout) },
-                drawing = { LayoutPreview(layout, selected == layout) },
+                hint = stringResource(R.string.classic_fixed_hint),
+                drawing = { LayoutPreview(layout, fit, selected == layout) },
             )
         },
     )
@@ -1110,40 +1146,37 @@ private fun LayoutChoices(
 @Composable
 private fun LayoutPreview(
     layout: FixedLayout,
+    fit: Int?,
     selected: Boolean,
 ) {
-    val mark = MaterialTheme.colorScheme.onSurface
     Column(
         modifier =
             Modifier
                 .height(MinTouchTarget)
                 .clearAndSetSemantics {},
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(Space.xs, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         repeat(layout.rows) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                repeat(layout.columns) {
-                    val cell = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
-                    Box(
-                        if (selected) {
-                            cell.background(mark)
-                        } else {
-                            cell.border(width = Stroke, color = mark, shape = RoundedCornerShape(6.dp))
-                        },
-                    )
-                }
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
+                PreviewRow(count = layout.columns, fit = fit, selected = selected)
             }
         }
     }
 }
 
+/** What the home measured on this phone, in plain words, under the choices. */
+@Composable
+private fun FitNote(text: String) {
+    Text(text, style = NonnoType.help, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+private val PREVIEW_CELL = 20.dp
+
 private fun fixedLayoutName(layout: FixedLayout): Int =
     when (layout) {
         FixedLayout.LINE_4 -> R.string.classic_fixed_line_4
-        FixedLayout.GRID_2 -> R.string.classic_fixed_grid_2
         FixedLayout.GRID_4 -> R.string.classic_fixed_grid_4
-        FixedLayout.LINE_2 -> R.string.classic_fixed_line_2
     }
 
 private fun homeModeName(mode: HomeMode): Int =

@@ -279,9 +279,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onDiscardEmptyTail = {
                             container.familySettings.discardEmptyTail(extras)
                         },
-                        onClassicPlaces = { places ->
-                            container.familySettings.noteClassicPlaces(places)
-                        },
+                        onClassicFit = container.familySettings::noteClassicFit,
                         classicEdit = classicEdit,
                     )
                 }
@@ -637,8 +635,10 @@ private fun OptionsRoute(
             }
     val viewModel = optionsViewModel(container)
     val state by viewModel.state.collectAsState()
+    val classicFit by container.familySettings.classicFit.collectAsState()
     OptionsScreen(
         state = state,
+        classicFit = classicFit,
         onRefresh = viewModel::refresh,
         onPairHome = onPairHome,
         onPairHelper = onPairHelper,
