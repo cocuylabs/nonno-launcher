@@ -683,7 +683,7 @@ private fun PairingSection(
 
         PhoneRole.HOME -> {
             Text(
-                stringResource(R.string.options_paired_home, record.helperE164.orEmpty()),
+                stringResource(R.string.options_paired_home, record.helperE164?.let(HelperNumbers::display).orEmpty()),
                 style = MaterialTheme.typography.bodyLarge,
             )
             WideButton(stringResource(R.string.options_show_code), leave(onShowCode))

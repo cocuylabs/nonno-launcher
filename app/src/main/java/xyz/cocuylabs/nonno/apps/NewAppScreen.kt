@@ -150,33 +150,34 @@ private fun NewAppDetail(
     val remote = RemoteControlApps.matches(packageName)
     val tell =
         stringResource(if (remote) R.string.apps_remote_tell_body else R.string.apps_tell_body, label, origin)
+    val allowEnabled = canUseCode && !locked
+    val handleAllow = {
+        val fresh = store.gate()
+        if (fresh.locked(System.currentTimeMillis())) {
+            gate = fresh
+        } else if (acceptsApproval(pinStore, pairing, code, System.currentTimeMillis())) {
+            code = ""
+            store.saveGate(fresh.succeeded())
+            store.approve(packageName)
+            NewAppNotifier.cancel(context)
+        } else {
+            val failed = fresh.failed(System.currentTimeMillis())
+            store.saveGate(failed)
+            gate = failed
+            wrong = true
+        }
+    }
+    val handleRemove = { directory.uninstall(packageName) }
     NonnoForm(
         modifier = modifier,
         onBack = onBack,
         bottom = {
-            WideButton(
-                label = stringResource(R.string.apps_allow),
-                enabled = canUseCode && !locked,
-                onClick = {
-                    val fresh = store.gate()
-                    if (fresh.locked(System.currentTimeMillis())) {
-                        gate = fresh
-                        return@WideButton
-                    }
-                    val accepted = acceptsApproval(pinStore, pairing, code, System.currentTimeMillis())
-                    if (accepted) {
-                        code = ""
-                        store.saveGate(fresh.succeeded())
-                        store.approve(packageName)
-                        NewAppNotifier.cancel(context)
-                    } else {
-                        val failed = fresh.failed(System.currentTimeMillis())
-                        store.saveGate(failed)
-                        gate = failed
-                        wrong = true
-                    }
-                },
-            )
+            // For a remote-control app, removing is the safe default; allowing stays possible below.
+            if (remote) {
+                WideButton(stringResource(R.string.apps_remove), onClick = handleRemove, danger = true)
+            } else {
+                WideButton(stringResource(R.string.apps_allow), onClick = handleAllow, enabled = allowEnabled)
+            }
         },
     ) {
         Row(
@@ -205,9 +206,9 @@ private fun NewAppDetail(
             explanation = stringResource(R.string.apps_note_body),
             limit = stringResource(R.string.apps_detail_limit),
         )
-        WideButton(stringResource(R.string.apps_remove), onClick = {
-            directory.uninstall(packageName)
-        }, filled = false, danger = true)
+        if (!remote) {
+            WideButton(stringResource(R.string.apps_remove), onClick = handleRemove, filled = false, danger = true)
+        }
         if (helper != null) {
             WideButton(
                 label = stringResource(R.string.apps_tell),
@@ -254,6 +255,14 @@ private fun NewAppDetail(
                     stringResource(R.string.apps_wrong),
                     style = NonnoType.body,
                     color = MaterialTheme.colorScheme.error,
+                )
+            }
+            if (remote) {
+                WideButton(
+                    stringResource(R.string.apps_allow),
+                    onClick = handleAllow,
+                    filled = false,
+                    enabled = allowEnabled,
                 )
             }
         }

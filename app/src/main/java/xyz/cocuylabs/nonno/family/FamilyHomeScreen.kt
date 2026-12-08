@@ -35,6 +35,7 @@ internal fun FamilyHomeScreen(
     pairing: PairingStore,
     onBack: () -> Unit,
     onMessage: (String) -> Unit,
+    onSendStatus: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val record = pairing.record()
@@ -91,5 +92,6 @@ internal fun FamilyHomeScreen(
                 )
             }
         }
+        WideButton(stringResource(R.string.status_send), onClick = onSendStatus, filled = false)
     }
 }

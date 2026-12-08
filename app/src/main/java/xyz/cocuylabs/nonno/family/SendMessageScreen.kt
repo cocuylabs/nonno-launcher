@@ -62,7 +62,7 @@ internal fun SendMessageScreen(
             verticalArrangement = Arrangement.spacedBy(Space.xs),
         ) {
             Text(
-                stringResource(R.string.send_for, helper),
+                stringResource(R.string.send_for, HelperNumbers.display(helper)),
                 style = NonnoType.help,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -466,6 +466,7 @@ fun NonnoNavHost(container: AppContainer) {
                         pairing = container.pairingStore,
                         onBack = { backStack.removeLastOrNull() },
                         onMessage = { body -> backStack.add(SendKey(body)) },
+                        onSendStatus = { backStack.add(StatusSendKey) },
                     )
                 }
                 entry<SosKey> {
