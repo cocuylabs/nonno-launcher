@@ -236,7 +236,8 @@ internal fun SwitchRow(
 internal fun ChoiceCards(
     choices: List<ChoiceCard>,
     modifier: Modifier = Modifier,
-    columns: Int = 2,
+    // One full-width band per choice: labels and hints read whole at large text sizes.
+    columns: Int = 1,
 ) {
     val width = columns.coerceAtLeast(1)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
