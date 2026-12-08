@@ -663,3 +663,11 @@ Decisiones de JC del 2026-12-08.
 - **0.2.0 (código 2)** con notas de versión en en-US, es-419 y pt-BR (`fastlane/.../changelogs/2.txt`). JC arma, firma y sube el AAB.
 - **0.1.0 se publica sola** al aprobarse, aunque falten el abogado y la marca (ButApps). Se corrige con actualizaciones.
 - La etiqueta `v0.1.0` ya estaba en GitHub (apunta a `c5d5cd6`).
+
+## 2026-12-08 — Nombre «Nonno»: abogado y registro
+
+Decisión de JC del 2026-12-08, tras una búsqueda de Claude en fuentes públicas (no es asesoría legal).
+
+- **ButApps:** «Nonno Launcher Tablet DEMO» (`com.butapps.dedalauncher.free`) aparece como ficha de Play en italiano: launcher sencillo para mayores, sobre todo tablets, con versión PRO. Desde EE. UU. la ficha da «no encontrada» (puede ser solo de Italia o estar despublicada). Mismo nombre, mismo tipo de app y mismo público.
+- **Marcas:** no apareció una marca «NONNO» para software. EE. UU.: «NONNO JOE'S» (pasta) y «NONINO» (otra grafía, sí cubre software). Chile: «IL MIO NONNO» en clases 40 y 43 (servicios). UE: no se pudo consultar (las herramientas oficiales piden navegador). Todo sale de sitios de terceros.
+- **Decisión:** un abogado hace las búsquedas oficiales (USPTO, EUIPO, INAPI) y registra «Nonno» en la clase 9, primero en Chile y después en EE. UU. Se mantiene el nombre mientras tanto.
