@@ -12,7 +12,7 @@
 An open-source Android launcher for older adults. The family helper decides which apps show on the home screen. Nonno warns about risky calls and about ads that say the phone will fill up in minutes. It does not reject calls, and it cannot stop an install.
 
 - **Native language:** English, with Spanish (es) and Portuguese (pt-BR) translations.
-- **Status:** early development, nothing on Play yet (`0.1.0`). Home is a two-column basic layout the helper can reorder, plus a classic list mode and an optional private background photo. Hashed PIN, call warnings (never rejected), in-person pairing, app quarantine, a delivery window, and draft Play listing copy (en/es/pt-BR). Public repo: [github.com/cocuylabs/nonno-launcher](https://github.com/cocuylabs/nonno-launcher). No backend in the MVP: everything runs on the phone.
+- **Status:** early development. `0.1.0` was submitted to Google Play review on 2026-12-07; it is not public yet. Home is a two-column basic layout the helper can reorder, plus a classic list mode and an optional private background photo. Hashed PIN, call warnings (never rejected), in-person pairing, app quarantine with a plain warning for remote-control apps, a list of apps that can read the screen or notifications, a protection checklist for the helper, a delivery window, and draft Play listing copy (en/es/pt-BR). Public repo: [github.com/cocuylabs/nonno-launcher](https://github.com/cocuylabs/nonno-launcher). No backend in the MVP: everything runs on the phone.
 - **License:** GPL-3.0-or-later. The name and logo are trademarks, see [TRADEMARK.md](TRADEMARK.md).
 - **Distribution:** source is free here; the official paid build is on Google Play (a `foss` build is available to compile).
 
