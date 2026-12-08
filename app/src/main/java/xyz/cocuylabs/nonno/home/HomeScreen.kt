@@ -45,10 +45,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
@@ -243,41 +246,108 @@ private fun ClockHeader(
         remember(locale, is24Hour) {
             DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm"), locale)
         }
-    // Weekday and calendar date are separate lines so a large font scale cannot
-    // leave the day number alone on the next line ("Thursday, December" / "3").
-    val weekdayFormatter =
-        remember(locale) {
-            DateTimeFormatter.ofPattern("EEEE", locale)
-        }
     val dateFormatter =
         remember(locale) {
-            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMMd"), locale)
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
         }
     val shown = now ?: remember { LocalDateTime.ofInstant(Date().toInstant(), ZoneId.systemDefault()) }
-    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    val timeText = timeFormatter.format(shown)
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(bottom = Space.lg),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val fit = clockThatFits(timeText, maxWidth, if (compact) NonnoType.clockCompact else NonnoType.clock)
+            Text(
+                text = timeText,
+                style = fit.style,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+                maxLines = if (fit.oneLine) 1 else Int.MAX_VALUE,
+                softWrap = !fit.oneLine,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         Text(
-            text = timeFormatter.format(shown),
-            style = if (compact) NonnoType.clockCompact else NonnoType.clock,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            text = weekdayFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
-            style = NonnoType.date,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            text = dateFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
-            style = NonnoType.date,
+            text = keepDayTogether(dateFormatter.format(shown).replaceFirstChar { it.titlecase(locale) }),
+            style = NonnoType.help.copy(hyphens = Hyphens.None, lineBreak = LineBreak.Heading),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
+
+/**
+ * Keeps the day number with its month at large text sizes, so it never dangles alone on a
+ * line. "Terça-feira, 8 de dezembro" may break only after the comma; "mardi 8 décembre"
+ * only before the number.
+ */
+private fun keepDayTogether(date: String): String {
+    val split = date.indexOf(", ")
+    if (split >= 0) return date.substring(0, split + 2) + date.substring(split + 2).replace(' ', NO_BREAK)
+    return date
+        .replace(Regex("""(\d\.?) """), "$1$NO_BREAK")
+        .replace(Regex(""" (\d+\.?)$"""), "$NO_BREAK$1")
+}
+
+private const val NO_BREAK = '\u00A0'
+
+private class ClockFit(
+    val style: TextStyle,
+    val oneLine: Boolean,
+)
+
+/**
+ * Largest one-line time that fits, up to the style's own size. Wide hours such as 12:59 PM
+ * shrink instead of being cut; if even the floor is too wide, the time wraps instead.
+ */
+@Composable
+private fun clockThatFits(
+    text: String,
+    maxWidth: Dp,
+    base: TextStyle,
+): ClockFit {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val windowHeightPx = LocalWindowInfo.current.containerSize.height
+    return remember(text, maxWidth, base, density, windowHeightPx) {
+        val maxPx = with(density) { maxWidth.toPx() }
+        val ratio = base.lineHeight.value / base.fontSize.value
+        // The tiles below hold Phone and SOS: the clock never takes more than a slice of the height.
+        val tallest = if (windowHeightPx > 0) windowHeightPx * CLOCK_MAX_HEIGHT_SHARE else Float.MAX_VALUE
+        val perSp = with(density) { ratio.sp.toPx() }
+        val ceiling = minOf(base.fontSize.value, tallest / perSp).coerceAtLeast(CLOCK_FLOOR_SP)
+
+        fun styled(size: Float) = base.copy(fontSize = size.sp, lineHeight = (size * ratio).sp)
+
+        fun fits(size: Float) =
+            measurer.measure(text = text, style = styled(size), maxLines = 1, softWrap = false).size.width <= maxPx
+        when {
+            fits(ceiling) -> {
+                ClockFit(styled(ceiling), oneLine = true)
+            }
+
+            !fits(CLOCK_FLOOR_SP) -> {
+                ClockFit(styled(CLOCK_FLOOR_SP), oneLine = false)
+            }
+
+            else -> {
+                var low = CLOCK_FLOOR_SP
+                var high = ceiling
+                repeat(CLOCK_SEARCH_STEPS) {
+                    val mid = (low + high) / 2f
+                    if (fits(mid)) low = mid else high = mid
+                }
+                ClockFit(styled(low), oneLine = true)
+            }
+        }
+    }
+}
+
+private const val CLOCK_FLOOR_SP = 32f
+private const val CLOCK_SEARCH_STEPS = 7
+private const val CLOCK_MAX_HEIGHT_SHARE = 0.18f
 
 @Composable
 private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]

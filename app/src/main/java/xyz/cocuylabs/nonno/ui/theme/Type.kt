@@ -58,7 +58,7 @@ enum class TextSize(
 /** Body and label text never go below 20sp (product rule for older adults). */
 val NonnoTypography =
     Typography(
-        displayLarge = style(72, 80, FontWeight.Bold),
+        displayLarge = style(96, 104, FontWeight.Bold),
         displayMedium = style(56, 64, FontWeight.Bold),
         displaySmall = style(48, 56, FontWeight.Bold),
         headlineLarge = style(36, 44, FontWeight.Bold),
@@ -76,8 +76,9 @@ val NonnoTypography =
     )
 
 /**
- * Type roles from the design tokens. Clock is the basic-home time. Date is the
- * weekday and the calendar line. Title is a screen header. Label is a row.
+ * Type roles from the design tokens. Clock is the basic-home time and the ceiling
+ * for its fitted size. Date is a large figure line, such as the free space. Title is
+ * a screen header. Label is a row.
  * Button is a button label. Body is the main sentence. Help is the shorter
  * line. Icon name sits under a classic icon. Code is a recovery or approval
  * code, with tabular figures.
