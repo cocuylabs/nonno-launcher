@@ -11,7 +11,6 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import xyz.cocuylabs.nonno.MainActivity
 import xyz.cocuylabs.nonno.R
 
 internal object NewAppNotifier {
@@ -42,7 +41,8 @@ internal object NewAppNotifier {
             PendingIntent.getActivity(
                 context,
                 3,
-                Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                // The detail screen carries the remote-control warning, Remove, and Tell my helper.
+                Intent(context, NewAppActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         val notification =
