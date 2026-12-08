@@ -1,0 +1,6 @@
+• Um aviso claro quando um app de controle remoto (AnyDesk, TeamViewer e parecidos) é instalado. Remover é o botão principal.
+• Uma lista de apps que podem ler a tela ou as notificações, para o familiar revisar.
+• Uma lista de proteção para o familiar.
+• Envie o estado do telefone para sua família. Você toca em Enviar.
+• As mensagens de texto para um familiar em outro país agora levam o código do país.
+• Um relógio maior que sempre cabe.

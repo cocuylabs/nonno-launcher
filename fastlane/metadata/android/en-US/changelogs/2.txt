@@ -1,0 +1,6 @@
+• A plain warning when a remote-control app (AnyDesk, TeamViewer and similar) is installed. Remove is the main button.
+• A list of apps that can read the screen or notifications, for the helper to review.
+• A protection checklist for the helper.
+• Send the phone's status to your family. You press Send.
+• Text messages to a helper in another country now keep the country code.
+• A larger clock that always fits.
