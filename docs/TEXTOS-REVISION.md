@@ -448,3 +448,71 @@ Nonno tiene: %1$s
 ## `checklist_number_none`
 
 Todavía no hay un familiar emparejado. Se empareja en Opciones, en Familia y PIN.
+
+## `status_send`
+
+Enviar el estado del teléfono a mi familia
+
+## `status_consent`
+
+Nonno anota lo que ve en este teléfono: su versión y sus ajustes, las apps con acceso especial, el espacio libre y la versión de Android. No lleva números de teléfono ni ubicación. No se envía nada hasta que pulses Enviar.
+
+## `status_line_title`
+
+Estado del teléfono, según Nonno
+
+## `status_line_version`
+
+Nonno: %1$s
+
+## `status_line_android`
+
+Android: %1$s
+
+## `status_line_home_yes`
+
+App de inicio: Nonno
+
+## `status_line_home_no`
+
+App de inicio: no es Nonno
+
+## `status_line_calls_on`
+
+Revisión de llamadas: encendida
+
+## `status_line_calls_off`
+
+Revisión de llamadas: apagada
+
+## `status_line_calls_none`
+
+Revisión de llamadas: no existe en este Android
+
+## `status_line_notifications_on`
+
+Avisos: encendidos
+
+## `status_line_notifications_off`
+
+Avisos: apagados
+
+## `status_line_storage`
+
+Espacio libre: %1$d %%
+
+## `status_line_storage_unknown`
+
+Espacio libre: desconocido
+
+## `status_line_access_none`
+
+Apps con acceso especial: ninguna
+
+## `status_line_access_some`
+
+Apps con acceso especial: %1$s
+
+## `status_line_trusted_app`
+
+%1$s (de confianza)

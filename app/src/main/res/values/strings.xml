@@ -493,4 +493,21 @@
     <string name="checklist_number_body">Save the helper in this phone\'s Contacts with + and the country code, for example +56 for Chile. Without it, calls and texts can go to the wrong country.</string>
     <string name="checklist_number_now">Nonno has: %1$s</string>
     <string name="checklist_number_none">No helper is paired yet. Pair in Options, under Family and PIN.</string>
+    <string name="status_send">Send phone status to my family</string>
+    <string name="status_consent">Nonno writes down what it sees on this phone: its version and settings, apps with special access, free space and the Android version. It has no phone numbers and no location. Nothing is sent until you press Send.</string>
+    <string name="status_line_title">Phone status from Nonno</string>
+    <string name="status_line_version">Nonno: %1$s</string>
+    <string name="status_line_android">Android: %1$s</string>
+    <string name="status_line_home_yes">Home app: Nonno</string>
+    <string name="status_line_home_no">Home app: not Nonno</string>
+    <string name="status_line_calls_on">Call checks: on</string>
+    <string name="status_line_calls_off">Call checks: off</string>
+    <string name="status_line_calls_none">Call checks: not available on this Android</string>
+    <string name="status_line_notifications_on">Notifications: on</string>
+    <string name="status_line_notifications_off">Notifications: off</string>
+    <string name="status_line_storage">Free space: %1$d%%</string>
+    <string name="status_line_storage_unknown">Free space: unknown</string>
+    <string name="status_line_access_none">Apps with special access: none</string>
+    <string name="status_line_access_some">Apps with special access: %1$s</string>
+    <string name="status_line_trusted_app">%1$s (trusted)</string>
 </resources>

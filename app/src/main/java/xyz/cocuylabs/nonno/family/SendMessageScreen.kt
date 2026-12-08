@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.DangerNote
+import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -34,6 +35,7 @@ internal fun SendMessageScreen(
     body: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    note: String? = null,
 ) {
     val record = pairing.record()
     val helper = record?.helperE164
@@ -49,6 +51,7 @@ internal fun SendMessageScreen(
     val surfaces = LocalNonnoSurfaces.current
     NonnoScreen(modifier, onBack = onBack) {
         ScreenHeader(stringResource(R.string.send_title))
+        if (note != null) InfoNote(explanation = note)
         Column(
             modifier =
                 Modifier

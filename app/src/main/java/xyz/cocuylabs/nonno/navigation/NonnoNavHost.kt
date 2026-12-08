@@ -65,6 +65,7 @@ import xyz.cocuylabs.nonno.family.SilenceAddScreen
 import xyz.cocuylabs.nonno.family.SilenceConfirmScreen
 import xyz.cocuylabs.nonno.family.SilenceListScreen
 import xyz.cocuylabs.nonno.family.SosScreen
+import xyz.cocuylabs.nonno.family.phoneStatusMessage
 import xyz.cocuylabs.nonno.help.HelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
@@ -171,6 +172,9 @@ data object AccessNoticeKey : NavKey
 
 @Serializable
 data object ChecklistKey : NavKey
+
+@Serializable
+data object StatusSendKey : NavKey
 
 @Serializable
 data class CarefulKey(
@@ -326,6 +330,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                         onChangePin = { backStack.add(ChangePinKey) },
                         onOptions = { backStack.add(OptionsKey) },
+                        onSendStatus = { backStack.add(StatusSendKey) },
                     )
                 }
                 entry<OptionsKey> {
@@ -570,6 +575,23 @@ fun NonnoNavHost(container: AppContainer) {
                     DeliverySendScreen(
                         pairing = container.pairingStore,
                         onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<StatusSendKey> {
+                    val context = LocalContext.current
+                    val body =
+                        remember {
+                            phoneStatusMessage(
+                                context,
+                                container.accessWatch.all(),
+                                container.safetyStore.trusted.value,
+                            )
+                        }
+                    SendMessageScreen(
+                        pairing = container.pairingStore,
+                        body = body,
+                        onBack = { backStack.removeLastOrNull() },
+                        note = stringResource(R.string.status_consent),
                     )
                 }
                 entry<ChecklistKey> {

@@ -497,4 +497,21 @@
     <string name="checklist_number_body">Salve o familiar nos Contatos deste telefone com + e o código do país, por exemplo +56 para o Chile. Sem isso, as ligações e mensagens podem ir para outro país.</string>
     <string name="checklist_number_now">O Nonno tem: %1$s</string>
     <string name="checklist_number_none">Ainda não há um familiar pareado. O pareamento fica em Opções, em Família e PIN.</string>
+    <string name="status_send">Enviar o estado do telefone para minha família</string>
+    <string name="status_consent">O Nonno anota o que vê neste telefone: a versão e as configurações dele, os apps com acesso especial, o espaço livre e a versão do Android. Não leva números de telefone nem localização. Nada é enviado até você tocar em Enviar.</string>
+    <string name="status_line_title">Estado do telefone, segundo o Nonno</string>
+    <string name="status_line_version">Nonno: %1$s</string>
+    <string name="status_line_android">Android: %1$s</string>
+    <string name="status_line_home_yes">App de início: Nonno</string>
+    <string name="status_line_home_no">App de início: não é o Nonno</string>
+    <string name="status_line_calls_on">Verificação de chamadas: ativada</string>
+    <string name="status_line_calls_off">Verificação de chamadas: desativada</string>
+    <string name="status_line_calls_none">Verificação de chamadas: não existe neste Android</string>
+    <string name="status_line_notifications_on">Notificações: ativadas</string>
+    <string name="status_line_notifications_off">Notificações: desativadas</string>
+    <string name="status_line_storage">Espaço livre: %1$d%%</string>
+    <string name="status_line_storage_unknown">Espaço livre: desconhecido</string>
+    <string name="status_line_access_none">Apps com acesso especial: nenhum</string>
+    <string name="status_line_access_some">Apps com acesso especial: %1$s</string>
+    <string name="status_line_trusted_app">%1$s (de confiança)</string>
 </resources>
