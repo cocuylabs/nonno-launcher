@@ -43,14 +43,13 @@ Archivos finales en `store/`:
 - `phone-1.png` … `phone-4.png` — capturas de teléfono 1080 × 1920, en este orden: inicio básico, aviso de Play Store, aviso de llamada, enviar mensaje.
 - El ícono de la ficha está en `store-listing/play-icon-512.png`.
 
-Copias para fastlane en `fastlane/metadata/android/{en-US,es-419,pt-BR}/images/` (`icon.png`, `featureGraphic.png`, `phoneScreenshots/1.png` … `4.png`). Las tres llevan las mismas imágenes, con textos en español. Subir solo imágenes:
+Copias para fastlane en `fastlane/metadata/android/{en-US,es-419,pt-BR}/images/` (`icon.png`, `featureGraphic.png`, `phoneScreenshots/1.png` … `5.png`). Desde 0.2.0 las capturas son por idioma y salen de pantallas reales de la app en un emulador (inicio, aviso de Google Play, aviso de llamada, enviar mensaje, app de control remoto), armadas con `store/compose.py`. Los `phone-*.png` de esta carpeta son los originales del diseño (solo en español). Subir solo imágenes:
 `fastlane supply --skip_upload_apk --skip_upload_aab --skip_upload_metadata --skip_upload_changelogs --package_name xyz.cocuylabs.nonno --json_key <clave.json>`.
 La clave de la cuenta de servicio la crea el dueño de la cuenta y nunca entra al repo (`.gitignore`).
 
 ### Pendiente
 - Textos de la ficha (nombre corto, descripción breve y completa). No inventarlos: pedirlos.
-- `phone-3.png` muestra el escudo anterior en el ícono pequeño de la notificación. `ic_stat_nonno` ya está cambiado: hay que regenerar esa captura.
-- Las capturas y el gráfico tienen textos en español y hoy van también en en-US y pt-BR. Pedir a diseño versiones en inglés y portugués.
+- El gráfico destacado tiene texto en español y va también en en-US y pt-BR. Pedir a diseño versiones en inglés y portugués.
 
 ## Archivos
 - `svg/` — marca, wordmark (navy, crema, negro, blanco), ícono, capas del ícono, favicon, notificación.
