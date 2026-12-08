@@ -57,6 +57,16 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.APP_FILES" />
         </intent>
+        <!-- So the helper sees the name of an app that can read the screen, read notifications, or manage the phone. -->
+        <intent>
+            <action android:name="android.accessibilityservice.AccessibilityService" />
+        </intent>
+        <intent>
+            <action android:name="android.service.notification.NotificationListenerService" />
+        </intent>
+        <intent>
+            <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+        </intent>
     </queries>
 
     <application

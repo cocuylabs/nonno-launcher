@@ -454,4 +454,27 @@
     <string name="apps_remote_title">%1$s pode deixar alguém controlar seu telefone</string>
     <string name="apps_remote_warning">Este app deixa outra pessoa controlar seu telefone. Se alguém no telefone pediu para você instalar, é golpe. Desligue e ligue para sua família.</string>
     <string name="apps_remote_tell_body">Foi instalado um app de controle remoto: %1$s. Ele veio de %2$s. Com ele alguém poderia controlar meu telefone. Me ligue, por favor.</string>
+    <string name="options_group_safety">Segurança do telefone</string>
+    <string name="options_sum_safety_ok">Nenhum app com acesso especial para revisar</string>
+    <plurals name="options_sum_safety_look">
+        <item quantity="one">%d app com acesso especial para revisar</item>
+        <item quantity="many">%d apps com acesso especial para revisar</item>
+        <item quantity="other">%d apps com acesso especial para revisar</item>
+    </plurals>
+    <string name="options_review_access">%1$s tem acesso especial</string>
+    <string name="options_review_access_value">Pode ler a tela ou as notificações</string>
+    <string name="access_title">Apps com acesso especial</string>
+    <string name="access_body">Estes apps não vieram com o telefone. Podem ler a tela, ler as notificações ou administrar o telefone. É assim que golpistas conseguem ler os códigos que chegam por mensagem. Apps que vêm com o telefone, como o TalkBack, não aparecem.</string>
+    <string name="access_limit">O Nonno não pode tirar esse acesso. Isso se faz nas configurações. O Nonno verifica de novo cada vez que a tela inicial abre.</string>
+    <string name="access_none">Agora nenhum app de fora do telefone tem esse acesso.</string>
+    <string name="access_kind_screen">Pode ler e controlar a tela</string>
+    <string name="access_kind_notifications">Pode ler as notificações, inclusive códigos que chegam por mensagem</string>
+    <string name="access_kind_admin">Pode administrar o telefone (administrador do dispositivo)</string>
+    <string name="access_trust">Confiar neste app</string>
+    <string name="access_untrust">Deixar de confiar</string>
+    <string name="access_trusted">De confiança. A pessoa não é avisada.</string>
+    <string name="access_open_settings">Abrir configurações</string>
+    <string name="access_notice_title">Um app pode ver o que há no seu telefone</string>
+    <string name="access_notice_body">Se foi você quem ativou, tudo bem. Se alguém no telefone pediu, é golpe: desligue e ligue para sua família. O Nonno não desligou nada.</string>
+    <string name="access_tell_body">O Nonno diz que estes apps podem ler minha tela ou minhas notificações: %1$s. Por favor, veja isso comigo.</string>
 </resources>

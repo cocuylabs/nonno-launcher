@@ -9,8 +9,10 @@ import xyz.cocuylabs.nonno.apps.QuarantineStore
 import xyz.cocuylabs.nonno.clock.ClockSource
 import xyz.cocuylabs.nonno.clock.SystemClockSource
 import xyz.cocuylabs.nonno.delivery.DeliveryWindowStore
+import xyz.cocuylabs.nonno.family.AccessWatch
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.PairingStore
+import xyz.cocuylabs.nonno.family.SafetyStore
 import xyz.cocuylabs.nonno.family.SharedPrefsPairingStore
 import xyz.cocuylabs.nonno.help.HashedPinStore
 import xyz.cocuylabs.nonno.help.PinAttemptStore
@@ -38,4 +40,6 @@ class AppContainer(
     val quarantineStore: QuarantineStore = QuarantineStore(appContext)
     internal val appDirectory: AppDirectory = AppDirectory(appContext)
     internal val appWatch: AppWatch = AppWatch(appContext, quarantineStore, appDirectory)
+    internal val safetyStore: SafetyStore = SafetyStore(appContext)
+    internal val accessWatch: AccessWatch = AccessWatch(appContext, safetyStore)
 }

@@ -290,3 +290,81 @@ Esta app deja que otra persona controle tu teléfono. Si alguien por teléfono t
 ## `apps_remote_tell_body`
 
 Se instaló una app de control remoto: %1$s. Vino de %2$s. Con ella alguien podría controlar mi teléfono. Llámame, por favor.
+
+## `options_group_safety`
+
+Seguridad del teléfono
+
+## `options_sum_safety_ok`
+
+Ninguna app con acceso especial por revisar
+
+## `options_review_access`
+
+%1$s tiene acceso especial
+
+## `options_review_access_value`
+
+Puede leer la pantalla o las notificaciones
+
+## `access_title`
+
+Apps con acceso especial
+
+## `access_body`
+
+Estas apps no vinieron con el teléfono. Pueden leer la pantalla, leer las notificaciones o administrar el teléfono. Así los estafadores leen los códigos que llegan por mensaje. Las apps que vienen con el teléfono, como TalkBack, no aparecen.
+
+## `access_limit`
+
+Nonno no puede quitar este acceso. Se quita en los ajustes. Nonno vuelve a revisar cada vez que se abre el inicio.
+
+## `access_none`
+
+Ahora ninguna app de fuera del teléfono tiene este acceso.
+
+## `access_kind_screen`
+
+Puede leer y controlar la pantalla
+
+## `access_kind_notifications`
+
+Puede leer las notificaciones, también los códigos que llegan por mensaje
+
+## `access_kind_admin`
+
+Puede administrar el teléfono (administrador del dispositivo)
+
+## `access_trust`
+
+Confiar en esta app
+
+## `access_untrust`
+
+Dejar de confiar
+
+## `access_trusted`
+
+De confianza. A la persona no se le avisa.
+
+## `access_open_settings`
+
+Abrir ajustes
+
+## `access_notice_title`
+
+Una app puede ver lo que hay en tu teléfono
+
+## `access_notice_body`
+
+Si lo activaste tú, está bien. Si alguien por teléfono te lo pidió, es una estafa: cuelga y llama a tu familia. Nonno no apagó nada.
+
+## `access_tell_body`
+
+Nonno dice que estas apps pueden leer mi pantalla o mis notificaciones: %1$s. Revísalo conmigo, por favor.
+
+## `options_sum_safety_look`
+
+- one: %d app con acceso especial por revisar
+- many: %d apps con acceso especial por revisar
+- other: %d apps con acceso especial por revisar

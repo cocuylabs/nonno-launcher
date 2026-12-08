@@ -97,6 +97,9 @@ import java.time.format.FormatStyle
 @Composable
 internal fun OptionsScreen(
     state: OptionsUiState,
+    accessApps: List<AccessApp>,
+    trustedApps: Set<String>,
+    onTrustApp: (String, Boolean) -> Unit,
     classicFit: ClassicFit?,
     onRefresh: () -> Unit,
     onPairHome: () -> Unit,
@@ -186,7 +189,8 @@ internal fun OptionsScreen(
     NonnoScreen(modifier, onBack = onBack) {
         ScreenTitle(stringResource(R.string.options_title))
 
-        if (pendingApps.isNotEmpty() || !contactsOn) {
+        val untrustedAccess = SpecialAccess.untrusted(accessApps, trustedApps)
+        if (pendingApps.isNotEmpty() || !contactsOn || untrustedAccess.isNotEmpty()) {
             Column(
                 modifier =
                     Modifier
@@ -204,6 +208,13 @@ internal fun OptionsScreen(
                         label = stringResource(R.string.options_review_app, label),
                         value = stringResource(R.string.options_review_app_value),
                         onClick = { onToggleSection(OptionsViewModel.SECTION_APPS) },
+                    )
+                }
+                untrustedAccess.forEach { app ->
+                    ValueRow(
+                        label = stringResource(R.string.options_review_access, app.label),
+                        value = stringResource(R.string.options_review_access_value),
+                        onClick = { onToggleSection(OptionsViewModel.SECTION_SAFETY) },
                     )
                 }
                 if (!contactsOn) {
@@ -486,6 +497,21 @@ internal fun OptionsScreen(
                 onRememberSection,
             )
             DisclaimerNote(stringResource(R.string.notice_pin))
+        }
+
+        OptionsSection(
+            title = stringResource(R.string.options_group_safety),
+            summary =
+                if (untrustedAccess.isEmpty()) {
+                    stringResource(R.string.options_sum_safety_ok)
+                } else {
+                    pluralStringResource(R.plurals.options_sum_safety_look, untrustedAccess.size, untrustedAccess.size)
+                },
+            expanded = openSection == OptionsViewModel.SECTION_SAFETY,
+            needsLook = untrustedAccess.isNotEmpty(),
+            onClick = { onToggleSection(OptionsViewModel.SECTION_SAFETY) },
+        ) {
+            SpecialAccessList(apps = accessApps, trusted = trustedApps, onTrust = onTrustApp)
         }
 
         OptionsSection(

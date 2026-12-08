@@ -451,4 +451,26 @@
     <string name="apps_remote_title">%1$s can let someone control your phone</string>
     <string name="apps_remote_warning">This app lets another person control your phone. If someone on the phone asked you to install it, it is a scam. Hang up and call your family.</string>
     <string name="apps_remote_tell_body">A remote-control app was installed: %1$s. It came from %2$s. Someone could control my phone with it. Please call me.</string>
+    <string name="options_group_safety">Phone safety</string>
+    <string name="options_sum_safety_ok">No app with special access to review</string>
+    <plurals name="options_sum_safety_look">
+        <item quantity="one">%d app with special access to review</item>
+        <item quantity="other">%d apps with special access to review</item>
+    </plurals>
+    <string name="options_review_access">%1$s has special access</string>
+    <string name="options_review_access_value">It can read the screen or notifications</string>
+    <string name="access_title">Apps with special access</string>
+    <string name="access_body">These apps did not come with the phone. They can read the screen, read notifications, or manage the phone. Scammers use this to read codes sent by text. Apps that came with the phone, like TalkBack, are not listed.</string>
+    <string name="access_limit">Nonno cannot take this access away. Open settings to do it. Nonno checks again each time the home screen opens.</string>
+    <string name="access_none">Right now no app from outside the phone has this access.</string>
+    <string name="access_kind_screen">Can read and control the screen</string>
+    <string name="access_kind_notifications">Can read notifications, including codes sent by text</string>
+    <string name="access_kind_admin">Can manage the phone (device admin)</string>
+    <string name="access_trust">Trust this app</string>
+    <string name="access_untrust">Stop trusting it</string>
+    <string name="access_trusted">Trusted. The person is not warned about it.</string>
+    <string name="access_open_settings">Open settings</string>
+    <string name="access_notice_title">An app can see what is on your phone</string>
+    <string name="access_notice_body">If you turned this on yourself, that is fine. If someone on the phone asked you to, it is a scam: hang up and call your family. Nonno did not turn anything off.</string>
+    <string name="access_tell_body">Nonno says these apps can read my screen or my notifications: %1$s. Please look at it with me.</string>
 </resources>

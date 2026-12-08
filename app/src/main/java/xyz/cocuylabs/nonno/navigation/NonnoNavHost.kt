@@ -6,14 +6,19 @@ import android.content.ContextWrapper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -39,6 +44,7 @@ import xyz.cocuylabs.nonno.delivery.DeliveryLinkResultScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryOffScreen
 import xyz.cocuylabs.nonno.delivery.DeliverySendScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryStatusScreen
+import xyz.cocuylabs.nonno.family.AccessNoticeScreen
 import xyz.cocuylabs.nonno.family.AlwaysRingScreen
 import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
@@ -50,6 +56,7 @@ import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.family.PairMode
 import xyz.cocuylabs.nonno.family.PairScreen
 import xyz.cocuylabs.nonno.family.PairViewModel
+import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.family.QuietLogScreen
 import xyz.cocuylabs.nonno.family.RemovePairScreen
 import xyz.cocuylabs.nonno.family.SendMessageScreen
@@ -159,6 +166,9 @@ data object DeliveryEndKey : NavKey
 data object DeliverySendKey : NavKey
 
 @Serializable
+data object AccessNoticeKey : NavKey
+
+@Serializable
 data class CarefulKey(
     val app: String,
 ) : NavKey
@@ -230,6 +240,11 @@ fun NonnoNavHost(container: AppContainer) {
                                 onRemovePhoto = { container.homeBackground.clear() },
                             )
                         }
+                    OnResume {
+                        if (backStack.lastOrNull() == HomeKey && container.accessWatch.takeFresh()) {
+                            backStack.add(AccessNoticeKey)
+                        }
+                    }
                     val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
                     val appLabels =
                         remember(layout.order) {
@@ -552,6 +567,20 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
+                entry<AccessNoticeKey> {
+                    val apps = remember { container.accessWatch.untrusted() }
+                    if (apps.isEmpty()) {
+                        LaunchedEffect(Unit) { backStack.removeLastOrNull() }
+                    } else {
+                        val record = container.pairingStore.record()
+                        AccessNoticeScreen(
+                            apps = apps,
+                            canTell = record?.role == PhoneRole.HOME && record.helperE164 != null,
+                            onTell = { body -> backStack.add(SendKey(body)) },
+                            onClose = { backStack.removeLastOrNull() },
+                        )
+                    }
+                }
                 entry<CarefulKey> { key ->
                     val app = remember(key.app) { runCatching { CarefulApp.valueOf(key.app) }.getOrNull() }
                     if (app == null) {
@@ -586,6 +615,20 @@ private fun optionsViewModel(container: AppContainer): OptionsViewModel {
                 }
             },
     )
+}
+
+@Composable
+private fun OnResume(action: () -> Unit) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val latest by rememberUpdatedState(action)
+    DisposableEffect(lifecycle) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) latest()
+            }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
 }
 
 private fun Context.findActivity(): ComponentActivity {
@@ -636,8 +679,13 @@ private fun OptionsRoute(
     val viewModel = optionsViewModel(container)
     val state by viewModel.state.collectAsState()
     val classicFit by container.familySettings.classicFit.collectAsState()
+    val trusted by container.safetyStore.trusted.collectAsState()
+    val accessApps = remember(state.generation) { container.accessWatch.all() }
     OptionsScreen(
         state = state,
+        accessApps = accessApps,
+        trustedApps = trusted,
+        onTrustApp = container.safetyStore::setTrusted,
         classicFit = classicFit,
         onRefresh = viewModel::refresh,
         onPairHome = onPairHome,

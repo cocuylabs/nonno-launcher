@@ -1,12 +1,15 @@
 package xyz.cocuylabs.nonno.family
 
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.AppOpsManager
+import android.app.admin.DevicePolicyManager
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.telecom.TelecomManager
+import android.view.accessibility.AccessibilityManager
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationManagerCompat
 
@@ -118,4 +121,50 @@ private fun appLabel(
         val info = context.packageManager.getApplicationInfo(packageName, 0)
         context.packageManager.getApplicationLabel(info).toString()
     }.getOrDefault("")
+}
+
+/**
+ * Apps that can read or control the screen, read notifications, or manage the phone.
+ * No permission is needed for any of these reads. Each one fails on its own and then
+ * reports nothing, so a phone that refuses one check still gets the others (CRITICAL 6).
+ */
+internal fun specialAccessApps(context: Context): List<AccessApp> {
+    val grants =
+        accessibilityGrants(context) + deviceAdminGrants(context) + notificationListenerGrants(context)
+    return runCatching { SpecialAccess.flag(grants, context.packageName) }.getOrDefault(emptyList())
+}
+
+private fun accessibilityGrants(context: Context): List<AccessGrant> =
+    runCatching {
+        val manager = context.getSystemService(AccessibilityManager::class.java) ?: return emptyList()
+        manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK).mapNotNull { info ->
+            val app = info.resolveInfo?.serviceInfo?.applicationInfo ?: return@mapNotNull null
+            val label = runCatching { app.loadLabel(context.packageManager).toString() }.getOrDefault("")
+            AccessGrant(app.packageName, label, AccessKind.SCREEN, app.flags)
+        }
+    }.getOrDefault(emptyList())
+
+private fun deviceAdminGrants(context: Context): List<AccessGrant> =
+    runCatching {
+        val manager = context.getSystemService(DevicePolicyManager::class.java) ?: return emptyList()
+        manager.activeAdmins.orEmpty().map { grantFor(context, it.packageName, AccessKind.ADMIN) }
+    }.getOrDefault(emptyList())
+
+// Android's own list of allowed listeners, read through AndroidX. The setting is @Readable on
+// Android 12+, so no permission is needed; if a later Android closes it, this reports nothing.
+private fun notificationListenerGrants(context: Context): List<AccessGrant> =
+    runCatching {
+        NotificationManagerCompat.getEnabledListenerPackages(context).map {
+            grantFor(context, it, AccessKind.NOTIFICATIONS)
+        }
+    }.getOrDefault(emptyList())
+
+private fun grantFor(
+    context: Context,
+    packageName: String,
+    kind: AccessKind,
+): AccessGrant {
+    val info = runCatching { context.packageManager.getApplicationInfo(packageName, 0) }.getOrNull()
+    val label = info?.let { runCatching { it.loadLabel(context.packageManager).toString() }.getOrNull() }
+    return AccessGrant(packageName, label.orEmpty(), kind, info?.flags)
 }
