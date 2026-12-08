@@ -142,7 +142,8 @@ En Android 16, durante una llamada con un contacto desconocido se bloquea instal
 | Pantalla educativa al abrir Facebook, el navegador o Play desde el launcher | MVP | No aparece si el anuncio se abre dentro de Facebook |
 | Pantalla honesta de almacenamiento, con el espacio real y un enlace a Ajustes | MVP | No es un «limpiador de RAM»; Android ya gestiona la memoria |
 | Guía de configuración: desactivar «instalar apps desconocidas» en Chrome, Facebook y Archivos | MVP | Abre la pantalla del sistema; el familiar debe pulsar el interruptor |
-| Chequeo de salud: Play Protect, servicios de accesibilidad activos, apps con overlay | v1.1 | Medio |
+| Chequeo de salud: servicios de accesibilidad, lectura de notificaciones y administradores activos | MVP (adelantado el 2026-12-08, ver `DECISIONS.md`) | Medio |
+| Chequeo de salud: Play Protect y apps con overlay | v1.1 | Medio; Play Protect necesita Google Play services, y el overlay, ver todas las apps (`QUERY_ALL_PACKAGES`) |
 | Bloqueo duro de instalaciones (Device Owner) | Fase 2 | Alto: provisión inicial y política de Play por confirmar |
 
 ### Accesibilidad

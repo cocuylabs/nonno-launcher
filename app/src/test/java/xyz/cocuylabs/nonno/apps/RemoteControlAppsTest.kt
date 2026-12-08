@@ -13,6 +13,7 @@ class RemoteControlAppsTest {
         assertTrue(RemoteControlApps.matches("com.splashtop.sos"))
         assertTrue(RemoteControlApps.matches("com.zoho.assist.agent"))
         assertTrue(RemoteControlApps.matches("com.sand.airsos"))
+        assertTrue(RemoteControlApps.matches("com.carriez.flutter_hbb"))
     }
 
     @Test

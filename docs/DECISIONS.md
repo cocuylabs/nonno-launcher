@@ -542,3 +542,16 @@ Decisión de JC. La opción decía «4 columnas» o «Dos filas de 4» y el tel�
 - Fila fija: ahora es «Una fila» o «Dos filas», cada una «hasta 4 por fila». Las columnas son las que caben. Las opciones viejas de 2 columnas pasan a una o dos filas.
 - El inicio mide cuántos caben (en el dock y en las pantallas) y Opciones lo muestra: el dibujo de cada opción pinta lo que se ve y en punteado lo que no cabe, y una frase dice «En este teléfono, con este tamaño de letra, caben N». Una cantidad de columnas que no cabe queda apagada con el motivo en texto; la elegida antes sigue visible.
 - La segunda fila del dock aparece cuando hay más fijos de los que caben en una.
+
+## 2026-12-08 — Seguridad: control remoto, acceso especial, lista de protección y estado del teléfono
+
+Decisiones de JC del 2026-12-08. Commits `73b27ad` a `c10ea50` y el siguiente. Lo implementó Claude.
+
+- **SMS al familiar en otro país:** el borrador de SMS conserva el `+`. Antes, `smsto:56…` enviado desde EE. UU. no llegaba a Chile. `wa.me` sigue solo con dígitos.
+- **Apps de control remoto:** aviso fuerte en la notificación, en la ficha de la app nueva y en la lista del familiar. Lista comprobada el 2026-12-08: AnyDesk, TeamViewer QuickSupport y Host (y sus complementos), AirDroid, AirDroid Remote Support, AirDroid Business Daemon, Splashtop SOS, Zoho Assist (app del cliente) y RustDesk (no está en Play; el id sale de su código y de F-Droid). Las apps que solo controlan otros equipos quedan fuera. En la ficha de estas apps, **Quitar es el botón principal**; Permitir queda abajo, más chico, y sigue pidiendo el PIN o el código.
+- **La notificación de app nueva abre la ficha**, como dice `NEXT.md` (punto 6). Desde `141900b` abría el inicio y la ficha no se alcanzaba.
+- **Apps con acceso especial** (accesibilidad, lectura de notificaciones, administrador del dispositivo): esta parte del chequeo de salud de `PLAN.md` pasa de v1.1 al 1.0. Sin permisos nuevos; `<queries>` por acción de servicio, sin `QUERY_ALL_PACKAGES`. Solo se marcan las apps que no vienen con el teléfono. **Si Nonno no puede saber de dónde viene una app, la marca igual** (más seguro; el familiar pulsa «Confiar» si es una falsa alarma). El familiar ve la lista en Opciones › Seguridad del teléfono. La persona ve un aviso al volver al inicio; solo cuenta como visto cuando lo cierra.
+- **Lista de protección** para el familiar: spam en Mensajes, app de la compañía, Play Protect, Chrome, instalar apps desconocidas y el número con código de país. Las marcas son notas locales; Nonno no comprueba esos ajustes.
+- **«Enviar el estado del teléfono a mi familia»:** en Ayuda y también en Familia, **sin PIN**. Sin números ni ubicación; la persona pulsa Enviar.
+- **Play (criterio de Claude, a confirmar si Play pregunta):** no hace falta declarar los `<queries>` nuevos ni el uso de accesibilidad, porque Nonno no declara un `AccessibilityService`: solo lee la lista. La sección de seguridad de los datos no cambia: Nonno no envía nada; el estado lo manda la persona desde WhatsApp o Mensajes.
+- **Textos:** Claude los revisó por honestidad (no es asesoría legal); siguen pendientes de abogado en `TEXTOS-REVISION.md`. Los avisos de estafa excluyen a la familia («si alguien que no es de tu familia…»), porque JC puede pedir instalar AnyDesk para ayudar.

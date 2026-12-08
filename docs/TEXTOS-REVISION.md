@@ -285,7 +285,7 @@ Textos nuevos de esta ronda: apps de control remoto, apps con acceso especial, l
 
 ## `apps_remote_warning`
 
-Esta app deja que otra persona controle tu teléfono. Si alguien por teléfono te pidió instalarla, es una estafa. Cuelga y llama a tu familia.
+Esta app puede dejar que otra persona controle tu teléfono. Si alguien que no es de tu familia te pidió instalarla, es una estafa. Cuelga y llama a tu familia.
 
 ## `apps_remote_tell_body`
 
@@ -313,11 +313,11 @@ Apps con acceso especial
 
 ## `access_body`
 
-Estas apps no vinieron con el teléfono. Pueden leer la pantalla, leer las notificaciones o administrar el teléfono. Así los estafadores leen los códigos que llegan por mensaje. Las apps que vienen con el teléfono, como TalkBack, no aparecen.
+Estas apps pueden leer la pantalla, leer las notificaciones o administrar el teléfono. Así los estafadores leen los códigos que llegan por mensaje. Las apps que vienen con el teléfono no aparecen.
 
 ## `access_limit`
 
-Nonno no puede quitar este acceso. Se quita en los ajustes. Nonno vuelve a revisar cada vez que se abre el inicio.
+Nonno no puede quitar este acceso. Se quita en los ajustes. Nonno vuelve a revisar cada vez que vuelves al inicio.
 
 ## `access_none`
 
@@ -357,7 +357,7 @@ Una app puede ver lo que hay en tu teléfono
 
 ## `access_notice_body`
 
-Si lo activaste tú, está bien. Si alguien por teléfono te lo pidió, es una estafa: cuelga y llama a tu familia. Nonno no apagó nada.
+Si lo activaste tú o tu familia, está bien. Si te lo pidió otra persona, es una estafa: cuelga y llama a tu familia. Nonno no apagó nada.
 
 ## `access_tell_body`
 
@@ -439,7 +439,7 @@ El número del familiar con el código de país
 
 ## `checklist_number_body`
 
-Guarda al familiar en los Contactos de este teléfono con + y el código de país, por ejemplo +56 para Chile. Sin eso, las llamadas y los mensajes pueden ir a otro país.
+Guarda al familiar en los Contactos de este teléfono con + y el código de país, por ejemplo +56 para Chile. Sin eso, las llamadas y los mensajes pueden no llegar.
 
 ## `checklist_number_now`
 

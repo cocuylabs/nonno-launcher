@@ -452,7 +452,7 @@
     <string name="ban_summary_forever">Este número vai tocar em silêncio até você o remover. Fica nas perdidas.</string>
     <string name="ban_still">Contatos salvos, os que sempre tocam e emergências continuam tocando.</string>
     <string name="apps_remote_title">%1$s pode deixar alguém controlar seu telefone</string>
-    <string name="apps_remote_warning">Este app deixa outra pessoa controlar seu telefone. Se alguém no telefone pediu para você instalar, é golpe. Desligue e ligue para sua família.</string>
+    <string name="apps_remote_warning">Este app pode deixar outra pessoa controlar seu telefone. Se alguém que não é da sua família pediu para você instalar, é golpe. Desligue e ligue para sua família.</string>
     <string name="apps_remote_tell_body">Foi instalado um app de controle remoto: %1$s. Ele veio de %2$s. Com ele alguém poderia controlar meu telefone. Me ligue, por favor.</string>
     <string name="options_group_safety">Segurança do telefone</string>
     <string name="options_sum_safety_ok">Nenhum app com acesso especial para revisar</string>
@@ -464,8 +464,8 @@
     <string name="options_review_access">%1$s tem acesso especial</string>
     <string name="options_review_access_value">Pode ler a tela ou as notificações</string>
     <string name="access_title">Apps com acesso especial</string>
-    <string name="access_body">Estes apps não vieram com o telefone. Podem ler a tela, ler as notificações ou administrar o telefone. É assim que golpistas conseguem ler os códigos que chegam por mensagem. Apps que vêm com o telefone, como o TalkBack, não aparecem.</string>
-    <string name="access_limit">O Nonno não pode tirar esse acesso. Isso se faz nas configurações. O Nonno verifica de novo cada vez que a tela inicial abre.</string>
+    <string name="access_body">Estes apps podem ler a tela, ler as notificações ou administrar o telefone. É assim que golpistas conseguem ler os códigos que chegam por mensagem. Apps que vêm com o telefone não aparecem.</string>
+    <string name="access_limit">O Nonno não pode tirar esse acesso. Isso se faz nas configurações. O Nonno verifica de novo cada vez que você volta à tela inicial.</string>
     <string name="access_none">Agora nenhum app de fora do telefone tem esse acesso.</string>
     <string name="access_kind_screen">Pode ler e controlar a tela</string>
     <string name="access_kind_notifications">Pode ler as notificações, inclusive códigos que chegam por mensagem</string>
@@ -475,7 +475,7 @@
     <string name="access_trusted">De confiança. A pessoa não é avisada.</string>
     <string name="access_open_settings">Abrir configurações</string>
     <string name="access_notice_title">Um app pode ver o que há no seu telefone</string>
-    <string name="access_notice_body">Se foi você quem ativou, tudo bem. Se alguém no telefone pediu, é golpe: desligue e ligue para sua família. O Nonno não desligou nada.</string>
+    <string name="access_notice_body">Se foi você ou sua família que ativou, tudo bem. Se outra pessoa pediu, é golpe: desligue e ligue para sua família. O Nonno não desligou nada.</string>
     <string name="access_tell_body">O Nonno diz que estes apps podem ler minha tela ou minhas notificações: %1$s. Por favor, veja isso comigo.</string>
     <string name="checklist_title">Lista de proteção</string>
     <string name="checklist_intro">Ajustes fora do Nonno que ajudam contra golpes por mensagem de texto, WhatsApp, ligações e sites. Marque cada um quando estiver feito.</string>
@@ -494,7 +494,7 @@
     <string name="checklist_unknown_body">No ajuste, abra Chrome, Arquivos e WhatsApp um de cada vez e desative «Permitir desta fonte». O Nonno não pode mudar isso por você.</string>
     <string name="checklist_open_unknown">Abrir o ajuste</string>
     <string name="checklist_number_title">O número do familiar com o código do país</string>
-    <string name="checklist_number_body">Salve o familiar nos Contatos deste telefone com + e o código do país, por exemplo +56 para o Chile. Sem isso, as ligações e mensagens podem ir para outro país.</string>
+    <string name="checklist_number_body">Salve o familiar nos Contatos deste telefone com + e o código do país, por exemplo +56 para o Chile. Sem isso, as ligações e mensagens podem não chegar.</string>
     <string name="checklist_number_now">O Nonno tem: %1$s</string>
     <string name="checklist_number_none">Ainda não há um familiar pareado. O pareamento fica em Opções, em Família e PIN.</string>
     <string name="status_send">Enviar o estado do telefone para minha família</string>
