@@ -301,7 +301,7 @@
     <string name="classic_previous">Anterior</string>
     <string name="classic_next">Próxima</string>
     <string name="photo_title">Foto da tela inicial</string>
-    <string name="photo_body">A foto fica neste telefone. O relógio e os botões continuam sobre cores sólidas para continuar fáceis de ler.</string>
+    <string name="photo_body">A foto fica neste telefone. O relógio e os nomes ficam sobre uma placa do tema para continuar fáceis de ler.</string>
     <string name="photo_choose">Escolher uma foto</string>
     <string name="photo_failed">Não foi possível guardar essa foto. Tente outra.</string>
 
@@ -371,7 +371,7 @@
     <string name="limit_mode">Ajuda continua ao alcance. O início não tem botão de voltar.</string>
     <string name="example_text">Com texto maior há menos colunas para o nome ficar inteiro.</string>
     <string name="limit_text">O texto não passa do dobro do tamanho normal.</string>
-    <string name="example_photo">A foto aparece nos vãos. O relógio e os botões ficam sobre uma cor sólida.</string>
+    <string name="example_photo">A foto aparece através dessa placa. As palavras continuam fáceis de ler.</string>
     <string name="example_tiles">Se você oculta Câmera, ela sai do início. Ela não é desinstalada.</string>
     <string name="example_apps_new">Um app instalado depois espera aqui. Permitir coloca nos dois inícios.</string>
     <string name="limit_apps_new">O Nonno não pode fechar um app que outro app abre.</string>

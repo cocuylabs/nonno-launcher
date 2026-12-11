@@ -75,6 +75,7 @@ import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 import xyz.cocuylabs.nonno.ui.theme.UxFlags
+import xyz.cocuylabs.nonno.ui.theme.asPhotoPlate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -174,6 +175,7 @@ fun HomeScreen(
                     cells = cells,
                     deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis(),
                     showHelpDoor = tiles.none { it is HomeTile.Help },
+                    onPhoto = background != null,
                     onHelp = onHelp,
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
@@ -224,7 +226,7 @@ private fun HomeClock(
         return
     }
     Surface(
-        color = MaterialTheme.colorScheme.background,
+        color = MaterialTheme.colorScheme.background.asPhotoPlate(),
         shape = RoundedCornerShape(Radius.card),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -503,21 +505,30 @@ private fun ClassicColumn(
             editActions = edit,
         )
         if (HomeTiles.HELP !in layout.order) {
-            HelpDoor(onHelp)
+            HelpDoor(onHelp, onPhoto)
         }
     }
 }
 
 @Composable
-private fun HelpDoor(onHelp: () -> Unit) {
+private fun HelpDoor(
+    onHelp: () -> Unit,
+    onPhoto: Boolean,
+) {
     val shape = RoundedCornerShape(Radius.card)
+    val fill =
+        if (onPhoto) {
+            MaterialTheme.colorScheme.background.asPhotoPlate()
+        } else {
+            MaterialTheme.colorScheme.background
+        }
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = MinTouchTarget)
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.background)
+                .background(fill)
                 .border(Stroke, MaterialTheme.colorScheme.outline, shape)
                 .clickable(onClick = onHelp, role = Role.Button)
                 .padding(horizontal = Space.md, vertical = Space.xs),
@@ -638,6 +649,7 @@ private fun BasicHome(
     cells: List<HomeCell>,
     deliveryOpen: Boolean,
     showHelpDoor: Boolean,
+    onPhoto: Boolean,
     onHelp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -681,7 +693,7 @@ private fun BasicHome(
         if (quiet.isNotEmpty() || showHelpDoor) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 quiet.forEach { Tile(it, Modifier.fillMaxWidth()) }
-                if (showHelpDoor) HelpDoor(onHelp)
+                if (showHelpDoor) HelpDoor(onHelp, onPhoto)
             }
         }
     }
@@ -784,8 +796,10 @@ internal fun ClassicCell(
             modifier =
                 if (onPhoto) {
                     Modifier
-                        .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(Radius.label))
-                        .padding(horizontal = 6.dp, vertical = Stroke)
+                        .background(
+                            MaterialTheme.colorScheme.surface.asPhotoPlate(),
+                            RoundedCornerShape(Radius.label),
+                        ).padding(horizontal = 6.dp, vertical = Stroke)
                 } else {
                     Modifier
                 },

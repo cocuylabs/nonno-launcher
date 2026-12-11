@@ -359,6 +359,15 @@ Reemplaza el resumen de las 09:30 («HEAD `de005ac`»). Detalle en `DECISIONS.md
 - **Abierto:** prueba de recientes/`finishAndRemoveTask` (documentar el resultado); `TEXTOS-REVISION.md` con abogado; capturas por idioma (`fastlane/metadata/android/*/images/`); `README.md:15` y `PLAN.md` §13 desfasados; ButApps/TMview/TSDR/INAPI; tramo del 15 %; probar en los teléfonos de los papás; arrastre del clásico con el dedo; historial con `uploads/`.
 - **JC decide:** pausar o no la publicación automática; push de `d504f80` y `v0.1.0`; qué hacer con los cambios sin commitear; `UxFlags`.
 
+## Estado actual, 2026-12-08 20:45 (HEAD `6e9aad3`) — PM
+
+- **GitHub:** `origin/main` = `HEAD` = `6e9aad3`; `v0.1.0` subida. CI: el último push (`6e9aad3`) seguía en curso a las 20:43; los anteriores, verdes o cancelados por un push posterior.
+- **Play:** 0.1.0 en revisión desde el 7 dic, publicación automática. Sin novedades en los docs; no verificado en Play Console. 0.2.0 (código 2) lista en el repo; JC arma, firma y sube el AAB.
+- **Build (20:40, sin caché):** `BUILD SUCCESSFUL`; lint sin problemas; 156 pruebas sin fallas.
+- **Hecho hoy (Claude):** avisos de control remoto, apps con acceso especial, lista de protección, estado del teléfono, SMS con `+`, reloj en una línea, `UxFlags` encendidos, opciones del clásico.
+- **Abierto:** recientes/`finishAndRemoveTask` (documentar prueba); `TEXTOS-REVISION.md` con abogado; capturas por idioma; `PLAN.md` §13 desfasado; ButApps y marca; tramo del 15 %; pruebas en los teléfonos de los papás (filtro de llamadas, entrega en dos pasos, arrastre del clásico); `uploads/` en el historial.
+- **JC decide:** qué hacer si Google aprueba 0.1.0 antes del abogado y la marca; cuándo subir 0.2.0; capturas por idioma; reescribir el historial.
+
 ## Pendientes de JC, 2026-12-08 (Claude)
 
 Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
@@ -368,3 +377,14 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 3. **Capturas nuevas:** subirlas con `fastlane supply` (solo imágenes; ver `design/brand/README.md`). Son 5 por idioma.
 4. **Abogado:** textos de `docs/TEXTOS-REVISION.md` (incluida la sección del 2026-12-08) y el registro de «Nonno» en clase 9 (ver `DECISIONS.md`).
 5. **Prueba en los teléfonos de los papás:** TalkBack, tema oscuro, un SMS real a Chile, AnyDesk instalado de verdad desde Play.
+
+## Estado actual, 2026-12-09 07:35 (HEAD `a63fd0c`) — PM
+
+- **GitHub:** `origin/main` = `HEAD` = `a63fd0c`; `v0.1.0` subida; CI verde en los 3 últimos. Sin push desde las 20:58 del 8 dic.
+- **Sin commitear (Claude, en curso):** pantalla de lanzamiento con wordmark y placas de la foto al 85 % (decisión de JC del 9 dic). No está en GitHub ni en ningún AAB.
+- **Play:** 0.1.0 en revisión, 0.2.0 sin AAB. Los docs no traen novedades; Play Console no verificado.
+- **Build (07:32, sin caché, árbol con esos cambios):** `BUILD SUCCESSFUL`; lint sin problemas; 156 pruebas, 0 fallas.
+- **Pantalla de bloqueo:** nada nuevo la toca.
+- **Resuelto:** capturas por idioma en el repo (5 por idioma).
+- **Abierto:** subir capturas con `fastlane supply`; recientes/`finishAndRemoveTask`; `TEXTOS-REVISION.md` y registro de «Nonno» con abogado; `PLAN.md` §13; `uploads/` en el historial; tramo del 15 %; AAB 0.2.0; pruebas en los teléfonos de los papás; legibilidad con foto al 85 %.
+- **JC decide:** cuándo commitear lo de la pantalla de lanzamiento y las placas; cuándo subir 0.2.0 y las capturas.

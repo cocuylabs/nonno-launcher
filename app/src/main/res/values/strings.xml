@@ -298,7 +298,7 @@
     <string name="classic_previous">Previous</string>
     <string name="classic_next">Next</string>
     <string name="photo_title">Home photo</string>
-    <string name="photo_body">The photo stays on this phone. The clock and the buttons stay on solid colors so they stay easy to read.</string>
+    <string name="photo_body">The photo stays on this phone. The clock and the names sit on a tinted plate so they stay easy to read.</string>
     <string name="photo_choose">Choose a photo</string>
     <string name="photo_failed">That photo could not be saved. Try another one.</string>
 
@@ -368,7 +368,7 @@
     <string name="limit_mode">Help stays reachable. The home screen has no Back button.</string>
     <string name="example_text">Larger text uses fewer columns so a name stays whole.</string>
     <string name="limit_text">Text does not grow past twice the normal size.</string>
-    <string name="example_photo">The photo shows in the gaps. The clock and the buttons stay on a solid color.</string>
+    <string name="example_photo">The photo shows through that plate. The words stay easy to read.</string>
     <string name="example_tiles">Hide Camera and it leaves the home screen. It is not uninstalled.</string>
     <string name="example_apps_new">An app installed later waits here. Allow puts it on both home screens.</string>
     <string name="limit_apps_new">Nonno cannot close an app that another app opens.</string>

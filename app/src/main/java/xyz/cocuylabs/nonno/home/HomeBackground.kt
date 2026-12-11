@@ -15,7 +15,7 @@ import java.io.File
 
 /**
  * One reduced home photo, kept in the app's private files. Nothing is uploaded.
- * The clock and the buttons stay on solid colors; only the gaps show the photo.
+ * The clock, the names, and the fixed bar sit on a tinted plate. The photo shows through it.
  */
 class HomeBackground(
     context: Context,

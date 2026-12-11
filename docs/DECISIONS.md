@@ -664,6 +664,36 @@ Decisiones de JC del 2026-12-08.
 - **0.1.0 se publica sola** al aprobarse, aunque falten el abogado y la marca (ButApps). Se corrige con actualizaciones.
 - La etiqueta `v0.1.0` ya estaba en GitHub (apunta a `c5d5cd6`).
 
+## 2026-12-08 — Observado (Claude/Cursor): commits `a737ab2` a `6e9aad3` (tarde y noche)
+
+Lo que el PM vio entre `d504f80` y `6e9aad3` (20 commits, 08:27–20:37, hora de Chile). Todo está en GitHub. Lo decidido o implementado ya figura en las entradas de Claude de arriba; esto resume lo que el PM contrastó con `CRITICAL.md` y las decisiones fijas.
+
+- **Opciones del clásico y arrastre (`a737ab2`, `69e839d`, `4297677`):** opciones con barras a todo el ancho; zonas de «Quitar» y «Desinstalar» sobre la fila fija; etiquetas largas se parten en vez de cortarse (`171299d`). No queda `TextOverflow.Ellipsis` en `app/src/main` (había 1 en `NonnoScreen.kt`).
+- **Seguridad (`8b556f5`, `1a292cf`, `41f145e`, `d61bc86`, `c10ea50`, `262aef1`):** avisos de control remoto (AnyDesk, TeamViewer, RustDesk…), lista de apps con acceso especial, lista de protección y «Enviar el estado del teléfono» sin PIN. Manifiesto: solo 3 `<queries>` nuevas (acciones de servicio); sin permisos nuevos, sin `INTERNET`, sin `QUERY_ALL_PACKAGES`, sin `READ_CALL_LOG`, sin servicio de accesibilidad ni de notificaciones declarado.
+- **SMS con `+` (`73b27ad`)** y **notificación de app nueva abre la ficha (`9952fe3`, `315c5f7`, `4cefb19`).**
+- **Reloj grande en una línea (`68cca26`):** los cambios que ayer estaban sin commitear en `HomeScreen.kt` y `Type.kt` quedaron commiteados. `displayLarge` 96 sp.
+- **`UxFlags` encendidos (`6e9aad3`, decisión de JC):** `quietHomeRows` y `deliveryConfirm` en `true`. Cierra la decisión que estaba abierta. Falta probar la entrega en dos pasos en el teléfono.
+- **0.2.0, código 2 (`369fed4`):** notas de versión en en-US, es-419 y pt-BR. El AAB lo arma JC; no vi ningún AAB.
+- **Docs en el repo público (`c0bd080`):** Claude subió mis revisiones del PM del 2026-12-07 y de la mañana del 08 a `DECISIONS.md` y `NEXT.md`. Quedan públicas en GitHub, con `jcmujica@gmail.com` solo en la firma y sin llaves ni datos de los papás. Observado, no decidido por el PM.
+- **Contraste con las reglas fijas:** `setRejectCall(false)` y `setDisallowCall(false)` siguen (`NonnoCallScreeningService.kt:160-161`); `MAX_FONT_SCALE = 2f` (`FontScale.kt`); es y pt-BR con las mismas llaves que en-US (476 contra 477, la que falta es `app_name`, como antes). «Estado del teléfono» sin PIN es decisión de JC y la persona pulsa Enviar. Riesgo para JC: Nonno ya marca como sospechosas apps que JC puede pedirle instalar (AnyDesk); el texto excluye a la familia.
+
+## 2026-12-08 — Revisión del PM: estado 2026-12-08 noche
+
+Revisado a las 20:40–20:45 (hora de Chile), sobre `6e9aad3`. Árbol limpio (0 archivos). No había `.git/index.lock` ni Gradle ni git en curso; `claude` y `cmux` tenían procesos abiertos. Solo lecturas y un build; no hice push, commit ni mensajes.
+
+**Push y CI:**
+- `origin/main` = `HEAD` = `6e9aad3` (20:37). Los 20 commits desde `d504f80` están en GitHub, incluido `d504f80`. `v0.1.0` (anotada, apunta a `c5d5cd6`) ya está en GitHub. No hay releases.
+- CI: `c0bd080` (docs) verde; `4cefb19`/`c10ea50` (22:35 UTC) verde. `262aef1` y `369fed4` salieron **cancelados** (el push siguiente los reemplazó). El de `6e9aad3` seguía **en curso** a las 20:43, así que no sé su resultado.
+- Sensible: en el diff desde `d504f80` no hay llaves, keystore, `.aab` ni contraseñas. Los números son de prueba (`+12025550143`, `+56912345678`, etc.). `uploads/` sigue en el historial de `c1efbde` (3 archivos); ya no está en el árbol.
+
+**Play:** los docs no dicen nada nuevo sobre el resultado de la revisión de 0.1.0 (solo «se publica sola al aprobarse» y que 0.2.0 la arma y sube JC). No pude abrir Play Console, así que no sé si Google ya aprobó, rechazó o sigue revisando. `README.md:15` ahora dice «submitted… not public yet».
+
+**Build** (`/tmp/nonno_check8.log`, 20:40, con `--no-build-cache`): `BUILD SUCCESSFUL in 1m 8s`. `cleanTestPlayDebugUnitTest` y `testPlayDebugUnitTest` se ejecutaron de verdad: **156 pruebas en 32 clases, 0 fallas, 0 errores, 0 omitidas** (131 en la mañana). `lintPlayDebug`: «No issues found». `assemblePlayRelease` y `assembleFossRelease` bien. No hay AAB.
+
+**Pendientes:**
+- Resueltos: `UxFlags` (encendidos); `README.md:15`; push de `d504f80` y de `v0.1.0`; el reloj sin commitear; `Ellipsis` en `NonnoScreen.kt`.
+- Abiertos: `finishAndRemoveTask` / recientes (`MainActivity.kt:22`, `AndroidManifest.xml:77`; sin constancia escrita de la prueba); `docs/TEXTOS-REVISION.md` (ahora más largo, con los textos de seguridad; sigue sin abogado); `LABEL_EM = 0.51f` (`GridColumns.kt:21`, sin cambios); capturas por idioma (las 3 carpetas de `fastlane/metadata/android/*/images/phoneScreenshots/` siguen idénticas; `phone-3.png` con ícono viejo); `PLAN.md` §13 (fases 3–5 con fechas del 3 dic, solo cambió una fila de la tabla de funciones); ButApps/TMview/TSDR/INAPI; abogado; tramo del 15 %; prueba en los teléfonos de los papás; arrastre del clásico con el dedo y entrega en dos pasos en teléfono; `uploads/` en el historial.
+
 ## 2026-12-08 — Nombre «Nonno»: abogado y registro
 
 Decisión de JC del 2026-12-08, tras una búsqueda de Claude en fuentes públicas (no es asesoría legal).
@@ -671,3 +701,40 @@ Decisión de JC del 2026-12-08, tras una búsqueda de Claude en fuentes pública
 - **ButApps:** «Nonno Launcher Tablet DEMO» (`com.butapps.dedalauncher.free`) aparece como ficha de Play en italiano: launcher sencillo para mayores, sobre todo tablets, con versión PRO. Desde EE. UU. la ficha da «no encontrada» (puede ser solo de Italia o estar despublicada). Mismo nombre, mismo tipo de app y mismo público.
 - **Marcas:** no apareció una marca «NONNO» para software. EE. UU.: «NONNO JOE'S» (pasta) y «NONINO» (otra grafía, sí cubre software). Chile: «IL MIO NONNO» en clases 40 y 43 (servicios). UE: no se pudo consultar (las herramientas oficiales piden navegador). Todo sale de sitios de terceros.
 - **Decisión:** un abogado hace las búsquedas oficiales (USPTO, EUIPO, INAPI) y registra «Nonno» en la clase 9, primero en Chile y después en EE. UU. Se mantiene el nombre mientras tanto.
+
+## 2026-12-09 — Placas de la foto al 85 %
+
+Decisión de JC. Reemplaza la parte de «superficies sólidas» de «Foto de fondo personalizada» (2026-12-03).
+
+- Con foto, el reloj, los nombres del clásico, la barra fija y el botón de Ayuda (cuando queda fuera de la grilla) usan el color del tema al 85 %: crema en claro, noche en oscuro. El texto sigue opaco, así que la foto se ve a través de la placa.
+- El contraste deja de estar garantizado con cualquier foto. JC lo acepta.
+- Sin foto, esas piezas siguen sólidas. Los botones de color del modo Básico también.
+
+## 2026-12-09 — Observado (Claude/Cursor): commits `55cf06a` a `a63fd0c` y trabajo sin commitear
+
+- **Capturas por idioma (`55cf06a`, 20:55):** 5 capturas por idioma en `fastlane/metadata/android/{en-US,es-419,pt-BR}/images/phoneScreenshots/`, hechas con `design/brand/store/compose.py` desde pantallas reales de 0.2.0. Los md5 son distintos en los tres idiomas. Subida a Play pendiente de JC (`fastlane supply`). No abrí las imágenes.
+- **Nombre «Nonno» (`544d4f1`, decisión de JC):** Claude buscó en fuentes públicas (no es asesoría legal). ButApps: «Nonno Launcher Tablet DEMO» aparece como ficha de Play en italiano. Un abogado hace las búsquedas oficiales y registra «Nonno» en la clase 9, primero en Chile y luego en EE. UU. Se mantiene el nombre mientras tanto.
+- **Pendientes de JC (`a63fd0c`):** comisión del 15 %, armar y subir el AAB 0.2.0, subir capturas, abogado y textos, pruebas en los teléfonos de los papás.
+- **Sin commitear (visto 07:32, hora de Chile; Claude trabajando):** pantalla de lanzamiento con wordmark (`LaunchWordmark.kt`, `SplashWordmarkDrawable.kt`, `splash_window.xml`, temas claro y oscuro, `MainActivity.kt` con 700 ms de espera en arranque en frío, `NonnoApp.instance`, regla de proguard) y placas de la foto al 85 % (`Color.kt`: `PHOTO_PLATE_ALPHA`; `HomeScreen.kt`, `ClassicHome.kt`; entrada de Claude «Placas de la foto al 85 %»). Textos `photo_body` y `example_photo` cambiados en en/es/pt-BR; `TEXTOS-REVISION.md` ajustado.
+- **Contraste con las reglas fijas:** la placa al 85 % deja el contraste sin garantizar con cualquier foto; JC lo acepta (entrada de Claude). `CRITICAL.md` regla 6 y 12 no cambiaron. Falta probar legibilidad con foto, tema oscuro y 200 % de fuente. La espera de 700 ms solo ocurre en arranque en frío; no hay gesto nuevo.
+
+## 2026-12-09 — Revisión del PM: estado 2026-12-09
+
+Revisado a las 07:31–07:35 (hora de Chile). Solo lecturas y un build; no hice push, commit ni mensajes. `git fetch` sin novedades. No había `.git/index.lock` ni Gradle ni git en curso; `claude` tenía procesos abiertos y 23 archivos con cambios sin commitear (16 modificados, 7 nuevos), así que el build refleja el árbol de trabajo en ese momento, no un commit.
+
+**Push y CI:**
+- `origin/main` = `HEAD` = `a63fd0c` (20:58 del 8 dic). 3 commits desde `6e9aad3`: `55cf06a` (capturas), `544d4f1` (nombre) y `a63fd0c` (pendientes de JC). Etiqueta `v0.1.0` en GitHub; sin releases. No hubo push desde las 20:58.
+- CI de los 10 últimos: `a63fd0c`, `55cf06a` y `6e9aad3` verdes; `369fed4` y `262aef1` cancelados por el push siguiente; el resto verde.
+- Sensible: los 3 commits solo traen imágenes de la ficha, `compose.py` y docs; no hay llaves, keystore ni `.aab`.
+
+**Play:** los docs no dicen nada nuevo sobre el resultado de 0.1.0 ni sobre la subida de 0.2.0; ambas siguen como pendiente de JC. No pude ver Play Console.
+
+**Pantalla de bloqueo:** nada nuevo la toca. En `app/src/main` no hay `showWhenLocked`, `turnScreenOn`, `FLAG_*KEYGUARD*`, `KeyguardManager`, `lockNow` ni `SYSTEM_ALERT_WINDOW`. Lo único con administración de dispositivo es `DeviceStatus.kt:149` (`DevicePolicyManager`, solo lista administradores activos, de ayer). El manifiesto no declara `INTERNET` ni permisos nuevos.
+
+**Reglas fijas:** `setRejectCall(false)`; `MAX_FONT_SCALE = 2f`; no hay `TextOverflow.Ellipsis`; `LABEL_EM` sigue en 0,51; en/es/pt-BR siguen con las mismas llaves, y solo los 3 textos de foto cambiaron en los tres idiomas.
+
+**Build** (`/tmp/nonno_check9.log`, 07:32, con `--no-build-cache`): `BUILD SUCCESSFUL in 54s`. Pruebas ejecutadas de verdad: **156 en 32 clases, 0 fallas, 0 errores, 0 omitidas**. `lintPlayDebug`: «No issues found». `assemblePlayRelease` y `assembleFossRelease` bien. No hay AAB.
+
+**Pendientes:**
+- Resuelto: capturas por idioma (en el repo; falta subirlas a Play).
+- Abiertos: `finishAndRemoveTask`/recientes (`MainActivity.kt`, `AndroidManifest.xml`; sin constancia de prueba, y `MainActivity.kt` tiene cambios sin commitear); `docs/TEXTOS-REVISION.md` y abogado; `LABEL_EM = 0.51f` (`GridColumns.kt:21`); `PLAN.md` §13 sin cambios; `uploads/` en el historial de `c1efbde`; ButApps/marca (decisión: abogado registra «Nonno»); tramo del 15 %; pruebas en los teléfonos de los papás.

@@ -60,7 +60,7 @@ Se quedan en todas las pantallas del clásico. Si eliges menos, los íconos que 
 
 ## `photo_body`
 
-La foto se queda en este teléfono. El reloj y los botones siguen sobre colores sólidos para que se lean bien.
+La foto se queda en este teléfono. El reloj y los nombres van sobre una placa del tema para que se lean bien.
 
 ## `delivery_options_body`
 
@@ -200,7 +200,7 @@ El texto no pasa del doble del tamaño normal.
 
 ## `example_photo`
 
-La foto se ve en los huecos. El reloj y los botones quedan sobre un color sólido.
+La foto se transparenta en esa placa. Las palabras siguen siendo fáciles de leer.
 
 ## `example_tiles`
 

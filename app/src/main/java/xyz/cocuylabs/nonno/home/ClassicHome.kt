@@ -105,6 +105,7 @@ import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 import xyz.cocuylabs.nonno.ui.theme.StrokeSelected
+import xyz.cocuylabs.nonno.ui.theme.asPhotoPlate
 import kotlin.math.roundToInt
 
 @Composable
@@ -541,7 +542,7 @@ internal fun ClassicBoard(
                             .heightIn(min = MinTouchTarget)
                             .background(
                                 if (onPhoto) {
-                                    MaterialTheme.colorScheme.background
+                                    MaterialTheme.colorScheme.background.asPhotoPlate()
                                 } else {
                                     MaterialTheme.colorScheme.surfaceVariant
                                 },
@@ -939,7 +940,8 @@ private fun MovableIcon(
     }
     ClassicCell(
         cell = cell,
-        onPhoto = onPhoto,
+        // The fixed bar is already a plate. A second one would stack and hide the photo.
+        onPhoto = onPhoto && !pinned,
         iconSize = iconSize,
         clicks = locked,
         modifier =

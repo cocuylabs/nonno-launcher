@@ -38,3 +38,12 @@ val NightRaised = Color(0xFF243656)
 /** Scrim over the home when a sheet or dialog is open. 56% night in light, 64% black in dark. */
 val ScrimLight = Color(0x8F0F1B2E)
 val ScrimDark = Color(0xA3000000)
+
+/**
+ * Plates over a home photo (clock, names, fixed bar). The words stay opaque.
+ * JC chose this on 2026-12-09 so the photo shows through. Contrast then depends
+ * on the photo.
+ */
+const val PHOTO_PLATE_ALPHA = 0.85f
+
+fun Color.asPhotoPlate(): Color = copy(alpha = PHOTO_PLATE_ALPHA)
