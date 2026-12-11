@@ -10,6 +10,8 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,12 +20,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import xyz.cocuylabs.nonno.BuildConfig
@@ -37,6 +41,7 @@ import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
+import xyz.cocuylabs.nonno.ui.theme.Space
 
 @Composable
 fun HelpScreen(
@@ -105,13 +110,19 @@ fun HelpScreen(
         Image(
             painterResource(R.drawable.nonno_wordmark),
             contentDescription = stringResource(R.string.app_name),
-            modifier = Modifier.width(Measure.wordmark),
+            modifier =
+                Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(top = Space.xl)
+                    .width(Measure.wordmark),
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
         )
         Text(
             text = stringResource(R.string.help_version, BuildConfig.VERSION_NAME, BuildConfig.DISTRIBUTION),
             style = NonnoType.help,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

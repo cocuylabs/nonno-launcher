@@ -9,8 +9,15 @@ class NonnoApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        instance = this
         container = AppContainer(this)
         container.appWatch.start()
         container.deliveryWindows.ensureScheduled()
+    }
+
+    companion object {
+        /** Set before any window draws, so the launch wordmark can load its artwork. */
+        var instance: NonnoApp? = null
+            private set
     }
 }
