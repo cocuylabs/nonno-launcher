@@ -372,7 +372,7 @@ Reemplaza el resumen de las 09:30 («HEAD `de005ac`»). Detalle en `DECISIONS.md
 
 Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 
-1. **Comisión del 15 %:** inscribirse en Play Console en el programa de comisión reducida (15 % sobre el primer millón de dólares al año). La ayuda de Play Console lo explica bajo «comisiones de servicio». Claude no puede hacerlo.
+1. ~~**Comisión del 15 %**~~ — hecho el 2026-12-13. Grupo de cuentas «Cocuy Labs SpA» (Cocuy Labs, principal, y j4; el grupo propio de j4 se borró para unirlo) inscrito en el programa del 15 %. JC autorizó a Claude a aceptar las condiciones.
 2. **0.2.0:** armar, firmar y subir el AAB (código 2). Las notas de versión están en `fastlane/metadata/android/*/changelogs/2.txt`.
 3. **Capturas nuevas:** subirlas con `fastlane supply` (solo imágenes; ver `design/brand/README.md`). Son 5 por idioma.
 4. **Abogado:** textos de `docs/TEXTOS-REVISION.md` (incluida la sección del 2026-12-08) y el registro de «Nonno» en clase 9 (ver `DECISIONS.md`).
