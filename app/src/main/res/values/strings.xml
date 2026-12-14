@@ -38,13 +38,8 @@
     <string name="pin_change">Change PIN</string>
     <string name="pin_digits_entered">Digits entered: %1$d of %2$d</string>
     <string name="back">Back</string>
-
-    <string name="help_title">Help and settings</string>
-    <string name="help_set_home">Use Nonno as home</string>
     <string name="help_calls_note">Nonno never rejects a call.</string>
     <string name="help_calls_hidden">It warns when one looks risky. Calls that hide their number never reach Nonno, and they still ring.</string>
-    <string name="help_check_calls">Check my calls</string>
-    <string name="help_check_calls_unavailable">This Android version cannot give Nonno the call-checking role.</string>
     <string name="call_channel_name">Call warnings</string>
     <string name="call_title_yellow">A number you have not saved</string>
     <string name="call_title_orange">This call has signs of a scam</string>
@@ -66,7 +61,6 @@
     <string name="privacy_policy_url">https://cocuylabs.xyz/nonno/privacy-policy/</string>
     <string name="help_terms">Terms of use</string>
     <string name="terms_url">https://cocuylabs.xyz/nonno/terms/</string>
-    <string name="help_options">Options</string>
 
     <string name="pair_consent_title">Share alerts with your helper</string>
     <string name="pair_consent_body">Your helper will be able to make approval codes for this phone.</string>
@@ -93,7 +87,7 @@
     <string name="pair_check_invalid">That code is not valid.</string>
     <string name="pair_check_unpaired">Pair the phones first.</string>
 
-    <string name="options_title">Options</string>
+    <string name="options_title">Settings</string>
     <string name="options_pair">Pair a family helper</string>
     <string name="options_helper">I am the family helper</string>
     <string name="options_paired_home">A helper is paired: %1$s.</string>
@@ -342,9 +336,8 @@
     <string name="options_needs_look">! Look at this</string>
     <string name="options_group_home">Home and look</string>
     <string name="options_group_apps">Apps</string>
-    <string name="options_group_delivery">Delivery</string>
     <string name="options_group_family">Family and PIN</string>
-    <string name="options_group_status">Permissions and status</string>
+    <string name="options_group_status">This phone</string>
     <string name="options_sum_home">%1$s · %2$s</string>
     <string name="options_sum_apps_wait">New apps are waiting</string>
     <string name="options_sum_apps_ok">Allowed apps stay on the home screen</string>
@@ -418,14 +411,7 @@
     <string name="pin_no_default">There is no factory PIN. This PIN lives only on this phone.</string>
     <string name="pin_recovery_label">Recovery code</string>
     <string name="pin_recovery_keep">Write it on paper and keep it with your helper. Do not take a photo.</string>
-    <string name="help_this_phone">This phone</string>
     <string name="help_for_helper">For the helper</string>
-    <string name="help_home_now">Nonno is the home screen</string>
-    <string name="help_home_other">Another app is the home screen</string>
-    <string name="help_calls_now">Nonno checks calls and warns</string>
-    <string name="help_calls_off">Not checking yet</string>
-    <string name="help_alerts_value">For call and new-app warnings</string>
-    <string name="help_alerts">Alerts</string>
     <string name="apps_notice_title_one">%1$s is not on the home screen</string>
     <string name="apps_notice_many_tap">They are not on the home screen. Tap to review them.</string>
     <string name="options_review">To review</string>
@@ -526,4 +512,7 @@
     <string name="status_place_help">Only in this message, approximate.</string>
     <string name="status_line_place">Where I am: %1$s</string>
     <string name="status_consent_place">This message has no phone numbers. It includes where you are, approximately. Nothing is sent until you press Send.</string>
+    <string name="options_group_about">About Nonno</string>
+    <string name="options_more">More about this</string>
+    <string name="options_less">Hide the examples</string>
 </resources>

@@ -36,13 +36,8 @@
     <string name="pin_change">Trocar o PIN</string>
     <string name="pin_digits_entered">Dígitos digitados: %1$d de %2$d</string>
     <string name="back">Voltar</string>
-
-    <string name="help_title">Ajuda e configurações</string>
-    <string name="help_set_home">Nonno como início</string>
     <string name="help_calls_note">O Nonno nunca recusa uma ligação.</string>
     <string name="help_calls_hidden">Ele avisa quando uma parece arriscada. Ligações que escondem o número não chegam ao Nonno e continuam tocando.</string>
-    <string name="help_check_calls">Revisar ligações</string>
-    <string name="help_check_calls_unavailable">Esta versão do Android não pode dar ao Nonno o papel de verificar ligações.</string>
     <string name="call_channel_name">Avisos de ligações</string>
     <string name="call_title_yellow">Um número que você não salvou</string>
     <string name="call_title_orange">Esta ligação tem sinais de golpe</string>
@@ -64,7 +59,6 @@
     <string name="privacy_policy_url">https://cocuylabs.xyz/pt/nonno/privacy-policy/</string>
     <string name="help_terms">Termos de uso</string>
     <string name="terms_url">https://cocuylabs.xyz/pt/nonno/terms/</string>
-    <string name="help_options">Opções</string>
 
     <string name="pair_consent_title">Avisos com seu familiar</string>
     <string name="pair_consent_body">Seu familiar poderá criar códigos de aprovação para este telefone.</string>
@@ -91,7 +85,7 @@
     <string name="pair_check_invalid">Esse código não é válido.</string>
     <string name="pair_check_unpaired">Primeiro é preciso emparelhar os telefones.</string>
 
-    <string name="options_title">Opções</string>
+    <string name="options_title">Configurações</string>
     <string name="options_pair">Emparelhar um familiar</string>
     <string name="options_helper">Eu sou o familiar</string>
     <string name="options_paired_home">Há um familiar emparelhado: %1$s.</string>
@@ -345,9 +339,8 @@
     <string name="options_needs_look">! Olhe isto</string>
     <string name="options_group_home">Início e aparência</string>
     <string name="options_group_apps">Apps</string>
-    <string name="options_group_delivery">Entrega</string>
     <string name="options_group_family">Família e PIN</string>
-    <string name="options_group_status">Permissões e estado</string>
+    <string name="options_group_status">Este telefone</string>
     <string name="options_sum_home">%1$s · %2$s</string>
     <string name="options_sum_apps_wait">Há apps novos esperando</string>
     <string name="options_sum_apps_ok">Os apps permitidos ficam no início</string>
@@ -421,14 +414,7 @@
     <string name="pin_no_default">Não há PIN de fábrica. Este PIN vive só neste telefone.</string>
     <string name="pin_recovery_label">Código de recuperação</string>
     <string name="pin_recovery_keep">Escreva em papel e guarde com seu familiar. Não tire foto.</string>
-    <string name="help_this_phone">Este telefone</string>
     <string name="help_for_helper">Para o familiar</string>
-    <string name="help_home_now">O Nonno é o início</string>
-    <string name="help_home_other">Agora o início é outro app</string>
-    <string name="help_calls_now">O Nonno verifica e avisa</string>
-    <string name="help_calls_off">Ainda não verifica</string>
-    <string name="help_alerts_value">Para avisar de ligações e apps novos</string>
-    <string name="help_alerts">Avisos</string>
     <string name="apps_notice_title_one">%1$s não está na tela inicial</string>
     <string name="apps_notice_many_tap">Não estão na tela inicial. Toque para revisar.</string>
     <string name="options_review">Para revisar</string>
@@ -530,4 +516,7 @@
     <string name="status_place_help">Só nesta mensagem, aproximado.</string>
     <string name="status_line_place">Onde estou: %1$s</string>
     <string name="status_consent_place">Esta mensagem não leva números de telefone. Inclui onde você está, de forma aproximada. Nada é enviado até você tocar em Enviar.</string>
+    <string name="options_group_about">Sobre o Nonno</string>
+    <string name="options_more">Mais sobre isto</string>
+    <string name="options_less">Ocultar os exemplos</string>
 </resources>

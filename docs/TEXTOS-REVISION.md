@@ -582,3 +582,23 @@ Este mensaje no lleva números de teléfono. Incluye dónde estás, de forma apr
 ## `sos_body`
 
 Llama a tu familiar de inmediato, o escribe un mensaje que envías tú.
+
+## `options_more`
+
+Más sobre esto
+
+## `options_less`
+
+Ocultar los ejemplos
+
+## `options_group_about`
+
+Acerca de Nonno
+
+## `options_group_status` (cambia)
+
+Este teléfono
+
+## `options_title` (cambia)
+
+Ajustes

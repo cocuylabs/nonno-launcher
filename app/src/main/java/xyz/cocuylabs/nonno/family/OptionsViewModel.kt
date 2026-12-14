@@ -128,6 +128,7 @@ internal class OptionsViewModel(
         const val SECTION_FAMILY = "family"
         const val SECTION_STATUS = "status"
         const val SECTION_SAFETY = "safety"
+        const val SECTION_ABOUT = "about"
     }
 
     private fun read(generation: Int): OptionsUiState =

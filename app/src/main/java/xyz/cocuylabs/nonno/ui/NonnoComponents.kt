@@ -24,6 +24,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -362,6 +363,9 @@ internal fun ActionRow(
     WideButton(label = label, onClick = onClick, filled = false)
 }
 
+/** False on a settings page until the helper taps "More about this": notes then show one line each. */
+internal val LocalNoteDetails = compositionLocalOf { true }
+
 @Composable
 internal fun InfoNote(
     explanation: String,
@@ -371,13 +375,14 @@ internal fun InfoNote(
     limit: String? = null,
     size: NoteSize = NoteSize.REGULAR,
 ) {
+    val details = LocalNoteDetails.current
     Note(
         tone = NoteTone.INFO,
         modifier = modifier,
         title = title,
         body = explanation,
-        example = example,
-        limit = limit,
+        example = example.takeIf { details },
+        limit = limit.takeIf { details },
         size = size,
     )
 }

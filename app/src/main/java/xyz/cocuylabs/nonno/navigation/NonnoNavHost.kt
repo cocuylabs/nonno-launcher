@@ -65,7 +65,6 @@ import xyz.cocuylabs.nonno.family.SilenceConfirmScreen
 import xyz.cocuylabs.nonno.family.SilenceListScreen
 import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.family.phoneStatusMessage
-import xyz.cocuylabs.nonno.help.HelpScreen
 import xyz.cocuylabs.nonno.help.PersonHelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
@@ -85,9 +84,6 @@ data object PinKey : NavKey
 
 @Serializable
 data object ChangePinKey : NavKey
-
-@Serializable
-data object HelpKey : NavKey
 
 @Serializable
 data object OptionsKey : NavKey
@@ -174,6 +170,11 @@ data object ChecklistKey : NavKey
 @Serializable
 data class StatusSendKey(
     val place: String? = null,
+) : NavKey
+
+@Serializable
+data class OptionsPageKey(
+    val page: String,
 ) : NavKey
 
 @Serializable
@@ -335,7 +336,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onLeave = { backStack.removeLastOrNull() },
                         onDone = {
                             backStack.removeLastOrNull()
-                            backStack.add(HelpKey)
+                            backStack.add(OptionsKey)
                         },
                     )
                 }
@@ -347,17 +348,11 @@ fun NonnoNavHost(container: AppContainer) {
                         onDone = { backStack.removeLastOrNull() },
                     )
                 }
-                entry<HelpKey> {
-                    HelpScreen(
-                        onBack = { backStack.removeLastOrNull() },
-                        onChangePin = { backStack.add(ChangePinKey) },
-                        onOptions = { backStack.add(OptionsKey) },
-                    )
-                }
                 entry<OptionsKey> {
                     val context = LocalContext.current
                     OptionsRoute(
                         container = container,
+                        page = null,
                         onPairHome = { backStack.add(PairHomeKey) },
                         onPairHelper = { backStack.add(PairHelperKey) },
                         onShowCode = { backStack.add(PairShowKey) },
@@ -379,6 +374,39 @@ fun NonnoNavHost(container: AppContainer) {
                             }
                         },
                         onChecklist = { backStack.add(ChecklistKey) },
+                        onOpenPage = { page -> backStack.add(OptionsPageKey(page)) },
+                        onChangePin = { backStack.add(ChangePinKey) },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<OptionsPageKey> { key ->
+                    val context = LocalContext.current
+                    OptionsRoute(
+                        container = container,
+                        page = key.page,
+                        onPairHome = { backStack.add(PairHomeKey) },
+                        onPairHelper = { backStack.add(PairHelperKey) },
+                        onShowCode = { backStack.add(PairShowKey) },
+                        onMakeCode = { backStack.add(PairApprovalKey) },
+                        onCheckCode = { backStack.add(PairCheckKey) },
+                        onRemovePairing = { backStack.add(RemovePairKey) },
+                        onNumbers = { backStack.add(SilenceListKey) },
+                        onAlwaysRing = { backStack.add(AlwaysRingKey) },
+                        onQuieted = { backStack.add(QuietLogKey) },
+                        onSendDelivery = { backStack.add(DeliverySendKey) },
+                        onAllowed = { backStack.add(AllowedAppsKey) },
+                        onHomeTiles = { backStack.add(HomeTilesKey) },
+                        onCareful = { app -> backStack.add(CarefulKey(app.name)) },
+                        onUnknownSource = { packageName ->
+                            try {
+                                context.startActivity(container.appDirectory.unknownSourceIntent(packageName))
+                            } catch (_: ActivityNotFoundException) {
+                                // The settings screen is missing on this phone. The button stays.
+                            }
+                        },
+                        onChecklist = { backStack.add(ChecklistKey) },
+                        onOpenPage = { page -> backStack.add(OptionsPageKey(page)) },
+                        onChangePin = { backStack.add(ChangePinKey) },
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
@@ -696,6 +724,9 @@ private fun Context.findActivity(): ComponentActivity {
 @Composable
 private fun OptionsRoute(
     container: AppContainer,
+    page: String?,
+    onOpenPage: (String) -> Unit,
+    onChangePin: () -> Unit,
     onPairHome: () -> Unit,
     onPairHelper: () -> Unit,
     onShowCode: () -> Unit,
@@ -809,8 +840,9 @@ private fun OptionsRoute(
         },
         sources = sources,
         onUnknownSource = onUnknownSource,
-        openSection = viewModel.openSection.collectAsState().value,
-        onToggleSection = viewModel::toggleSection,
+        page = page,
+        onOpenPage = onOpenPage,
+        onChangePin = onChangePin,
         onRememberSection = viewModel::rememberSection,
         onBack = onBack,
     )
