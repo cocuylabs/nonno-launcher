@@ -358,7 +358,7 @@
     <string name="notice_location">Location is used only when you ask for help, and only an approximate place. You press Send. Nonno does not send anything by itself.</string>
     <string name="notice_delivery">A delivery window lowers the score. It does not mean the call is from a courier, and a courier never asks for passwords.</string>
     <string name="notice_pin">If the PIN and the recovery code are both lost, the only way out is to erase Nonno data.</string>
-    <string name="notice_home_buttons">If Phone is not on the home screen, you cannot place a call from Nonno. If Help is hidden, a button stays so settings can still be opened. This note is information only.</string>
+    <string name="notice_home_buttons">If Phone is not on the home screen, Nonno can still call the paired helper, but no other number. If Help is hidden, a button stays so settings can still be opened. This note is information only.</string>
     <string name="example_mode">Basic is two large buttons on a row. Classic is icons with the name under each one.</string>
     <string name="limit_mode">Help stays reachable. The home screen has no Back button.</string>
     <string name="example_text">Larger text uses fewer columns so a name stays whole.</string>
@@ -422,7 +422,7 @@
     <string name="tiles_mode_order">Order</string>
     <string name="tiles_mode_pages">Pages and fixed</string>
     <string name="tiles_phone_off_title">Phone is off the home screen.</string>
-    <string name="tiles_phone_off_body">You cannot dial from Nonno. Incoming calls still ring.</string>
+    <string name="tiles_phone_off_body">Only the paired helper can be called from Nonno. Incoming calls still ring.</string>
     <string name="tiles_help_off_title">Help is off the home screen.</string>
     <string name="tiles_help_off_body">A Help button stays so settings can still be opened.</string>
     <string name="allowed_footer">Nonno does not see every app on the phone, on purpose. Remove opens the phone screen, which asks before deleting.</string>

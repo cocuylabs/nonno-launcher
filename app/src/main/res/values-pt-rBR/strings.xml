@@ -361,7 +361,7 @@
     <string name="notice_location">A localização só é usada ao pedir ajuda, e só um lugar aproximado. Você aperta Enviar. O Nonno não envia nada sozinho.</string>
     <string name="notice_delivery">Uma janela de entrega baixa a pontuação. Isso não significa que a ligação seja de um entregador, e um entregador nunca pede senhas.</string>
     <string name="notice_pin">Se o PIN e o código de recuperação se perderem, a única saída é apagar os dados do Nonno.</string>
-    <string name="notice_home_buttons">Se Telefone não está no início, não dá para ligar pelo Nonno. Se Ajuda está oculta, fica um botão para abrir os ajustes. Este aviso só informa.</string>
+    <string name="notice_home_buttons">Se Telefone não está no início, pelo Nonno dá para ligar para o familiar pareado, mas para nenhum outro número. Se Ajuda está oculta, fica um botão para abrir os ajustes. Este aviso só informa.</string>
     <string name="example_mode">O Básico são dois botões grandes por fileira. O Clássico são ícones com o nome embaixo.</string>
     <string name="limit_mode">Ajuda continua ao alcance. O início não tem botão de voltar.</string>
     <string name="example_text">Com texto maior há menos colunas para o nome ficar inteiro.</string>
@@ -425,7 +425,7 @@
     <string name="tiles_mode_order">Ordem</string>
     <string name="tiles_mode_pages">Página e fixos</string>
     <string name="tiles_phone_off_title">O Telefone está fora da tela inicial.</string>
-    <string name="tiles_phone_off_body">Deste Nonno não dá para ligar. As ligações que chegam continuam tocando.</string>
+    <string name="tiles_phone_off_body">Pelo Nonno só dá para ligar para o familiar pareado. As ligações que chegam continuam tocando.</string>
     <string name="tiles_help_off_title">Ajuda está fora da tela inicial.</string>
     <string name="tiles_help_off_body">Fica um botão de Ajuda para abrir os ajustes.</string>
     <string name="allowed_footer">O Nonno não vê todos os apps do telefone, de propósito. Remover abre a tela do telefone, que pergunta antes de apagar.</string>

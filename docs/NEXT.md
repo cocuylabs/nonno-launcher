@@ -396,4 +396,3 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 - Actualizar la política de privacidad en `cocuy-labs` (en, es, pt): el permiso nuevo **Llamadas** (`CALL_PHONE`), que solo sirve para llamar al familiar emparejado desde «Necesito ayuda», y la ubicación aproximada, que ahora también puede ir en el estado del teléfono si la persona marca «Incluir dónde estoy». Desplegar el sitio antes de enviar la versión a revisión.
 - Play Console: revisar la declaración de permisos y la sección Seguridad de los datos por `CALL_PHONE` y la ubicación en el estado (sigue sin salir nada sin que la persona pulse Enviar).
 - Probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).
-- Pendiente de JC: regla 4 de `CRITICAL.md` (ver `DECISIONS.md`, 2026-12-14).

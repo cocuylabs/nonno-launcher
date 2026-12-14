@@ -79,19 +79,12 @@ internal fun SosScreen(
         modifier = modifier,
         onBack = onBack,
         bottom = {
-            // CRITICAL rule 4: with Phone off the home screen, Nonno places no call.
-            if (phoneOnHome) {
-                WideButton(stringResource(R.string.call_helper), danger = true, onClick = handleCall)
-            } else {
-                WideButton(stringResource(R.string.sos_button), danger = true, onClick = handleWrite)
-            }
+            WideButton(stringResource(R.string.call_helper), danger = true, onClick = handleCall)
         },
     ) {
         ScreenHeader(stringResource(R.string.sos_title))
         Text(stringResource(R.string.sos_body), style = NonnoType.body)
-        if (phoneOnHome) {
-            WideButton(stringResource(R.string.sos_button), onClick = handleWrite, filled = false)
-        }
+        WideButton(stringResource(R.string.sos_button), onClick = handleWrite, filled = false)
         DisclaimerNote(stringResource(R.string.notice_location_short))
         Text(stringResource(R.string.sos_not_emergency), style = NonnoType.help)
     }

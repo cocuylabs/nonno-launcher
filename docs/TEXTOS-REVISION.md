@@ -656,3 +656,13 @@ Estas apps quedan fuera del inicio hasta que elijas Permitir o Quitar.
 ## `delivery_options_short`
 
 Quién puede abrir una ventana de entrega: cualquiera, solo con el PIN, o nadie.
+
+# Llamar al familiar aunque Teléfono no esté en el inicio, 2026-12-14 (Claude)
+
+## `notice_home_buttons` (cambia)
+
+Si Teléfono no está en el inicio, desde Nonno se puede llamar al familiar emparejado, pero a ningún otro número. Si Ayuda está oculta, queda un botón para abrir los ajustes. Este aviso solo informa.
+
+## `tiles_phone_off_body` (cambia)
+
+Desde Nonno solo se puede llamar al familiar emparejado. Las llamadas que entran siguen sonando.

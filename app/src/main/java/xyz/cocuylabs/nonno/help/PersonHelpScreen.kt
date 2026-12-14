@@ -30,12 +30,11 @@ import xyz.cocuylabs.nonno.ui.theme.Space
 
 /**
  * Help for the person, with no PIN. Settings stay behind the PIN, one tap further.
- * The call button only shows while Phone is on the home screen (CRITICAL rule 4).
+ * Calling the paired helper stays here even with Phone off the home screen: rule 4 only stops dialing other numbers.
  */
 @Composable
 internal fun PersonHelpScreen(
     pairing: PairingStore,
-    phoneOnHome: Boolean,
     onWrite: () -> Unit,
     onWhatNonnoDoes: () -> Unit,
     onSettings: () -> Unit,
@@ -50,12 +49,10 @@ internal fun PersonHelpScreen(
         ScreenHeader(stringResource(R.string.home_help_button))
         Text(stringResource(R.string.help_person_question), style = NonnoType.body)
         if (helper != null) {
-            if (phoneOnHome) {
-                WideButton(stringResource(R.string.call_helper), onClick = {
-                    missing = !MessageIntents.openDial(context, helper)
-                })
-            }
-            WideButton(stringResource(R.string.family_message), onWrite, filled = !phoneOnHome)
+            WideButton(stringResource(R.string.call_helper), onClick = {
+                missing = !MessageIntents.openDial(context, helper)
+            })
+            WideButton(stringResource(R.string.family_message), onWrite, filled = false)
             if (missing) DangerNote(stringResource(R.string.send_missing))
         } else {
             Text(stringResource(R.string.family_unpaired), style = NonnoType.body.copy(fontWeight = FontWeight.Bold))

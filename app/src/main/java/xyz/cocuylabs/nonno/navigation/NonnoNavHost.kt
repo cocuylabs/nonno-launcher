@@ -499,20 +499,16 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<FamilyKey> {
-                    val tiles by container.familySettings.homeTiles.collectAsState()
                     FamilyHomeScreen(
                         pairing = container.pairingStore,
                         onBack = { backStack.removeLastOrNull() },
                         onMessage = { body -> backStack.add(SendKey(body)) },
                         onSendStatus = { place -> backStack.add(StatusSendKey(place)) },
-                        phoneOnHome = HomeTiles.PHONE !in tiles.hidden,
                     )
                 }
                 entry<PersonHelpKey> {
-                    val tiles by container.familySettings.homeTiles.collectAsState()
                     PersonHelpScreen(
                         pairing = container.pairingStore,
-                        phoneOnHome = HomeTiles.PHONE !in tiles.hidden,
                         onWrite = { backStack.add(FamilyKey) },
                         onWhatNonnoDoes = { backStack.add(WhatNonnoKey) },
                         onSettings = { backStack.add(PinKey) },

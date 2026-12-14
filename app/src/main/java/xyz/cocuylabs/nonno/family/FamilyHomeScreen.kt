@@ -48,7 +48,6 @@ internal fun FamilyHomeScreen(
     onBack: () -> Unit,
     onMessage: (String) -> Unit,
     onSendStatus: (place: String?) -> Unit,
-    phoneOnHome: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -85,14 +84,9 @@ internal fun FamilyHomeScreen(
         modifier = modifier,
         onBack = onBack,
         bottom = {
-            // CRITICAL rule 4: with Phone off the home screen, Nonno places no call.
-            if (phoneOnHome) {
-                WideButton(stringResource(R.string.family_call), onClick = {
-                    missing = !MessageIntents.openDial(context, record.helperE164)
-                })
-            } else {
-                WideButton(stringResource(R.string.family_message), onClick = { onMessage(message) })
-            }
+            WideButton(stringResource(R.string.family_call), onClick = {
+                missing = !MessageIntents.openDial(context, record.helperE164)
+            })
         },
     ) {
         ScreenHeader(stringResource(R.string.family_screen_title))
@@ -129,9 +123,7 @@ internal fun FamilyHomeScreen(
                 )
             }
         }
-        if (phoneOnHome) {
-            WideButton(stringResource(R.string.family_message), onClick = { onMessage(message) }, filled = false)
-        }
+        WideButton(stringResource(R.string.family_message), onClick = { onMessage(message) }, filled = false)
         WideButton(stringResource(R.string.status_send), onClick = handleSendStatus, filled = false)
         SwitchRow(
             title = stringResource(R.string.status_place),

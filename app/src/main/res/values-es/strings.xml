@@ -361,7 +361,7 @@
     <string name="notice_location">La ubicación se usa solo al pedir ayuda, y solo un lugar aproximado. Tú pulsas Enviar. Nonno no envía nada solo.</string>
     <string name="notice_delivery">Una ventana de entrega baja el puntaje. No significa que la llamada sea de un repartidor, y un repartidor nunca pide claves.</string>
     <string name="notice_pin">Si se pierden el PIN y el código de recuperación, la única salida es borrar los datos de Nonno.</string>
-    <string name="notice_home_buttons">Si Teléfono no está en el inicio, desde Nonno no se puede marcar. Si Ayuda está oculta, queda un botón para abrir los ajustes. Este aviso solo informa.</string>
+    <string name="notice_home_buttons">Si Teléfono no está en el inicio, desde Nonno se puede llamar al familiar emparejado, pero a ningún otro número. Si Ayuda está oculta, queda un botón para abrir los ajustes. Este aviso solo informa.</string>
     <string name="example_mode">El Básico son dos botones grandes por fila. El Clásico son íconos con el nombre debajo.</string>
     <string name="limit_mode">Ayuda sigue al alcance. El inicio no tiene botón de volver.</string>
     <string name="example_text">Con texto más grande hay menos columnas para que el nombre quede entero.</string>
@@ -425,7 +425,7 @@
     <string name="tiles_mode_order">Orden</string>
     <string name="tiles_mode_pages">Página y fijas</string>
     <string name="tiles_phone_off_title">Teléfono está fuera del inicio.</string>
-    <string name="tiles_phone_off_body">Desde Nonno no se puede marcar. Las llamadas que entran siguen sonando.</string>
+    <string name="tiles_phone_off_body">Desde Nonno solo se puede llamar al familiar emparejado. Las llamadas que entran siguen sonando.</string>
     <string name="tiles_help_off_title">Ayuda está fuera del inicio.</string>
     <string name="tiles_help_off_body">Queda un botón de Ayuda para abrir los ajustes.</string>
     <string name="allowed_footer">Nonno no ve todas las apps del teléfono, a propósito. Quitar abre la pantalla del teléfono, que pregunta antes de borrar.</string>
