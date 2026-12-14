@@ -174,7 +174,7 @@
     <string name="send_sms">Mensaje de texto</string>
     <string name="send_missing">Este teléfono no tiene una aplicación para eso.</string>
     <string name="sos_title">Necesito ayuda</string>
-    <string name="sos_body">Esto prepara un mensaje para tu familiar. Tú lo envías.</string>
+    <string name="sos_body">Llama a tu familiar de inmediato, o escribe un mensaje que envías tú.</string>
     <string name="sos_button">Escribir mensaje de ayuda</string>
     <string name="sos_no_helper">Todavía no hay un familiar emparejado.</string>
     <string name="sos_message">Necesito ayuda.</string>
@@ -516,4 +516,18 @@
     <string name="status_line_access_none">Apps con acceso especial: ninguna</string>
     <string name="status_line_access_some">Apps con acceso especial: %1$s</string>
     <string name="status_line_trusted_app">%1$s (de confianza)</string>
+    <string name="call_helper">Llamar a mi familiar</string>
+    <string name="family_call">Llamar</string>
+    <string name="help_person_question">¿Qué necesitas?</string>
+    <string name="help_what">Qué hace Nonno</string>
+    <string name="help_what_value">Y lo que no puede hacer</string>
+    <string name="help_settings">Ajustes</string>
+    <string name="help_settings_pin">Pide el PIN</string>
+    <string name="what_does">Nonno mantiene el inicio simple, y tu familiar elige qué hay en él. Avisa de las llamadas que parecen riesgosas y de las apps nuevas, y te ayuda a hablar con tu familiar.</string>
+    <string name="what_cannot_title">Lo que Nonno no puede hacer</string>
+    <string name="what_cannot">Nonno nunca rechaza una llamada. No ve los números ocultos. No puede impedir que se instale una app ni cerrar otras apps. No lee tus mensajes. No llama a emergencias.</string>
+    <string name="status_place">Incluir dónde estoy</string>
+    <string name="status_place_help">Solo en este mensaje, aproximado.</string>
+    <string name="status_line_place">Dónde estoy: %1$s</string>
+    <string name="status_consent_place">Este mensaje no lleva números de teléfono. Incluye dónde estás, de forma aproximada. No se envía nada hasta que pulses Enviar.</string>
 </resources>

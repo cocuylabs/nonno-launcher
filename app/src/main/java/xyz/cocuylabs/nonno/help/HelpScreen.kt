@@ -48,7 +48,6 @@ fun HelpScreen(
     onBack: () -> Unit,
     onChangePin: () -> Unit,
     onOptions: () -> Unit,
-    onSendStatus: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -95,7 +94,6 @@ fun HelpScreen(
                     null
                 },
         )
-        WideButton(stringResource(R.string.status_send), onSendStatus, filled = false)
         DisclaimerNote(
             text = stringResource(R.string.help_calls_hidden),
             title = stringResource(R.string.help_calls_note),

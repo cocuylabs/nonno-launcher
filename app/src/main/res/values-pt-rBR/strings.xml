@@ -174,7 +174,7 @@
     <string name="send_sms">Mensagem de texto</string>
     <string name="send_missing">Este telefone não tem um aplicativo para isso.</string>
     <string name="sos_title">Preciso de ajuda</string>
-    <string name="sos_body">Isto prepara uma mensagem para o seu familiar. Você envia.</string>
+    <string name="sos_body">Ligue para seu familiar agora, ou escreva uma mensagem que você mesmo envia.</string>
     <string name="sos_button">Escrever mensagem de ajuda</string>
     <string name="sos_no_helper">Ainda não há um familiar emparelhado.</string>
     <string name="sos_message">Preciso de ajuda.</string>
@@ -516,4 +516,18 @@
     <string name="status_line_access_none">Apps com acesso especial: nenhum</string>
     <string name="status_line_access_some">Apps com acesso especial: %1$s</string>
     <string name="status_line_trusted_app">%1$s (de confiança)</string>
+    <string name="call_helper">Ligar para meu familiar</string>
+    <string name="family_call">Ligar</string>
+    <string name="help_person_question">Do que você precisa?</string>
+    <string name="help_what">O que o Nonno faz</string>
+    <string name="help_what_value">E o que ele não pode fazer</string>
+    <string name="help_settings">Configurações</string>
+    <string name="help_settings_pin">Pede o PIN</string>
+    <string name="what_does">O Nonno deixa a tela inicial simples, e seu familiar escolhe o que fica nela. Ele avisa sobre ligações que parecem arriscadas e sobre apps novos, e ajuda você a falar com seu familiar.</string>
+    <string name="what_cannot_title">O que o Nonno não pode fazer</string>
+    <string name="what_cannot">O Nonno nunca recusa uma ligação. Não vê números ocultos. Não pode impedir que um app seja instalado nem fechar outros apps. Não lê suas mensagens. Não liga para emergências.</string>
+    <string name="status_place">Incluir onde estou</string>
+    <string name="status_place_help">Só nesta mensagem, aproximado.</string>
+    <string name="status_line_place">Onde estou: %1$s</string>
+    <string name="status_consent_place">Esta mensagem não leva números de telefone. Inclui onde você está, de forma aproximada. Nada é enviado até você tocar em Enviar.</string>
 </resources>

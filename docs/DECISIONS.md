@@ -769,3 +769,14 @@ Decisión de JC del 2026-12-14: no hay abogado, así que se descartan la revisi�
 ## 2026-12-14 — Corrección: la app de ButApps ya no está en Play
 
 Revisado el 2026-12-14 en la tienda de Italia: la ficha de «Nonno Launcher Tablet DEMO» (`com.butapps.dedalauncher.free`) y la página del desarrollador ButApps dan «no encontrada». Buscar «nonno launcher» en Play Italia no muestra ninguna app con «Nonno» en el nombre. Lo visto el 2026-12-08 era una entrada vieja del índice de Google, no una ficha publicada. Hoy no hay conflicto en Play con el nombre; nadie lo tiene registrado como marca para software, tampoco Cocuy Labs.
+
+## 2026-12-14 — Ayuda sin PIN, llamar primero, mensajes en Familia
+
+Decisiones de JC del 2026-12-14, con el lienzo de diseño «Nonno · Help & Settings redesign».
+
+- **Ayuda para la persona, sin PIN:** «Llamar a mi familiar», «Escribir a mi familiar», «Qué hace Nonno», el aviso de llamadas y «Esto no llama a emergencias». Los ajustes siguen detrás del PIN (botón «Ajustes» al final).
+- **Llamar primero.** «Necesito ayuda» llama al familiar con un toque (permiso nuevo `CALL_PHONE`; si se niega, abre el marcador con el número). «Llamar a mi familiar» en Ayuda y «Llamar» en Familia abren el marcador. El número va con `+` y código de país, igual que el SMS.
+- **Mensajes en el botón Familia:** llamar, escribir, enviar el estado y «Incluir dónde estoy» (solo ese mensaje, aproximado). El estado ya no está en Ayuda. En los avisos queda solo un «Avisar a mi familiar» discreto.
+- **Regla 4 de `CRITICAL.md`:** dice que sin el botón Teléfono en el inicio, desde Nonno no se marca. Por eso los botones de llamar solo aparecen si Teléfono está en el inicio. **JC decide** si llamar al familiar emparejado debe quedar siempre (la regla 1, seguridad primero, podría ganar).
+- **Más adelante:** la lista de protección suma «compartir ubicación en Google Maps» y «contestar tocando»; la app de teléfono propia queda en fase 2.
+- No probado: la ubicación en el mensaje de estado (el emulador no tiene posición aproximada guardada); falta probarlo en un teléfono real.

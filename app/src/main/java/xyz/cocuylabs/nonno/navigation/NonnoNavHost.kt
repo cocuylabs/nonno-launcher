@@ -66,8 +66,10 @@ import xyz.cocuylabs.nonno.family.SilenceListScreen
 import xyz.cocuylabs.nonno.family.SosScreen
 import xyz.cocuylabs.nonno.family.phoneStatusMessage
 import xyz.cocuylabs.nonno.help.HelpScreen
+import xyz.cocuylabs.nonno.help.PersonHelpScreen
 import xyz.cocuylabs.nonno.help.PinScreen
 import xyz.cocuylabs.nonno.help.PinViewModel
+import xyz.cocuylabs.nonno.help.WhatNonnoDoesScreen
 import xyz.cocuylabs.nonno.home.ClassicEditActions
 import xyz.cocuylabs.nonno.home.HomeScreen
 import xyz.cocuylabs.nonno.home.HomeTile
@@ -170,7 +172,15 @@ data object DeliverySendKey : NavKey
 data object ChecklistKey : NavKey
 
 @Serializable
-data object StatusSendKey : NavKey
+data class StatusSendKey(
+    val place: String? = null,
+) : NavKey
+
+@Serializable
+data object PersonHelpKey : NavKey
+
+@Serializable
+data object WhatNonnoKey : NavKey
 
 @Serializable
 data class CarefulKey(
@@ -280,7 +290,7 @@ fun NonnoNavHost(container: AppContainer) {
                                     viewModel.showMissing()
                                 }
                             },
-                            onHelp = { backStack.add(PinKey) },
+                            onHelp = { backStack.add(PersonHelpKey) },
                             onDialogDismissed = viewModel::onDialogDismissed,
                             background = background,
                             classic = homeMode == HomeMode.CLASSIC,
@@ -342,7 +352,6 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                         onChangePin = { backStack.add(ChangePinKey) },
                         onOptions = { backStack.add(OptionsKey) },
-                        onSendStatus = { backStack.add(StatusSendKey) },
                     )
                 }
                 entry<OptionsKey> {
@@ -462,12 +471,28 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<FamilyKey> {
+                    val tiles by container.familySettings.homeTiles.collectAsState()
                     FamilyHomeScreen(
                         pairing = container.pairingStore,
                         onBack = { backStack.removeLastOrNull() },
                         onMessage = { body -> backStack.add(SendKey(body)) },
-                        onSendStatus = { backStack.add(StatusSendKey) },
+                        onSendStatus = { place -> backStack.add(StatusSendKey(place)) },
+                        phoneOnHome = HomeTiles.PHONE !in tiles.hidden,
                     )
+                }
+                entry<PersonHelpKey> {
+                    val tiles by container.familySettings.homeTiles.collectAsState()
+                    PersonHelpScreen(
+                        pairing = container.pairingStore,
+                        phoneOnHome = HomeTiles.PHONE !in tiles.hidden,
+                        onWrite = { backStack.add(FamilyKey) },
+                        onWhatNonnoDoes = { backStack.add(WhatNonnoKey) },
+                        onSettings = { backStack.add(PinKey) },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<WhatNonnoKey> {
+                    WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
                 }
                 entry<SosKey> {
                     val tiles by container.familySettings.homeTiles.collectAsState()
@@ -590,21 +615,27 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
-                entry<StatusSendKey> {
+                entry<StatusSendKey> { key ->
                     val context = LocalContext.current
+                    val placeLine = key.place?.let { stringResource(R.string.status_line_place, it) }
                     val body =
-                        remember {
-                            phoneStatusMessage(
-                                context,
-                                container.accessWatch.all(),
-                                container.safetyStore.trusted.value,
-                            )
+                        remember(placeLine) {
+                            val status =
+                                phoneStatusMessage(
+                                    context,
+                                    container.accessWatch.all(),
+                                    container.safetyStore.trusted.value,
+                                )
+                            if (placeLine == null) status else status + "\n" + placeLine
                         }
                     SendMessageScreen(
                         pairing = container.pairingStore,
                         body = body,
                         onBack = { backStack.removeLastOrNull() },
-                        note = stringResource(R.string.status_consent),
+                        note =
+                            stringResource(
+                                if (key.place == null) R.string.status_consent else R.string.status_consent_place,
+                            ),
                     )
                 }
                 entry<ChecklistKey> {

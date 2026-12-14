@@ -520,3 +520,65 @@ Apps con acceso especial: %1$s
 ## `help_terms`
 
 Condiciones de uso
+
+# Llamar primero y Ayuda sin PIN, 2026-12-14 (Claude)
+
+## `call_helper`
+
+Llamar a mi familiar
+
+## `family_call`
+
+Llamar
+
+## `help_person_question`
+
+¿Qué necesitas?
+
+## `help_what`
+
+Qué hace Nonno
+
+## `help_what_value`
+
+Y lo que no puede hacer
+
+## `help_settings`
+
+Ajustes
+
+## `help_settings_pin`
+
+Pide el PIN
+
+## `what_does`
+
+Nonno mantiene el inicio simple, y tu familiar elige qué hay en él. Avisa de las llamadas que parecen riesgosas y de las apps nuevas, y te ayuda a hablar con tu familiar.
+
+## `what_cannot_title`
+
+Lo que Nonno no puede hacer
+
+## `what_cannot`
+
+Nonno nunca rechaza una llamada. No ve los números ocultos. No puede impedir que se instale una app ni cerrar otras apps. No lee tus mensajes. No llama a emergencias.
+
+## `status_place`
+
+Incluir dónde estoy
+
+## `status_place_help`
+
+Solo en este mensaje, aproximado.
+
+## `status_line_place`
+
+Dónde estoy: %1$s
+
+## `status_consent_place`
+
+Este mensaje no lleva números de teléfono. Incluye dónde estás, de forma aproximada. No se envía nada hasta que pulses Enviar.
+
+## `sos_body`
+
+Llama a tu familiar de inmediato, o escribe un mensaje que envías tú.

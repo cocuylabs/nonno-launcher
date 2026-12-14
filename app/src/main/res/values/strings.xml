@@ -176,7 +176,7 @@
     <string name="send_sms">Text message</string>
     <string name="send_missing">This phone has no app for that.</string>
     <string name="sos_title">I need help</string>
-    <string name="sos_body">This prepares a message for your helper. You send it.</string>
+    <string name="sos_body">Call your helper right away, or write a message that you send yourself.</string>
     <string name="sos_button">Write a help message</string>
     <string name="sos_no_helper">No helper is paired yet.</string>
     <string name="sos_message">I need help.</string>
@@ -512,4 +512,18 @@
     <string name="status_line_access_none">Apps with special access: none</string>
     <string name="status_line_access_some">Apps with special access: %1$s</string>
     <string name="status_line_trusted_app">%1$s (trusted)</string>
+    <string name="call_helper">Call my helper</string>
+    <string name="family_call">Call</string>
+    <string name="help_person_question">What do you need?</string>
+    <string name="help_what">What Nonno does</string>
+    <string name="help_what_value">And what it cannot do</string>
+    <string name="help_settings">Settings</string>
+    <string name="help_settings_pin">Asks for the PIN</string>
+    <string name="what_does">Nonno keeps the home screen simple, and your helper chooses what is on it. It warns about calls that look risky and about new apps, and it helps you reach your helper.</string>
+    <string name="what_cannot_title">What Nonno cannot do</string>
+    <string name="what_cannot">Nonno never rejects a call. It does not see hidden numbers. It cannot stop an app from being installed or close other apps. It does not read your messages. It does not call emergency services.</string>
+    <string name="status_place">Include where I am</string>
+    <string name="status_place_help">Only in this message, approximate.</string>
+    <string name="status_line_place">Where I am: %1$s</string>
+    <string name="status_consent_place">This message has no phone numbers. It includes where you are, approximately. Nothing is sent until you press Send.</string>
 </resources>

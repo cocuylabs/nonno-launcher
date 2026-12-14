@@ -48,25 +48,50 @@ internal fun SosScreen(
         }
         return
     }
+    val helper = record.helperE164.orEmpty()
+    val handleWrite: () -> Unit = {
+        val allowed =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED
+        if (allowed) {
+            val link = coarseMapLink(context)
+            onWrite(if (link == null) plain else withPlace.format(link))
+        } else {
+            permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+    }
+    // Denied, the dialer opens with the number typed instead: the person can still call.
+    val callPermission =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            MessageIntents.openCall(context, helper, canCall = granted)
+        }
+    val handleCall: () -> Unit = {
+        val allowed =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) ==
+                PackageManager.PERMISSION_GRANTED
+        if (allowed) {
+            MessageIntents.openCall(context, helper, canCall = true)
+        } else {
+            callPermission.launch(Manifest.permission.CALL_PHONE)
+        }
+    }
     NonnoForm(
         modifier = modifier,
         onBack = onBack,
         bottom = {
-            WideButton(stringResource(R.string.sos_button), danger = true, onClick = {
-                val allowed =
-                    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
-                        PackageManager.PERMISSION_GRANTED
-                if (allowed) {
-                    val link = coarseMapLink(context)
-                    onWrite(if (link == null) plain else withPlace.format(link))
-                } else {
-                    permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                }
-            })
+            // CRITICAL rule 4: with Phone off the home screen, Nonno places no call.
+            if (phoneOnHome) {
+                WideButton(stringResource(R.string.call_helper), danger = true, onClick = handleCall)
+            } else {
+                WideButton(stringResource(R.string.sos_button), danger = true, onClick = handleWrite)
+            }
         },
     ) {
         ScreenHeader(stringResource(R.string.sos_title))
         Text(stringResource(R.string.sos_body), style = NonnoType.body)
+        if (phoneOnHome) {
+            WideButton(stringResource(R.string.sos_button), onClick = handleWrite, filled = false)
+        }
         DisclaimerNote(stringResource(R.string.notice_location_short))
         Text(stringResource(R.string.sos_not_emergency), style = NonnoType.help)
     }

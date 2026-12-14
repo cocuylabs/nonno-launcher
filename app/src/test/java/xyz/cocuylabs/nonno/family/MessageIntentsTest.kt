@@ -33,4 +33,10 @@ class MessageIntentsTest {
         val us = HelperNumbers.toE164("(202) 555-0143", "US")
         assertEquals("+12025550143", us?.let(MessageIntents::smsAddress))
     }
+
+    @Test
+    fun theDialerGetsTheCountryCodeToo() {
+        assertEquals("+56961234567", MessageIntents.telAddress("+56 9 6123 4567"))
+        assertEquals("+12025550143", MessageIntents.telAddress("+12025550143"))
+    }
 }
