@@ -390,9 +390,8 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 - **JC decide:** cuándo commitear lo de la pantalla de lanzamiento y las placas; cuándo subir 0.2.0 y las capturas.
 6. **0.2.1:** ya trae en Ayuda el enlace a las condiciones de uso (`TERMS.md`, publicadas en cocuylabs.xyz el 2026-12-14). Sale con el próximo arreglo.
 
-## Antes de publicar 0.3.0 (2026-12-14)
+## 0.3.0 (2026-12-14)
 
-- Subir `versionCode` a 3 y `versionName` a 0.3.0. Las notas ya están en `fastlane/metadata/android/*/changelogs/3.txt`, y el párrafo de la ficha en `store-listing/` ya pone la llamada primero.
-- Actualizar la política de privacidad en `cocuy-labs` (en, es, pt): el permiso nuevo **Llamadas** (`CALL_PHONE`), que solo sirve para llamar al familiar emparejado desde «Necesito ayuda», y la ubicación aproximada, que ahora también puede ir en el estado del teléfono si la persona marca «Incluir dónde estoy». Desplegar el sitio antes de enviar la versión a revisión.
-- Play Console: revisar la declaración de permisos y la sección Seguridad de los datos por `CALL_PHONE` y la ubicación en el estado (sigue sin salir nada sin que la persona pulse Enviar).
-- Probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).
+- Hecho: `versionCode` 3, `versionName` 0.3.0; política de privacidad 0.3.0 desplegada en cocuylabs.xyz (en, es, pt) y en `PRIVACY.md`: permiso Llamadas y lugar en el estado del teléfono.
+- Enviada a revisión de producción en lugar de 0.2.0 (JC: «update the submission»). AAB firmado desde este commit, subido desde Play Console.
+- Falta: probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).

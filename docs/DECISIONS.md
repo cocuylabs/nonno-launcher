@@ -778,5 +778,6 @@ Decisiones de JC del 2026-12-14, con el lienzo de diseño «Nonno · Help & Sett
 - **Llamar primero.** «Necesito ayuda» llama al familiar con un toque (permiso nuevo `CALL_PHONE`; si se niega, abre el marcador con el número). «Llamar a mi familiar» en Ayuda y «Llamar» en Familia abren el marcador. El número va con `+` y código de país, igual que el SMS.
 - **Mensajes en el botón Familia:** llamar, escribir, enviar el estado y «Incluir dónde estoy» (solo ese mensaje, aproximado). El estado ya no está en Ayuda. En los avisos queda solo un «Avisar a mi familiar» discreto.
 - **Llamar al familiar nunca se bloquea (JC, 2026-12-14):** «si tuviera 90 años y un teléfono y no pudiera llamar, me molestaría». Aunque Teléfono no esté en el inicio, «Necesito ayuda», Ayuda y Familia muestran «Llamar a mi familiar». Sin Teléfono solo se bloquea marcar otros números. La regla 4 de `CRITICAL.md` se actualizó así.
+- **El botón Teléfono se puede ocultar (JC, 2026-12-14):** como en cualquier launcher, es decisión del familiar. No se fija en el inicio.
 - **Más adelante:** la lista de protección suma «compartir ubicación en Google Maps» y «contestar tocando»; la app de teléfono propia queda en fase 2.
 - No probado: la ubicación en el mensaje de estado (el emulador no tiene posición aproximada guardada); falta probarlo en un teléfono real.

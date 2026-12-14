@@ -1,6 +1,6 @@
 # Privacy policy — Nonno Launcher
 
-Effective date: 14 December 2026 (version 0.2.0). Previous version: 7 December 2026. Published at https://cocuylabs.xyz/nonno/privacy-policy/ (also in [Spanish](https://cocuylabs.xyz/es/nonno/privacy-policy/) and [Portuguese](https://cocuylabs.xyz/pt/nonno/privacy-policy/)). This file is the source.
+Effective date: 14 December 2026 (version 0.3.0). Previous version: 14 December 2026 (0.2.0). Published at https://cocuylabs.xyz/nonno/privacy-policy/ (also in [Spanish](https://cocuylabs.xyz/es/nonno/privacy-policy/) and [Portuguese](https://cocuylabs.xyz/pt/nonno/privacy-policy/)). This file is the source.
 
 **Short version:** Nonno Launcher does not collect, send, sell, or share your data. The app has no Internet permission and no servers. Everything it knows stays on this phone, and Cocuy Labs never receives it.
 
@@ -29,7 +29,8 @@ None of this is included in Android backups or device-to-device transfers, and n
 
 - **Incoming call numbers** (call-screening role, which you turn on): to show a warning and, only if the helper turned it on, to silence a suspicious call. The check runs on the phone. A call is never rejected. Calls that hide their number are not seen by any screening app.
 - **Contacts** (optional permission): only to check whether a number is saved, so a saved contact is never silenced or warned about, and to show the helper if a number is saved. Contacts are not copied or sent anywhere.
-- **Approximate location** (optional permission): only after you tap "I need help", to add a map link to a message. You press Send yourself. If you say no, the message still works without a map.
+- **Approximate location** (optional permission): only after you tap "I need help", or turn on "Include where I am" before sending the phone status, to add a map link to that one message. You press Send yourself. If you say no, the message still works without a map.
+- **Phone calls** (optional permission): only so that "I need help" can call your paired helper with one tap. Nonno calls no other number by itself and does not read your call history. If you say no, the phone app opens with the helper's number and you press Call.
 - **Notifications** (optional permission): to show call warnings, new-app notices, and delivery-window reminders.
 - **The list of installed apps that can be opened:** to build the home screen and notice new apps.
 - **The phone's country** (from the SIM card, or from the mobile network if there is no SIM; no permission needed): to tell a local call from an international one, to recognize local emergency numbers, and to read a phone number typed without a country code.
@@ -39,7 +40,7 @@ Nonno does **not** read your messages, WhatsApp, Facebook, SMS, or call history,
 
 ## Messages you send
 
-When Nonno helps write a message to your family (help request, "I don't know them", a delivery-window link, a phone-status report), it opens your own messaging app with the text filled in. The phone-status report lists the Nonno and Android versions, whether Nonno is the home app, whether call checks and notifications are on, the free storage, and the names of apps with special access. It has no phone numbers and no location. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
+When Nonno helps write a message to your family (help request, "I don't know them", a delivery-window link, a phone-status report), it opens your own messaging app with the text filled in. The phone-status report lists the Nonno and Android versions, whether Nonno is the home app, whether call checks and notifications are on, the free storage, and the names of apps with special access. It has no phone numbers, and a map link only if you turned on "Include where I am". You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
 
 ## Buying the app
 
