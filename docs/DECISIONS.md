@@ -747,3 +747,7 @@ Decisiones de JC del 2026-12-13.
 - **j4 se queda en el grupo** aunque no se usa: las condiciones del 15 % piden incluir todas las cuentas propias, y sacarla mientras siga siendo de JC rompería esa regla. El aviso de «condición de comerciante» de j4 se deja pendiente mientras j4 no publique apps. Si algún día se cierra j4, recién ahí sale del grupo.
 - **0.2.0 en prueba interna**, subida desde Play Console (la cuenta de servicio de fastlane no tiene permiso para publicar versiones). Los papás ya están en la lista «Nonno - prueba interna».
 - **0.1.0 sigue en revisión de producción** (desde el 7 dic) y no se reemplaza por 0.2.0: 0.2.0 pasa a producción después de la prueba en los teléfonos de los papás. Las capturas nuevas se suben recién entonces.
+
+## 2026-12-14 — 0.1.0 publicada en Google Play
+
+Google aprobó 0.1.0 y se publicó sola el 2026-12-14 (publicación automática). Ficha: «Nonno: Easy Phone for Seniors», de Cocuy Labs, US$2,39 en EE. UU., clasificación «Everyone». La ficha todavía muestra las capturas viejas en español; las nuevas se suben cuando 0.2.0 pase a producción. 0.2.0 sigue en prueba interna, a la espera de la prueba en los teléfonos de los papás.
