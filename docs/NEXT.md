@@ -393,5 +393,5 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 ## 0.3.0 (2026-12-14)
 
 - Hecho: `versionCode` 3, `versionName` 0.3.0; política de privacidad 0.3.0 desplegada en cocuylabs.xyz (en, es, pt) y en `PRIVACY.md`: permiso Llamadas y lugar en el estado del teléfono.
-- Enviada a revisión de producción en lugar de 0.2.0 (JC: «update the submission»). AAB firmado desde este commit, subido desde Play Console.
+- 0.2.0 ya estaba publicada en producción el 2026-12-14. 0.3.0 (código 3) enviada a revisión de producción el mismo día (JC: «update the submission»), lanzamiento completo, publicación automática al aprobarse. AAB firmado desde `6147903`, subido desde Play Console.
 - Falta: probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).
