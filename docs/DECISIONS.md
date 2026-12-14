@@ -751,3 +751,10 @@ Decisiones de JC del 2026-12-13.
 ## 2026-12-14 — 0.1.0 publicada en Google Play
 
 Google aprobó 0.1.0 y se publicó sola el 2026-12-14 (publicación automática). Ficha: «Nonno: Easy Phone for Seniors», de Cocuy Labs, US$2,39 en EE. UU., clasificación «Everyone». La ficha todavía muestra las capturas viejas en español; las nuevas se suben cuando 0.2.0 pase a producción. 0.2.0 sigue en prueba interna, a la espera de la prueba en los teléfonos de los papás.
+
+## 2026-12-14 — 0.2.0 enviada a producción
+
+Decisión de JC del 2026-12-14: pasar 0.2.0 (código 2) a producción ya, sin esperar la prueba en los teléfonos de los papás (cambia lo decidido el 2026-12-13). Se promovió desde la prueba interna en Play Console: lanzamiento al 100 %, todos los países, notas en en-US, es-419 y pt-BR. Se envió a revisión el mismo día; con la publicación automática, sale sola al aprobarse.
+
+- Riesgo aceptado: 0.2.0 solo se probó en emulador. La prueba en teléfono real sigue pendiente y, si falla algo, se corrige con 0.2.1.
+- Las capturas nuevas se suben cuando 0.2.0 esté publicada, no antes.
