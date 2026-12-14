@@ -1,6 +1,6 @@
 # Privacy policy — Nonno Launcher
 
-Effective date: 7 December 2026. Published at https://cocuylabs.xyz/nonno/privacy-policy/ (also in [Spanish](https://cocuylabs.xyz/es/nonno/privacy-policy/) and [Portuguese](https://cocuylabs.xyz/pt/nonno/privacy-policy/)). This file is the source.
+Effective date: 14 December 2026 (version 0.2.0). Previous version: 7 December 2026. Published at https://cocuylabs.xyz/nonno/privacy-policy/ (also in [Spanish](https://cocuylabs.xyz/es/nonno/privacy-policy/) and [Portuguese](https://cocuylabs.xyz/pt/nonno/privacy-policy/)). This file is the source.
 
 **Short version:** Nonno Launcher does not collect, send, sell, or share your data. The app has no Internet permission and no servers. Everything it knows stays on this phone, and Cocuy Labs never receives it.
 
@@ -21,6 +21,7 @@ All of this is kept in Nonno's private storage on the phone, where other apps ca
 - **A reduced copy of the home photo** you pick. Turning the photo off deletes it.
 - **Which apps are installed and which ones the helper allowed**, so a new app can wait for approval.
 - **The phone's two-letter country code**, read from the SIM (see below).
+- **Safety notes:** the apps the helper marked as trusted, which special-access notices were already shown, and the ticks on the helper's protection checklist.
 
 None of this is included in Android backups or device-to-device transfers, and none of it leaves the phone.
 
@@ -32,12 +33,13 @@ None of this is included in Android backups or device-to-device transfers, and n
 - **Notifications** (optional permission): to show call warnings, new-app notices, and delivery-window reminders.
 - **The list of installed apps that can be opened:** to build the home screen and notice new apps.
 - **The phone's country** (from the SIM card, or from the mobile network if there is no SIM; no permission needed): to tell a local call from an international one, to recognize local emergency numbers, and to read a phone number typed without a country code.
+- **Which apps have special access** (no permission needed): Android's own lists of apps with an accessibility service turned on, with notification access, or set as device administrator. Nonno reads only the app names, to warn you and your helper when an app that did not come with the phone can read the screen or notifications. Nonno does not see what those apps read.
 
 Nonno does **not** read your messages, WhatsApp, Facebook, SMS, or call history, and does not use accessibility services.
 
 ## Messages you send
 
-When Nonno helps write a message to your family (help request, "I don't know them", a delivery-window link), it opens your own messaging app with the text filled in. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
+When Nonno helps write a message to your family (help request, "I don't know them", a delivery-window link, a phone-status report), it opens your own messaging app with the text filled in. The phone-status report lists the Nonno and Android versions, whether Nonno is the home app, whether call checks and notifications are on, the free storage, and the names of apps with special access. It has no phone numbers and no location. You press Send. Nonno cannot send it for you. WhatsApp or your SMS app then handles that message under its own privacy terms.
 
 ## Buying the app
 

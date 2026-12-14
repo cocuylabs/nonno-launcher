@@ -375,7 +375,7 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 1. ~~**Comisión del 15 %**~~ — hecho el 2026-12-13. Grupo de cuentas «Cocuy Labs SpA» (Cocuy Labs, principal, y j4; el grupo propio de j4 se borró para unirlo) inscrito en el programa del 15 %. JC autorizó a Claude a aceptar las condiciones.
 2. ~~**0.2.0**~~ — en prueba interna desde el 2026-12-13 (AAB firmado desde `cd1641c`, notas en 3 idiomas), subido desde Play Console: la cuenta de servicio no tiene permiso para publicar versiones («The caller does not have permission»). Enviada a revisión de producción el 2026-12-14 (decisión de JC, antes de la prueba en teléfono real; ver `DECISIONS.md`).
 3. **Capturas nuevas:** subirlas con `fastlane supply` (solo imágenes; ver `design/brand/README.md`) **cuando 0.2.0 llegue a producción**: muestran el aviso de control remoto, que 0.1.0 no tiene. Son 5 por idioma.
-4. **Abogado:** textos de `docs/TEXTOS-REVISION.md` (incluida la sección del 2026-12-08) y el registro de «Nonno» en clase 9 (ver `DECISIONS.md`).
+4. ~~**Abogado**~~ — descartado el 2026-12-14: JC no tiene abogado. Ver `DECISIONS.md`.
 5. **Prueba en los teléfonos de los papás:** TalkBack, tema oscuro, un SMS real a Chile, AnyDesk instalado de verdad desde Play.
 
 ## Estado actual, 2026-12-09 07:35 (HEAD `a63fd0c`) — PM

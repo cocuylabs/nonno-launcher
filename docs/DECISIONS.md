@@ -758,3 +758,10 @@ Decisión de JC del 2026-12-14: pasar 0.2.0 (código 2) a producción ya, sin es
 
 - Riesgo aceptado: 0.2.0 solo se probó en emulador. La prueba en teléfono real sigue pendiente y, si falla algo, se corrige con 0.2.1.
 - Las capturas nuevas se suben cuando 0.2.0 esté publicada, no antes.
+
+## 2026-12-14 — Sin abogado; política de privacidad al día con 0.2.0
+
+Decisión de JC del 2026-12-14: no hay abogado, así que se descartan la revisión legal de `TEXTOS-REVISION.md` y el registro de «Nonno» (reemplaza lo del 2026-12-08). Lo que protege a JC es que los textos no prometan de más (regla 11), el aviso «se entrega tal cual, sin garantía» (GPL-3.0 y `notice_general`), «no reemplaza a los servicios de emergencia» y una política de privacidad que coincida con lo que hace la app.
+
+- `PRIVACY.md` y las páginas en cocuylabs.xyz (en, es, pt) se actualizaron para 0.2.0: Nonno lee qué apps tienen acceso especial (solo el nombre), guarda notas de seguridad en el teléfono y puede preparar el mensaje con el estado del teléfono. Vigente desde el 14 de diciembre de 2026.
+- Riesgo de marca aceptado: ButApps usa «Nonno Launcher» en Italia. Si alguien reclama, se cambia el nombre.
