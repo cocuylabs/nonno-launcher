@@ -388,3 +388,4 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 - **Resuelto:** capturas por idioma en el repo (5 por idioma).
 - **Abierto:** subir capturas con `fastlane supply`; recientes/`finishAndRemoveTask`; `TEXTOS-REVISION.md` y registro de «Nonno» con abogado; `PLAN.md` §13; `uploads/` en el historial; tramo del 15 %; AAB 0.2.0; pruebas en los teléfonos de los papás; legibilidad con foto al 85 %.
 - **JC decide:** cuándo commitear lo de la pantalla de lanzamiento y las placas; cuándo subir 0.2.0 y las capturas.
+6. **0.2.1:** ya trae en Ayuda el enlace a las condiciones de uso (`TERMS.md`, publicadas en cocuylabs.xyz el 2026-12-14). Sale con el próximo arreglo.

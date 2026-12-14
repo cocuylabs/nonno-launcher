@@ -62,6 +62,8 @@
     <string name="help_version">Versión %1$s (%2$s)</string>
     <string name="help_privacy">Política de privacidad</string>
     <string name="privacy_policy_url">https://cocuylabs.xyz/es/nonno/privacy-policy/</string>
+    <string name="help_terms">Condiciones de uso</string>
+    <string name="terms_url">https://cocuylabs.xyz/es/nonno/terms/</string>
     <string name="help_options">Opciones</string>
 
     <string name="pair_consent_title">Avisos con tu familiar</string>

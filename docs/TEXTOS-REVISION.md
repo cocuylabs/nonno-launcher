@@ -516,3 +516,7 @@ Apps con acceso especial: %1$s
 ## `status_line_trusted_app`
 
 %1$s (de confianza)
+
+## `help_terms`
+
+Condiciones de uso

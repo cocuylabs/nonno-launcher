@@ -64,6 +64,8 @@
     <string name="help_version">Version %1$s (%2$s)</string>
     <string name="help_privacy">Privacy policy</string>
     <string name="privacy_policy_url">https://cocuylabs.xyz/nonno/privacy-policy/</string>
+    <string name="help_terms">Terms of use</string>
+    <string name="terms_url">https://cocuylabs.xyz/nonno/terms/</string>
     <string name="help_options">Options</string>
 
     <string name="pair_consent_title">Share alerts with your helper</string>
