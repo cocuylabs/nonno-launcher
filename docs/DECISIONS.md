@@ -765,3 +765,7 @@ Decisión de JC del 2026-12-14: no hay abogado, así que se descartan la revisi�
 
 - `PRIVACY.md` y las páginas en cocuylabs.xyz (en, es, pt) se actualizaron para 0.2.0: Nonno lee qué apps tienen acceso especial (solo el nombre), guarda notas de seguridad en el teléfono y puede preparar el mensaje con el estado del teléfono. Vigente desde el 14 de diciembre de 2026.
 - Riesgo de marca aceptado: ButApps usa «Nonno Launcher» en Italia. Si alguien reclama, se cambia el nombre.
+
+## 2026-12-14 — Corrección: la app de ButApps ya no está en Play
+
+Revisado el 2026-12-14 en la tienda de Italia: la ficha de «Nonno Launcher Tablet DEMO» (`com.butapps.dedalauncher.free`) y la página del desarrollador ButApps dan «no encontrada». Buscar «nonno launcher» en Play Italia no muestra ninguna app con «Nonno» en el nombre. Lo visto el 2026-12-08 era una entrada vieja del índice de Google, no una ficha publicada. Hoy no hay conflicto en Play con el nombre; nadie lo tiene registrado como marca para software, tampoco Cocuy Labs.
