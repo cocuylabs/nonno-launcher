@@ -316,7 +316,7 @@
     <string name="delivery_end_needs_pin">Ela termina sozinha. Para encerrar antes, escolha um PIN na Ajuda.</string>
     <string name="delivery_needs_pin">Escolha um PIN na Ajuda antes de abrir uma janela de entrega.</string>
     <string name="delivery_off_title">A janela de entrega está desligada</string>
-    <string name="delivery_off_body">Seu familiar desligou isso em Opções.</string>
+    <string name="delivery_off_body">Seu familiar desligou isso em Configurações.</string>
     <string name="delivery_link_ok">A janela de entrega está aberta até %1$s.</string>
     <string name="delivery_link_bad">Este link não é válido. Peça ao seu familiar um novo.</string>
     <string name="delivery_link_off">Seu familiar desligou as janelas de entrega.</string>
@@ -484,7 +484,12 @@
     <string name="checklist_number_title">O número do familiar com o código do país</string>
     <string name="checklist_number_body">Salve o familiar nos Contatos deste telefone com + e o código do país, por exemplo +56 para o Chile. Sem isso, as ligações e mensagens podem não chegar.</string>
     <string name="checklist_number_now">O Nonno tem: %1$s</string>
-    <string name="checklist_number_none">Ainda não há um familiar pareado. O pareamento fica em Opções, em Família e PIN.</string>
+    <string name="checklist_number_none">Ainda não há um familiar pareado. O pareamento fica em Configurações, em Família e PIN.</string>
+    <string name="checklist_maps_title">O familiar pode ver onde o telefone está</string>
+    <string name="checklist_maps_body">No Google Maps deste telefone, toque na foto do perfil, depois em Compartilhamento de local, e compartilhe com o familiar até você desativar. Quem compartilha é o Google, não o Nonno, e o familiar vê no próprio Google Maps.</string>
+    <string name="checklist_answer_title">Atender com um toque ou um botão</string>
+    <string name="checklist_answer_body">Deslizar para atender é difícil para algumas pessoas. Em Configurações, Acessibilidade, procure “Atender e encerrar chamadas” (no Samsung, em Interação e destreza). Nem todo telefone tem isso.</string>
+    <string name="checklist_open_accessibility">Abrir as configurações de Acessibilidade</string>
     <string name="status_send">Enviar o estado do telefone para minha família</string>
     <string name="status_consent">Esta mensagem não leva números de telefone nem localização. Nada é enviado até você tocar em Enviar.</string>
     <string name="status_line_title">Estado do telefone, segundo o Nonno</string>
@@ -519,4 +524,11 @@
     <string name="options_group_about">Sobre o Nonno</string>
     <string name="options_more">Mais sobre isto</string>
     <string name="options_less">Ocultar os exemplos</string>
+    <string name="home_mode_short">Básico: dois botões grandes por linha. Clássico: ícones de apps com o nome.</string>
+    <string name="classic_lock_short">Ligado, os ícones não se movem nem saem da tela. Começa ligado.</string>
+    <string name="classic_page_layout_short">Quantas colunas cada tela clássica usa.</string>
+    <string name="classic_fixed_layout_short">Estes ficam em todas as telas clássicas.</string>
+    <string name="tiles_short">Arraste uma linha para mudar a ordem. Qualquer botão pode ser desligado.</string>
+    <string name="apps_settings_short">Estes apps ficam fora da tela inicial até você escolher Permitir ou Remover.</string>
+    <string name="delivery_options_short">Quem pode abrir uma janela de entrega: qualquer pessoa, só com o PIN, ou ninguém.</string>
 </resources>

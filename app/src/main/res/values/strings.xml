@@ -313,7 +313,7 @@
     <string name="delivery_end_needs_pin">It ends by itself. To end it sooner, set a PIN in Help.</string>
     <string name="delivery_needs_pin">Set a PIN in Help before starting a delivery window.</string>
     <string name="delivery_off_title">Delivery window is off</string>
-    <string name="delivery_off_body">Your helper turned this off in Options.</string>
+    <string name="delivery_off_body">Your helper turned this off in Settings.</string>
     <string name="delivery_link_ok">The delivery window is on until %1$s.</string>
     <string name="delivery_link_bad">This link is not valid. Ask your helper to send a new one.</string>
     <string name="delivery_link_off">Your helper turned delivery windows off.</string>
@@ -480,7 +480,12 @@
     <string name="checklist_number_title">The helper\'s number with the country code</string>
     <string name="checklist_number_body">Save the helper in this phone\'s Contacts with + and the country code, for example +56 for Chile. Without it, calls and texts may not reach them.</string>
     <string name="checklist_number_now">Nonno has: %1$s</string>
-    <string name="checklist_number_none">No helper is paired yet. Pair in Options, under Family and PIN.</string>
+    <string name="checklist_number_none">No helper is paired yet. Pair in Settings, under Family and PIN.</string>
+    <string name="checklist_maps_title">The helper can see where the phone is</string>
+    <string name="checklist_maps_body">In Google Maps on this phone, tap the profile picture, then Location sharing, and share with the helper until you turn it off. Google shares the place, not Nonno, and the helper sees it in their own Google Maps.</string>
+    <string name="checklist_answer_title">Answer a call with one tap or a button</string>
+    <string name="checklist_answer_body">Swiping to answer is hard for some people. In Settings, Accessibility, look for “Answering and ending calls” (on Samsung, under Interaction and dexterity). Not every phone has it.</string>
+    <string name="checklist_open_accessibility">Open Accessibility settings</string>
     <string name="status_send">Send phone status to my family</string>
     <string name="status_consent">This message has no phone numbers and no location. Nothing is sent until you press Send.</string>
     <string name="status_line_title">Phone status from Nonno</string>
@@ -515,4 +520,11 @@
     <string name="options_group_about">About Nonno</string>
     <string name="options_more">More about this</string>
     <string name="options_less">Hide the examples</string>
+    <string name="home_mode_short">Basic: two big buttons on each row. Classic: app icons with their names.</string>
+    <string name="classic_lock_short">On, icons cannot be moved or removed. It starts on.</string>
+    <string name="classic_page_layout_short">How many columns each classic screen uses.</string>
+    <string name="classic_fixed_layout_short">These stay on every classic screen.</string>
+    <string name="tiles_short">Drag a row to change the order. Any button can be turned off.</string>
+    <string name="apps_settings_short">These apps stay off the home screen until you choose Allow or Remove.</string>
+    <string name="delivery_options_short">Who can start a delivery window: anyone, only with the PIN, or no one.</string>
 </resources>

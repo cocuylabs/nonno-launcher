@@ -316,7 +316,7 @@
     <string name="delivery_end_needs_pin">Termina sola. Para terminarla antes, elige un PIN en Ayuda.</string>
     <string name="delivery_needs_pin">Elige un PIN en Ayuda antes de abrir una ventana de entrega.</string>
     <string name="delivery_off_title">La ventana de entrega está apagada</string>
-    <string name="delivery_off_body">Tu familiar la apagó en Opciones.</string>
+    <string name="delivery_off_body">Tu familiar la apagó en Ajustes.</string>
     <string name="delivery_link_ok">La ventana de entrega está abierta hasta las %1$s.</string>
     <string name="delivery_link_bad">Este enlace no es válido. Pide a tu familiar que envíe uno nuevo.</string>
     <string name="delivery_link_off">Tu familiar apagó las ventanas de entrega.</string>
@@ -484,7 +484,12 @@
     <string name="checklist_number_title">El número del familiar con el código de país</string>
     <string name="checklist_number_body">Guarda al familiar en los Contactos de este teléfono con + y el código de país, por ejemplo +56 para Chile. Sin eso, las llamadas y los mensajes pueden no llegar.</string>
     <string name="checklist_number_now">Nonno tiene: %1$s</string>
-    <string name="checklist_number_none">Todavía no hay un familiar emparejado. Se empareja en Opciones, en Familia y PIN.</string>
+    <string name="checklist_number_none">Todavía no hay un familiar emparejado. Se empareja en Ajustes, en Familia y PIN.</string>
+    <string name="checklist_maps_title">El familiar puede ver dónde está el teléfono</string>
+    <string name="checklist_maps_body">En Google Maps de este teléfono, toca la foto de perfil, luego Compartir ubicación, y compártela con el familiar hasta que la desactives. La comparte Google, no Nonno, y el familiar la ve en su propio Google Maps.</string>
+    <string name="checklist_answer_title">Contestar con un toque o un botón</string>
+    <string name="checklist_answer_body">Deslizar para contestar le cuesta a algunas personas. En Ajustes, Accesibilidad, busca «Contestar y finalizar llamadas» (en Samsung, dentro de Interacción y destreza). No todos los teléfonos lo tienen.</string>
+    <string name="checklist_open_accessibility">Abrir los ajustes de Accesibilidad</string>
     <string name="status_send">Enviar el estado del teléfono a mi familia</string>
     <string name="status_consent">Este mensaje no lleva números de teléfono ni ubicación. No se envía nada hasta que pulses Enviar.</string>
     <string name="status_line_title">Estado del teléfono, según Nonno</string>
@@ -519,4 +524,11 @@
     <string name="options_group_about">Acerca de Nonno</string>
     <string name="options_more">Más sobre esto</string>
     <string name="options_less">Ocultar los ejemplos</string>
+    <string name="home_mode_short">Básico: dos botones grandes por fila. Clásico: íconos de apps con su nombre.</string>
+    <string name="classic_lock_short">Encendido, los íconos no se mueven ni se quitan. Empieza encendido.</string>
+    <string name="classic_page_layout_short">Cuántas columnas usa cada pantalla clásica.</string>
+    <string name="classic_fixed_layout_short">Estos quedan en todas las pantallas clásicas.</string>
+    <string name="tiles_short">Arrastra una fila para cambiar el orden. Cualquier botón se puede apagar.</string>
+    <string name="apps_settings_short">Estas apps quedan fuera del inicio hasta que elijas Permitir o Quitar.</string>
+    <string name="delivery_options_short">Quién puede abrir una ventana de entrega: cualquiera, solo con el PIN, o nadie.</string>
 </resources>

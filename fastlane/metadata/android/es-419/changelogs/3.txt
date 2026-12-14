@@ -1,0 +1,5 @@
+• «Necesito ayuda» llama a tu familiar con un toque. Escribir un mensaje es el segundo botón.
+• Ayuda se abre sin PIN: llama o escribe a tu familiar, y lee qué hace Nonno. Los ajustes siguen pidiendo el PIN.
+• Los ajustes ahora son páginas cortas. Los ejemplos están en «Más sobre esto».
+• El botón Familia puede agregar un lugar aproximado al estado del teléfono, solo en ese mensaje.
+• Dos puntos nuevos en la lista: compartir ubicación en Google Maps y contestar con un toque.

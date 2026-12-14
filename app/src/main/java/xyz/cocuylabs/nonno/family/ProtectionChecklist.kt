@@ -38,6 +38,8 @@ internal enum class ChecklistItem {
     SAFE_BROWSING,
     UNKNOWN_APPS,
     HELPER_NUMBER,
+    LOCATION_SHARING,
+    TAP_TO_ANSWER,
     ;
 
     companion object {
@@ -84,6 +86,14 @@ internal fun ProtectionChecklistScreen(
                         WideButton(
                             stringResource(R.string.checklist_open_unknown),
                             onClick = { context.tryOpen(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)) },
+                            filled = false,
+                        )
+                    }
+
+                    ChecklistItem.TAP_TO_ANSWER -> {
+                        WideButton(
+                            stringResource(R.string.checklist_open_accessibility),
+                            onClick = { context.tryOpen(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
                             filled = false,
                         )
                     }
@@ -136,6 +146,8 @@ private fun itemTitle(item: ChecklistItem): Int =
         ChecklistItem.SAFE_BROWSING -> R.string.checklist_chrome_title
         ChecklistItem.UNKNOWN_APPS -> R.string.checklist_unknown_title
         ChecklistItem.HELPER_NUMBER -> R.string.checklist_number_title
+        ChecklistItem.LOCATION_SHARING -> R.string.checklist_maps_title
+        ChecklistItem.TAP_TO_ANSWER -> R.string.checklist_answer_title
     }
 
 private fun itemBody(item: ChecklistItem): Int =
@@ -146,6 +158,8 @@ private fun itemBody(item: ChecklistItem): Int =
         ChecklistItem.SAFE_BROWSING -> R.string.checklist_chrome_body
         ChecklistItem.UNKNOWN_APPS -> R.string.checklist_unknown_body
         ChecklistItem.HELPER_NUMBER -> R.string.checklist_number_body
+        ChecklistItem.LOCATION_SHARING -> R.string.checklist_maps_body
+        ChecklistItem.TAP_TO_ANSWER -> R.string.checklist_answer_body
     }
 
 private fun Context.openMessages() {

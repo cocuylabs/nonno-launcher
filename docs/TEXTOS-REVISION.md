@@ -602,3 +602,57 @@ Este teléfono
 ## `options_title` (cambia)
 
 Ajustes
+
+# Lista de protección: ubicación y contestar, 2026-12-14 (Claude)
+
+## `checklist_maps_title`
+
+El familiar puede ver dónde está el teléfono
+
+## `checklist_maps_body`
+
+En Google Maps de este teléfono, toca la foto de perfil, luego Compartir ubicación, y compártela con el familiar hasta que la desactives. La comparte Google, no Nonno, y el familiar la ve en su propio Google Maps.
+
+## `checklist_answer_title`
+
+Contestar con un toque o un botón
+
+## `checklist_answer_body`
+
+Deslizar para contestar le cuesta a algunas personas. En Ajustes, Accesibilidad, busca «Contestar y finalizar llamadas» (en Samsung, dentro de Interacción y destreza). No todos los teléfonos lo tienen.
+
+## `checklist_open_accessibility`
+
+Abrir los ajustes de Accesibilidad
+
+# Ajustes: una línea por control, 2026-12-14 (Claude)
+
+Se ven sin tocar «Más sobre esto»; el texto completo aparece al tocarlo.
+
+## `home_mode_short`
+
+Básico: dos botones grandes por fila. Clásico: íconos de apps con su nombre.
+
+## `classic_lock_short`
+
+Encendido, los íconos no se mueven ni se quitan. Empieza encendido.
+
+## `classic_page_layout_short`
+
+Cuántas columnas usa cada pantalla clásica.
+
+## `classic_fixed_layout_short`
+
+Estos quedan en todas las pantallas clásicas.
+
+## `tiles_short`
+
+Arrastra una fila para cambiar el orden. Cualquier botón se puede apagar.
+
+## `apps_settings_short`
+
+Estas apps quedan fuera del inicio hasta que elijas Permitir o Quitar.
+
+## `delivery_options_short`
+
+Quién puede abrir una ventana de entrega: cualquiera, solo con el PIN, o nadie.

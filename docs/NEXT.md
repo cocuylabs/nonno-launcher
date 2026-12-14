@@ -389,3 +389,11 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 - **Abierto:** subir capturas con `fastlane supply`; recientes/`finishAndRemoveTask`; `TEXTOS-REVISION.md` y registro de «Nonno» con abogado; `PLAN.md` §13; `uploads/` en el historial; tramo del 15 %; AAB 0.2.0; pruebas en los teléfonos de los papás; legibilidad con foto al 85 %.
 - **JC decide:** cuándo commitear lo de la pantalla de lanzamiento y las placas; cuándo subir 0.2.0 y las capturas.
 6. **0.2.1:** ya trae en Ayuda el enlace a las condiciones de uso (`TERMS.md`, publicadas en cocuylabs.xyz el 2026-12-14). Sale con el próximo arreglo.
+
+## Antes de publicar 0.3.0 (2026-12-14)
+
+- Subir `versionCode` a 3 y `versionName` a 0.3.0. Las notas ya están en `fastlane/metadata/android/*/changelogs/3.txt`, y el párrafo de la ficha en `store-listing/` ya pone la llamada primero.
+- Actualizar la política de privacidad en `cocuy-labs` (en, es, pt): el permiso nuevo **Llamadas** (`CALL_PHONE`), que solo sirve para llamar al familiar emparejado desde «Necesito ayuda», y la ubicación aproximada, que ahora también puede ir en el estado del teléfono si la persona marca «Incluir dónde estoy». Desplegar el sitio antes de enviar la versión a revisión.
+- Play Console: revisar la declaración de permisos y la sección Seguridad de los datos por `CALL_PHONE` y la ubicación en el estado (sigue sin salir nada sin que la persona pulse Enviar).
+- Probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).
+- Pendiente de JC: regla 4 de `CRITICAL.md` (ver `DECISIONS.md`, 2026-12-14).

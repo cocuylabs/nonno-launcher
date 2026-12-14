@@ -1,0 +1,5 @@
+• "I need help" calls your helper with one tap. Writing a message is the second button.
+• Help opens without the PIN: call or write to your helper, and read what Nonno does. Settings still ask for the PIN.
+• Settings are short pages now. Examples sit under "More about this".
+• The Family button can add an approximate place to the phone status, for that message only.
+• Two new checklist items: location sharing in Google Maps, and answering a call with one tap.

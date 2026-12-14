@@ -313,6 +313,7 @@ internal fun OptionsScreen(
             if (page == OptionsViewModel.SECTION_HOME) {
                 InfoNote(
                     explanation = stringResource(R.string.home_mode_body),
+                    short = stringResource(R.string.home_mode_short),
                     example = stringResource(R.string.example_mode),
                     limit = stringResource(R.string.limit_mode),
                 )
@@ -337,11 +338,13 @@ internal fun OptionsScreen(
                 )
                 InfoNote(
                     explanation = stringResource(R.string.classic_lock_body),
+                    short = stringResource(R.string.classic_lock_short),
                     example = stringResource(R.string.example_lock),
                 )
                 Text(stringResource(R.string.classic_page_layout_title), style = MaterialTheme.typography.titleLarge)
                 InfoNote(
                     explanation = stringResource(R.string.classic_page_layout_body),
+                    short = stringResource(R.string.classic_page_layout_short),
                     example = stringResource(R.string.example_page),
                 )
                 ColumnChoices(selected = state.pageLayout, onSelect = onPageLayout, fit = classicFit?.pageColumns)
@@ -357,6 +360,7 @@ internal fun OptionsScreen(
                 Text(stringResource(R.string.classic_fixed_layout_title), style = MaterialTheme.typography.titleLarge)
                 InfoNote(
                     explanation = stringResource(R.string.classic_fixed_layout_body),
+                    short = stringResource(R.string.classic_fixed_layout_short),
                     example = stringResource(R.string.example_fixed),
                 )
                 LayoutChoices(selected = state.fixedLayout, onSelect = onFixedLayout, fit = classicFit?.dockColumns)
@@ -371,6 +375,7 @@ internal fun OptionsScreen(
                 }
                 InfoNote(
                     explanation = stringResource(R.string.tiles_body),
+                    short = stringResource(R.string.tiles_short),
                     example = stringResource(R.string.example_tiles),
                 )
                 DisclaimerNote(stringResource(R.string.notice_home_buttons))
@@ -421,6 +426,7 @@ internal fun OptionsScreen(
                 if (pendingApps.isNotEmpty()) {
                     InfoNote(
                         explanation = stringResource(R.string.apps_settings_body),
+                        short = stringResource(R.string.apps_settings_short),
                         example = stringResource(R.string.example_apps_new),
                         limit = stringResource(R.string.limit_apps_new),
                     )
@@ -480,6 +486,7 @@ internal fun OptionsScreen(
                 Text(stringResource(R.string.delivery_options_title), style = MaterialTheme.typography.titleLarge)
                 InfoNote(
                     explanation = stringResource(R.string.delivery_options_body),
+                    short = stringResource(R.string.delivery_options_short),
                     example = stringResource(R.string.example_delivery),
                     limit = stringResource(R.string.notice_delivery),
                 )

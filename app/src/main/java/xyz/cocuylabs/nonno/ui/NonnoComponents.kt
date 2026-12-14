@@ -374,13 +374,14 @@ internal fun InfoNote(
     example: String? = null,
     limit: String? = null,
     size: NoteSize = NoteSize.REGULAR,
+    short: String? = null,
 ) {
     val details = LocalNoteDetails.current
     Note(
         tone = NoteTone.INFO,
         modifier = modifier,
         title = title,
-        body = explanation,
+        body = if (details || short == null) explanation else short,
         example = example.takeIf { details },
         limit = limit.takeIf { details },
         size = size,

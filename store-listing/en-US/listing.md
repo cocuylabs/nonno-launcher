@@ -28,7 +28,7 @@ Calls still ring. Nonno never rejects a call. A warning can show for a number th
 
 Phone, Messages, Camera, and Photos stay on the home screen. A new app, including one from Google Play, stays off until the helper allows it. The helper can hide an app that is already installed and open the phone screen that asks before deleting it. Nonno cannot stop an install and cannot close other apps. An app hidden from this home screen can still open from a notification or from another app. An ad that says the phone will fill up in minutes is a scam. Nonno shows the real free space for photos and files. It does not clean memory.
 
-Pair the helper in person, with a code on the screen. There is no account and no server. A message to the helper opens in WhatsApp or the text app, and the person still presses Send. "I need help" can add a map link only after they allow location. The message still opens if they say no.
+Pair the helper in person, with a code on the screen. There is no account and no server. "I need help" calls the helper with one tap. The person can also write: the message opens in WhatsApp or the text app, and they still press Send. A map link is added only if they allow location, and the message still opens if they say no.
 
 "I expect a delivery" starts a window of 1, 2, or 4 hours, or the rest of today. Calls still ring. The warning still says a delivery person never asks for keys or codes.
 
@@ -36,4 +36,4 @@ Nonno does not use the internet. It does not show ads. The call list, the PIN, a
 
 Nonno does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
 
-1829 characters. Paste the paragraphs above this line. The count line stays out of Play Console.
+1891 characters. Paste the paragraphs above this line. The count line stays out of Play Console.

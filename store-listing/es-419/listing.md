@@ -28,7 +28,7 @@ Las llamadas siguen sonando. Nonno nunca rechaza una llamada. Puede aparecer un 
 
 Teléfono, Mensajes, Cámara y Fotos se quedan en el inicio. Una app nueva, también si viene de Google Play, queda fuera hasta que el familiar la permita. El familiar puede ocultar una app ya instalada y abrir la pantalla del teléfono, que pregunta antes de borrarla. Nonno no puede impedir una instalación ni cerrar otras apps. Una app oculta del inicio puede abrirse desde una notificación o desde otra app. Un anuncio que dice que el teléfono se va a llenar en minutos es una estafa. Nonno muestra el espacio real para fotos y archivos. No limpia la memoria.
 
-El familiar se empareja en persona, con un código en la pantalla. No hay cuenta ni servidor. Un mensaje al familiar se abre en WhatsApp o en la app de textos, y la persona pulsa Enviar. «Necesito ayuda» puede agregar un enlace de mapa solo si permiten la ubicación. El mensaje se abre igual si dicen que no.
+El familiar se empareja en persona, con un código en la pantalla. No hay cuenta ni servidor. «Necesito ayuda» llama al familiar con un toque. La persona también puede escribir: el mensaje se abre en WhatsApp o en la app de textos, y ella pulsa Enviar. El enlace de mapa va solo si permiten la ubicación, y el mensaje se abre igual si dicen que no.
 
 «Espero una entrega» abre una ventana de 1, 2 o 4 horas, o lo que queda de hoy. Las llamadas siguen sonando. El aviso sigue diciendo que un repartidor nunca pide claves ni códigos.
 
@@ -36,4 +36,4 @@ Nonno no usa internet. No muestra anuncios. La lista de llamadas, el PIN y el c�
 
 Nonno no lee Facebook, ni los mensajes, ni WhatsApp. No reemplaza a un banco, a un médico ni a la policía.
 
-1952 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.
+2015 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.
