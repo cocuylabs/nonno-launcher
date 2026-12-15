@@ -43,6 +43,27 @@ class AppWatchStateTest {
     }
 
     @Test
+    fun reseedingAfterAnUpdateKeepsTheHelpersDecisions() {
+        val old =
+            AppWatchState(
+                seeded = false,
+                known = setOf("com.android.vending"),
+                pending = setOf("com.cleaner", "com.gone"),
+                approved = setOf("com.whatsapp"),
+            )
+        val next =
+            reconcileApps(
+                old,
+                installed = setOf("com.android.vending", "com.cleaner", "com.whatsapp", "com.google.android.youtube"),
+                selfPackage = "xyz.cocuylabs.nonno",
+            )
+        assertTrue(next.seeded)
+        assertEquals(setOf("com.cleaner"), next.pending)
+        assertEquals(setOf("com.whatsapp"), next.approved)
+        assertTrue("com.google.android.youtube" in next.known)
+    }
+
+    @Test
     fun aLaterInstallWaitsForApprovalIncludingPlay() {
         val seeded = reconcileApps(AppWatchState(), setOf("com.android.dialer"), "xyz.cocuylabs.nonno")
         val next = reconcileApps(seeded, setOf("com.android.dialer", "com.android.vending"), "xyz.cocuylabs.nonno")

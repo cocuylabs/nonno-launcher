@@ -70,7 +70,10 @@ class QuarantineStore(
 
     private companion object {
         const val PREFS = "nonno_apps"
-        const val KEY_SEEDED = "seeded"
+
+        // Up to 0.3.0 Nonno saw only some apps, so the old "seeded" list misses most of the phone.
+        // A new key seeds again once, instead of announcing every installed app as new.
+        const val KEY_SEEDED = "seeded_all_apps"
         const val KEY_KNOWN = "known"
         const val KEY_PENDING = "pending"
         const val KEY_APPROVED = "approved"

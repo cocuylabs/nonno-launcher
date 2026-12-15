@@ -25,8 +25,7 @@ internal class AppWatch(
     }
 
     fun refresh(announce: Boolean) {
-        // Before Android 11 every app is visible. After that, only the home app sees the full list.
-        // A partial list must not be saved, or the rest of the phone would look newly installed.
+        // Nonno only quarantines while it is the home app.
         if (!canSeeInstalledApps()) return
         val installed = directory.launchablePackages() ?: return
         val before = store.state().pending

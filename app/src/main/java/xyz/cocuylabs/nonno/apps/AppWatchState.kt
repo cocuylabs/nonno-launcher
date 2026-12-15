@@ -45,7 +45,13 @@ fun reconcileApps(
 ): AppWatchState {
     val present = installed - selfPackage
     if (!state.seeded) {
-        return AppWatchState(seeded = true, known = present)
+        // A re-seed after an update keeps what the helper already decided.
+        return AppWatchState(
+            seeded = true,
+            known = present,
+            pending = state.pending intersect present,
+            approved = state.approved intersect present,
+        )
     }
     val arrived = present - state.known
     return AppWatchState(

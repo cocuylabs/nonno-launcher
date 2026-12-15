@@ -19,6 +19,11 @@
 
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>
+        <!-- Every app with an icon. Without it, a new app that matches none of the queries below is invisible, so it never reaches the new-app queue. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.DIAL" />
         </intent>
