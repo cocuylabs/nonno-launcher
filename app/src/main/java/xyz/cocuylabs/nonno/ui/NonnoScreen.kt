@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
@@ -103,6 +104,7 @@ fun BackButton(
         onClick = onBack,
         modifier = modifier.padding(bottom = Space.md).heightIn(min = MinTouchTarget),
         shape = RoundedCornerShape(percent = 50),
+        border = outlineBorder(),
         contentPadding = PaddingValues(start = Space.sm, end = 20.dp, top = Space.xs, bottom = Space.xs),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -132,6 +134,19 @@ fun ButtonLabel(
 }
 
 val ButtonContentPadding = PaddingValues(horizontal = Space.sm, vertical = Space.xs)
+
+private const val DISABLED_BORDER_ALPHA = 0.12f
+
+/** Material's outlined border is 1 dp; every other edge in Nonno uses the Stroke token. */
+@Composable
+fun outlineBorder(
+    enabled: Boolean = true,
+    color: Color = MaterialTheme.colorScheme.outline,
+): BorderStroke =
+    BorderStroke(
+        Stroke,
+        if (enabled) color else MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_BORDER_ALPHA),
+    )
 
 @Composable
 fun WideButton(
@@ -177,9 +192,9 @@ fun WideButton(
                 },
             border =
                 if (danger) {
-                    BorderStroke(Stroke, MaterialTheme.colorScheme.error)
+                    outlineBorder(enabled, MaterialTheme.colorScheme.error)
                 } else {
-                    ButtonDefaults.outlinedButtonBorder(enabled)
+                    outlineBorder(enabled)
                 },
             contentPadding = ButtonContentPadding,
         ) {

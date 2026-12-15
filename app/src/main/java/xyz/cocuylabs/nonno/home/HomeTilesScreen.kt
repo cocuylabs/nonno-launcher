@@ -61,6 +61,7 @@ import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.StatusChip
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.outlineBorder
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
@@ -438,6 +439,7 @@ private fun TileAction(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.heightIn(min = MinTouchTarget),
+        border = outlineBorder(enabled),
         contentPadding = ButtonContentPadding,
     ) {
         ButtonLabel(label, fillWidth = false)

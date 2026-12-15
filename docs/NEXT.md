@@ -13,7 +13,7 @@ Ya está y compila (tests unitarios, lint, APK debug y release con R8 para `play
 - `CallScreeningService` con el rol `ROLE_CALL_SCREENING`; `CallRiskScorer` sigue la tabla de `PLAN.md` §6 (libphonenumber, repeticiones, ventana de entrega) y tiene tests. El servicio **siempre permite** la llamada (nunca la rechaza). Silenciar solo si el familiar lo activó en Opciones. El aviso no muestra el número. La lista de sospechosos queda para v1.1. El código de país por defecto es `1` (EE. UU.), coherente con los papás de JC.
 - Sabores `play` y `foss`, CI en GitHub Actions, strings en `values/` (inglés), `values-es/` y `values-pt-rBR/`.
 - Tipografía Atkinson Hyperlegible Next y la paleta de marca. El ícono es el escudo con la «n» calada, adaptativo (fondo navy, escudo crema, más una versión monocromo); ver «Marca final» en `DECISIONS.md`.
-- **PIN:** lo elige quien abre Ayuda por primera vez y se guarda solo como hash en el teléfono. Ya no existe el placeholder `0000`.
+- **PIN:** lo elige quien abre por primera vez los Ajustes de Nonno (desde Ayuda, que desde 0.3.0 no pide PIN) y se guarda solo como hash en el teléfono. Ya no existe el placeholder `0000`.
 - En commits de este mismo día también están el emparejamiento presencial, la cuarentena de apps, la ventana de entrega y los borradores de la ficha de Play (puntos 5 a 8). El modo Clásico (lista con el nombre al lado del ícono) y la foto de fondo fija están en el commit `ca281cf` y se describen en «Añadido el 2026-12-03».
 
 ## Orden de trabajo sugerido
@@ -26,11 +26,11 @@ Revisado en el emulador Pixel 9 (API 36) con `assemblePlayDebug`, en inglés, es
 
 Propuesta local, sin servidor. JC puede cambiarla:
 
-- Quien abre Ayuda por primera vez elige un PIN de 4 dígitos y lo escribe otra vez. El texto pide hacerlo con el familiar. No hay PIN por defecto: `0000` no abre nada.
+- Quien abre por primera vez los Ajustes de Nonno elige un PIN de 4 dígitos y lo escribe otra vez. El texto pide hacerlo con el familiar. No hay PIN por defecto: `0000` no abre nada.
 - Solo se guarda un hash PBKDF2-HMAC-SHA256 con sal (120.000 iteraciones), en preferencias privadas. El PIN no queda en claro ni sale del teléfono.
 - Tras confirmar, se muestra una sola vez un código de 8 dígitos. No se guarda nada hasta pulsar «Ya lo anoté». «Olvidé mi PIN» pide ese código y deja elegir otro, con un código nuevo.
 - Si se pierden el PIN y el código, la única salida es borrar el almacenamiento de Nonno en los ajustes de Android. No hay un botón en la pantalla del PIN que lo borre.
-- Cambiar el PIN está en Ayuda, que ya pidió el PIN.
+- Cambiar el PIN está en Ajustes › Familia y PIN, que ya pidió el PIN.
 - Probado en el emulador Pixel API 34: alta, PIN que no coincide, `0000` rechazado y el PIN elegido abre Ayuda. A escala de fuente 200 % el botón Continuar queda fijo abajo.
 
 `PlaceholderPinVerifier` ya no está en el código.

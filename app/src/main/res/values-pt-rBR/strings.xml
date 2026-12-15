@@ -19,7 +19,7 @@
     <string name="pin_delete">Apagar</string>
     <string name="pin_confirm">Continuar</string>
     <string name="pin_choose_title">Escolha um PIN</string>
-    <string name="pin_choose_hint">Escolha com seu familiar. Você precisa dele para abrir Configurações.</string>
+    <string name="pin_choose_hint">Escolha com seu familiar. Você precisa dele para abrir as Configurações do Nonno.</string>
     <string name="pin_change_title">Escolha um PIN novo</string>
     <string name="pin_change_hint">Escolha um PIN novo com seu familiar.</string>
     <string name="pin_confirm_title">Digite o PIN de novo</string>
@@ -198,7 +198,7 @@
     <string name="apps_tell_body">Um app novo foi instalado: %1$s. Ele veio de %2$s. Por favor, veja isso comigo.</string>
     <string name="apps_wrong">Esse código não está certo.</string>
     <string name="locked_until">Tentativas demais. Próxima tentativa: %1$s.</string>
-    <string name="apps_need_pin">Primeiro escolha um PIN em Ajuda. O código de recuperação não serve aqui. Depois de emparelhar, o código de 6 dígitos de quem ajuda também serve.</string>
+    <string name="apps_need_pin">Primeiro escolha um PIN: Ajuda e depois Configurações do Nonno. O código de recuperação não serve aqui. Depois de emparelhar, o código de 6 dígitos de quem ajuda também serve.</string>
     <string name="apps_settings_body">Estes apps ficam fora da tela inicial. Permitir adiciona um no Básico e no Clássico. Remover abre o desinstalador do telefone. O Nonno não consegue fechar um app que abre sozinho.</string>
     <string name="apps_notice_one">Foi instalado hoje. Toque para decidir.</string>
     <plurals name="apps_notice_many">
@@ -313,8 +313,8 @@
     <string name="delivery_status_title">Janela de entrega</string>
     <string name="delivery_status_body">Um entregador nunca pede senhas nem códigos.</string>
     <string name="delivery_end">Encerrar agora</string>
-    <string name="delivery_end_needs_pin">Ela termina sozinha. Para encerrar antes, escolha um PIN na Ajuda.</string>
-    <string name="delivery_needs_pin">Escolha um PIN na Ajuda antes de abrir uma janela de entrega.</string>
+    <string name="delivery_end_needs_pin">Ela termina sozinha. Para encerrar antes, escolha um PIN: Ajuda e depois Configurações do Nonno.</string>
+    <string name="delivery_needs_pin">Escolha um PIN antes de abrir uma janela de entrega: Ajuda e depois Configurações do Nonno.</string>
     <string name="delivery_off_title">A janela de entrega está desligada</string>
     <string name="delivery_off_body">Seu familiar desligou isso em Configurações.</string>
     <string name="delivery_link_ok">A janela de entrega está aberta até %1$s.</string>
@@ -397,8 +397,8 @@
     <string name="storage_used">%1$s do espaço está em uso</string>
     <string name="family_unpaired_body">Peça a quem ajuda você com o telefone para abrir a Ajuda com você. Vocês fazem isso juntos, no mesmo lugar.</string>
     <string name="family_your_helper">Seu familiar</string>
-    <string name="sos_no_helper_body">Peça a quem ajuda você com o telefone para emparelhar na Ajuda. Enquanto isso, use o Telefone para ligar.</string>
-    <string name="sos_no_helper_body_no_phone">Peça a quem ajuda você com o telefone para emparelhar na Ajuda.</string>
+    <string name="sos_no_helper_body">Peça a quem ajuda você com o telefone para emparelhar: Ajuda e depois Configurações do Nonno. Enquanto isso, use o Telefone para ligar.</string>
+    <string name="sos_no_helper_body_no_phone">Peça a quem ajuda você com o telefone para emparelhar: Ajuda e depois Configurações do Nonno.</string>
     <string name="sos_not_emergency">Isto não liga para emergências.</string>
     <string name="notice_location_short">Se você permitir, a mensagem leva um mapa aproximado de onde você está.</string>
     <string name="send_for">Para: seu familiar · %1$s</string>
@@ -512,7 +512,7 @@
     <string name="help_person_question">Do que você precisa?</string>
     <string name="help_what">O que o Nonno faz</string>
     <string name="help_what_value">E o que ele não pode fazer</string>
-    <string name="help_settings">Configurações</string>
+    <string name="help_settings">Configurações do Nonno</string>
     <string name="help_settings_pin">Pede o PIN</string>
     <string name="what_does">O Nonno deixa a tela inicial simples, e seu familiar escolhe o que fica nela. Ele avisa sobre ligações que parecem arriscadas e sobre apps novos, e ajuda você a falar com seu familiar.</string>
     <string name="what_cannot_title">O que o Nonno não pode fazer</string>

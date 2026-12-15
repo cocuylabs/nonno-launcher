@@ -21,7 +21,7 @@
     <string name="pin_delete">Delete</string>
     <string name="pin_confirm">Continue</string>
     <string name="pin_choose_title">Choose a PIN</string>
-    <string name="pin_choose_hint">Pick it with your family helper. You need it to open Settings.</string>
+    <string name="pin_choose_hint">Pick it with your family helper. You need it to open Nonno settings.</string>
     <string name="pin_change_title">Choose a new PIN</string>
     <string name="pin_change_hint">Pick a new PIN with your family helper.</string>
     <string name="pin_confirm_title">Enter the PIN again</string>
@@ -200,7 +200,7 @@
     <string name="apps_tell_body">A new app was installed: %1$s. It came from %2$s. Please look at it with me.</string>
     <string name="apps_wrong">That code is not right.</string>
     <string name="locked_until">Too many tries. Next try: %1$s.</string>
-    <string name="apps_need_pin">Choose a PIN in Help first. The recovery code does not work here. After pairing, the 6-digit helper code also works.</string>
+    <string name="apps_need_pin">Choose a PIN first: Help, then Nonno settings. The recovery code does not work here. After pairing, the 6-digit helper code also works.</string>
     <string name="apps_settings_body">These apps are off the home screen. Allow adds one to Basic and Classic. Remove opens the phone uninstaller. Nonno cannot close an app that opens by itself.</string>
     <string name="apps_notice_one">It was installed today. Tap to decide.</string>
     <plurals name="apps_notice_many">
@@ -310,8 +310,8 @@
     <string name="delivery_status_title">Delivery window</string>
     <string name="delivery_status_body">A delivery person never asks for keys or codes.</string>
     <string name="delivery_end">End it now</string>
-    <string name="delivery_end_needs_pin">It ends by itself. To end it sooner, set a PIN in Help.</string>
-    <string name="delivery_needs_pin">Set a PIN in Help before starting a delivery window.</string>
+    <string name="delivery_end_needs_pin">It ends by itself. To end it sooner, set a PIN: Help, then Nonno settings.</string>
+    <string name="delivery_needs_pin">Set a PIN before starting a delivery window: Help, then Nonno settings.</string>
     <string name="delivery_off_title">Delivery window is off</string>
     <string name="delivery_off_body">Your helper turned this off in Settings.</string>
     <string name="delivery_link_ok">The delivery window is on until %1$s.</string>
@@ -394,8 +394,8 @@
     <string name="storage_used">%1$s of the space is in use</string>
     <string name="family_unpaired_body">Ask the person who helps you with the phone to open Help with you. You do it together, in the same place.</string>
     <string name="family_your_helper">Your helper</string>
-    <string name="sos_no_helper_body">Ask the person who helps you with the phone to pair in Help. Until then, use Phone to call.</string>
-    <string name="sos_no_helper_body_no_phone">Ask the person who helps you with the phone to pair in Help.</string>
+    <string name="sos_no_helper_body">Ask the person who helps you with the phone to pair it: Help, then Nonno settings. Until then, use Phone to call.</string>
+    <string name="sos_no_helper_body_no_phone">Ask the person who helps you with the phone to pair it: Help, then Nonno settings.</string>
     <string name="sos_not_emergency">This does not call emergency services.</string>
     <string name="notice_location_short">If you allow it, the message includes an approximate map of where you are.</string>
     <string name="send_for">To: your helper · %1$s</string>
@@ -508,7 +508,7 @@
     <string name="help_person_question">What do you need?</string>
     <string name="help_what">What Nonno does</string>
     <string name="help_what_value">And what it cannot do</string>
-    <string name="help_settings">Settings</string>
+    <string name="help_settings">Nonno settings</string>
     <string name="help_settings_pin">Asks for the PIN</string>
     <string name="what_does">Nonno keeps the home screen simple, and your helper chooses what is on it. It warns about calls that look risky and about new apps, and it helps you reach your helper.</string>
     <string name="what_cannot_title">What Nonno cannot do</string>

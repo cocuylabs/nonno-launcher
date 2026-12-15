@@ -671,4 +671,28 @@ Desde Nonno solo se puede llamar al familiar emparejado. Las llamadas que entran
 
 ## `pin_choose_hint` (cambia)
 
-Elígelo con tu familiar. Lo necesitas para abrir Ajustes.
+Elígelo con tu familiar. Lo necesitas para abrir los Ajustes de Nonno.
+
+## `help_settings` (cambia)
+
+Ajustes de Nonno
+
+## `apps_need_pin` (cambia)
+
+Primero hay que elegir un PIN: Ayuda y luego Ajustes de Nonno. El código de recuperación no sirve aquí. Después de emparejar, el código de 6 dígitos del familiar también sirve.
+
+## `delivery_end_needs_pin` (cambia)
+
+Termina sola. Para terminarla antes, elige un PIN: Ayuda y luego Ajustes de Nonno.
+
+## `delivery_needs_pin` (cambia)
+
+Elige un PIN antes de abrir una ventana de entrega: Ayuda y luego Ajustes de Nonno.
+
+## `sos_no_helper_body` (cambia)
+
+Pídele a quien te ayuda con el teléfono que lo empareje: Ayuda y luego Ajustes de Nonno. Mientras tanto, usa Teléfono para llamar.
+
+## `sos_no_helper_body_no_phone` (cambia)
+
+Pídele a quien te ayuda con el teléfono que lo empareje: Ayuda y luego Ajustes de Nonno.

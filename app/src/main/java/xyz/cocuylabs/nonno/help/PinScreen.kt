@@ -35,6 +35,7 @@ import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.PaperCode
 import xyz.cocuylabs.nonno.ui.PinMask
 import xyz.cocuylabs.nonno.ui.ScreenHeader
+import xyz.cocuylabs.nonno.ui.outlineBorder
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
@@ -117,6 +118,7 @@ fun PinScreen(
                         OutlinedButton(
                             onClick = onForgot,
                             modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+                            border = outlineBorder(),
                             contentPadding = ButtonContentPadding,
                         ) {
                             ButtonLabel(stringResource(R.string.pin_forgot))
@@ -203,6 +205,7 @@ private fun DigitEntry(
         OutlinedButton(
             onClick = onDelete,
             modifier = Modifier.weight(1f).heightIn(min = KeyHeight),
+            border = outlineBorder(),
             contentPadding = ButtonContentPadding,
         ) {
             ButtonLabel(stringResource(R.string.pin_delete))
@@ -248,6 +251,7 @@ private fun DigitKey(
     OutlinedButton(
         onClick = { onDigit(digit) },
         modifier = modifier.heightIn(min = KeyHeight).semantics { contentDescription = label },
+        border = outlineBorder(),
     ) {
         Text(digit.toString(), style = MaterialTheme.typography.headlineMedium)
     }

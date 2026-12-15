@@ -536,7 +536,7 @@ Para JC:
 3. ¿El canal principal para el SOS y para pedir aprobación debe ser WhatsApp, SMS o ambos? En Chile casi todos usan WhatsApp; en EE. UU., donde viven los papás, el SMS suele ser más fiable. En los dos casos hay que pulsar Enviar.
 4. ¿La marca y la cuenta de Play irán a nombre de Cocuy Labs o de JC como persona?
 5. ¿Confirmas fijar precios locales para un neto de US$2 (unos US$2,35 en EE. UU. y unos US$2,80 en Chile si estás en IVA), y que el contador revise el IVA y la renta en Chile?
-6. El PIN ya está: lo elige quien abre Ayuda, hash local y código de 8 dígitos. El layout de una columna se revisó el 2026-12-03. Si un número que el familiar marca se rechaza o solo se silencia sigue abierto: hoy solo se silencia.
+6. El PIN ya está: lo elige quien abre los Ajustes de Nonno (desde 0.3.0 Ayuda no pide PIN), hash local y código de 8 dígitos. El layout de una columna se revisó el 2026-12-03. Si un número que el familiar marca se rechaza o solo se silencia sigue abierto: hoy solo se silencia.
 
 ## 15. Lo que no está verificado
 
