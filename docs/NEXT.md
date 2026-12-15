@@ -374,7 +374,7 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 
 1. ~~**Comisión del 15 %**~~ — hecho el 2026-12-13. Grupo de cuentas «Cocuy Labs SpA» (Cocuy Labs, principal, y j4; el grupo propio de j4 se borró para unirlo) inscrito en el programa del 15 %. JC autorizó a Claude a aceptar las condiciones.
 2. ~~**0.2.0**~~ — en prueba interna desde el 2026-12-13 (AAB firmado desde `cd1641c`, notas en 3 idiomas), subido desde Play Console: la cuenta de servicio no tiene permiso para publicar versiones («The caller does not have permission»). Enviada a revisión de producción el 2026-12-14 (decisión de JC, antes de la prueba en teléfono real; ver `DECISIONS.md`).
-3. **Capturas nuevas:** subirlas con `fastlane supply` (solo imágenes; ver `design/brand/README.md`) **cuando 0.2.0 llegue a producción**: muestran el aviso de control remoto, que 0.1.0 no tiene. Son 5 por idioma.
+3. ~~**Capturas nuevas**~~ — enviadas a revisión el 2026-12-15 desde Play Console (5 por idioma, con la descripción completa de 0.3.0: «Necesito ayuda» llama con un toque). Se comparó el inicio con 0.3.0 en emulador; las otras 4 pantallas no cambiaron desde la captura. Declaración de IA: sin etiquetar (JC). Antes: subirlas con `fastlane supply` (solo imágenes; ver `design/brand/README.md`) **cuando 0.2.0 llegue a producción**: muestran el aviso de control remoto, que 0.1.0 no tiene. Son 5 por idioma.
 4. ~~**Abogado**~~ — descartado el 2026-12-14: JC no tiene abogado. Ver `DECISIONS.md`.
 5. **Prueba en los teléfonos de los papás:** TalkBack, tema oscuro, un SMS real a Chile, AnyDesk instalado de verdad desde Play.
 
@@ -388,10 +388,12 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 - **Resuelto:** capturas por idioma en el repo (5 por idioma).
 - **Abierto:** subir capturas con `fastlane supply`; recientes/`finishAndRemoveTask`; `TEXTOS-REVISION.md` y registro de «Nonno» con abogado; `PLAN.md` §13; `uploads/` en el historial; tramo del 15 %; AAB 0.2.0; pruebas en los teléfonos de los papás; legibilidad con foto al 85 %.
 - **JC decide:** cuándo commitear lo de la pantalla de lanzamiento y las placas; cuándo subir 0.2.0 y las capturas.
-6. **0.2.1:** ya trae en Ayuda el enlace a las condiciones de uso (`TERMS.md`, publicadas en cocuylabs.xyz el 2026-12-14). Sale con el próximo arreglo.
+6. ~~**0.2.1**~~ — el enlace a las condiciones de uso en Ayuda salió con 0.3.0.
 
 ## 0.3.0 (2026-12-14)
 
 - Hecho: `versionCode` 3, `versionName` 0.3.0; política de privacidad 0.3.0 desplegada en cocuylabs.xyz (en, es, pt) y en `PRIVACY.md`: permiso Llamadas y lugar en el estado del teléfono.
 - 0.2.0 ya estaba publicada en producción el 2026-12-14. 0.3.0 (código 3) enviada a revisión de producción el mismo día (JC: «update the submission»), lanzamiento completo, publicación automática al aprobarse. AAB firmado desde `6147903`, subido desde Play Console.
+- 0.3.0 publicada en producción el 2026-12-14 (aviso de Play Console).
+- Play Console recomienda revisar la pantalla de borde a borde (APIs obsoletas y que no se muestre en todos los usuarios). No bloquea; queda para una versión futura.
 - Falta: probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).
