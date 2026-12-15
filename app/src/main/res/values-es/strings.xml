@@ -19,7 +19,7 @@
     <string name="pin_delete">Borrar</string>
     <string name="pin_confirm">Continuar</string>
     <string name="pin_choose_title">Elige un PIN</string>
-    <string name="pin_choose_hint">Elígelo con tu familiar. Lo necesitas para abrir Ayuda.</string>
+    <string name="pin_choose_hint">Elígelo con tu familiar. Lo necesitas para abrir Ajustes.</string>
     <string name="pin_change_title">Elige un PIN nuevo</string>
     <string name="pin_change_hint">Elige un PIN nuevo con tu familiar.</string>
     <string name="pin_confirm_title">Escribe el PIN otra vez</string>

@@ -33,6 +33,8 @@ private val LightColors =
         onSurfaceVariant = NavySecondary,
         surfaceContainer = CreamContainer,
         outline = CreamOutline,
+        // OutlinedButton draws its border in outlineVariant; Material's default is under 2:1 on our backgrounds.
+        outlineVariant = CreamOutline,
         error = Danger,
         onError = Cream,
         scrim = ScrimLight,
@@ -54,6 +56,7 @@ private val DarkColors =
         onSurfaceVariant = NightTextSecondary,
         surfaceContainer = NightContainer,
         outline = NightOutline,
+        outlineVariant = NightOutline,
         error = NightDanger,
         onError = NightBackground,
         scrim = ScrimDark,

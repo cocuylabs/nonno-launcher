@@ -666,3 +666,9 @@ Si Teléfono no está en el inicio, desde Nonno se puede llamar al familiar empa
 ## `tiles_phone_off_body` (cambia)
 
 Desde Nonno solo se puede llamar al familiar emparejado. Las llamadas que entran siguen sonando.
+
+# Modo oscuro y PIN, 2026-12-15 (Claude)
+
+## `pin_choose_hint` (cambia)
+
+Elígelo con tu familiar. Lo necesitas para abrir Ajustes.

@@ -21,7 +21,7 @@
     <string name="pin_delete">Delete</string>
     <string name="pin_confirm">Continue</string>
     <string name="pin_choose_title">Choose a PIN</string>
-    <string name="pin_choose_hint">Pick it with your family helper. You need it to open Help.</string>
+    <string name="pin_choose_hint">Pick it with your family helper. You need it to open Settings.</string>
     <string name="pin_change_title">Choose a new PIN</string>
     <string name="pin_change_hint">Pick a new PIN with your family helper.</string>
     <string name="pin_confirm_title">Enter the PIN again</string>
