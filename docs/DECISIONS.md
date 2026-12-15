@@ -781,3 +781,18 @@ Decisiones de JC del 2026-12-14, con el lienzo de diseño «Nonno · Help & Sett
 - **El botón Teléfono se puede ocultar (JC, 2026-12-14):** como en cualquier launcher, es decisión del familiar. No se fija en el inicio.
 - **Más adelante:** la lista de protección suma «compartir ubicación en Google Maps» y «contestar tocando»; la app de teléfono propia queda en fase 2.
 - No probado: la ubicación en el mensaje de estado (el emulador no tiene posición aproximada guardada); falta probarlo en un teléfono real.
+
+## 2026-12-15 — Rechazar números, contactos favoritos y app de teléfono propia
+
+Decisiones de JC del 2026-12-15. Cambian lo pendiente del 2026-12-03 (rechazar o solo silenciar) y adelantan `ROLE_DIALER` desde la fase 2. Orden: rechazar, después favoritos, después la app de teléfono; cada una sale en su propia versión y se prueba antes de seguir.
+
+- **Rechazar números (JC):** «se deben poder rechazar números, también volverlos a aceptar en caso de bloquearlos erróneamente», con una pantalla clara para anotar por qué se rechazó o quién es.
+  - Solo el familiar, con PIN, desde los Ajustes de Nonno (regla 9). La persona no rechaza desde el aviso.
+  - Nunca se rechazan los números de emergencia ni el familiar emparejado (regla 5). Un contacto guardado se puede rechazar, pero la pantalla avisa que está en la agenda.
+  - Por defecto nada se rechaza (regla 1 de producto): cada número rechazado lo agrega el familiar a mano.
+  - Volver a aceptar está en la misma lista, a un toque (regla 8). Cada número muestra cuántas veces llamó y cuándo fue la última, para notar un error.
+- **Contactos favoritos (JC):** «deberían ser su propia pantalla al presionar el botón del home, así no nos arriesgamos a que se vea feo». Un botón del inicio abre una pantalla con los favoritos; no van sueltos en el inicio. Los elige el familiar con PIN.
+  - Se pueden llamar aunque el botón Teléfono esté oculto, porque los eligió el familiar. Cambia el texto de la regla 4 de `CRITICAL.md`.
+- **App de teléfono de Nonno (JC):** «queremos hacer la app de teléfono de Nonno». Primera versión: llamada entrante con botones grandes de Contestar y Colgar (sin deslizar), pantalla en llamada (altavoz, silencio, teclado, colgar), teclado para marcar, favoritos y lista de recientes.
+  - La lista de recientes pide `READ_CALL_LOG`, que Play solo permite a la app de teléfono predeterminada y con el formulario de declaración. Cambia la regla «sin permisos de registro de llamadas en el MVP» de `CLAUDE.md` cuando se haga.
+  - Riesgo principal (reglas 3 y 5): si la pantalla de llamada de Nonno falla, la persona no puede contestar. Antes de publicarla hay que probarla en un teléfono real, también una llamada de emergencia de prueba sin marcarla de verdad y la vuelta a la app de teléfono del sistema.
