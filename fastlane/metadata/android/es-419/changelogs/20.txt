@@ -1,0 +1,1 @@
+• Cambios a distancia: el familiar puede mandar un enlace firmado con un cambio (volver a aceptar, silenciar o rechazar un número, agregar o quitar un favorito, permitir una app nueva). La persona lo abre y toca Aceptar. Sirve una vez, una semana, solo en el teléfono emparejado.

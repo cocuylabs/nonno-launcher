@@ -1,0 +1,1 @@
+• Changes from far away: the helper can send a signed link with a change (let a number ring again, silence or reject a number, add or remove a favorite, allow a new app). The person opens it and taps Accept. It works once, for a week, and only on the paired phone.
