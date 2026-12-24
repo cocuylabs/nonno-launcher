@@ -65,7 +65,7 @@ Namespace del bundle: `window.NonnoLauncherDesignSystem_71753f`.
 - `components/text/` — **ScreenHeader** (C-HEADER), **Body** (C-BODY), **Help** (C-HELP)
 - `components/actions/` — **Button** (C-BUTTON-PRIMARY / SECONDARY / DANGER), **BackButton** (C-BACK), **HelpDoor** (C-HELPDOOR)
 - `components/feedback/` — **Note** (C-NOTE-INFO / C-NOTE-WARN), **Chip** (C-CHIP), **Sheet** (C-PAGEMENU + C-DIALOG, SH-OVERLAY)
-- `components/forms/` — **Field** (C-FIELD), **Choice** (C-CHOICE), **SwitchRow** (C-SWITCH), **Section** (C-SECTION), **ValueRow** (C-VALUE), **ListRow** (C-ROW)
+- `components/forms/` — **Field** (C-FIELD), **Choice** (C-CHOICE), **SwitchRow** (C-SWITCH), **Section** (C-SECTION), **ValueRow** (C-VALUE), **FeatureToggle** (C-FEATURE: una función del catálogo con «Así se ve», plan 018), **ListRow** (C-ROW)
 - `components/pin/` — **Keypad** (C-KEYPAD), **PinMask** (C-MASK), **Code** (C-CODE), **QrBlock** (C-QR)
 - `components/home/` — **Clock** (C-CLOCK), **Tile** (C-TILE), **HomeIcon** (C-ICON), **Dock** (C-DOCK), **Slot** (C-SLOT), **PageDots** (C-DOTS), **Backdrop** (C-BACKDROP)
 - `components/shells/` — **Screen** (SH-SCREEN / SH-FORM / SH-LIST), **Notification** (SH-NOTIF)

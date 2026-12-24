@@ -2,7 +2,7 @@
 // export produced (the published design system and the canvases load it as is).
 // Usage: ESBUILD=/path/to/node_modules/esbuild node scripts/build-design-bundle.mjs design/system
 // esbuild is not a dependency of this repo: point ESBUILD at any local install.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -12,6 +12,16 @@ const root = process.argv[2];
 const old = readFileSync(path.join(root, '_ds_bundle.js'), 'utf8');
 const header = JSON.parse(old.slice(old.indexOf('@ds-bundle: ') + 12, old.indexOf(' */')));
 const order = [...old.matchAll(/^\/\/ ((?:components|ui_kits)\/\S+\.(?:jsx|js))$/gm)].map((m) => m[1]);
+// A component added since the last build goes after the existing ones and before the UI kit.
+const known = new Set(order);
+const walk = (dir) => readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+const added = walk('components').filter((p) => p.endsWith('.jsx') && !known.has(p)).sort();
+const firstKit = order.findIndex((p) => p.startsWith('ui_kits/'));
+order.splice(firstKit < 0 ? order.length : firstKit, 0, ...added);
+for (const p of added) {
+  const name = path.basename(p, '.jsx');
+  if (!header.components.some((c) => c.name === name)) header.components.push({ name, sourcePath: p });
+}
 const NS = header.namespace;
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
 const exportsOf = {};
