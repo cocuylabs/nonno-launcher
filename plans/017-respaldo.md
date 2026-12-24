@@ -1,6 +1,6 @@
 # Plan 017 — Respaldo de la configuración
 
-**Estado: POR HACER.** Va al final de la lista (`docs/ROADMAP.md`). Es la idea 21 del 2026-12-24 (estaba en v1.1, `DECISIONS.md`, 2026-12-03).
+**Estado: LISTO PARA PUBLICAR** como 0.21.0 (`versionCode` 21), 2026-12-24. Falta lo de JC (ver «Resultado»). Va al final de la lista (`docs/ROADMAP.md`). Es la idea 21 del 2026-12-24 (estaba en v1.1, `DECISIONS.md`, 2026-12-03).
 
 ## Por qué
 
@@ -49,3 +49,23 @@ Pasa `SCOPE.md` por la regla 1.
 - Pruebas, lint y los release de los dos sabores.
 - En emulador: guardar, borrar los datos, restaurar; restaurar en otro emulador.
 - Lista de `INTEGRATION.md` §4.
+
+## Resultado (0.21.0, 2026-12-24)
+
+**Hecho:**
+- `backup/BackupCodec.kt`, puro y probado (`BackupCodecTest`): un archivo con versión (regla 13), cifrado con AES-GCM y una clave PBKDF2-SHA256 (210 000 vueltas) derivada de un código de 8 símbolos Crockford. El encabezado va autenticado. Ida y vuelta exacta de todos los tipos; un código equivocado, un archivo roto, ajeno o de una versión más nueva se rechazan sin cambiar nada. El código acepta minúsculas, guiones y las letras que se confunden.
+- `backup/Backup.kt`: **qué entra** (el inicio y los ajustes, favoritos, medicamentos, palabra secreta, «Estoy bien», la lista de protección, y de las apps solo las permitidas). **No entra:** el PIN, la recuperación, el emparejamiento (D3), la prueba gratis, ni lo que solo sirve en este teléfono (registro de llamadas, entrega, asistente, región). Restaurar escribe archivo por archivo con `commit` y reinicia Nonno para que cada store lea lo nuevo.
+- Ajustes → Este teléfono → Respaldo: «Guardar un respaldo» (el selector de Android elige dónde; muestra el código en `PaperCode`) y «Restaurar un respaldo» (elige el archivo, pide el código, muestra qué va a reemplazar y pide confirmación; regla 8). Sin permisos nuevos. El cifrado corre fuera del hilo de la pantalla.
+- `PRIVACY.md`: qué lleva y que solo sale si el familiar lo guarda fuera.
+
+**No hecho:**
+- La pregunta «¿Tienes un respaldo de Nonno?» en el asistente (plan 005).
+- **No se probó en emulador** guardar y restaurar de punta a punta (está detrás del PIN y del selector de archivos del sistema). Solo el formato tiene pruebas.
+- El diseño en el kit.
+
+**Las 15 reglas:** 6 y 13 (todo se valida antes de aplicar; un respaldo de otra versión lo dice); 8 (muestra qué cambia y pide confirmación); 9 (detrás del PIN y con el código); 10 (D2: cifrado y solo donde el familiar elige); 14 (tres idiomas).
+
+**Le toca a JC:**
+1. Guardar, borrar los datos de Nonno y restaurar en un teléfono real; restaurar en otro teléfono.
+2. El AAB de 0.21.0 y `changelogs/21.txt`; la página de privacidad en cocuylabs.xyz.
+

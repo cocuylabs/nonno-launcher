@@ -67,6 +67,8 @@ Pasa `SCOPE.md` por la regla 1.
 
 **No hecho:** el diseño en el kit.
 
+**Comprobado en emulador** (con un familiar de prueba y la hora en 18): a las 18:00 sale la banda; «Avisar a mi familiar» abre la pantalla de enviar con «Estoy bien. (Nonno)»; al volver, la banda ya no está.
+
 **Las 15 reglas:** 6 (conteos rotos = cero; hora rota = apagado); 9 (detrás del PIN); 10 (D2 y D3; nada sale sin que la persona toque Enviar); 13 (se reprograma al arrancar); 14 (tres idiomas, con plurales); 15 (apagados; la banda se va sola a las 2 horas).
 
 **Le toca a JC:**

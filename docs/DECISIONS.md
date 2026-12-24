@@ -1050,3 +1050,9 @@ Decisiones de JC del 2026-12-24.
 - El enlace dura una semana. Los campos se codifican antes de firmar.
 - Primera lista: números (aceptar, silenciar, rechazar), favoritos (agregar, quitar) y permitir una app. Ocultar una app queda para después.
 - Pendiente de comprobar: si WhatsApp deja tocar un enlace `nonno://` (también afecta al de la entrega).
+
+## 2026-12-24 — 0.21.0: respaldo de la configuración (plan 017)
+
+- AES-GCM con una clave PBKDF2-SHA256 de 210 000 vueltas sobre un código de 8 símbolos (40 bits): cada intento cuesta.
+- Entra lo que el familiar configuró; no entra el PIN, la recuperación, el emparejamiento, la prueba ni lo propio de este teléfono. De las apps, solo las permitidas.
+- Restaurar reinicia Nonno, para no dejar stores con valores viejos en memoria.

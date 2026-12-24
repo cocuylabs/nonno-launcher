@@ -807,3 +807,8 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `change_from_helper`: Tu familiar quiere:
 - `change_accept_number` / `_silence_number` / `_reject_number` / `_add_favorite` / `_remove_favorite` / `_allow_app`
 - `change_bad`, `change_off`, `change_done`, `change_send_body`, `change_share_body`, `changes_title`, `changes_body`
+
+## Respaldo (0.21.0, plan 017)
+
+- `backup_body`, `backup_not_included`, `backup_saved`, `backup_code_keep`, `backup_wrong_code`, `backup_broken`, `backup_newer`, `backup_will_change`, `backup_restore_note`, `backup_settings_body`
+- Plurales `backup_favorites`, `backup_medicines`, `backup_apps`
