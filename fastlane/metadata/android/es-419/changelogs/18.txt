@@ -1,0 +1,1 @@
+• Palabra secreta: una palabra que solo conoce la familia. Si alguien llama diciendo que es de la familia, el aviso de llamada recuerda pedirla, y la pantalla Familia la muestra para comparar. El familiar la pone en Ajustes → Llamadas. Queda en el teléfono.

@@ -1,0 +1,1 @@
+• Secret word: a word only the family knows. If someone calls saying they are family, the call warning reminds the person to ask for it, and the Family screen shows it to compare. The helper sets it in Settings → Calls. It stays on the phone.

@@ -18,6 +18,7 @@ All of this is kept in Nonno's private storage on the phone, where other apps ca
 - **Recent incoming call numbers** with their time (at most 100; numbers older than one hour are dropped when the next call comes in): to notice the same number calling again and again, or many numbers that start the same way.
 - **Numbers you marked as "It is a delivery"**, for 24 hours, so their next call is not warned about.
 - **The family photo**, if the helper picks one: a copy stays in Nonno's private storage. Only if the helper turns it on, Nonno also sets it as the phone's lock-screen wallpaper (wallpaper permission, no dialog); turning that off or removing the photo puts back the phone's factory lock screen. The photo never leaves the phone.
+- **Secret word:** the family's secret word, if the helper sets one. It stays on the phone and never goes in notifications, the phone status or messages.
 - **Medicine reminders:** the names, times and days the helper sets, and which reminders were marked «I took it» today and yesterday. They stay on the phone and are never sent.
 - **Shared messages:** when the person shares a message with Nonno (Share → Check with Nonno), Nonno reads that text on the phone to look for signs of a scam. It is not saved and does not leave the phone unless the person taps Send to my helper.
 - **Favorites:** the names and numbers the helper picks for the Favorites screen (at most 8). Picking from contacts reads only the one chosen entry.
