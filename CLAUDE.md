@@ -58,7 +58,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 
 Atkinson Hyperlegible Next. Tonal profundo (plan 019): cream `#FFFCF5` background, navy `#14213D` text, secondary `#43506B`; the main color is one of six the helper picks (`NonnoPalette`, Petróleo `#0B4F6C` by default; `PaletteContrastTest` keeps every text at 7:1); action `#09623A`, danger `#A61B1B`, warning `#FFD166`, dark background `#0F1B2E`. Logo: a shield with a cut-out «n» as the third letter. Final SVGs in `design/brand/`; old raster sketches in `design/`.
 
-`design/system/` is a JSX/HTML design kit (components, guidelines, icons) used as the visual reference. It is not compiled into the app; its `SKILL.md` covers prototyping with it.
+`design/system/` is a JSX/HTML design kit (components, guidelines, icons) used as the visual reference. It is not compiled into the app; its `SKILL.md` covers prototyping with it. After a change to `components/` or `ui_kits/`, `scripts/build-design-bundle.mjs` rebuilds `_ds_bundle.js` (needs a local esbuild, see the script).
 
 ## Where things are
 

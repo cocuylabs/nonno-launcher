@@ -11,7 +11,7 @@ You are implementing the redesigned UX of **Nonno Launcher**, an open-source And
 6. The repo `nonno-launcher/`: `ui/theme/*`, `ui/NonnoComponents.kt`, `ui/NonnoScreen.kt`, `home/*`, `res/values*/strings.xml`.
 
 ## What to build
-- Update `ui/theme` so it matches `tokens/` exactly. Colors and dark scheme stay as they are; add the semantic roles. Type roles: clock 72/80 bold, date 28/36 semibold, title 32/40 bold, label 26/34 semibold, button 24/30 bold, body 22/32, help 20/30, icon name 20/26 medium, code 48/56 bold tabular. Spacing 4·8·12·16·24·32·48. Radii: card 24, field 12, icon 16, label 8. Stroke 2 (selected 4). Touch 56, key 72, icon 64, tile min 112.
+- Keep `ui/theme` matching `tokens/` exactly. Colors: Tonal profundo, six main colors (`NonnoPalette`, Petróleo by default) plus the fixed cream, navy, action `#09623A`, danger and warning, in light and dark. Type roles: clock 84 semibold tabular (fits the width), weekday 26/30 semibold in the main color, date 22/28, title 32/38 bold, label 26/30 semibold, button 24/28 bold, body 22/30, help 20/28, icon name 20/24 medium, code 48/56 bold tabular; titles and rows grow less than body text with the font scale. Spacing 4·8·12·16·24·32·48. Radii: tile 28, card 24, quiet row 20, field 12, icon 16, label 8. Stroke 2 (selected 4). Touch 56, key 72, icon 64, quiet row 72, tile min 132, medallion 48.
 - Rebuild or extend the composables for every C- piece, using the component APIs in this system:
   - Tile: three weights, half / wide / row.
   - Note: a bold first-sentence title and a large size; the «!» circle on warn.
