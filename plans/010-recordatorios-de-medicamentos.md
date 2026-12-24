@@ -1,6 +1,6 @@
 # Plan 010 — Recordatorios de medicamentos
 
-**Estado: POR HACER.** Va después del 009 (`docs/ROADMAP.md`). Es la idea 13 del 2026-12-24 (estaba en v1.1).
+**Estado: LISTO PARA PUBLICAR** como 0.15.0 (`versionCode` 15), 2026-12-24. Falta lo de JC (ver «Resultado»). Va después del 009 (`docs/ROADMAP.md`). Es la idea 13 del 2026-12-24 (estaba en v1.1).
 
 ## Por qué
 
@@ -52,6 +52,26 @@ Pasa `SCOPE.md` por la regla 1 y la 2.
 - En emulador: un recordatorio que suena con el teléfono en reposo (`adb shell dumpsys deviceidle force-idle`), después de reiniciar y al cambiar la hora.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC: una semana con un recordatorio real.
+
+## Resultado (0.15.0, 2026-12-24)
+
+**Hecho:**
+- `medicine/MedicineSchedule.kt`, puro y probado (`MedicineScheduleTest`): qué toca ahora (desde la hora y durante una hora, sin lo marcado), la próxima alarma, los días, una toma de las 23:30 que sigue después de medianoche, la hora que el cambio de horario se salta (sale una hora después), limpiar marcas viejas, y leer lo guardado descartando lo roto.
+- `MedicineStore`: hasta 12 recordatorios con nombre, horas y días, y las marcas de «Ya la tomé» de hoy y ayer. Solo en el teléfono (D3).
+- Alarmas sin el permiso de alarmas exactas: una con ventana de 10 minutos y otra permitida en reposo. **Encontrado en emulador:** la de reposo sola tiene una ventana de hasta una hora, y el aviso habría llegado cuando la banda ya se había ido. Las dos avisan una sola vez. Se reprograman al arrancar, al reiniciar y al cambiar la hora o la zona.
+- Banda del inicio con prioridad 3: «Es hora de {nombre}» + «Ya la tomé». Se va sola después de una hora. Notificación a la hora, que abre el inicio y se borra sola en una hora.
+- Ajustes → Este teléfono → Medicamentos: la lista, «Agregar un recordatorio» (nombre con sus palabras, horas comunes como interruptores, todos los días o algunos), y quitar **con confirmación** (`ConfirmRemove`, pieza nueva de `ui/`; ahora también la usa Favoritos, que se había quedado sin confirmación en 0.11.0).
+
+**No hecho:** «Otra hora» (solo las horas comunes 7, 8, 12, 14, 18, 20 y 22); «Ya la tomé» dentro de la notificación; el Abierto (que el estado del teléfono diga si se marcó). El diseño en el kit.
+
+**Comprobado en emulador:** la banda con un recordatorio de hace 5 minutos (le gana a la tarjeta de la semana); «Ya la tomé» la quita; las dos alarmas en `dumpsys alarm`; el receptor muestra la notificación una sola vez.
+
+**Las 15 reglas:** 6 (lo guardado roto se descarta); 8 (quitar pide confirmación); 9 (todo detrás del PIN; la persona solo marca «Ya la tomé»); 10 (dato de salud solo en el teléfono; `PRIVACY.md`); 11 (D4: «Nonno recuerda; no puede saber si se tomó»); 13 (se reprograma al arrancar y al reiniciar); 14 (tres idiomas); 15 (prioridad 3, debajo de sin señal y silencio).
+
+**Le toca a JC:**
+1. Una semana con un recordatorio real en el teléfono de tus papás (¿llega a tiempo con el teléfono en reposo?).
+2. Decidir si hace falta «Otra hora».
+3. El AAB de 0.15.0 y `changelogs/15.txt`; la página de privacidad en cocuylabs.xyz.
 
 ## Abierto
 

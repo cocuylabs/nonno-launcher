@@ -771,3 +771,10 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 
 - `listen`: Escuchar
 - `read_aloud_title`, `read_aloud_body`, `read_aloud_off` / `read_aloud_button` / `read_aloud_auto`, `read_aloud_no_voice`, `read_aloud_voice_settings`
+
+## Medicamentos (0.15.0, plan 010)
+
+- `medicine_due`: Es hora de {nombre}
+- `medicine_taken`: Ya la tomé
+- `medicines_body`, `medicines_limit` (Nonno recuerda; no puede saber si se tomó), `medicines_name_hint`
+- `remove_yes` / `remove_no`: Sí, quitar / No

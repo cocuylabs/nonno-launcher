@@ -1014,3 +1014,9 @@ Decisiones de JC del 2026-12-24.
 
 - **El 003 (app de teléfono) no se empezó:** JC pidió preguntar antes si Recientes (`READ_CALL_LOG`) va en otra versión y si la llamada entrante se muestra sobre la pantalla de bloqueo. Sin lo segundo no se puede contestar con el teléfono bloqueado (regla 3). El 008 depende del 003. Se siguió con los planes que no dependen de él.
 - **Leer en voz alta:** apagado por defecto; con TalkBack, Nonno no lee solo; «Escuchar» va debajo del resultado de las pantallas de la persona, no en la banda del inicio.
+
+## 2026-12-24 — 0.15.0: recordatorios de medicamentos (plan 010)
+
+- Dos alarmas inexactas por recordatorio (ventana de 10 minutos y otra en reposo), sin `SCHEDULE_EXACT_ALARM`: la de reposo sola puede llegar una hora tarde.
+- La banda dura una hora; después se va sola. Horas comunes como interruptores, sin selector de reloj.
+- Quitar algo de una lista pide confirmación con `ConfirmRemove`; Favoritos también.

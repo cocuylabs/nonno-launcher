@@ -32,7 +32,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 007](../plans/007-compartir-un-mensaje.md), LISTO PARA PUBLICAR como 0.13.0:** compartir un mensaje con Nonno.
 - **[Plan 003](../plans/003-app-de-telefono.md) y [008](../plans/008-despues-de-la-llamada.md), BLOQUEADOS:** esperan dos respuestas de JC (Recientes y la pantalla de bloqueo).
 - **[Plan 009](../plans/009-leer-en-voz-alta.md), EN CURSO:** leer los avisos, LISTO PARA PUBLICAR como 0.14.0; decir quién llama espera al 003.
-- Lo siguiente es el [010](../plans/010-recordatorios-de-medicamentos.md) (recordatorios de medicamentos).
+- **[Plan 010](../plans/010-recordatorios-de-medicamentos.md), LISTO PARA PUBLICAR como 0.15.0:** recordatorios de medicamentos.
+- Lo siguiente es el [011](../plans/011-reloj-lupa-y-linterna.md) (reloj, lupa y linterna).
 
 ## Falta (abierto)
 
