@@ -1,0 +1,3 @@
+• Configuração passo a passo: na primeira vez que você escolhe o PIN, o Nonno passa pelo início, os avisos de ligações, o pareamento, como fica o início, os apps e a lista de proteção. Cada etapa pode ser pulada e fica em Para revisar.
+• Dá para repetir em Ajustes → Sobre o Nonno.
+• Novo na lista de proteção: as informações de emergência do Android.

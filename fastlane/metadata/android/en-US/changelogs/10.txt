@@ -1,0 +1,3 @@
+• Step-by-step setup: the first time you choose the PIN, Nonno walks you through the home screen, call warnings, pairing, how the home looks, the apps and the phone protection list. Any step can be skipped and waits in To review.
+• You can go through it again from Settings → About Nonno.
+• New in the protection list: Android's emergency information.
