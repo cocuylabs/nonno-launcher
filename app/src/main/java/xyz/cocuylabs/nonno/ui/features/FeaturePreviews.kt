@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.checkin.summarySample
 import xyz.cocuylabs.nonno.clock.DayPart
 import xyz.cocuylabs.nonno.home.ClassicIconsSample
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
@@ -32,6 +33,7 @@ import xyz.cocuylabs.nonno.home.phoneNotices
 import xyz.cocuylabs.nonno.scam.MessageResult
 import xyz.cocuylabs.nonno.scam.MessageRiskScorer
 import xyz.cocuylabs.nonno.scam.weeklyCardNotice
+import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.HomeBanner
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.ListenButton
@@ -317,5 +319,33 @@ internal fun TapGuardPreview(choice: Int) {
                 ),
         )
         HomeTilesSample()
+    }
+}
+
+@Composable
+internal fun CheckInPreview(choice: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        if (choice > 0) {
+            HomeBanner(
+                BannerNotice(
+                    BannerSlot.CHECK_IN,
+                    stringResource(R.string.checkin_question),
+                    null,
+                    R.drawable.ic_tile_family,
+                    action = stringResource(R.string.checkin_send),
+                    onClick = null,
+                ),
+            )
+        }
+        HomeTilesSample()
+    }
+}
+
+@Composable
+internal fun SummaryPreview(on: Boolean) {
+    if (on) {
+        InfoNote(explanation = summarySample())
+    } else {
+        InfoNote(explanation = stringResource(R.string.summary_off))
     }
 }

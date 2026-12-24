@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -38,6 +39,9 @@ import xyz.cocuylabs.nonno.apps.FACEBOOK_PACKAGES
 import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
 import xyz.cocuylabs.nonno.apps.NewAppsScreen
 import xyz.cocuylabs.nonno.apps.StorageScreen
+import xyz.cocuylabs.nonno.checkin.CheckInMessages
+import xyz.cocuylabs.nonno.checkin.CheckInRules
+import xyz.cocuylabs.nonno.checkin.checkInNotices
 import xyz.cocuylabs.nonno.delivery.DeliveryHoursScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryLinkResultScreen
 import xyz.cocuylabs.nonno.delivery.DeliveryOffScreen
@@ -319,6 +323,8 @@ fun NonnoNavHost(container: AppContainer) {
                     val medicines by container.medicines.medicines.collectAsState()
                     val taken by container.medicines.taken.collectAsState()
                     val minute = rememberMinute()
+                    val resources = LocalResources.current
+                    val checkIn by container.checkIn.state.collectAsState()
                     val dayPart by container.familySettings.dayPart.collectAsState()
                     // A Trust tap in Options takes effect at once, without waiting for the next resume.
                     val notice = pending.filterNot { it.packageName in trusted }
@@ -355,7 +361,28 @@ fun NonnoNavHost(container: AppContainer) {
                             onScamCheck = { backStack.add(ScamCheckKey) },
                             onWeeklyCard = if (weeklyCard) ({ index -> backStack.add(ScamCardKey(index)) }) else null,
                             dayPart = dayPart,
-                            extraNotices = listOfNotNull(medicineNotice(container.medicines, minute, medicines, taken)),
+                            extraNotices =
+                                listOfNotNull(medicineNotice(container.medicines, minute, medicines, taken)) +
+                                    checkInNotices(
+                                        checkIn,
+                                        paired = container.pairingStore.record()?.helperE164 != null,
+                                        now = minute,
+                                        onDaily = {
+                                            container.checkIn.markDailyDone(minute.toLocalDate())
+                                            backStack.add(SendKey(CheckInMessages.daily(resources)))
+                                        },
+                                        onSummary = {
+                                            val today = minute.toLocalDate()
+                                            val counts =
+                                                CheckInRules.lastWeek(
+                                                    checkIn.counts,
+                                                    checkIn.lastCounts,
+                                                    today,
+                                                )
+                                            container.checkIn.markSummaryDone(today)
+                                            backStack.add(SendKey(CheckInMessages.summary(resources, counts)))
+                                        },
+                                    ),
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
                             onClassicDrop = { id, drop ->
@@ -924,6 +951,7 @@ private fun OptionsRoute(
     val readAloud by container.familySettings.readAloud.collectAsState()
     val dayPart by container.familySettings.dayPart.collectAsState()
     val tapGuard by container.familySettings.tapGuard.collectAsState()
+    val checkIn by container.checkIn.state.collectAsState()
     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
     val pendingApps =
@@ -1031,6 +1059,9 @@ private fun OptionsRoute(
         onDayPart = container.familySettings::setDayPart,
         tapGuard = tapGuard,
         onTapGuard = container.familySettings::setTapGuard,
+        checkIn = checkIn,
+        onCheckInHour = container.checkIn::setHour,
+        onWeeklySummary = container.checkIn::setWeekly,
         onReadAloud = container.familySettings::setReadAloud,
         onCareful = {
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)

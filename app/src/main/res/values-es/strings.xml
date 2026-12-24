@@ -748,4 +748,39 @@
     <string name="secret_word_remove_question">¿Quitar la palabra secreta? Los avisos de llamada dejan de mencionarla.</string>
     <string name="secret_word_in_warning">Si dice que es de tu familia, pídele la palabra secreta.</string>
     <string name="secret_word_settings_body">Una palabra que solo conoce la familia, para que la persona compruebe una llamada que dice ser de la familia. Solo en este teléfono.</string>
+    <string name="checkin_channel_name">Avisos a tu familiar</string>
+    <string name="checkin_question">¿Le avisas a tu familiar que estás bien?</string>
+    <string name="checkin_send">Avisar a mi familiar</string>
+    <string name="checkin_message">Estoy bien. (Nonno)</string>
+    <string name="checkin_open">Abre Nonno para enviarlo. Tú tocas Enviar.</string>
+    <string name="summary_question">¿Le mandas a tu familiar el resumen de la semana?</string>
+    <string name="summary_send">Enviar el resumen</string>
+    <string name="summary_message">Esta semana: %1$s, %2$s, %3$s y %4$s. (Nonno)</string>
+    <string name="checkin_title">Aviso diario «estoy bien»</string>
+    <string name="checkin_body">A la hora elegida, el inicio le pregunta a la persona si te avisa que está bien. Un toque abre WhatsApp o Mensajes con «Estoy bien.» y la persona toca Enviar. Nonno nunca lo envía solo. Solo con un familiar emparejado.</string>
+    <string name="checkin_off">No</string>
+    <string name="checkin_hour">A las %1$s</string>
+    <string name="summary_title">Resumen semanal</string>
+    <string name="summary_body">El lunes, lo mismo con los conteos de la semana pasada: llamadas de números no guardados, llamadas con señales de estafa, silenciadas o rechazadas, y apps nuevas. Solo conteos, nunca un número.</string>
+    <plurals name="summary_unknown">
+        <item quantity="one">%d llamada de un número no guardado</item>
+        <item quantity="many">%d llamadas de números no guardados</item>
+        <item quantity="other">%d llamadas de números no guardados</item>
+    </plurals>
+    <plurals name="summary_warned">
+        <item quantity="one">%d con señales de estafa</item>
+        <item quantity="many">%d con señales de estafa</item>
+        <item quantity="other">%d con señales de estafa</item>
+    </plurals>
+    <plurals name="summary_quieted">
+        <item quantity="one">%d silenciada o rechazada</item>
+        <item quantity="many">%d silenciadas o rechazadas</item>
+        <item quantity="other">%d silenciadas o rechazadas</item>
+    </plurals>
+    <plurals name="summary_apps">
+        <item quantity="one">%d app nueva</item>
+        <item quantity="many">%d apps nuevas</item>
+        <item quantity="other">%d apps nuevas</item>
+    </plurals>
+    <string name="summary_off">No se manda ningún resumen.</string>
 </resources>

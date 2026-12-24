@@ -1,6 +1,7 @@
 package xyz.cocuylabs.nonno
 
 import android.app.Application
+import xyz.cocuylabs.nonno.checkin.CheckInAlarms
 import xyz.cocuylabs.nonno.medicine.MedicineAlarms
 
 class NonnoApp : Application() {
@@ -15,6 +16,7 @@ class NonnoApp : Application() {
         container.appWatch.start()
         container.deliveryWindows.ensureScheduled()
         MedicineAlarms.scheduleNext(this, container.medicines.medicines.value)
+        CheckInAlarms.schedule(this, container.checkIn.state.value)
         container.trialStore.startIfNeeded()
         container.trialStore.markPurchasedWhilePaidUpfront(BuildConfig.PAID_UPFRONT)
     }

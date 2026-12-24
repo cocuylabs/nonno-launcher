@@ -5,7 +5,9 @@ import android.content.Context
 import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.UserHandle
+import android.util.Log
 import androidx.annotation.RequiresApi
+import xyz.cocuylabs.nonno.NonnoApp
 import xyz.cocuylabs.nonno.R
 
 /** Notices installs while Nonno is running, and catches up the next time it starts. */
@@ -36,6 +38,11 @@ internal class AppWatch(
             return
         }
         val arrived = pending - before
+        if (announce) {
+            val counted =
+                runCatching { (context.applicationContext as NonnoApp).container.checkIn.countNewApps(arrived.size) }
+            if (counted.isFailure) Log.i("NonnoAppWatch", "weekly count was not saved")
+        }
         if (announce && arrived.isNotEmpty()) {
             val remote = arrived.firstOrNull(RemoteControlApps::matches)
             val name =

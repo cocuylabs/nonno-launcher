@@ -19,7 +19,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | 3 | `MEDICINE` | Medicamentos |
 | 4 | `LOW_BATTERY` | Aviso: batería baja |
 | 5 | `DELIVERY` | Ventana «espero una entrega» |
-| 6 | `CHECK_IN` | — (reservada por su plan) |
+| 6 | `CHECK_IN` | Aviso diario «estoy bien» |
 | 7 | `TRIAL` | — (reservada por su plan) |
 | 8 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
 
@@ -58,6 +58,8 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Seguridad del teléfono | 42 | Revisar mensajes compartidos | Interruptor, con «Así se ve» | — | Encendido |
 | Familia y PIN | 10 | Emparejamiento | Pantalla o lista | — | Sin familiar |
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
+| Familia y PIN | 30 | Aviso diario «estoy bien» | No, A las %1$s, A las %1$s, A las %1$s, A las %1$s, con «Así se ve» | Banda `CHECK_IN` | No |
+| Familia y PIN | 31 | Resumen semanal | Interruptor, con «Así se ve» | — | Apagado; usa la banda del aviso diario |
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |
 | Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Banda `NO_SIGNAL` | Encendido |
 | Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Banda `LOW_BATTERY` | Encendido |

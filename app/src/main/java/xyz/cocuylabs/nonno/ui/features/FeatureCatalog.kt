@@ -2,7 +2,10 @@ package xyz.cocuylabs.nonno.ui.features
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.checkin.CheckInRules
+import xyz.cocuylabs.nonno.checkin.hourText
 import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PhoneProblem
@@ -61,6 +64,8 @@ internal sealed interface HomePlace {
 /** One option of a [FeatureControl.Choice]. [drawing] sits above the name, like a color sample. */
 internal data class FeatureOption(
     @param:StringRes val label: Int,
+    // For a label that needs a value, such as a time in the phone's format.
+    val text: (@Composable () -> String)? = null,
     val drawing: (@Composable () -> Unit)? = null,
 )
 
@@ -144,6 +149,8 @@ internal object FeatureCatalog {
     const val DAY_PART = "day_part"
     const val TAP_GUARD = "tap_guard"
     const val SECRET_WORD = "secret_word"
+    const val CHECK_IN = "check_in"
+    const val WEEKLY_SUMMARY = "weekly_summary"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -591,6 +598,44 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.FREE,
                 docName = "Apps de orígenes desconocidos",
                 defaultNote = "El ajuste del teléfono",
+            ),
+            Feature(
+                CHECK_IN,
+                SettingsPage.FAMILY,
+                30,
+                FeatureControl.Choice(
+                    CheckInRules.HOURS.map { hour ->
+                        if (hour < 0) {
+                            FeatureOption(R.string.checkin_off)
+                        } else {
+                            FeatureOption(
+                                R.string.checkin_hour,
+                                text = { stringResource(R.string.checkin_hour, hourText(hour)) },
+                            )
+                        }
+                    },
+                    defaultIndex = 0,
+                    preview = { CheckInPreview(it) },
+                ),
+                title = R.string.checkin_title,
+                explanation = R.string.checkin_body,
+                places = listOf(HomePlace.Banner(BannerSlot.CHECK_IN)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso diario «estoy bien»",
+                defaultNote = "No",
+            ),
+            Feature(
+                WEEKLY_SUMMARY,
+                SettingsPage.FAMILY,
+                31,
+                FeatureControl.Switch(defaultOn = false, preview = { SummaryPreview(it) }),
+                title = R.string.summary_title,
+                explanation = R.string.summary_body,
+                // It shares the check-in band: the band shows the daily one first, then the summary.
+                places = emptyList(),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Resumen semanal",
+                defaultNote = "Apagado; usa la banda del aviso diario",
             ),
             Feature(
                 PAIRING,

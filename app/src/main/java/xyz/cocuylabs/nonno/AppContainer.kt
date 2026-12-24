@@ -6,6 +6,7 @@ import xyz.cocuylabs.nonno.apps.AppLauncher
 import xyz.cocuylabs.nonno.apps.AppWatch
 import xyz.cocuylabs.nonno.apps.PackageManagerAppLauncher
 import xyz.cocuylabs.nonno.apps.QuarantineStore
+import xyz.cocuylabs.nonno.checkin.CheckInStore
 import xyz.cocuylabs.nonno.clock.ClockSource
 import xyz.cocuylabs.nonno.clock.SystemClockSource
 import xyz.cocuylabs.nonno.delivery.DeliveryWindowStore
@@ -54,6 +55,7 @@ class AppContainer(
     val favorites: FavoritesStore = FavoritesStore(appContext)
     val medicines: MedicineStore = MedicineStore(appContext)
     val secretWord: SecretWordStore = SecretWordStore(appContext)
+    val checkIn: CheckInStore = CheckInStore(appContext)
 
     init {
         familySettings.settlePhotoPlace(hadPhotoBefore = homeBackground.photo.value != null)

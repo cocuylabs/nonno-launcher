@@ -60,7 +60,7 @@ internal fun FeatureToggle(
                 ChoiceCards(
                     control.options.mapIndexed { index, option ->
                         ChoiceCard(
-                            stringResource(option.label),
+                            option.text?.invoke() ?: stringResource(option.label),
                             value == index,
                             { onValue(index) },
                             drawing = option.drawing ?: {},

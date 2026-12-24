@@ -101,6 +101,17 @@ class NonnoCallScreeningService : CallScreeningService() {
             val warned = runCatching { CallWarningNotifier.show(this, shown.first, digits, shown.second) }
             if (warned.isFailure) Log.i(TAG, "call warning was not shown")
         }
+        // Plan 015: counts for the weekly summary, after the phone already rings. Never the number.
+        val counted =
+            runCatching {
+                val known = (choice.contact ?: ContactBook.lookup(this, digits)) is ContactMatch.Named
+                (application as NonnoApp).container.checkIn.countCall(
+                    known,
+                    shown.first.level,
+                    choice.quiet != CallQuiet.RING,
+                )
+            }
+        if (counted.isFailure) Log.i(TAG, "weekly count was not saved")
     }
 
     /**

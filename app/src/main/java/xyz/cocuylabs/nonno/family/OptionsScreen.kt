@@ -73,6 +73,8 @@ import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.CarefulApp
 import xyz.cocuylabs.nonno.apps.RemoteControlApps
+import xyz.cocuylabs.nonno.checkin.CheckInRules
+import xyz.cocuylabs.nonno.checkin.CheckInState
 import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
@@ -153,6 +155,9 @@ internal fun OptionsScreen(
     readAloud: ReadAloud,
     dayPart: Boolean,
     tapGuard: TapGuard,
+    checkIn: CheckInState,
+    onCheckInHour: (Int) -> Unit,
+    onWeeklySummary: (Boolean) -> Unit,
     onTapGuard: (TapGuard) -> Unit,
     onDayPart: (Boolean) -> Unit,
     onReadAloud: (ReadAloud) -> Unit,
@@ -472,6 +477,15 @@ internal fun OptionsScreen(
                                     example = stringResource(R.string.example_photo),
                                 )
                                 HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                            }
+
+                            FeatureCatalog.CHECK_IN -> {
+                                val index = CheckInRules.HOURS.indexOf(checkIn.hour).coerceAtLeast(0)
+                                FeatureToggle(feature, index) { onCheckInHour(CheckInRules.HOURS[it]) }
+                            }
+
+                            FeatureCatalog.WEEKLY_SUMMARY -> {
+                                FeatureToggle(feature, if (checkIn.weekly) 1 else 0) { onWeeklySummary(it == 1) }
                             }
 
                             FeatureCatalog.TAP_GUARD -> {

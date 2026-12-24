@@ -744,4 +744,35 @@
     <string name="secret_word_remove_question">Remove the secret word? Call warnings will stop mentioning it.</string>
     <string name="secret_word_in_warning">If they say they are family, ask them for the secret word.</string>
     <string name="secret_word_settings_body">A word only the family knows, so the person can check a call that claims to be family. Only on this phone.</string>
+    <string name="checkin_channel_name">Check-in with your helper</string>
+    <string name="checkin_question">Let your helper know you are fine?</string>
+    <string name="checkin_send">Tell my helper</string>
+    <string name="checkin_message">I am fine. (Nonno)</string>
+    <string name="checkin_open">Open Nonno to send it. You tap Send.</string>
+    <string name="summary_question">Send your helper this week\'s summary?</string>
+    <string name="summary_send">Send the summary</string>
+    <string name="summary_message">This week: %1$s, %2$s, %3$s and %4$s. (Nonno)</string>
+    <string name="checkin_title">Daily “I am fine”</string>
+    <string name="checkin_body">At the chosen time, the home screen asks the person to let you know they are fine. One tap opens WhatsApp or Messages with “I am fine.” and the person taps Send. Nonno never sends it alone. Only with a paired helper.</string>
+    <string name="checkin_off">No</string>
+    <string name="checkin_hour">At %1$s</string>
+    <string name="summary_title">Weekly summary</string>
+    <string name="summary_body">On Monday, the same with last week\'s counts: calls from unsaved numbers, calls with signs of a scam, silenced or rejected calls, and new apps. Only counts, never a number.</string>
+    <plurals name="summary_unknown">
+        <item quantity="one">%d call from an unsaved number</item>
+        <item quantity="other">%d calls from unsaved numbers</item>
+    </plurals>
+    <plurals name="summary_warned">
+        <item quantity="one">%d with signs of a scam</item>
+        <item quantity="other">%d with signs of a scam</item>
+    </plurals>
+    <plurals name="summary_quieted">
+        <item quantity="one">%d silenced or rejected</item>
+        <item quantity="other">%d silenced or rejected</item>
+    </plurals>
+    <plurals name="summary_apps">
+        <item quantity="one">%d new app</item>
+        <item quantity="other">%d new apps</item>
+    </plurals>
+    <string name="summary_off">No summary is sent.</string>
 </resources>

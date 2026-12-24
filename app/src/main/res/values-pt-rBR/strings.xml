@@ -748,4 +748,39 @@
     <string name="secret_word_remove_question">Tirar a palavra secreta? Os avisos de ligação deixam de mencioná-la.</string>
     <string name="secret_word_in_warning">Se disser que é da sua família, peça a palavra secreta.</string>
     <string name="secret_word_settings_body">Uma palavra que só a família conhece, para a pessoa conferir uma ligação que diz ser da família. Só neste telefone.</string>
+    <string name="checkin_channel_name">Avisos ao seu familiar</string>
+    <string name="checkin_question">Avisar ao seu familiar que você está bem?</string>
+    <string name="checkin_send">Avisar meu familiar</string>
+    <string name="checkin_message">Estou bem. (Nonno)</string>
+    <string name="checkin_open">Abra o Nonno para enviar. Você toca em Enviar.</string>
+    <string name="summary_question">Mandar ao seu familiar o resumo da semana?</string>
+    <string name="summary_send">Enviar o resumo</string>
+    <string name="summary_message">Esta semana: %1$s, %2$s, %3$s e %4$s. (Nonno)</string>
+    <string name="checkin_title">Aviso diário «estou bem»</string>
+    <string name="checkin_body">No horário escolhido, o início pergunta à pessoa se avisa que está bem. Um toque abre o WhatsApp ou Mensagens com «Estou bem.» e a pessoa toca em Enviar. O Nonno nunca envia sozinho. Só com um familiar pareado.</string>
+    <string name="checkin_off">Não</string>
+    <string name="checkin_hour">Às %1$s</string>
+    <string name="summary_title">Resumo semanal</string>
+    <string name="summary_body">Na segunda, o mesmo com as contagens da semana passada: ligações de números não salvos, com sinais de golpe, silenciadas ou rejeitadas, e apps novos. Só contagens, nunca um número.</string>
+    <plurals name="summary_unknown">
+        <item quantity="one">%d ligação de número não salvo</item>
+        <item quantity="many">%d ligações de números não salvos</item>
+        <item quantity="other">%d ligações de números não salvos</item>
+    </plurals>
+    <plurals name="summary_warned">
+        <item quantity="one">%d com sinais de golpe</item>
+        <item quantity="many">%d com sinais de golpe</item>
+        <item quantity="other">%d com sinais de golpe</item>
+    </plurals>
+    <plurals name="summary_quieted">
+        <item quantity="one">%d silenciada ou rejeitada</item>
+        <item quantity="many">%d silenciadas ou rejeitadas</item>
+        <item quantity="other">%d silenciadas ou rejeitadas</item>
+    </plurals>
+    <plurals name="summary_apps">
+        <item quantity="one">%d app novo</item>
+        <item quantity="many">%d apps novos</item>
+        <item quantity="other">%d apps novos</item>
+    </plurals>
+    <string name="summary_off">Nenhum resumo é enviado.</string>
 </resources>
