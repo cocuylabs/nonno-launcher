@@ -45,6 +45,15 @@ class RejectNumbersTest {
     }
 
     @Test
+    fun anotherNumberOfTheSameLengthIsNotOnTheList() {
+        assertFalse(HelperNumbers.sameDigits("+16502530000", "+16502539999"))
+        assertTrue(HelperNumbers.sameDigits("+16502530000", "+16502530000"))
+        assertTrue(HelperNumbers.sameDigits("+16502530000", "6502530000"), "with and without the country code")
+        assertEquals(CallQuiet.RING, quiet(listOf(ban()), digits = "16502539999"), "a different number in full format")
+        assertEquals(CallQuiet.REJECT_BAN, quiet(listOf(ban()), digits = "16502530000"))
+    }
+
+    @Test
     fun theRiskyOptInOnlySilencesNeverRejects() {
         assertEquals(CallQuiet.QUIET_RISKY, quiet(emptyList(), risky = true, level = RiskLevel.RED))
         val answer = screeningAnswer(CallQuiet.QUIET_RISKY)
