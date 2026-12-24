@@ -9,11 +9,15 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.ThemeChoice
+
+/** The phone's own font scale, before Nonno's text size is applied. Previews of a text size need it. */
+internal val LocalSystemFontScale = staticCompositionLocalOf { 1f }
 
 /** Minimum touch target size for every interactive element (product rule). */
 val MinTouchTarget = Measure.touch
@@ -99,6 +103,7 @@ internal fun NonnoThemeFrom(
         }
     val density = LocalDensity.current
     CompositionLocalProvider(
+        LocalSystemFontScale provides density.fontScale,
         LocalDensity provides
             Density(
                 density = density.density,

@@ -65,10 +65,13 @@ import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.Chevron
 import xyz.cocuylabs.nonno.ui.ChevronFacing
+import xyz.cocuylabs.nonno.ui.HomeBanner
 import xyz.cocuylabs.nonno.ui.NonnoSheet
 import xyz.cocuylabs.nonno.ui.SheetKind
+import xyz.cocuylabs.nonno.ui.features.BannerSlot
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.Measure
@@ -80,13 +83,14 @@ import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 import xyz.cocuylabs.nonno.ui.theme.UxFlags
 import xyz.cocuylabs.nonno.ui.theme.asPhotoPlate
+import xyz.cocuylabs.nonno.ui.topNotice
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
-private val QuietMark = 28.dp
+private val QuietMark = Measure.quietMark
 
 /** Padding on both sides of a tile name plus the 2 dp border. */
 private const val TILE_TEXT_INSET_DP = 36f
@@ -677,34 +681,29 @@ private fun BasicHome(
 
     fun present(id: String): HomeCell? {
         val cell = byId[id] ?: return null
-        val weight =
-            when {
-                id in placed.banner -> TileWeight.WIDE
-                id in placed.quiet -> TileWeight.ROW
-                else -> TileWeight.HALF
-            }
+        val weight = if (id in placed.quiet) TileWeight.ROW else TileWeight.HALF
         val tone =
             when {
                 id == HomeTiles.PHONE -> TileTone.ACTION
                 weight == TileWeight.ROW -> TileTone.QUIET
                 else -> cell.tone
             }
-        return cell.copy(
-            tone = tone,
-            weight = weight,
-            status = if (weight == TileWeight.WIDE) ringing else null,
-        )
+        return cell.copy(tone = tone, weight = weight)
     }
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Space.md),
     ) {
-        val banner = placed.banner.mapNotNull { present(it) }
+        val notices =
+            placed.banner.mapNotNull { byId[it] }.map {
+                BannerNotice(BannerSlot.DELIVERY, it.label, ringing, R.drawable.ic_tile_delivery, it.onClick)
+            }
+        val banner = topNotice(notices)
         val grid = placed.grid.mapNotNull { present(it) }
         val quiet = placed.quiet.mapNotNull { present(it) }
-        if (banner.isNotEmpty() || grid.isNotEmpty()) {
+        if (banner != null || grid.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-                banner.forEach { Tile(it, Modifier.fillMaxWidth()) }
+                banner?.let { HomeBanner(it) }
                 TileGrid(grid)
             }
         }
@@ -833,7 +832,7 @@ internal fun ClassicCell(
                         .background(
                             MaterialTheme.colorScheme.surface.asPhotoPlate(),
                             RoundedCornerShape(Radius.label),
-                        ).padding(horizontal = 6.dp, vertical = Stroke)
+                        ).padding(horizontal = Measure.labelInset, vertical = Stroke)
                 } else {
                     Modifier
                 },
@@ -922,7 +921,6 @@ private fun Tile(
 ) {
     val look = tileLook(cell.tone)
     val compact = cell.weight == TileWeight.ROW
-    val row = cell.weight == TileWeight.WIDE
     val shape = RoundedCornerShape(if (compact) Radius.row else Radius.tile)
     Button(
         onClick = cell.onClick,
@@ -935,22 +933,6 @@ private fun Tile(
         when {
             compact -> {
                 QuietRowContent(cell, look)
-            }
-
-            row -> {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Space.md),
-                ) {
-                    Medal(cell.mark, cell.label, look)
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        TileName(cell.label, TextAlign.Start)
-                        if (cell.status != null) {
-                            Text(cell.status, style = NonnoType.help.copy(fontWeight = FontWeight.SemiBold))
-                        }
-                    }
-                }
             }
 
             else -> {
@@ -1075,3 +1057,67 @@ private fun Medal(
         }
     }
 }
+
+/** Two real home buttons with fixed sample data, for «Así se ve» (plan 018). Tapping them does nothing. */
+@Composable
+internal fun HomeTilesSample(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(Space.sm),
+    ) {
+        Tile(
+            sampleCell(HomeTiles.FAMILY, R.string.tile_family, R.drawable.ic_tile_family, TileTone.NORMAL),
+            Modifier.weight(1f).fillMaxHeight(),
+        )
+        Tile(
+            sampleCell(HomeTiles.SOS, R.string.tile_sos, R.drawable.ic_tile_sos, TileTone.DANGER),
+            Modifier.weight(1f).fillMaxHeight(),
+        )
+    }
+}
+
+/** A real quiet row with fixed sample data, for «Así se ve». */
+@Composable
+internal fun HomeQuietRowSample(
+    labelRes: Int,
+    markRes: Int,
+    modifier: Modifier = Modifier,
+) {
+    Tile(
+        sampleCell(HomeTiles.STORAGE, labelRes, markRes, TileTone.QUIET).copy(weight = TileWeight.ROW),
+        modifier.fillMaxWidth(),
+    )
+}
+
+/** Three real classic icons with fixed sample data, for «Así se ve». */
+@Composable
+internal fun ClassicIconsSample(modifier: Modifier = Modifier) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
+        ClassicCell(
+            sampleCell(HomeTiles.FAMILY, R.string.tile_family, R.drawable.ic_tile_family, TileTone.NORMAL),
+            false,
+            Modifier.weight(1f),
+            clicks = false,
+        )
+        ClassicCell(
+            sampleCell(HomeTiles.STORAGE, R.string.tile_storage, R.drawable.ic_tile_storage, TileTone.NORMAL),
+            false,
+            Modifier.weight(1f),
+            clicks = false,
+        )
+        ClassicCell(
+            sampleCell(HomeTiles.SOS, R.string.tile_sos, R.drawable.ic_tile_sos, TileTone.DANGER),
+            false,
+            Modifier.weight(1f),
+            clicks = false,
+        )
+    }
+}
+
+@Composable
+private fun sampleCell(
+    id: String,
+    labelRes: Int,
+    markRes: Int,
+    tone: TileTone,
+): HomeCell = HomeCell(id, stringResource(labelRes), {}, TileMark.Drawn(markRes), tone)

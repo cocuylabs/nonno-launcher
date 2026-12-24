@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
  */
 @Immutable
 internal data class NonnoSurfaces(
+    val palette: NonnoPalette,
     val dark: Boolean,
     val screen: Color,
     val onScreen: Color,
@@ -38,6 +39,7 @@ internal data class NonnoSurfaces(
 
 internal fun lightSurfaces(palette: NonnoPalette) =
     NonnoSurfaces(
+        palette = palette,
         dark = false,
         screen = Cream,
         onScreen = Navy,
@@ -64,6 +66,7 @@ internal fun lightSurfaces(palette: NonnoPalette) =
 
 internal fun darkSurfaces(palette: NonnoPalette) =
     NonnoSurfaces(
+        palette = palette,
         dark = true,
         screen = NightBackground,
         onScreen = Cream,

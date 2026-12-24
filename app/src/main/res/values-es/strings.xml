@@ -114,6 +114,7 @@
     <string name="options_theme_name_system">el del teléfono</string>
     <string name="options_theme_name_light">claro</string>
     <string name="options_theme_name_dark">oscuro</string>
+    <string name="feature_preview">Así se ve</string>
     <string name="options_color">Color</string>
     <string name="options_color_body">Por ejemplo, los botones del inicio. Teléfono sigue verde y Necesito ayuda sigue roja.</string>
     <string name="palette_petroleo">Petróleo</string>

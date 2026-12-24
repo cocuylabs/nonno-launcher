@@ -81,6 +81,7 @@ import xyz.cocuylabs.nonno.ui.ChoiceCards
 import xyz.cocuylabs.nonno.ui.DangerAction
 import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.FeatureToggle
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.LocalNoteDetails
 import xyz.cocuylabs.nonno.ui.NonnoForm
@@ -93,6 +94,8 @@ import xyz.cocuylabs.nonno.ui.SwitchRow
 import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.dashedBorder
+import xyz.cocuylabs.nonno.ui.features.FeatureCatalog
+import xyz.cocuylabs.nonno.ui.features.SettingsPage
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.Measure
@@ -325,367 +328,396 @@ internal fun OptionsScreen(
                     )
                 }
 
-                if (page == OptionsViewModel.SECTION_HOME) {
-                    InfoNote(
-                        explanation = stringResource(R.string.home_mode_body),
-                        short = stringResource(R.string.home_mode_short),
-                        example = stringResource(R.string.example_mode),
-                        limit = stringResource(R.string.limit_mode),
-                    )
-                    ChoiceCards(
-                        listOf(
-                            ChoiceCard(
-                                stringResource(R.string.home_mode_basic),
-                                state.homeMode == HomeMode.BASIC,
-                                { onHomeMode(HomeMode.BASIC) },
-                            ),
-                            ChoiceCard(
-                                stringResource(R.string.home_mode_classic),
-                                state.homeMode == HomeMode.CLASSIC,
-                                { onHomeMode(HomeMode.CLASSIC) },
-                            ),
-                        ),
-                    )
-                    SwitchRow(
-                        title = stringResource(R.string.classic_lock_title),
-                        checked = state.classicDragLocked,
-                        onCheckedChange = onClassicDragLocked,
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.classic_lock_body),
-                        short = stringResource(R.string.classic_lock_short),
-                        example = stringResource(R.string.example_lock),
-                    )
-                    Text(
-                        stringResource(R.string.classic_page_layout_title),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.classic_page_layout_body),
-                        short = stringResource(R.string.classic_page_layout_short),
-                        example = stringResource(R.string.example_page),
-                    )
-                    ColumnChoices(selected = state.pageLayout, onSelect = onPageLayout, fit = classicFit?.pageColumns)
-                    if (classicFit != null) {
-                        FitNote(
-                            pluralStringResource(
-                                R.plurals.classic_fit_page,
-                                classicFit.pageColumns,
-                                classicFit.pageColumns,
-                            ),
-                        )
-                    }
-                    Text(
-                        stringResource(R.string.classic_fixed_layout_title),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.classic_fixed_layout_body),
-                        short = stringResource(R.string.classic_fixed_layout_short),
-                        example = stringResource(R.string.example_fixed),
-                    )
-                    LayoutChoices(selected = state.fixedLayout, onSelect = onFixedLayout, fit = classicFit?.dockColumns)
-                    if (classicFit != null) {
-                        FitNote(
-                            pluralStringResource(
-                                R.plurals.classic_fit_dock,
-                                classicFit.dockColumns,
-                                classicFit.dockColumns,
-                            ),
-                        )
-                    }
-                    InfoNote(
-                        explanation = stringResource(R.string.tiles_body),
-                        short = stringResource(R.string.tiles_short),
-                        example = stringResource(R.string.example_tiles),
-                    )
-                    DisclaimerNote(stringResource(R.string.notice_home_buttons))
-                    ActionRow(stringResource(R.string.tiles_open), go(OptionsViewModel.SECTION_HOME, onHomeTiles))
-                    Text(stringResource(R.string.text_size_title), style = MaterialTheme.typography.titleLarge)
-                    InfoNote(
-                        explanation = stringResource(R.string.text_size_body),
-                        example = stringResource(R.string.example_text),
-                        limit = stringResource(R.string.limit_text),
-                    )
-                    ChoiceCards(
-                        TextSize.entries.map { size ->
-                            ChoiceCard(stringResource(textSizeName(size)), state.textSize == size, { onTextSize(size) })
-                        },
-                    )
-                    Text(stringResource(R.string.options_theme), style = MaterialTheme.typography.titleLarge)
-                    InfoNote(
-                        explanation = stringResource(R.string.options_theme_body),
-                        example = stringResource(R.string.example_theme),
-                    )
-                    ChoiceCards(
-                        listOf(
-                            ChoiceCard(
-                                stringResource(R.string.options_theme_system),
-                                state.theme == ThemeChoice.SYSTEM,
-                                { onTheme(ThemeChoice.SYSTEM) },
-                            ),
-                            ChoiceCard(
-                                stringResource(R.string.options_theme_light),
-                                state.theme == ThemeChoice.LIGHT,
-                                { onTheme(ThemeChoice.LIGHT) },
-                            ),
-                            ChoiceCard(
-                                stringResource(R.string.options_theme_dark),
-                                state.theme == ThemeChoice.DARK,
-                                { onTheme(ThemeChoice.DARK) },
-                            ),
-                        ),
-                    )
-                    Text(stringResource(R.string.options_color), style = MaterialTheme.typography.titleLarge)
-                    InfoNote(explanation = stringResource(R.string.options_color_body))
-                    ChoiceCards(
-                        NonnoPalette.entries.map { palette ->
-                            ChoiceCard(
-                                stringResource(paletteName(palette)),
-                                state.palette == palette,
-                                { onPalette(palette) },
-                                drawing = { PaletteSample(palette) },
-                            )
-                        },
-                        columns = 2,
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.photo_body),
-                        example = stringResource(R.string.example_photo),
-                    )
-                    HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
-                }
-
-                if (page == OptionsViewModel.SECTION_APPS) {
-                    if (pendingApps.isNotEmpty()) {
-                        InfoNote(
-                            explanation = stringResource(R.string.apps_settings_body),
-                            short = stringResource(R.string.apps_settings_short),
-                            example = stringResource(R.string.example_apps_new),
-                            limit = stringResource(R.string.limit_apps_new),
-                        )
-                        pendingApps.forEach { (packageName, label) ->
-                            Text(label, style = MaterialTheme.typography.titleLarge)
-                            if (RemoteControlApps.matches(packageName)) {
-                                DangerNote(stringResource(R.string.apps_remote_title, label))
+                SettingsPage.fromSection(page)?.let { settingsPage ->
+                    FeatureCatalog.on(settingsPage).forEach { feature ->
+                        when (feature.id) {
+                            FeatureCatalog.HOME_MODE -> {
+                                FeatureToggle(feature, if (state.homeMode == HomeMode.CLASSIC) 1 else 0) {
+                                    onHomeMode(if (it == 1) HomeMode.CLASSIC else HomeMode.BASIC)
+                                }
                             }
-                            ActionRow(stringResource(R.string.apps_allow)) { onApproveApp(packageName) }
-                            DangerAction(stringResource(R.string.apps_remove)) { onRemoveApp(packageName) }
+
+                            FeatureCatalog.CLASSIC_LOCK -> {
+                                FeatureToggle(
+                                    feature,
+                                    if (state.classicDragLocked) 1 else 0,
+                                ) { onClassicDragLocked(it == 1) }
+                            }
+
+                            FeatureCatalog.CLASSIC_PAGE -> {
+                                Text(
+                                    stringResource(R.string.classic_page_layout_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                InfoNote(
+                                    explanation = stringResource(R.string.classic_page_layout_body),
+                                    short = stringResource(R.string.classic_page_layout_short),
+                                    example = stringResource(R.string.example_page),
+                                )
+                                ColumnChoices(
+                                    selected = state.pageLayout,
+                                    onSelect = onPageLayout,
+                                    fit = classicFit?.pageColumns,
+                                )
+                                if (classicFit != null) {
+                                    FitNote(
+                                        pluralStringResource(
+                                            R.plurals.classic_fit_page,
+                                            classicFit.pageColumns,
+                                            classicFit.pageColumns,
+                                        ),
+                                    )
+                                }
+                            }
+
+                            FeatureCatalog.CLASSIC_FIXED -> {
+                                Text(
+                                    stringResource(R.string.classic_fixed_layout_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                InfoNote(
+                                    explanation = stringResource(R.string.classic_fixed_layout_body),
+                                    short = stringResource(R.string.classic_fixed_layout_short),
+                                    example = stringResource(R.string.example_fixed),
+                                )
+                                LayoutChoices(
+                                    selected = state.fixedLayout,
+                                    onSelect = onFixedLayout,
+                                    fit = classicFit?.dockColumns,
+                                )
+                                if (classicFit != null) {
+                                    FitNote(
+                                        pluralStringResource(
+                                            R.plurals.classic_fit_dock,
+                                            classicFit.dockColumns,
+                                            classicFit.dockColumns,
+                                        ),
+                                    )
+                                }
+                            }
+
+                            FeatureCatalog.HOME_TILES -> {
+                                InfoNote(
+                                    explanation = stringResource(R.string.tiles_body),
+                                    short = stringResource(R.string.tiles_short),
+                                    example = stringResource(R.string.example_tiles),
+                                )
+                                DisclaimerNote(stringResource(R.string.notice_home_buttons))
+                                ActionRow(
+                                    stringResource(R.string.tiles_open),
+                                    go(OptionsViewModel.SECTION_HOME, onHomeTiles),
+                                )
+                            }
+
+                            FeatureCatalog.TEXT_SIZE -> {
+                                FeatureToggle(
+                                    feature,
+                                    state.textSize.ordinal,
+                                ) { onTextSize(TextSize.entries[it]) }
+                            }
+
+                            FeatureCatalog.THEME -> {
+                                FeatureToggle(feature, state.theme.ordinal) { onTheme(ThemeChoice.entries[it]) }
+                            }
+
+                            FeatureCatalog.COLOR -> {
+                                FeatureToggle(
+                                    feature,
+                                    state.palette.ordinal,
+                                ) { onPalette(NonnoPalette.entries[it]) }
+                            }
+
+                            FeatureCatalog.PHOTO -> {
+                                InfoNote(
+                                    explanation = stringResource(R.string.photo_body),
+                                    example = stringResource(R.string.example_photo),
+                                )
+                                HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                            }
+
+                            FeatureCatalog.SILENCE_RISKY -> {
+                                FeatureToggle(feature, if (state.silenceRisky) 1 else 0) {
+                                    if ((it == 1) != state.silenceRisky) onToggleSilence()
+                                }
+                                DisclaimerNote(stringResource(R.string.notice_calls))
+                            }
+
+                            FeatureCatalog.SILENCED_NUMBERS -> {
+                                ActionRow(
+                                    stringResource(R.string.options_numbers),
+                                    go(OptionsViewModel.SECTION_CALLS, onNumbers),
+                                )
+                                InfoNote(
+                                    explanation = stringResource(R.string.options_numbers_body),
+                                    example = stringResource(R.string.example_numbers),
+                                )
+                            }
+
+                            FeatureCatalog.ALWAYS_RING -> {
+                                InfoNote(
+                                    explanation = stringResource(R.string.ban_always),
+                                    example = stringResource(R.string.example_always),
+                                )
+                                ActionRow(
+                                    stringResource(R.string.ban_always),
+                                    go(OptionsViewModel.SECTION_CALLS, onAlwaysRing),
+                                )
+                            }
+
+                            FeatureCatalog.QUIET_LOG -> {
+                                InfoNote(
+                                    explanation = stringResource(R.string.ban_log_open),
+                                    example = stringResource(R.string.example_log),
+                                )
+                                ActionRow(
+                                    stringResource(R.string.ban_log_open),
+                                    go(OptionsViewModel.SECTION_CALLS, onQuieted),
+                                )
+                            }
+
+                            FeatureCatalog.DELIVERY_START -> {
+                                FeatureToggle(
+                                    feature,
+                                    state.deliveryStart.ordinal,
+                                ) { onDeliveryStart(DeliveryStart.entries[it]) }
+                                if (state.record?.role == PhoneRole.HELPER) {
+                                    ActionRow(
+                                        stringResource(R.string.delivery_send),
+                                        go(OptionsViewModel.SECTION_CALLS, onSendDelivery),
+                                    )
+                                }
+                            }
+
+                            FeatureCatalog.NEW_APPS -> {
+                                if (pendingApps.isNotEmpty()) {
+                                    InfoNote(
+                                        explanation = stringResource(R.string.apps_settings_body),
+                                        short = stringResource(R.string.apps_settings_short),
+                                        example = stringResource(R.string.example_apps_new),
+                                        limit = stringResource(R.string.limit_apps_new),
+                                    )
+                                    pendingApps.forEach { (packageName, label) ->
+                                        Text(label, style = MaterialTheme.typography.titleLarge)
+                                        if (RemoteControlApps.matches(packageName)) {
+                                            DangerNote(stringResource(R.string.apps_remote_title, label))
+                                        }
+                                        ActionRow(stringResource(R.string.apps_allow)) { onApproveApp(packageName) }
+                                        DangerAction(
+                                            stringResource(R.string.apps_remove),
+                                        ) { onRemoveApp(packageName) }
+                                    }
+                                }
+                            }
+
+                            FeatureCatalog.ALLOWED_APPS -> {
+                                ActionRow(
+                                    stringResource(R.string.allowed_open),
+                                    go(OptionsViewModel.SECTION_APPS, onAllowed),
+                                )
+                            }
+
+                            FeatureCatalog.CAREFUL_APPS -> {
+                                Text(
+                                    stringResource(R.string.options_apps_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                InfoNote(
+                                    explanation = stringResource(R.string.options_apps_body),
+                                    example = stringResource(R.string.example_careful),
+                                    limit = stringResource(R.string.limit_careful),
+                                )
+                                ActionRow(
+                                    stringResource(R.string.careful_play),
+                                ) { onCareful(CarefulApp.PLAY_STORE) }
+                                ActionRow(
+                                    stringResource(R.string.careful_facebook),
+                                ) { onCareful(CarefulApp.FACEBOOK) }
+                                ActionRow(
+                                    stringResource(R.string.careful_browser),
+                                ) { onCareful(CarefulApp.BROWSER) }
+                                ActionRow(stringResource(R.string.careful_files)) { onCareful(CarefulApp.FILES) }
+                                ActionRow(
+                                    stringResource(R.string.careful_settings),
+                                ) { onCareful(CarefulApp.SETTINGS) }
+                                DisclaimerNote(stringResource(R.string.notice_apps))
+                            }
+
+                            FeatureCatalog.SPECIAL_ACCESS -> {
+                                SpecialAccessList(
+                                    apps = accessApps,
+                                    trusted = trustedApps,
+                                    onTrust = onTrustApp,
+                                    onChecklist = {
+                                        onRememberSection(OptionsViewModel.SECTION_SAFETY)
+                                        onChecklist()
+                                    },
+                                )
+                            }
+
+                            FeatureCatalog.UNKNOWN_SOURCES -> {
+                                Text(
+                                    stringResource(R.string.options_sources_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                InfoNote(
+                                    explanation = stringResource(R.string.options_sources_body),
+                                    example = stringResource(R.string.example_sources),
+                                )
+                                sources.forEach { (label, packageName) ->
+                                    val allowed = installsFrom(context, packageName)
+                                    SwitchRow(
+                                        title = stringResource(label),
+                                        body =
+                                            if (allowed == null) {
+                                                stringResource(R.string.options_perm_unavailable)
+                                            } else {
+                                                null
+                                            },
+                                        checked = allowed == true,
+                                        enabled = allowed != null,
+                                        onCheckedChange = { onUnknownSource(packageName) },
+                                    )
+                                }
+                            }
+
+                            FeatureCatalog.PAIRING -> {
+                                InfoNote(
+                                    explanation = stringResource(R.string.pair_consent_body),
+                                    example = stringResource(R.string.example_pair),
+                                )
+                                PairingSection(
+                                    state.record,
+                                    onPairHome,
+                                    onPairHelper,
+                                    onShowCode,
+                                    onMakeCode,
+                                    onCheckCode,
+                                    onRemovePairing,
+                                    onRememberSection,
+                                )
+                            }
+
+                            FeatureCatalog.PIN -> {
+                                ActionRow(stringResource(R.string.pin_change), onChangePin)
+                                DisclaimerNote(stringResource(R.string.notice_pin))
+                            }
+
+                            FeatureCatalog.PERMISSIONS -> {
+                                Text(
+                                    stringResource(R.string.options_open_settings),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                )
+                                SwitchRow(
+                                    title = stringResource(R.string.options_perm_notifications),
+                                    checked = snapshot.notificationsOn,
+                                    onCheckedChange = { wantOn ->
+                                        if (wantOn && !notificationsGranted) {
+                                            askedPermission = Manifest.permission.POST_NOTIFICATIONS
+                                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        } else {
+                                            context.openSafely(notificationSettings(context))
+                                        }
+                                    },
+                                )
+                                SwitchRow(
+                                    title = stringResource(R.string.options_perm_location),
+                                    checked = locationOn,
+                                    onCheckedChange = { wantOn ->
+                                        if (wantOn) {
+                                            askedPermission = Manifest.permission.ACCESS_COARSE_LOCATION
+                                            permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                                        } else {
+                                            context.openSafely(appDetails(context))
+                                        }
+                                    },
+                                )
+                                InfoNote(
+                                    explanation = stringResource(R.string.notice_location),
+                                    example = stringResource(R.string.example_location),
+                                )
+                                SwitchRow(
+                                    title = stringResource(R.string.options_perm_contacts),
+                                    checked = contactsOn,
+                                    onCheckedChange = { wantOn ->
+                                        if (wantOn) {
+                                            askedPermission = Manifest.permission.READ_CONTACTS
+                                            permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                                        } else {
+                                            context.openSafely(appDetails(context))
+                                        }
+                                    },
+                                )
+                                SwitchRow(
+                                    title = stringResource(R.string.options_perm_calls),
+                                    body =
+                                        if (callsOn == null) {
+                                            stringResource(R.string.options_perm_unavailable)
+                                        } else {
+                                            null
+                                        },
+                                    checked = callsOn == true,
+                                    enabled = callsOn != null,
+                                    onCheckedChange = { openCallRole(context, roleLauncher) },
+                                )
+                            }
+
+                            FeatureCatalog.DEFAULT_APPS -> {
+                                Text(
+                                    stringResource(R.string.options_defaults),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                SwitchRow(
+                                    title = stringResource(R.string.options_switch_home),
+                                    body = if (snapshot.homeApp == nonnoName) null else appName(snapshot.homeApp),
+                                    checked = snapshot.homeApp == nonnoName,
+                                    onCheckedChange = { openHomeRole(context, roleLauncher) },
+                                )
+                                ValueRow(
+                                    label = stringResource(R.string.options_phone_app),
+                                    value = appName(snapshot.dialerApp),
+                                    onClick = {
+                                        context.openSafely(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+                                    },
+                                )
+                            }
+
+                            FeatureCatalog.ABOUT -> {
+                                Text(
+                                    stringResource(
+                                        R.string.help_version,
+                                        BuildConfig.VERSION_NAME,
+                                        BuildConfig.DISTRIBUTION,
+                                    ),
+                                    style = NonnoType.body,
+                                )
+                                val privacyUrl = stringResource(R.string.privacy_policy_url)
+                                val termsUrl = stringResource(R.string.terms_url)
+                                ActionRow(stringResource(R.string.help_privacy)) {
+                                    context.openSafely(Intent(Intent.ACTION_VIEW, privacyUrl.toUri()))
+                                }
+                                ActionRow(stringResource(R.string.help_terms)) {
+                                    context.openSafely(Intent(Intent.ACTION_VIEW, termsUrl.toUri()))
+                                }
+                                Text(
+                                    stringResource(R.string.legal_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                DisclaimerNote(stringResource(R.string.notice_general))
+                                DisclaimerNote(stringResource(R.string.notice_calls))
+                                DisclaimerNote(stringResource(R.string.notice_apps))
+                                DisclaimerNote(stringResource(R.string.notice_location))
+                                DisclaimerNote(stringResource(R.string.notice_delivery))
+                                DisclaimerNote(stringResource(R.string.notice_pin))
+                                DisclaimerNote(stringResource(R.string.notice_home_buttons))
+                                Image(
+                                    painterResource(R.drawable.nonno_wordmark),
+                                    contentDescription = stringResource(R.string.app_name),
+                                    modifier = Modifier.width(Measure.wordmark),
+                                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
+                                )
+                            }
                         }
                     }
-                    ActionRow(stringResource(R.string.allowed_open), go(OptionsViewModel.SECTION_APPS, onAllowed))
-                    Text(stringResource(R.string.options_apps_title), style = MaterialTheme.typography.titleLarge)
-                    InfoNote(
-                        explanation = stringResource(R.string.options_apps_body),
-                        example = stringResource(R.string.example_careful),
-                        limit = stringResource(R.string.limit_careful),
-                    )
-                    ActionRow(stringResource(R.string.careful_play)) { onCareful(CarefulApp.PLAY_STORE) }
-                    ActionRow(stringResource(R.string.careful_facebook)) { onCareful(CarefulApp.FACEBOOK) }
-                    ActionRow(stringResource(R.string.careful_browser)) { onCareful(CarefulApp.BROWSER) }
-                    ActionRow(stringResource(R.string.careful_files)) { onCareful(CarefulApp.FILES) }
-                    ActionRow(stringResource(R.string.careful_settings)) { onCareful(CarefulApp.SETTINGS) }
-                    DisclaimerNote(stringResource(R.string.notice_apps))
-                }
-
-                if (page == OptionsViewModel.SECTION_CALLS) {
-                    SwitchRow(
-                        title = stringResource(R.string.options_silence),
-                        checked = state.silenceRisky,
-                        onCheckedChange = { onToggleSilence() },
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.options_silence_warning),
-                        example = stringResource(R.string.example_silence),
-                    )
-                    DisclaimerNote(stringResource(R.string.notice_calls))
-                    ActionRow(stringResource(R.string.options_numbers), go(OptionsViewModel.SECTION_CALLS, onNumbers))
-                    InfoNote(
-                        explanation = stringResource(R.string.options_numbers_body),
-                        example = stringResource(R.string.example_numbers),
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.ban_always),
-                        example = stringResource(R.string.example_always),
-                    )
-                    ActionRow(stringResource(R.string.ban_always), go(OptionsViewModel.SECTION_CALLS, onAlwaysRing))
-                    InfoNote(
-                        explanation = stringResource(R.string.ban_log_open),
-                        example = stringResource(R.string.example_log),
-                    )
-                    ActionRow(stringResource(R.string.ban_log_open), go(OptionsViewModel.SECTION_CALLS, onQuieted))
-                }
-
-                if (page == OptionsViewModel.SECTION_CALLS) {
-                    Text(stringResource(R.string.delivery_options_title), style = MaterialTheme.typography.titleLarge)
-                    InfoNote(
-                        explanation = stringResource(R.string.delivery_options_body),
-                        short = stringResource(R.string.delivery_options_short),
-                        example = stringResource(R.string.example_delivery),
-                        limit = stringResource(R.string.notice_delivery),
-                    )
-                    ChoiceCards(
-                        listOf(
-                            ChoiceCard(
-                                stringResource(R.string.delivery_options_home),
-                                state.deliveryStart == DeliveryStart.HOME,
-                                { onDeliveryStart(DeliveryStart.HOME) },
-                            ),
-                            ChoiceCard(
-                                stringResource(R.string.delivery_options_pin),
-                                state.deliveryStart == DeliveryStart.PIN,
-                                { onDeliveryStart(DeliveryStart.PIN) },
-                            ),
-                            ChoiceCard(
-                                stringResource(R.string.delivery_options_off),
-                                state.deliveryStart == DeliveryStart.OFF,
-                                { onDeliveryStart(DeliveryStart.OFF) },
-                            ),
-                        ),
-                    )
-                    if (state.record?.role == PhoneRole.HELPER) {
-                        ActionRow(
-                            stringResource(R.string.delivery_send),
-                            go(OptionsViewModel.SECTION_CALLS, onSendDelivery),
-                        )
-                    }
-                }
-
-                if (page == OptionsViewModel.SECTION_FAMILY) {
-                    InfoNote(
-                        explanation = stringResource(R.string.pair_consent_body),
-                        example = stringResource(R.string.example_pair),
-                    )
-                    PairingSection(
-                        state.record,
-                        onPairHome,
-                        onPairHelper,
-                        onShowCode,
-                        onMakeCode,
-                        onCheckCode,
-                        onRemovePairing,
-                        onRememberSection,
-                    )
-                    ActionRow(stringResource(R.string.pin_change), onChangePin)
-                    DisclaimerNote(stringResource(R.string.notice_pin))
-                }
-
-                if (page == OptionsViewModel.SECTION_SAFETY) {
-                    SpecialAccessList(
-                        apps = accessApps,
-                        trusted = trustedApps,
-                        onTrust = onTrustApp,
-                        onChecklist = {
-                            onRememberSection(OptionsViewModel.SECTION_SAFETY)
-                            onChecklist()
-                        },
-                    )
-                    Text(stringResource(R.string.options_sources_title), style = MaterialTheme.typography.titleLarge)
-                    InfoNote(
-                        explanation = stringResource(R.string.options_sources_body),
-                        example = stringResource(R.string.example_sources),
-                    )
-                    sources.forEach { (label, packageName) ->
-                        val allowed = installsFrom(context, packageName)
-                        SwitchRow(
-                            title = stringResource(label),
-                            body = if (allowed == null) stringResource(R.string.options_perm_unavailable) else null,
-                            checked = allowed == true,
-                            enabled = allowed != null,
-                            onCheckedChange = { onUnknownSource(packageName) },
-                        )
-                    }
-                }
-
-                if (page == OptionsViewModel.SECTION_STATUS) {
-                    Text(stringResource(R.string.options_open_settings), style = MaterialTheme.typography.bodyLarge)
-                    SwitchRow(
-                        title = stringResource(R.string.options_perm_notifications),
-                        checked = snapshot.notificationsOn,
-                        onCheckedChange = { wantOn ->
-                            if (wantOn && !notificationsGranted) {
-                                askedPermission = Manifest.permission.POST_NOTIFICATIONS
-                                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            } else {
-                                context.openSafely(notificationSettings(context))
-                            }
-                        },
-                    )
-                    SwitchRow(
-                        title = stringResource(R.string.options_perm_location),
-                        checked = locationOn,
-                        onCheckedChange = { wantOn ->
-                            if (wantOn) {
-                                askedPermission = Manifest.permission.ACCESS_COARSE_LOCATION
-                                permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                            } else {
-                                context.openSafely(appDetails(context))
-                            }
-                        },
-                    )
-                    InfoNote(
-                        explanation = stringResource(R.string.notice_location),
-                        example = stringResource(R.string.example_location),
-                    )
-                    SwitchRow(
-                        title = stringResource(R.string.options_perm_contacts),
-                        checked = contactsOn,
-                        onCheckedChange = { wantOn ->
-                            if (wantOn) {
-                                askedPermission = Manifest.permission.READ_CONTACTS
-                                permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-                            } else {
-                                context.openSafely(appDetails(context))
-                            }
-                        },
-                    )
-                    SwitchRow(
-                        title = stringResource(R.string.options_perm_calls),
-                        body = if (callsOn == null) stringResource(R.string.options_perm_unavailable) else null,
-                        checked = callsOn == true,
-                        enabled = callsOn != null,
-                        onCheckedChange = { openCallRole(context, roleLauncher) },
-                    )
-                    Text(stringResource(R.string.options_defaults), style = MaterialTheme.typography.titleLarge)
-                    SwitchRow(
-                        title = stringResource(R.string.options_switch_home),
-                        body = if (snapshot.homeApp == nonnoName) null else appName(snapshot.homeApp),
-                        checked = snapshot.homeApp == nonnoName,
-                        onCheckedChange = { openHomeRole(context, roleLauncher) },
-                    )
-                    ValueRow(
-                        label = stringResource(R.string.options_phone_app),
-                        value = appName(snapshot.dialerApp),
-                        onClick = { context.openSafely(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) },
-                    )
-                }
-                if (page == OptionsViewModel.SECTION_ABOUT) {
-                    Text(
-                        stringResource(R.string.help_version, BuildConfig.VERSION_NAME, BuildConfig.DISTRIBUTION),
-                        style = NonnoType.body,
-                    )
-                    val privacyUrl = stringResource(R.string.privacy_policy_url)
-                    val termsUrl = stringResource(R.string.terms_url)
-                    ActionRow(stringResource(R.string.help_privacy)) {
-                        context.openSafely(Intent(Intent.ACTION_VIEW, privacyUrl.toUri()))
-                    }
-                    ActionRow(stringResource(R.string.help_terms)) {
-                        context.openSafely(Intent(Intent.ACTION_VIEW, termsUrl.toUri()))
-                    }
-                    Text(stringResource(R.string.legal_title), style = MaterialTheme.typography.titleLarge)
-                    DisclaimerNote(stringResource(R.string.notice_general))
-                    DisclaimerNote(stringResource(R.string.notice_calls))
-                    DisclaimerNote(stringResource(R.string.notice_apps))
-                    DisclaimerNote(stringResource(R.string.notice_location))
-                    DisclaimerNote(stringResource(R.string.notice_delivery))
-                    DisclaimerNote(stringResource(R.string.notice_pin))
-                    DisclaimerNote(stringResource(R.string.notice_home_buttons))
-                    Image(
-                        painterResource(R.drawable.nonno_wordmark),
-                        contentDescription = stringResource(R.string.app_name),
-                        modifier = Modifier.width(Measure.wordmark),
-                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
-                    )
                 }
                 if (page != null && page != OptionsViewModel.SECTION_ABOUT) {
                     WideButton(
@@ -1201,40 +1233,6 @@ private fun themeName(choice: ThemeChoice): Int =
         ThemeChoice.DARK -> R.string.options_theme_name_dark
     }
 
-private fun paletteName(palette: NonnoPalette): Int =
-    when (palette) {
-        NonnoPalette.PETROLEO -> R.string.palette_petroleo
-        NonnoPalette.MARINO -> R.string.palette_marino
-        NonnoPalette.INDIGO -> R.string.palette_indigo
-        NonnoPalette.CIRUELA -> R.string.palette_ciruela
-        NonnoPalette.CACAO -> R.string.palette_cacao
-        NonnoPalette.GRAFITO -> R.string.palette_grafito
-    }
-
-/** A small home button in [palette]: its tone, its border and its medallion, in the current theme. */
-@Composable
-private fun PaletteSample(palette: NonnoPalette) {
-    val dark = LocalNonnoSurfaces.current.dark
-    val shape = RoundedCornerShape(Radius.icon)
-    Row(
-        modifier =
-            Modifier
-                .clip(shape)
-                .background(if (dark) palette.toneNight else palette.tone)
-                .border(Stroke, if (dark) palette.night else palette.full, shape)
-                .padding(Space.xs),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Space.xs),
-    ) {
-        Box(Modifier.size(Space.lg).background(if (dark) palette.night else palette.full, CircleShape))
-        Box(
-            Modifier
-                .size(width = Space.xl, height = Space.xs)
-                .background(if (dark) Cream else palette.ink, RoundedCornerShape(Space.xxs)),
-        )
-    }
-}
-
 private fun textSizeName(size: TextSize): Int =
     when (size) {
         TextSize.NORMAL -> R.string.text_size_normal
@@ -1354,7 +1352,7 @@ private fun FitNote(text: String) {
     Text(text, style = NonnoType.help, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
-private val PREVIEW_CELL = 20.dp
+private val PREVIEW_CELL = Measure.previewCell
 
 private fun fixedLayoutName(layout: FixedLayout): Int =
     when (layout) {

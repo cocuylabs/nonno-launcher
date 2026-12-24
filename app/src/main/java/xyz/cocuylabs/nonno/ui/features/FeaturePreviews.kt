@@ -1,0 +1,169 @@
+package xyz.cocuylabs.nonno.ui.features
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
+import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.home.ClassicIconsSample
+import xyz.cocuylabs.nonno.home.HomeQuietRowSample
+import xyz.cocuylabs.nonno.home.HomeTilesSample
+import xyz.cocuylabs.nonno.ui.Note
+import xyz.cocuylabs.nonno.ui.NoteTone
+import xyz.cocuylabs.nonno.ui.theme.Cream
+import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
+import xyz.cocuylabs.nonno.ui.theme.LocalSystemFontScale
+import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
+import xyz.cocuylabs.nonno.ui.theme.NonnoTheme
+import xyz.cocuylabs.nonno.ui.theme.NonnoType
+import xyz.cocuylabs.nonno.ui.theme.Radius
+import xyz.cocuylabs.nonno.ui.theme.Space
+import xyz.cocuylabs.nonno.ui.theme.Stroke
+import xyz.cocuylabs.nonno.ui.theme.TextSize
+import xyz.cocuylabs.nonno.ui.theme.cappedFontScale
+
+// «Así se ve» for each catalog feature (plan 018). Each one draws the feature's real pieces with fixed
+// sample data and never reads the phone's state, so a preview cannot break its settings page (rule 6).
+
+@Composable
+internal fun HomeModePreview(index: Int) {
+    if (index == 0) HomeTilesSample() else ClassicIconsSample()
+}
+
+@Composable
+internal fun ClassicLockPreview(on: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        ClassicIconsSample()
+        PreviewCaption(stringResource(if (on) R.string.classic_lock_short else R.string.example_lock))
+    }
+}
+
+@Composable
+internal fun TextSizePreview(index: Int) {
+    val size = TextSize.entries.getOrElse(index) { TextSize.NORMAL }
+    val density = LocalDensity.current
+    val surfaces = LocalNonnoSurfaces.current
+    // The phone's own size stays under the chosen one, so the sample shows what the person will see.
+    val systemScale = LocalSystemFontScale.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, cappedFontScale(systemScale, size.scale)),
+    ) {
+        NonnoTheme(darkTheme = surfaces.dark, palette = surfaces.palette) { HomeTilesSample() }
+    }
+}
+
+@Composable
+internal fun ThemePreview(index: Int) {
+    val surfaces = LocalNonnoSurfaces.current
+    val dark =
+        when (index) {
+            1 -> false
+            2 -> true
+            else -> isSystemInDarkTheme()
+        }
+    NonnoTheme(darkTheme = dark, palette = surfaces.palette) { PreviewGround { HomeTilesSample() } }
+}
+
+@Composable
+internal fun ColorPreview(index: Int) {
+    val surfaces = LocalNonnoSurfaces.current
+    val palette = NonnoPalette.entries.getOrElse(index) { NonnoPalette.DEFAULT }
+    NonnoTheme(darkTheme = surfaces.dark, palette = palette) { HomeTilesSample() }
+}
+
+@Composable
+internal fun SilencePreview(on: Boolean) {
+    Note(
+        tone = NoteTone.WARN,
+        title = stringResource(R.string.call_title_orange),
+        body = stringResource(if (on) R.string.example_silence else R.string.call_warning_orange),
+    )
+}
+
+@Composable
+internal fun DeliveryStartPreview(index: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        if (index != 2) HomeQuietRowSample(R.string.delivery_home, R.drawable.ic_tile_delivery)
+        PreviewCaption(
+            stringResource(
+                when (index) {
+                    1 -> R.string.delivery_options_pin
+                    2 -> R.string.delivery_options_off
+                    else -> R.string.delivery_options_home
+                },
+            ),
+        )
+    }
+}
+
+internal fun paletteOptions(): List<FeatureOption> =
+    NonnoPalette.entries.map { palette ->
+        FeatureOption(
+            when (palette) {
+                NonnoPalette.PETROLEO -> R.string.palette_petroleo
+                NonnoPalette.MARINO -> R.string.palette_marino
+                NonnoPalette.INDIGO -> R.string.palette_indigo
+                NonnoPalette.CIRUELA -> R.string.palette_ciruela
+                NonnoPalette.CACAO -> R.string.palette_cacao
+                NonnoPalette.GRAFITO -> R.string.palette_grafito
+            },
+        ) { PaletteSample(palette) }
+    }
+
+/** A small home button in [palette]: its tone, its border and its medallion, in the current theme. */
+@Composable
+internal fun PaletteSample(palette: NonnoPalette) {
+    val dark = LocalNonnoSurfaces.current.dark
+    val shape = RoundedCornerShape(Radius.icon)
+    Row(
+        modifier =
+            Modifier
+                .clip(shape)
+                .background(if (dark) palette.toneNight else palette.tone)
+                .border(Stroke, if (dark) palette.night else palette.full, shape)
+                .padding(Space.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Space.xs),
+    ) {
+        Box(Modifier.size(Space.lg).background(if (dark) palette.night else palette.full, CircleShape))
+        Box(
+            Modifier
+                .size(width = Space.xl, height = Space.xs)
+                .background(if (dark) Cream else palette.ink, RoundedCornerShape(Space.xxs)),
+        )
+    }
+}
+
+@Composable
+private fun PreviewGround(content: @Composable () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(Radius.field))
+            .background(MaterialTheme.colorScheme.background)
+            .padding(Space.sm),
+    ) { content() }
+}
+
+@Composable
+private fun PreviewCaption(text: String) {
+    Text(text, style = NonnoType.help, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}

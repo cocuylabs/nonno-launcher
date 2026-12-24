@@ -116,6 +116,7 @@
     <string name="options_theme_name_system">the phone theme</string>
     <string name="options_theme_name_light">light</string>
     <string name="options_theme_name_dark">dark</string>
+    <string name="feature_preview">This is how it looks</string>
     <string name="options_color">Color</string>
     <string name="options_color_body">For example, the home buttons. Phone stays green and I need help stays red.</string>
     <string name="palette_petroleo">Teal</string>

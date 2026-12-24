@@ -1,0 +1,454 @@
+package xyz.cocuylabs.nonno.ui.features
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.family.OptionsViewModel
+import xyz.cocuylabs.nonno.home.HomeTiles
+
+/** The seven settings pages (`INTEGRATION.md` §1). A new page needs its own entry in `DECISIONS.md`. */
+internal enum class SettingsPage(
+    val section: String,
+    @param:StringRes val title: Int,
+) {
+    HOME(OptionsViewModel.SECTION_HOME, R.string.options_group_home),
+    CALLS(OptionsViewModel.SECTION_CALLS, R.string.options_section_calls),
+    APPS(OptionsViewModel.SECTION_APPS, R.string.options_group_apps),
+    SAFETY(OptionsViewModel.SECTION_SAFETY, R.string.options_group_safety),
+    FAMILY(OptionsViewModel.SECTION_FAMILY, R.string.options_group_family),
+    STATUS(OptionsViewModel.SECTION_STATUS, R.string.options_group_status),
+    ABOUT(OptionsViewModel.SECTION_ABOUT, R.string.options_group_about),
+    ;
+
+    companion object {
+        fun fromSection(section: String?): SettingsPage? = entries.firstOrNull { it.section == section }
+    }
+}
+
+/**
+ * The home band shows one thing at a time: the lowest ordinal wins (`INTEGRATION.md` §1). A new notice takes
+ * its place here, explicitly, so two notices can never claim the same priority.
+ */
+internal enum class BannerSlot {
+    NO_SIGNAL,
+    SILENT,
+    MEDICINE,
+    LOW_BATTERY,
+    DELIVERY,
+    CHECK_IN,
+    TRIAL,
+    WEEKLY_CARD,
+}
+
+/** Where a feature shows on the home screen, if anywhere. */
+internal sealed interface HomePlace {
+    data class Tile(
+        val tileId: String,
+    ) : HomePlace
+
+    data class QuietRow(
+        val tileId: String,
+    ) : HomePlace
+
+    data class Banner(
+        val slot: BannerSlot,
+    ) : HomePlace
+
+    data object Clock : HomePlace
+}
+
+/** One option of a [FeatureControl.Choice]. [drawing] sits above the name, like a color sample. */
+internal data class FeatureOption(
+    @param:StringRes val label: Int,
+    val drawing: (@Composable () -> Unit)? = null,
+)
+
+/**
+ * How a feature is set. A switch or a choice draws its row from the catalog and must bring its
+ * «Así se ve» preview, built from the feature's real pieces. [Screen] opens a list or a detail screen
+ * the page draws itself; its order still comes from the catalog.
+ */
+internal sealed interface FeatureControl {
+    data class Switch(
+        val defaultOn: Boolean,
+        val preview: @Composable (on: Boolean) -> Unit,
+    ) : FeatureControl
+
+    data class Choice(
+        val options: List<FeatureOption>,
+        val defaultIndex: Int,
+        val preview: @Composable (index: Int) -> Unit,
+        val columns: Int = 1,
+    ) : FeatureControl
+
+    data object Screen : FeatureControl
+}
+
+/**
+ * A configurable feature, declared once (plan 018). [explanation], [short], [example] and [limit] are the
+ * «Más sobre esto» note; [example] is also what TalkBack reads for the preview. [defaultNote] says, in words,
+ * what the feature starts as, and [docName] names it, both for `docs/FEATURES.md` (written in Spanish, like the docs).
+ */
+internal data class Feature(
+    val id: String,
+    val page: SettingsPage,
+    val order: Int,
+    val control: FeatureControl,
+    @param:StringRes val title: Int?,
+    @param:StringRes val explanation: Int?,
+    @param:StringRes val short: Int? = null,
+    @param:StringRes val example: Int? = null,
+    @param:StringRes val limit: Int? = null,
+    val places: List<HomePlace> = emptyList(),
+    val docName: String,
+    val defaultNote: String,
+)
+
+internal object FeatureCatalog {
+    const val HOME_MODE = "home_mode"
+    const val CLASSIC_LOCK = "classic_lock"
+    const val CLASSIC_PAGE = "classic_page_layout"
+    const val CLASSIC_FIXED = "classic_fixed_layout"
+    const val HOME_TILES = "home_tiles"
+    const val TEXT_SIZE = "text_size"
+    const val THEME = "theme"
+    const val COLOR = "color"
+    const val PHOTO = "home_photo"
+    const val SILENCE_RISKY = "silence_risky"
+    const val SILENCED_NUMBERS = "silenced_numbers"
+    const val ALWAYS_RING = "always_ring"
+    const val QUIET_LOG = "quiet_log"
+    const val DELIVERY_START = "delivery_start"
+    const val NEW_APPS = "new_apps"
+    const val ALLOWED_APPS = "allowed_apps"
+    const val CAREFUL_APPS = "careful_apps"
+    const val SPECIAL_ACCESS = "special_access"
+    const val UNKNOWN_SOURCES = "unknown_sources"
+    const val PAIRING = "pairing"
+    const val PIN = "pin"
+    const val PERMISSIONS = "permissions"
+    const val DEFAULT_APPS = "default_apps"
+    const val ABOUT = "about"
+
+    val features: List<Feature> =
+        listOf(
+            Feature(
+                HOME_MODE,
+                SettingsPage.HOME,
+                10,
+                FeatureControl.Choice(
+                    listOf(FeatureOption(R.string.home_mode_basic), FeatureOption(R.string.home_mode_classic)),
+                    defaultIndex = 0,
+                    preview = { HomeModePreview(it) },
+                ),
+                title = null,
+                explanation = R.string.home_mode_body,
+                short = R.string.home_mode_short,
+                example = R.string.example_mode,
+                limit = R.string.limit_mode,
+                docName = "Modo del inicio",
+                defaultNote = "Básico",
+            ),
+            Feature(
+                CLASSIC_LOCK,
+                SettingsPage.HOME,
+                20,
+                FeatureControl.Switch(defaultOn = true, preview = { ClassicLockPreview(it) }),
+                title = R.string.classic_lock_title,
+                explanation = R.string.classic_lock_body,
+                short = R.string.classic_lock_short,
+                example = R.string.example_lock,
+                docName = "Bloquear íconos del Clásico",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                CLASSIC_PAGE,
+                SettingsPage.HOME,
+                30,
+                FeatureControl.Screen,
+                title = R.string.classic_page_layout_title,
+                explanation = R.string.classic_page_layout_body,
+                short = R.string.classic_page_layout_short,
+                example = R.string.example_page,
+                docName = "Columnas de las pantallas del Clásico",
+                defaultNote = "Las columnas que caben",
+            ),
+            Feature(
+                CLASSIC_FIXED,
+                SettingsPage.HOME,
+                40,
+                FeatureControl.Screen,
+                title = R.string.classic_fixed_layout_title,
+                explanation = R.string.classic_fixed_layout_body,
+                short = R.string.classic_fixed_layout_short,
+                example = R.string.example_fixed,
+                docName = "Fijas del Clásico",
+                defaultNote = "Una línea de 4",
+            ),
+            Feature(
+                HOME_TILES,
+                SettingsPage.HOME,
+                50,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.tiles_body,
+                short = R.string.tiles_short,
+                example = R.string.example_tiles,
+                places =
+                    listOf(
+                        HomePlace.Tile(HomeTiles.PHONE),
+                        HomePlace.Tile(HomeTiles.MESSAGES),
+                        HomePlace.Tile(HomeTiles.CAMERA),
+                        HomePlace.Tile(HomeTiles.PHOTOS),
+                        HomePlace.Tile(HomeTiles.FAMILY),
+                        HomePlace.Tile(HomeTiles.SOS),
+                        HomePlace.QuietRow(HomeTiles.STORAGE),
+                        HomePlace.QuietRow(HomeTiles.HELP),
+                    ),
+                docName = "Botones del inicio",
+                defaultNote = "El orden de fábrica",
+            ),
+            Feature(
+                TEXT_SIZE,
+                SettingsPage.HOME,
+                60,
+                FeatureControl.Choice(
+                    listOf(
+                        FeatureOption(R.string.text_size_normal),
+                        FeatureOption(R.string.text_size_large),
+                        FeatureOption(R.string.text_size_larger),
+                        FeatureOption(R.string.text_size_largest),
+                    ),
+                    defaultIndex = 0,
+                    preview = { TextSizePreview(it) },
+                ),
+                title = R.string.text_size_title,
+                explanation = R.string.text_size_body,
+                example = R.string.example_text,
+                limit = R.string.limit_text,
+                docName = "Tamaño del texto",
+                defaultNote = "Normal",
+            ),
+            Feature(
+                THEME,
+                SettingsPage.HOME,
+                70,
+                FeatureControl.Choice(
+                    listOf(
+                        FeatureOption(R.string.options_theme_system),
+                        FeatureOption(R.string.options_theme_light),
+                        FeatureOption(R.string.options_theme_dark),
+                    ),
+                    defaultIndex = 0,
+                    preview = { ThemePreview(it) },
+                ),
+                title = R.string.options_theme,
+                explanation = R.string.options_theme_body,
+                example = R.string.example_theme,
+                docName = "Tema",
+                defaultNote = "Tema del teléfono",
+            ),
+            Feature(
+                COLOR,
+                SettingsPage.HOME,
+                80,
+                FeatureControl.Choice(
+                    paletteOptions(),
+                    defaultIndex = 0,
+                    preview = { ColorPreview(it) },
+                    columns = 2,
+                ),
+                title = R.string.options_color,
+                explanation = R.string.options_color_body,
+                example = R.string.options_color_body,
+                docName = "Color",
+                defaultNote = "Petróleo",
+            ),
+            Feature(
+                PHOTO,
+                SettingsPage.HOME,
+                90,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.photo_body,
+                example = R.string.example_photo,
+                docName = "Foto de la familia",
+                defaultNote = "Sin foto",
+            ),
+            Feature(
+                SILENCE_RISKY,
+                SettingsPage.CALLS,
+                10,
+                FeatureControl.Switch(defaultOn = false, preview = { SilencePreview(it) }),
+                title = R.string.options_silence,
+                explanation = R.string.options_silence_warning,
+                example = R.string.example_silence,
+                docName = "Silenciar llamadas con señales de riesgo",
+                defaultNote = "Apagado",
+            ),
+            Feature(
+                SILENCED_NUMBERS,
+                SettingsPage.CALLS,
+                20,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.options_numbers_body,
+                example = R.string.example_numbers,
+                docName = "Números silenciados",
+                defaultNote = "Vacía",
+            ),
+            Feature(
+                ALWAYS_RING,
+                SettingsPage.CALLS,
+                30,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.ban_always,
+                example = R.string.example_always,
+                docName = "Siempre suenan",
+                defaultNote = "Vacía",
+            ),
+            Feature(
+                QUIET_LOG,
+                SettingsPage.CALLS,
+                40,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.ban_log_open,
+                example = R.string.example_log,
+                docName = "Llamadas silenciadas",
+                defaultNote = "—",
+            ),
+            Feature(
+                DELIVERY_START,
+                SettingsPage.CALLS,
+                50,
+                FeatureControl.Choice(
+                    listOf(
+                        FeatureOption(R.string.delivery_options_home),
+                        FeatureOption(R.string.delivery_options_pin),
+                        FeatureOption(R.string.delivery_options_off),
+                    ),
+                    defaultIndex = 0,
+                    preview = { DeliveryStartPreview(it) },
+                ),
+                title = R.string.delivery_options_title,
+                explanation = R.string.delivery_options_body,
+                short = R.string.delivery_options_short,
+                example = R.string.example_delivery,
+                limit = R.string.notice_delivery,
+                places = listOf(HomePlace.QuietRow(HomeTiles.DELIVERY), HomePlace.Banner(BannerSlot.DELIVERY)),
+                docName = "Ventana «espero una entrega»",
+                defaultNote = "Desde el inicio",
+            ),
+            Feature(
+                NEW_APPS,
+                SettingsPage.APPS,
+                10,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.apps_settings_body,
+                short = R.string.apps_settings_short,
+                example = R.string.example_apps_new,
+                limit = R.string.limit_apps_new,
+                docName = "Apps nuevas",
+                defaultNote = "Fuera del inicio hasta que el familiar la permite",
+            ),
+            Feature(
+                ALLOWED_APPS,
+                SettingsPage.APPS,
+                20,
+                FeatureControl.Screen,
+                title = null,
+                explanation = null,
+                docName = "Apps permitidas",
+                defaultNote = "Las de fábrica",
+            ),
+            Feature(
+                CAREFUL_APPS,
+                SettingsPage.APPS,
+                30,
+                FeatureControl.Screen,
+                title = R.string.options_apps_title,
+                explanation = R.string.options_apps_body,
+                example = R.string.example_careful,
+                limit = R.string.limit_careful,
+                docName = "Apps de cuidado",
+                defaultNote = "Play, Facebook, navegador, Archivos, Ajustes",
+            ),
+            Feature(
+                SPECIAL_ACCESS,
+                SettingsPage.SAFETY,
+                10,
+                FeatureControl.Screen,
+                title = null,
+                explanation = null,
+                docName = "Acceso especial y lista de protección",
+                defaultNote = "—",
+            ),
+            Feature(
+                UNKNOWN_SOURCES,
+                SettingsPage.SAFETY,
+                20,
+                FeatureControl.Screen,
+                title = R.string.options_sources_title,
+                explanation = R.string.options_sources_body,
+                example = R.string.example_sources,
+                docName = "Apps de orígenes desconocidos",
+                defaultNote = "El ajuste del teléfono",
+            ),
+            Feature(
+                PAIRING,
+                SettingsPage.FAMILY,
+                10,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.pair_consent_body,
+                example = R.string.example_pair,
+                docName = "Emparejamiento",
+                defaultNote = "Sin familiar",
+            ),
+            Feature(
+                PIN,
+                SettingsPage.FAMILY,
+                20,
+                FeatureControl.Screen,
+                title = null,
+                explanation = null,
+                docName = "Cambiar el PIN",
+                defaultNote = "Sin PIN de fábrica",
+            ),
+            Feature(
+                PERMISSIONS,
+                SettingsPage.STATUS,
+                10,
+                FeatureControl.Screen,
+                title = null,
+                explanation = null,
+                docName = "Permisos",
+                defaultNote = "—",
+            ),
+            Feature(
+                DEFAULT_APPS,
+                SettingsPage.STATUS,
+                20,
+                FeatureControl.Screen,
+                title = R.string.options_defaults,
+                explanation = null,
+                docName = "Apps predeterminadas",
+                defaultNote = "—",
+            ),
+            Feature(
+                ABOUT,
+                SettingsPage.ABOUT,
+                10,
+                FeatureControl.Screen,
+                title = null,
+                explanation = null,
+                docName = "Versión, términos y privacidad",
+                defaultNote = "—",
+            ),
+        )
+
+    fun on(page: SettingsPage): List<Feature> = features.filter { it.page == page }.sortedBy { it.order }
+}
