@@ -1,0 +1,1 @@
+• Backup: salve os ajustes do Nonno num arquivo criptografado, onde quiser, e restaure num telefone novo com um código de 8. Não inclui o PIN nem o pareamento. Em Ajustes → Este telefone → Backup.

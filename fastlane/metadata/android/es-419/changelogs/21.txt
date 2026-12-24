@@ -1,0 +1,1 @@
+• Respaldo: guarda los ajustes de Nonno en un archivo cifrado, donde elijas, y restáuralos en un teléfono nuevo con un código de 8. No incluye el PIN ni el emparejamiento. En Ajustes → Este teléfono → Respaldo.

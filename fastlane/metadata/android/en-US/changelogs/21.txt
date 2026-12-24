@@ -1,0 +1,1 @@
+• Backup: save Nonno's settings in an encrypted file, where you choose, and restore them on a new phone with an 8-symbol code. The PIN and the pairing are not included. In Settings → This phone → Backup.
