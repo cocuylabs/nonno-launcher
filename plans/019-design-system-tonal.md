@@ -1,6 +1,6 @@
 # Plan 019 — Design system Tonal profundo y color principal configurable
 
-**Estado: EN CURSO** (desde el 2026-12-24; paso 1, el kit, publicado y esperando la revisión de JC). Va **primero**, antes del plan 018 (JC, 2026-12-24): así las capturas de referencia del 018 nacen con el aspecto nuevo. Sale en su propia versión.
+**Estado: LISTO PARA PUBLICAR** como 0.4.0 (`versionCode` 4), 2026-12-24. Falta lo de JC: el AAB, Play Console y la prueba con sus papás (ver «Resultado»). HECHO lo pone JC después de esa prueba. Va **primero**, antes del plan 018 (JC, 2026-12-24): así las capturas de referencia del 018 nacen con el aspecto nuevo. Sale en su propia versión.
 
 ## Por qué
 
@@ -24,6 +24,7 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 | D4 | **Una lista medida, no un selector libre:** todo texto pasa 7:1 sobre su fondo, en claro y en oscuro, y todo borde pasa 3:1 | JC, 2026-12-24 |
 | D5 | Va antes del plan 018 | JC, 2026-12-24 |
 | D6 | **El ajuste se llama «Color»**, con la ayuda «Por ejemplo, los botones del inicio.» (era el Abierto) | JC, 2026-12-24 |
+| D8 | **El verde de acción se oscurece** de `#0A6B3F` a `#09623A` (7,3:1 con la crema) para que todo texto pase 7:1. Mismo tono, 8 % más oscuro | JC, 2026-12-24 |
 | D7 | **El reloj y los botones de cada día van centrados** (el medallón arriba y el nombre debajo, al centro). Corrige «nombre a la izquierda» de D1. Las filas tranquilas y la banda siguen como filas, alineadas a la izquierda con su chevron | JC, 2026-12-24, al revisar el kit |
 
 ## Los colores (medidos con WCAG 2.2)
@@ -41,7 +42,7 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 - **Tinta del nombre:** el color mezclado con navy (35 % del color). En oscuro el nombre va en crema.
 - **Borde:** 2 dp en el color pleno. Da 8,7:1 o más contra crema, y en oscuro el color oscuro da 9:1 o más contra noche.
 - **Medallón:** el color pleno con el ícono en crema (en oscuro, el color oscuro con el ícono en noche).
-- **Fijos:** acción `#0A6B3F` / `#7FD9A8`, peligro `#A61B1B` / `#FFB4AB`, aviso `#FFD166`. Crema, navy, noche y los secundarios no cambian. Borde neutro: `#878C99` en claro (3,3:1 sobre crema) y `#9AA6C0` en oscuro.
+- **Fijos:** acción `#09623A` (era `#0A6B3F`; D8) / `#7FD9A8`, peligro `#A61B1B` / `#FFB4AB`, aviso `#FFD166`. Crema, navy, noche y los secundarios no cambian. Borde neutro: `#878C99` en claro (3,3:1 sobre crema) y `#9AA6C0` en oscuro.
 
 ## Cómo se ve Tonal profundo (del lienzo)
 
@@ -97,7 +98,7 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 - **Tono suave** (nuevo, para lo elegido, la nota info y «En orden»): el color al 10 % sobre crema y al 16 % sobre noche. La tinta sobre él da 11:1 o más y la crema en oscuro 11,7:1 o más.
   - Petróleo `#E7EBE7` / `#23374B`; Marino `#E9E9E7` / `#28364D`; Índigo `#EBE9EB` / `#2A344D`; Ciruela `#EFE7E6` / `#31334A`; Cacao `#F0E9E0` / `#323540`; Grafito `#EBE9E4` / `#2C3749`.
   - En oscuro, «Elegido» va en crema: el color oscuro sobre el tono suave queda bajo 7:1 en Índigo y Marino.
-- **Teléfono** (crema sobre `#0A6B3F`) da **6,4:1**. Es un color fijo (D3): pasa AAA como texto grande (24 negrita), no 7:1. Queda anotado; JC decide si se oscurece el verde.
+- **Teléfono** (crema sobre `#0A6B3F`) daba **6,4:1**. JC lo hizo oscurecer (D8): `#09623A` da 7,3:1.
 - **El borde neutro `#878C99`** da 3,3:1 sobre crema pero **2,9:1 sobre el contenedor** `#F3ECDC`. Por eso en Ajustes las tarjetas no llevan borde, y la banda y las filas tranquilas van sobre crema.
 
 ## Texto grande (JC, 2026-12-24, al revisar el kit)
@@ -111,6 +112,44 @@ JC: «en 1.75x se desborda el texto», y los textos que caen en dos líneas ocup
 - **Las filas de Ajustes** bajan el interruptor o el estado debajo del título cuando no caben al lado.
 - **Un botón puede ir en dos líneas, entre palabras.** Nunca se parte una palabra. Esto cambia la regla del brief «etiquetas de botón en una línea»: gana la regla 12 (funciona al 200 %).
 - Verificado en el kit: todas las pantallas y estados a 1, 1,25, 1,5 y 1,75, sin texto fuera de su caja ni de la pantalla.
+
+## Resultado (0.4.0, 2026-12-24)
+
+**Hecho:**
+- Kit y design system publicado en Tonal profundo (versión 8 del artifact), revisado por JC: centrado (D7), «Color» (D6), texto grande, verde más oscuro (D8).
+- `NonnoPalette` (seis colores), `NonnoSurfaces` por paleta, `NonnoTheme(palette)`, `FamilySettings.palette` (`KEY_PALETTE`; ausente o corrupto da Petróleo), la fila «Color» en Inicio y apariencia con muestra por color.
+- Inicio Básico en tono con medallón y nombre centrado; Teléfono y Necesito ayuda sólidos; filas tranquilas y la puerta de Ayuda con borde neutro y chevron; reloj con el día en el color; la banda de la entrega en tono ámbar; Ajustes sobre el contenedor, en tarjetas.
+- Interlineado ajustado y títulos que crecen menos (`nonlinearSize`, `nonnoTypography`).
+- `PaletteContrastTest` (todo texto 7:1, todo borde 3:1) y `NonlinearScaleTest`. 163 pruebas.
+
+**Comprobado:** spotlessCheck, pruebas de `play` y `foss`, lint de los dos, `assemblePlayRelease` y `assembleFossRelease`. En emulador (Pixel, API 34): Básico en Petróleo, Cacao y Ciruela oscuro a 1,75×, un valor corrupto que cae en Petróleo, el Clásico con foto de antes intacto tras instalar encima, Ajustes en tarjetas y la fila «Color» cambiando el teléfono al toque.
+
+**Sin comprobar todavía:** TalkBack en la fila «Color», los seis colores en el Clásico, actualizar desde el AAB 0.3.0 de Play (se probó instalando encima de datos viejos), y el APK de release firmado (sin `keystore.properties` sale sin firma).
+
+**Las 15 reglas:**
+1. Ante la duda, lo más seguro: Petróleo por defecto; la lista está medida.
+2. Sin pantallas nuevas; Volver no cambia.
+3. No toca el rol de inicio.
+4. Teléfono y Ayuda siguen igual de alcanzables; la puerta de Ayuda sigue cuando Ayuda está oculta.
+5. No toca el filtro de llamadas.
+6. Un color corrupto o ausente da Petróleo (prueba y emulador).
+7. No toca el PIN ni la recuperación.
+8. El color se cambia otra vez cuando se quiera.
+9. Se cambia en Ajustes, detrás del PIN.
+10. Sin permiso de Internet; el color se guarda en las preferencias privadas.
+11. Las notas de la versión dicen solo lo que cambia.
+12. Todo texto a 7:1 y todo borde a 3:1 (prueba); el color nunca es la única señal (cada botón conserva nombre e ícono); 1,75× en claro y oscuro sin desbordes. Falta TalkBack.
+13. Quien actualiza queda en Petróleo y con sus ajustes.
+14. Textos en en, es y pt-BR; lint `MissingTranslation` pasa.
+15. Todo usa las mismas piezas y tokens.
+
+**`INTEGRATION.md` §4:** lugar y fila de Ajustes existentes (Inicio y apariencia → Color, Petróleo por defecto); Básico y Clásico, con y sin foto; textos en los tres idiomas; sin notificación, permiso ni banda nuevos. El catálogo, «Así se ve» y las capturas de referencia llegan con el plan 018, que pasa esta fila al catálogo.
+
+**Le toca a JC:**
+1. `./gradlew bundlePlayRelease` con `keystore.properties`, y subir `app-play-release.aab` a Play Console (prueba interna primero, si quieres).
+2. Pegar las notas de `fastlane/metadata/android/{en-US,es-419,pt-BR}/changelogs/4.txt`.
+3. Probar en los teléfonos de tus papás (Google Phone y Samsung Phone): ¿reconocen los botones igual de rápido? Probar también un color que no sea Petróleo, el modo oscuro y TalkBack en «Color».
+4. Con el okay, la etiqueta `v0.4.0` y marcar el plan como HECHO.
 
 ## Abierto
 

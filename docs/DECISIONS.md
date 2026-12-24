@@ -945,3 +945,9 @@ Decisiones de JC del 2026-12-24.
 - **La foto puede ser un carrusel de fotos que elige el familiar**, en las tres maneras. En la vista grande hay botones «Anterior» y «Siguiente», con el número de la foto en texto; deslizar no es obligatorio (regla 12).
   - Absorbe la «rotación de fotos de fondo» que estaba en `ROADMAP.md` → Después.
   - Siguen abiertos el máximo de fotos (propuesta: 10) y la frecuencia por defecto (propuesta: «Cada día»).
+
+## 2026-12-24 — 0.4.0: Tonal profundo y el color configurable (plan 019)
+
+- **El verde de acción se oscurece** de `#0A6B3F` a `#09623A` (JC: «oscurécelos»). La crema sobre él pasa de 6,4:1 a 7,3:1, así que todo texto de Nonno pasa 7:1. El rojo ya pasaba (7,3:1).
+- **0.4.0 (`versionCode` 4) queda lista para publicar.** Pasó las 15 reglas y la lista de `INTEGRATION.md` §4; el resultado está en el plan 019. Sin permisos nuevos, sin cambio en los datos que se tocan (el color se guarda en las preferencias privadas), así que `PRIVACY.md` no cambia.
+- **Riesgos que quedan:** TalkBack en la fila «Color» sin probar, y la prueba en los teléfonos de los papás pendiente, como en 0.2.0 y 0.3.0.

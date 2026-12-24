@@ -8,7 +8,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
 - **Repo:** `main` = `origin/main` = `c186cee`. CI verde. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
-- **Build (2026-12-16):** pruebas, lint y los APK de release de los dos sabores pasan. 158 pruebas.
+- **Build (2026-12-24):** pruebas, lint y los APK de release de los dos sabores pasan sobre 0.4.0. 163 pruebas.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
 
@@ -18,7 +18,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 
 ## En curso
 
-El [plan 019](../plans/019-design-system-tonal.md) (Tonal profundo y color configurable). **Paso 1 hecho:** el kit de `design/system/` y el design system publicado «Nonno Launcher Design System» están en Tonal profundo con los seis colores. **Espera la revisión de JC** antes de tocar el código de UI (`INTEGRATION.md` §3). Después el [018](../plans/018-base-de-integracion.md) (base de integración), el [020](../plans/020-prueba-gratis.md) (prueba gratis de 7 días) y el [001](../plans/001-rechazar-numeros.md) (rechazar números). La exploración del diseño está en el lienzo «Nonno · Pasada al design system».
+- **[Plan 019](../plans/019-design-system-tonal.md), LISTO PARA PUBLICAR como 0.4.0** (`versionCode` 4): Tonal profundo con seis colores y la fila «Color». Pruebas, lint y los release de los dos sabores pasan (163 pruebas). Falta lo de JC: el AAB, Play Console y la prueba con sus papás (lista en el plan, «Resultado»).
+- Lo siguiente es el [018](../plans/018-base-de-integracion.md) (base de integración), después el [020](../plans/020-prueba-gratis.md) y el [001](../plans/001-rechazar-numeros.md).
 
 ## Falta (abierto)
 

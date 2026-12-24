@@ -696,3 +696,15 @@ Pídele a quien te ayuda con el teléfono que lo empareje: Ayuda y luego Ajustes
 ## `sos_no_helper_body_no_phone` (cambia)
 
 Pídele a quien te ayuda con el teléfono que lo empareje: Ayuda y luego Ajustes de Nonno.
+
+## `options_color` (0.4.0, plan 019)
+
+Color
+
+## `options_color_body` (0.4.0, plan 019)
+
+Por ejemplo, los botones del inicio. Teléfono sigue verde y Necesito ayuda sigue roja.
+
+## `palette_*` (0.4.0, plan 019)
+
+Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «Teal».
