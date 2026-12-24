@@ -13,6 +13,8 @@ class NonnoApp : Application() {
         container = AppContainer(this)
         container.appWatch.start()
         container.deliveryWindows.ensureScheduled()
+        container.trialStore.startIfNeeded()
+        container.trialStore.markPurchasedWhilePaidUpfront(BuildConfig.PAID_UPFRONT)
     }
 
     companion object {

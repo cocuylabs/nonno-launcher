@@ -25,8 +25,8 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 
 ### Ajustes, por página
 
-| Página | Posición | Función | Control | En el inicio | Valor por defecto |
-| --- | --- | --- | --- | --- | --- |
+| Página | Posición | Función | Control | En el inicio | Valor por defecto | Al vencer la prueba |
+| --- | --- | --- | --- | --- | --- | --- |
 | Inicio y apariencia | 10 | Modo del inicio | Básico, Clásico, con «Así se ve» | — | Básico |
 | Inicio y apariencia | 20 | Bloquear íconos del Clásico | Interruptor, con «Así se ve» | — | Encendido |
 | Inicio y apariencia | 30 | Columnas de las pantallas del Clásico | Pantalla o lista | — | Las columnas que caben |

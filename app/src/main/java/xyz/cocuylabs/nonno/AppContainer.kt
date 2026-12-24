@@ -20,6 +20,7 @@ import xyz.cocuylabs.nonno.help.PinStore
 import xyz.cocuylabs.nonno.help.SharedPrefsPinAttemptStore
 import xyz.cocuylabs.nonno.help.SharedPrefsPinRecordStore
 import xyz.cocuylabs.nonno.home.HomeBackground
+import xyz.cocuylabs.nonno.trial.TrialStore
 
 class AppContainer(
     context: Context,
@@ -42,4 +43,5 @@ class AppContainer(
     internal val appWatch: AppWatch = AppWatch(appContext, quarantineStore, appDirectory)
     internal val safetyStore: SafetyStore = SafetyStore(appContext)
     internal val accessWatch: AccessWatch = AccessWatch(appContext, safetyStore)
+    internal val trialStore: TrialStore = TrialStore(appContext)
 }

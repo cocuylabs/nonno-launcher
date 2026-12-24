@@ -85,6 +85,21 @@ internal sealed interface FeatureControl {
 }
 
 /**
+ * What changing a feature needs once the trial ran out (plan 020, D3). What protects the person never turns off
+ * either way; this is only about the helper changing settings.
+ */
+internal enum class AfterTrial {
+    /** Changing it asks for the purchase. */
+    LOCKED,
+
+    /** Its screen both changes things (asks for the purchase) and undoes them (always free). */
+    MIXED,
+
+    /** Always free: it only shows something, opens the phone's own settings, or undoes. */
+    FREE,
+}
+
+/**
  * A configurable feature, declared once (plan 018). [explanation], [short], [example] and [limit] are the
  * «Más sobre esto» note; [example] is also what TalkBack reads for the preview. [defaultNote] says, in words,
  * what the feature starts as, and [docName] names it, both for `docs/FEATURES.md` (written in Spanish, like the docs).
@@ -100,6 +115,7 @@ internal data class Feature(
     @param:StringRes val example: Int? = null,
     @param:StringRes val limit: Int? = null,
     val places: List<HomePlace> = emptyList(),
+    val afterTrial: AfterTrial,
     val docName: String,
     val defaultNote: String,
 )
@@ -146,6 +162,7 @@ internal object FeatureCatalog {
                 short = R.string.home_mode_short,
                 example = R.string.example_mode,
                 limit = R.string.limit_mode,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Modo del inicio",
                 defaultNote = "Básico",
             ),
@@ -158,6 +175,7 @@ internal object FeatureCatalog {
                 explanation = R.string.classic_lock_body,
                 short = R.string.classic_lock_short,
                 example = R.string.example_lock,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Bloquear íconos del Clásico",
                 defaultNote = "Encendido",
             ),
@@ -170,6 +188,7 @@ internal object FeatureCatalog {
                 explanation = R.string.classic_page_layout_body,
                 short = R.string.classic_page_layout_short,
                 example = R.string.example_page,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Columnas de las pantallas del Clásico",
                 defaultNote = "Las columnas que caben",
             ),
@@ -182,6 +201,7 @@ internal object FeatureCatalog {
                 explanation = R.string.classic_fixed_layout_body,
                 short = R.string.classic_fixed_layout_short,
                 example = R.string.example_fixed,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Fijas del Clásico",
                 defaultNote = "Una línea de 4",
             ),
@@ -205,6 +225,7 @@ internal object FeatureCatalog {
                         HomePlace.QuietRow(HomeTiles.STORAGE),
                         HomePlace.QuietRow(HomeTiles.HELP),
                     ),
+                afterTrial = AfterTrial.MIXED,
                 docName = "Botones del inicio",
                 defaultNote = "El orden de fábrica",
             ),
@@ -226,6 +247,7 @@ internal object FeatureCatalog {
                 explanation = R.string.text_size_body,
                 example = R.string.example_text,
                 limit = R.string.limit_text,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Tamaño del texto",
                 defaultNote = "Normal",
             ),
@@ -245,6 +267,7 @@ internal object FeatureCatalog {
                 title = R.string.options_theme,
                 explanation = R.string.options_theme_body,
                 example = R.string.example_theme,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Tema",
                 defaultNote = "Tema del teléfono",
             ),
@@ -261,6 +284,7 @@ internal object FeatureCatalog {
                 title = R.string.options_color,
                 explanation = R.string.options_color_body,
                 example = R.string.options_color_body,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Color",
                 defaultNote = "Petróleo",
             ),
@@ -272,6 +296,7 @@ internal object FeatureCatalog {
                 title = null,
                 explanation = R.string.photo_body,
                 example = R.string.example_photo,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Foto de la familia",
                 defaultNote = "Sin foto",
             ),
@@ -283,6 +308,7 @@ internal object FeatureCatalog {
                 title = R.string.options_silence,
                 explanation = R.string.options_silence_warning,
                 example = R.string.example_silence,
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Silenciar llamadas con señales de riesgo",
                 defaultNote = "Apagado",
             ),
@@ -294,6 +320,7 @@ internal object FeatureCatalog {
                 title = null,
                 explanation = R.string.options_numbers_body,
                 example = R.string.example_numbers,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Números silenciados",
                 defaultNote = "Vacía",
             ),
@@ -305,6 +332,7 @@ internal object FeatureCatalog {
                 title = null,
                 explanation = R.string.ban_always,
                 example = R.string.example_always,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Siempre suenan",
                 defaultNote = "Vacía",
             ),
@@ -316,6 +344,7 @@ internal object FeatureCatalog {
                 title = null,
                 explanation = R.string.ban_log_open,
                 example = R.string.example_log,
+                afterTrial = AfterTrial.FREE,
                 docName = "Llamadas silenciadas",
                 defaultNote = "—",
             ),
@@ -338,6 +367,7 @@ internal object FeatureCatalog {
                 example = R.string.example_delivery,
                 limit = R.string.notice_delivery,
                 places = listOf(HomePlace.QuietRow(HomeTiles.DELIVERY), HomePlace.Banner(BannerSlot.DELIVERY)),
+                afterTrial = AfterTrial.LOCKED,
                 docName = "Ventana «espero una entrega»",
                 defaultNote = "Desde el inicio",
             ),
@@ -351,6 +381,7 @@ internal object FeatureCatalog {
                 short = R.string.apps_settings_short,
                 example = R.string.example_apps_new,
                 limit = R.string.limit_apps_new,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Apps nuevas",
                 defaultNote = "Fuera del inicio hasta que el familiar la permite",
             ),
@@ -361,6 +392,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = null,
                 explanation = null,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Apps permitidas",
                 defaultNote = "Las de fábrica",
             ),
@@ -373,6 +405,7 @@ internal object FeatureCatalog {
                 explanation = R.string.options_apps_body,
                 example = R.string.example_careful,
                 limit = R.string.limit_careful,
+                afterTrial = AfterTrial.FREE,
                 docName = "Apps de cuidado",
                 defaultNote = "Play, Facebook, navegador, Archivos, Ajustes",
             ),
@@ -383,6 +416,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = null,
                 explanation = null,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Acceso especial y lista de protección",
                 defaultNote = "—",
             ),
@@ -394,6 +428,7 @@ internal object FeatureCatalog {
                 title = R.string.options_sources_title,
                 explanation = R.string.options_sources_body,
                 example = R.string.example_sources,
+                afterTrial = AfterTrial.FREE,
                 docName = "Apps de orígenes desconocidos",
                 defaultNote = "El ajuste del teléfono",
             ),
@@ -405,6 +440,7 @@ internal object FeatureCatalog {
                 title = null,
                 explanation = R.string.pair_consent_body,
                 example = R.string.example_pair,
+                afterTrial = AfterTrial.MIXED,
                 docName = "Emparejamiento",
                 defaultNote = "Sin familiar",
             ),
@@ -415,6 +451,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = null,
                 explanation = null,
+                afterTrial = AfterTrial.FREE,
                 docName = "Cambiar el PIN",
                 defaultNote = "Sin PIN de fábrica",
             ),
@@ -425,6 +462,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = null,
                 explanation = null,
+                afterTrial = AfterTrial.FREE,
                 docName = "Permisos",
                 defaultNote = "—",
             ),
@@ -435,6 +473,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = R.string.options_defaults,
                 explanation = null,
+                afterTrial = AfterTrial.FREE,
                 docName = "Apps predeterminadas",
                 defaultNote = "—",
             ),
@@ -445,6 +484,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = null,
                 explanation = null,
+                afterTrial = AfterTrial.FREE,
                 docName = "Versión, términos y privacidad",
                 defaultNote = "—",
             ),

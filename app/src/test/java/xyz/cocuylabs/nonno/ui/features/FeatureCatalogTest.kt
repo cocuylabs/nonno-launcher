@@ -50,6 +50,24 @@ class FeatureCatalogTest {
     }
 
     @Test
+    fun undoingNeverNeedsThePurchase() {
+        // Plan 020, D3: accepting a number again, removing an app, unpairing, removing the photo and changing
+        // the PIN stay free after the trial.
+        val undo =
+            setOf(
+                FeatureCatalog.SILENCED_NUMBERS,
+                FeatureCatalog.NEW_APPS,
+                FeatureCatalog.ALLOWED_APPS,
+                FeatureCatalog.PAIRING,
+                FeatureCatalog.PHOTO,
+                FeatureCatalog.PIN,
+                FeatureCatalog.HOME_TILES,
+            )
+        val locked = features.filter { it.id in undo && it.afterTrial == AfterTrial.LOCKED }.map { it.id }
+        assertEquals(emptyList(), locked)
+    }
+
+    @Test
     fun aChoiceStartsOnOneOfItsOptions() {
         features.forEach { f ->
             val control = f.control
@@ -116,8 +134,10 @@ class FeatureCatalogTest {
         out.appendLine()
         out.appendLine("### Ajustes, por página")
         out.appendLine()
-        out.appendLine("| Página | Posición | Función | Control | En el inicio | Valor por defecto |")
-        out.appendLine("| --- | --- | --- | --- | --- | --- |")
+        out.appendLine(
+            "| Página | Posición | Función | Control | En el inicio | Valor por defecto | Al vencer la prueba |",
+        )
+        out.appendLine("| --- | --- | --- | --- | --- | --- | --- |")
         SettingsPage.entries.forEach { page ->
             FeatureCatalog.on(page).forEach { f ->
                 val control =
@@ -144,6 +164,13 @@ class FeatureCatalogTest {
         out.appendLine()
         return out.toString()
     }
+
+    private fun afterTrial(a: AfterTrial): String =
+        when (a) {
+            AfterTrial.LOCKED -> "Cambiarlo pide la compra"
+            AfterTrial.MIXED -> "Cambiar pide la compra; deshacer, no"
+            AfterTrial.FREE -> "Libre"
+        }
 
     private fun place(p: HomePlace): String =
         when (p) {

@@ -44,11 +44,15 @@ android {
         create("play") {
             dimension = "distribution"
             buildConfigField("String", "DISTRIBUTION", "\"play\"")
+            // Plan 020: true while Play sells Nonno upfront, so every install counts as bought.
+            buildConfigField("boolean", "PAID_UPFRONT", "true")
         }
         // Same features, built from source with no store dependencies.
         create("foss") {
             dimension = "distribution"
             buildConfigField("String", "DISTRIBUTION", "\"foss\"")
+            // foss has every feature, no trial and no purchase.
+            buildConfigField("boolean", "PAID_UPFRONT", "true")
         }
     }
 
