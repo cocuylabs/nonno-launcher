@@ -128,6 +128,77 @@ internal fun PhoneNoticePreview(
     }
 }
 
+/** A stand-in for the family photo: the previews never read the real one (rule 6). */
+@Composable
+private fun SamplePhoto(
+    modifier: Modifier,
+    shape: androidx.compose.ui.graphics.Shape,
+) {
+    val surfaces = LocalNonnoSurfaces.current
+    Box(
+        modifier.clip(shape).background(surfaces.tone).border(Stroke, surfaces.toneEdge, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            androidx.compose.ui.res
+                .painterResource(R.drawable.ic_tile_family),
+            contentDescription = null,
+            tint = surfaces.medal,
+            modifier = Modifier.size(Space.xxl),
+        )
+    }
+}
+
+@Composable
+internal fun PhotoPlacePreview(index: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        when (index) {
+            0 -> {
+                PreviewCaption(stringResource(R.string.photo_place_background))
+            }
+
+            1 -> {
+                SamplePhoto(
+                    Modifier.fillMaxWidth().size(height = Space.xxl * 2, width = Space.xxl),
+                    RoundedCornerShape(Radius.tile),
+                )
+            }
+
+            else -> {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Space.md),
+                ) {
+                    SamplePhoto(Modifier.size(Space.xxl + Space.lg), CircleShape)
+                    Text("10:42", style = NonnoType.title)
+                }
+            }
+        }
+        HomeTilesSample()
+    }
+}
+
+@Composable
+internal fun PhotoLockPreview(on: Boolean) {
+    val shape = RoundedCornerShape(Radius.card)
+    Box(Modifier.fillMaxWidth().size(height = Space.xxl * 3, width = Space.xxl), contentAlignment = Alignment.Center) {
+        if (on) {
+            SamplePhoto(Modifier.fillMaxWidth().size(height = Space.xxl * 3, width = Space.xxl), shape)
+        } else {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .size(
+                        height = Space.xxl * 3,
+                        width = Space.xxl,
+                    ).clip(shape)
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+            )
+        }
+        Text("10:42", style = NonnoType.title)
+    }
+}
+
 internal fun paletteOptions(): List<FeatureOption> =
     NonnoPalette.entries.map { palette ->
         FeatureOption(

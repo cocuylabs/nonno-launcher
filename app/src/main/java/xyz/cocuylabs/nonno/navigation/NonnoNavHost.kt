@@ -75,6 +75,7 @@ import xyz.cocuylabs.nonno.home.HomeTile
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
+import xyz.cocuylabs.nonno.home.PhotoScreen
 
 @Serializable
 data object HomeKey : NavKey
@@ -131,6 +132,9 @@ data object FamilyKey : NavKey
 
 @Serializable
 data object SosKey : NavKey
+
+@Serializable
+data object PhotoKey : NavKey
 
 @Serializable
 data class SendKey(
@@ -236,6 +240,7 @@ fun NonnoNavHost(container: AppContainer) {
                     val fixedLayout by container.familySettings.fixedLayout.collectAsState()
                     val pageLayout by container.familySettings.pageLayout.collectAsState()
                     val phoneNotices by container.familySettings.phoneNotices.collectAsState()
+                    val photoPlace by container.familySettings.photoPlace.collectAsState()
                     val factory = remember { container.appDirectory.factoryPackages() }
                     val extras =
                         remember(watch.approved, factory) {
@@ -252,8 +257,8 @@ fun NonnoNavHost(container: AppContainer) {
                                 onHide = { id -> container.familySettings.hideHomeTile(id, extras) },
                                 canUninstall = { id -> HomeTiles.packageOf(id) in extras },
                                 onUninstall = { id -> HomeTiles.packageOf(id)?.let(container.appDirectory::uninstall) },
-                                onPickPhoto = { uri -> container.homeBackground.save(resolver, uri) },
-                                onRemovePhoto = { container.homeBackground.clear() },
+                                onPickPhoto = { uri -> container.familyPhoto.pick(resolver, uri) },
+                                onRemovePhoto = container.familyPhoto::remove,
                             )
                         }
                     val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
@@ -299,6 +304,8 @@ fun NonnoNavHost(container: AppContainer) {
                             classicLayout = layout,
                             classicDragLocked = classicDragLocked,
                             noticeToggles = phoneNotices,
+                            photoPlace = photoPlace,
+                            onOpenPhoto = { backStack.add(PhotoKey) },
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
                             onClassicDrop = { id, drop ->
@@ -520,6 +527,10 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<PhotoKey> {
+                    val photo by container.homeBackground.photo.collectAsState()
+                    PhotoScreen(photo = photo, onBack = { backStack.removeLastOrNull() })
                 }
                 entry<SosKey> {
                     val tiles by container.familySettings.homeTiles.collectAsState()
@@ -753,6 +764,8 @@ private fun OptionsRoute(
         }
     val context = LocalContext.current
     val background by container.homeBackground.photo.collectAsState()
+    val photoPlace by container.familySettings.photoPlace.collectAsState()
+    val photoOnLockScreen by container.familySettings.photoOnLockScreen.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
     val pendingApps =
         watch.pending
@@ -833,8 +846,12 @@ private fun OptionsRoute(
             viewModel.setFixedLayout(layout, extras)
         },
         hasPhoto = background != null,
-        onPickPhoto = { uri -> container.homeBackground.save(context.contentResolver, uri) },
-        onRemovePhoto = container.homeBackground::clear,
+        onPickPhoto = { uri -> container.familyPhoto.pick(context.contentResolver, uri) },
+        onRemovePhoto = container.familyPhoto::remove,
+        photoPlace = photoPlace,
+        onPhotoPlace = container.familySettings::setPhotoPlace,
+        photoOnLockScreen = photoOnLockScreen,
+        onPhotoOnLockScreen = container.familyPhoto::setOnLockScreen,
         onCareful = {
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
             onCareful(it)

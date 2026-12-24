@@ -36,6 +36,8 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Inicio y apariencia | 70 | Tema | Tema del teléfono, Claro, Oscuro, con «Así se ve» | — | Tema del teléfono |
 | Inicio y apariencia | 80 | Color | Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito, con «Así se ve» | — | Petróleo |
 | Inicio y apariencia | 90 | Foto de la familia | Pantalla o lista | — | Sin foto |
+| Inicio y apariencia | 92 | Dónde va la foto | De fondo, Arriba, en su marco, Junto al reloj, con «Así se ve» | Reloj | Junto al reloj (quien ya tenía foto de fondo, de fondo) |
+| Inicio y apariencia | 94 | Ponerla también en la pantalla de bloqueo | Interruptor, con «Así se ve» | — | Apagado |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
 | Llamadas | 20 | Números silenciados y rechazados | Pantalla o lista | — | Vacía |
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |
@@ -87,16 +89,14 @@ El familiar los agrega, ordena y oculta en «Botones del inicio». Ninguno apare
 | Qué | Plan | Valor por defecto |
 | --- | --- | --- |
 | «por la mañana», «por la tarde»… | 011 | Encendido en el Básico (propuesta) |
-| La foto de la familia junto al reloj (F3) | 021 | La manera por defecto cuando hay foto |
 
 ### Ajustes, por página
 
 | Página | Función | Plan | Control | Valor por defecto |
 | --- | --- | --- | --- | --- |
 | Inicio y apariencia | Color | 019 | Petróleo, Marino, Índigo, Ciruela, Cacao o Grafito | Petróleo |
-| Inicio y apariencia | Foto de la familia | Existe; 021 suma las maneras | Elegir, ordenar o quitar las fotos (una o un carrusel); de fondo, en su marco o junto al reloj; en el marco y junto al reloj, un toque la abre en grande con Volver, y con más de una, «Anterior» y «Siguiente» | Sin foto; con foto, junto al reloj (quien ya tiene foto de fondo, de fondo) |
+| Inicio y apariencia | El carrusel de fotos | 021 | Elegir y ordenar varias fotos; «Anterior» y «Siguiente» en la foto en grande | Una sola foto |
 | Inicio y apariencia | Cambiar la foto (con más de una) | 021 | Cada hora, cada día o al encender la pantalla | Cada día (propuesta) |
-| Inicio y apariencia | Ponerla también en la pantalla de bloqueo | 021 | Interruptor | Apagado |
 | Inicio y apariencia | Decir el momento del día | 011 | Interruptor | Encendido en el Básico (propuesta) |
 | Inicio y apariencia | Leer en voz alta | 009 | No, con «Escuchar» o solo | No |
 | Inicio y apariencia | Ignorar toques repetidos | 012 | No, medio segundo o un segundo | No |

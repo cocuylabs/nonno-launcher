@@ -131,6 +131,8 @@ internal object FeatureCatalog {
     const val THEME = "theme"
     const val COLOR = "color"
     const val PHOTO = "home_photo"
+    const val PHOTO_PLACE = "photo_place"
+    const val PHOTO_LOCK = "photo_lock_screen"
     const val SILENCE_RISKY = "silence_risky"
     const val SILENCED_NUMBERS = "silenced_numbers"
     const val ALWAYS_RING = "always_ring"
@@ -303,6 +305,38 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.MIXED,
                 docName = "Foto de la familia",
                 defaultNote = "Sin foto",
+            ),
+            Feature(
+                PHOTO_PLACE,
+                SettingsPage.HOME,
+                92,
+                FeatureControl.Choice(
+                    listOf(
+                        FeatureOption(R.string.photo_place_background),
+                        FeatureOption(R.string.photo_place_frame),
+                        FeatureOption(R.string.photo_place_clock),
+                    ),
+                    defaultIndex = 2,
+                    preview = { PhotoPlacePreview(it) },
+                ),
+                title = R.string.photo_place_title,
+                explanation = R.string.photo_place_body,
+                limit = R.string.photo_place_frame_limit,
+                places = listOf(HomePlace.Clock),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Dónde va la foto",
+                defaultNote = "Junto al reloj (quien ya tenía foto de fondo, de fondo)",
+            ),
+            Feature(
+                PHOTO_LOCK,
+                SettingsPage.HOME,
+                94,
+                FeatureControl.Switch(defaultOn = false, preview = { PhotoLockPreview(it) }),
+                title = R.string.photo_lock_title,
+                explanation = R.string.photo_lock_body,
+                afterTrial = AfterTrial.MIXED,
+                docName = "Ponerla también en la pantalla de bloqueo",
+                defaultNote = "Apagado",
             ),
             Feature(
                 SILENCE_RISKY,

@@ -569,4 +569,17 @@
     <string name="status_battery_unknown">Battery: unknown</string>
     <string name="status_sound_on">Sound: on</string>
     <string name="status_sound_off">Sound: silent</string>
+    <string name="photo_open">See the photo full screen</string>
+    <string name="photo_description">The family photo</string>
+    <string name="photo_gone">The photo is no longer on this phone.</string>
+    <string name="photo_place_title">Where the photo goes</string>
+    <string name="photo_place_body">Behind everything, on top in its frame, or in a circle by the clock. In the frame or by the clock, a tap shows it full screen.</string>
+    <string name="photo_place_background">Behind everything</string>
+    <string name="photo_place_frame">On top, in its frame</string>
+    <string name="photo_place_clock">By the clock</string>
+    <string name="photo_place_frame_limit">With the photo on top, the home shows the first 4 buttons. You choose them in Home buttons. The Classic home puts it by the clock.</string>
+    <string name="photo_lock_title">Put it on the lock screen too</string>
+    <string name="photo_lock_body">This changes the phone\'s own lock screen, not only Nonno. Turning it off goes back to the phone\'s factory lock screen.</string>
+    <string name="photo_lock_failed">This phone did not let Nonno change the lock screen.</string>
+    <string name="photo_lock_needs_photo">Choose a photo first.</string>
 </resources>

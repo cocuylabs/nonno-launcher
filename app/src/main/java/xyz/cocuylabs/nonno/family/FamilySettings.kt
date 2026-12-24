@@ -11,6 +11,7 @@ import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
+import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
 import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
 import xyz.cocuylabs.nonno.ui.theme.TextSize
@@ -47,6 +48,8 @@ class FamilySettings(
     private val _textSize = MutableStateFlow(readTextSize())
     private val _palette = MutableStateFlow(readPalette())
     private val _phoneNotices = MutableStateFlow(readPhoneNotices())
+    private val _photoPlace = MutableStateFlow(PhotoPlace.CLOCK)
+    private val _photoOnLockScreen = MutableStateFlow(prefs.getBoolean(KEY_PHOTO_LOCK, false))
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
@@ -72,9 +75,33 @@ class FamilySettings(
     /** Plan 004: the home band warns about silence, airplane mode and low battery. All start on. */
     val phoneNotices: StateFlow<PhoneNoticeToggles> = _phoneNotices.asStateFlow()
 
+    /** Plan 021: where the family photo shows. Settled once at startup by [settlePhotoPlace]. */
+    val photoPlace: StateFlow<PhotoPlace> = _photoPlace.asStateFlow()
+
+    /** Plan 021: the same photo on the phone's lock screen. Off until the helper turns it on. */
+    val photoOnLockScreen: StateFlow<Boolean> = _photoOnLockScreen.asStateFlow()
+
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
         _theme.value = choice
+    }
+
+    /** Reads the stored place, or settles it once from whether a background photo was already there. */
+    fun settlePhotoPlace(hadPhotoBefore: Boolean) {
+        val stored = runCatching { prefs.getString(KEY_PHOTO_PLACE, null) }.getOrNull()
+        val place = PhotoPlace.resolve(stored, hadPhotoBefore)
+        if (stored != place.name) prefs.edit { putString(KEY_PHOTO_PLACE, place.name) }
+        _photoPlace.value = place
+    }
+
+    fun setPhotoPlace(place: PhotoPlace) {
+        prefs.edit { putString(KEY_PHOTO_PLACE, place.name) }
+        _photoPlace.value = place
+    }
+
+    fun setPhotoOnLockScreen(on: Boolean) {
+        prefs.edit { putBoolean(KEY_PHOTO_LOCK, on) }
+        _photoOnLockScreen.value = on
     }
 
     fun setPhoneNotices(toggles: PhoneNoticeToggles) {
@@ -366,5 +393,7 @@ class FamilySettings(
         private const val KEY_NOTICE_SILENT = "notice_silent"
         private const val KEY_NOTICE_AIRPLANE = "notice_airplane"
         private const val KEY_NOTICE_BATTERY = "notice_battery"
+        private const val KEY_PHOTO_PLACE = "photo_place"
+        private const val KEY_PHOTO_LOCK = "photo_lock_screen"
     }
 }

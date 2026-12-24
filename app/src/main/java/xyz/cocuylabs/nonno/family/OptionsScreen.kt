@@ -75,6 +75,7 @@ import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
+import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.ui.ActionRow
 import xyz.cocuylabs.nonno.ui.ChipState
 import xyz.cocuylabs.nonno.ui.ChoiceCard
@@ -132,6 +133,10 @@ internal fun OptionsScreen(
     onTheme: (ThemeChoice) -> Unit,
     onPalette: (NonnoPalette) -> Unit,
     onPhoneNotices: (PhoneNoticeToggles) -> Unit,
+    photoPlace: PhotoPlace,
+    onPhotoPlace: (PhotoPlace) -> Unit,
+    photoOnLockScreen: Boolean,
+    onPhotoOnLockScreen: (Boolean) -> Boolean,
     onTextSize: (TextSize) -> Unit,
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
@@ -435,6 +440,24 @@ internal fun OptionsScreen(
                                     example = stringResource(R.string.example_photo),
                                 )
                                 HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                            }
+
+                            FeatureCatalog.PHOTO_PLACE -> {
+                                FeatureToggle(feature, photoPlace.ordinal) { onPhotoPlace(PhotoPlace.entries[it]) }
+                            }
+
+                            FeatureCatalog.PHOTO_LOCK -> {
+                                var lockFailed by remember { mutableStateOf<Int?>(null) }
+                                FeatureToggle(feature, if (photoOnLockScreen) 1 else 0) { value ->
+                                    val wanted = value == 1
+                                    lockFailed =
+                                        when {
+                                            wanted && !hasPhoto -> R.string.photo_lock_needs_photo
+                                            !onPhotoOnLockScreen(wanted) -> R.string.photo_lock_failed
+                                            else -> null
+                                        }
+                                }
+                                lockFailed?.let { DisclaimerNote(stringResource(it)) }
                             }
 
                             FeatureCatalog.SILENCE_RISKY -> {

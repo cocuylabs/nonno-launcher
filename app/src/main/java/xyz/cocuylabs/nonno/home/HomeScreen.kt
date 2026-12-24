@@ -51,6 +51,8 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -82,6 +84,7 @@ import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
+import xyz.cocuylabs.nonno.ui.theme.StrokePhoto
 import xyz.cocuylabs.nonno.ui.theme.UxFlags
 import xyz.cocuylabs.nonno.ui.theme.asPhotoPlate
 import xyz.cocuylabs.nonno.ui.topNotice
@@ -131,11 +134,16 @@ fun HomeScreen(
     onClassicFit: (ClassicFit) -> Unit = {},
     classicEdit: ClassicEditActions? = null,
     noticeToggles: PhoneNoticeToggles = PhoneNoticeToggles(),
+    photoPlace: PhotoPlace = PhotoPlace.BACKGROUND,
+    onOpenPhoto: () -> Unit = {},
 ) {
     val reading by rememberPhoneReading()
     val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles))
+    val place = if (classic) photoPlace.inClassic() else photoPlace
+    val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
+    val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
     Box(modifier = modifier.fillMaxSize()) {
-        HomeBackdrop(background)
+        HomeBackdrop(behind)
         if (classic) {
             ClassicColumn(
                 state = state,
@@ -144,7 +152,9 @@ fun HomeScreen(
                 locked = classicDragLocked,
                 fixedLayout = fixedLayout,
                 pageColumns = pageLayout,
-                onPhoto = background != null,
+                onPhoto = behind != null,
+                photo = photo,
+                onOpenPhoto = onOpenPhoto,
                 onAppTile = onAppTile,
                 onFamilyTile = onFamilyTile,
                 onSos = onSos,
@@ -169,7 +179,17 @@ fun HomeScreen(
                         .padding(horizontal = Space.md, vertical = Space.sm),
                 verticalArrangement = Arrangement.spacedBy(Space.md),
             ) {
-                HomeClock(now = state.now, onPhoto = background != null, compact = false)
+                if (place == PhotoPlace.FRAME && photo != null) {
+                    PhotoFrame(photo, onOpenPhoto) { HomeClock(now = state.now, onPhoto = true, compact = true) }
+                } else {
+                    HomeClock(
+                        now = state.now,
+                        onPhoto = behind != null,
+                        compact = false,
+                        photo = photo,
+                        onOpenPhoto = onOpenPhoto,
+                    )
+                }
                 val cells =
                     tiles.mapNotNull { tile ->
                         gridCell(
@@ -187,10 +207,10 @@ fun HomeScreen(
                         )
                     }
                 BasicHome(
-                    cells = cells,
+                    cells = if (place == PhotoPlace.FRAME && photo != null) cells.framed() else cells,
                     deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis(),
                     showHelpDoor = tiles.none { it is HomeTile.Help },
-                    onPhoto = background != null,
+                    onPhoto = behind != null,
                     onHelp = onHelp,
                     health = health,
                     modifier = Modifier.fillMaxWidth().weight(1f),
@@ -236,7 +256,16 @@ private fun HomeClock(
     now: LocalDateTime?,
     onPhoto: Boolean,
     compact: Boolean,
+    photo: Bitmap? = null,
+    onOpenPhoto: () -> Unit = {},
 ) {
+    if (photo != null) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+            PhotoCircle(photo, onOpenPhoto)
+            Box(Modifier.weight(1f)) { ClockHeader(now, compact = true) }
+        }
+        return
+    }
     if (!onPhoto) {
         ClockHeader(now, compact)
         return
@@ -469,6 +498,8 @@ private fun ClassicColumn(
     onFit: (ClassicFit) -> Unit,
     edit: ClassicEditActions?,
     health: List<BannerNotice>,
+    photo: Bitmap?,
+    onOpenPhoto: () -> Unit,
 ) {
     val context = LocalContext.current
     val pages =
@@ -518,7 +549,7 @@ private fun ClassicColumn(
                 .padding(horizontal = Space.md, vertical = Space.sm),
         verticalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
-        HomeClock(now = state.now, onPhoto = onPhoto, compact = true)
+        HomeClock(now = state.now, onPhoto = onPhoto, compact = true, photo = photo, onOpenPhoto = onOpenPhoto)
         // In the Classic home the band sits under the clock (`INTEGRATION.md` §1).
         val deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis()
         val delivery =
@@ -1146,3 +1177,62 @@ private fun sampleCell(
     markRes: Int,
     tone: TileTone,
 ): HomeCell = HomeCell(id, stringResource(labelRes), {}, TileMark.Drawn(markRes), tone)
+
+/** F2: the photo on top in its frame, with the clock on its plate inside. A tap opens it full screen. */
+@Composable
+private fun PhotoFrame(
+    photo: Bitmap,
+    onOpen: () -> Unit,
+    clock: @Composable () -> Unit,
+) {
+    val image = remember(photo) { photo.asImageBitmap() }
+    val shape = RoundedCornerShape(Radius.tile)
+    val label = stringResource(R.string.photo_open)
+    Box(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(Measure.photoFrame)
+                .clip(shape)
+                .border(Stroke, LocalNonnoSurfaces.current.toneEdge, shape)
+                .clickable(onClickLabel = label, role = Role.Button, onClick = onOpen)
+                .semantics { contentDescription = label },
+    ) {
+        Image(image, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        Box(Modifier.align(Alignment.TopCenter).padding(Space.sm)) { clock() }
+    }
+}
+
+/** F3: the photo in a circle by the clock. A tap opens it full screen. */
+@Composable
+private fun PhotoCircle(
+    photo: Bitmap,
+    onOpen: () -> Unit,
+) {
+    val image = remember(photo) { photo.asImageBitmap() }
+    val label = stringResource(R.string.photo_open)
+    Image(
+        image,
+        contentDescription = label,
+        contentScale = ContentScale.Crop,
+        modifier =
+            Modifier
+                .size(Measure.photoCircle)
+                .clip(CircleShape)
+                .border(StrokePhoto, LocalNonnoSurfaces.current.toneEdge, CircleShape)
+                .clickable(onClickLabel = label, role = Role.Button, onClick = onOpen),
+    )
+}
+
+/**
+ * With the photo in its frame, the grid keeps the helper's first four buttons (plan 021). I need help always
+ * stays among them, taking the fourth place if it was further down (rule 1).
+ */
+private fun List<HomeCell>.framed(): List<HomeCell> {
+    val quiet = setOf(HomeTiles.DELIVERY, HomeTiles.STORAGE, HomeTiles.HELP)
+    val all = filter { it.id !in quiet }
+    val first = all.take(FRAME_GRID_BUTTONS)
+    val sos = all.firstOrNull { it.id == HomeTiles.SOS }
+    val grid = if (sos == null || sos in first) first else first.take(FRAME_GRID_BUTTONS - 1) + sos
+    return filter { it.id in quiet || it in grid }
+}

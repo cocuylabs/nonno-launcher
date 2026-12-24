@@ -17,6 +17,9 @@
     <!-- Lets "Uninstall" open Android's own confirmation. Android asks the person before anything is removed. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- Plan 021: only to put the family photo on the lock screen, when the helper turns it on. Normal permission, no dialog. -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>
         <!-- Every app with an icon. Without it, a new app that matches none of the queries below is invisible, so it never reaches the new-app queue. -->

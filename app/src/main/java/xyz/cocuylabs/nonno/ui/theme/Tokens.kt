@@ -39,6 +39,10 @@ object Measure {
     val tileMin = 132.dp
     val row = 72.dp
     val quietMark = 28.dp
+
+    /** The family photo: a circle by the clock (F3) and the height of its frame on top (F2), plan 021. */
+    val photoCircle = 120.dp
+    val photoFrame = 220.dp
     val previewCell = 20.dp
 
     /** The three bars of a drag handle: each [handleBar] tall, [handleGap] apart. */
@@ -63,3 +67,6 @@ val Stroke = 2.dp
 
 /** Selected choice. Thicker than [Stroke], and on the spacing scale. */
 val StrokeSelected = Space.xxs
+
+/** The ring around the family photo by the clock. */
+val StrokePhoto = 3.dp

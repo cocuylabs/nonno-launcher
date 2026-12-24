@@ -573,4 +573,17 @@
     <string name="status_battery_unknown">Batería: no se sabe</string>
     <string name="status_sound_on">Sonido: activado</string>
     <string name="status_sound_off">Sonido: en silencio</string>
+    <string name="photo_open">Ver la foto en grande</string>
+    <string name="photo_description">La foto de la familia</string>
+    <string name="photo_gone">La foto ya no está en este teléfono.</string>
+    <string name="photo_place_title">Dónde va la foto</string>
+    <string name="photo_place_body">Detrás de todo, arriba en su marco, o en un círculo junto al reloj. En el marco o junto al reloj, un toque la muestra en grande.</string>
+    <string name="photo_place_background">De fondo</string>
+    <string name="photo_place_frame">Arriba, en su marco</string>
+    <string name="photo_place_clock">Junto al reloj</string>
+    <string name="photo_place_frame_limit">Con la foto arriba, el inicio muestra los primeros 4 botones. Los eliges en Botones del inicio. El Clásico la pone junto al reloj.</string>
+    <string name="photo_lock_title">Ponerla también en la pantalla de bloqueo</string>
+    <string name="photo_lock_body">Cambia el fondo de la pantalla de bloqueo del teléfono, no solo el de Nonno. Al apagarlo vuelve al fondo de fábrica del teléfono.</string>
+    <string name="photo_lock_failed">Este teléfono no dejó que Nonno cambie la pantalla de bloqueo.</string>
+    <string name="photo_lock_needs_photo">Primero elige una foto.</string>
 </resources>
