@@ -1,6 +1,6 @@
 # Plan 018 — Base de integración
 
-**Estado: POR HACER (siguiente).** Va **primero**, antes del plan 001 (JC, 2026-12-24): todo lo que viene después nace sobre esta base. Sale en su propia versión.
+**Estado: POR HACER.** Va después del plan 019 (el design system Tonal) y antes del 001 (JC, 2026-12-24): todo lo que viene después nace sobre esta base, y sus capturas de referencia ya tienen el aspecto Tonal. Sale en su propia versión.
 
 ## Por qué
 

@@ -25,7 +25,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 - Format: `./gradlew spotlessApply` (ktlint, config in `.editorconfig`); CI runs `spotlessCheck`.
 - CI (`.github/workflows/ci.yml`) runs spotlessCheck, unit tests, and lint for **both** flavors, then assembles debug and unsigned R8 release for both. Run `foss` too when a change touches flavor-specific code.
 - Release (R8 on): `./gradlew assemblePlayRelease`. Signing reads git-ignored `keystore.properties` (see `keystore.properties.example`); without it the APK is unsigned.
-- Package: `xyz.cocuylabs.nonno`. Flavors (dimension `distribution`): `play` (official) and `foss`, same features, no paywalled functionality. `BuildConfig.DISTRIBUTION` tells them apart.
+- Package: `xyz.cocuylabs.nonno`. Flavors (dimension `distribution`): `play` (official) and `foss`. `play` moves to a 7-day free trial plus a one-time in-app purchase (plan 020; still paid upfront until it ships); when the trial ends nothing that protects the person turns off, only changing settings asks for the purchase. `foss` has every feature, no trial and no billing. `BuildConfig.DISTRIBUTION` tells them apart.
 - Stack: Compose Material 3, Navigation 3, ViewModel + StateFlow, manual DI (`AppContainer`). No network permission, no analytics.
 
 ## Architecture

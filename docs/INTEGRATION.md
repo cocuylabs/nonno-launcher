@@ -31,7 +31,8 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 3. Un medicamento que toca ahora (plan 010)
 4. Batería baja (plan 004)
 5. Entrega abierta (hoy)
-6. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+6. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
+7. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
 
 Un problema que la persona puede arreglar lleva el botón que lo arregla («Activar el sonido»). Uno que no, dice a quién llamar.
 

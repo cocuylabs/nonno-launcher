@@ -18,7 +18,7 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 
 ## En curso
 
-Nada en código. Lo siguiente es el [plan 018](../plans/018-base-de-integracion.md) (base de integración), y después el [001](../plans/001-rechazar-numeros.md) (rechazar números).
+Nada en código. Lo siguiente es el [plan 019](../plans/019-design-system-tonal.md) (design system Tonal y color configurable; el kit primero, revisado por JC), después el [018](../plans/018-base-de-integracion.md) (base de integración), el [020](../plans/020-prueba-gratis.md) (prueba gratis de 7 días) y el [001](../plans/001-rechazar-numeros.md) (rechazar números). La exploración del diseño está en el lienzo «Nonno · Pasada al design system».
 
 ## Falta (abierto)
 
@@ -35,6 +35,6 @@ Nada en código. Lo siguiente es el [plan 018](../plans/018-base-de-integracion.
 
 ## Próximas fechas
 
-- **Sin fecha:** las 18 entregas, en el orden de [`ROADMAP.md`](ROADMAP.md) (018, 001, 004, 005, 002, 006, 007, 003 y el resto).
+- **Sin fecha:** las 21 entregas, en el orden de [`ROADMAP.md`](ROADMAP.md) (019, 018, 020, 001, 004, 021, 005, 002, 006, 007, 003 y el resto).
 - **Enero de 2027:** vence la verificación de desarrollador de Google (`PLAN.md` §13).
 - **2027-06-30:** se decide si seguir o cambiar de rumbo ([`SCOPE.md`](SCOPE.md)).

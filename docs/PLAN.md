@@ -432,6 +432,8 @@ Desde el 30 de septiembre de 2026 Google exige apps de desarrolladores verificad
 
 ## 11. Licencia, distribución y precios
 
+**Cambió el 2026-12-24:** Nonno pasa a gratis con una prueba de 7 días y una compra única dentro de la app (plan 020, `SCOPE.md`). Lo que sigue es el plan original.
+
 Modelo confirmado: el código es gratis en GitHub y se cobra solo por la versión de Google Play. Esa combinación ya existe (OsmAnd). La GPL no puede impedir que otros compilen y regalen el código; lo que se vende es comodidad, actualizaciones automáticas, soporte y confianza en el build oficial.
 
 - App: **GPL-3.0-or-later**.

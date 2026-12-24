@@ -884,3 +884,40 @@ JC, 2026-12-24: «cómo nos aseguramos que cada feature salga con su UI consiste
   - un guardia en CI.
 - **Capturas con Roborazzi y Robolectric** (JC): dependencias nuevas, solo de prueba, aprobadas.
 - `docs/FEATURES.md` se escribe a mano hasta que el plan 018 lo genere.
+
+## 2026-12-24 — Design system: Tonal y color principal configurable (plan 019)
+
+JC, 2026-12-24, sobre el design system: «me gusta, es accesible y básico», pero quiere el color primario configurable y un aspecto «un poco más premium sin perder lo accesible y básico». La exploración está en el lienzo «Nonno · Pasada al design system» (https://claude.ai/artifact/GZ3pnDxNeZaUjxrxfCApsm).
+
+- **Dirección Tonal** (JC), elegida entre Papel, Tonal y Medallón:
+  - los botones de cada día en un tono suave del color, con borde de 2 dp;
+  - Teléfono y Necesito ayuda siguen sólidos;
+  - el reloj va en SemiBold;
+  - las filas tranquilas solo llevan borde.
+- **Seis colores principales, Petróleo por defecto** (JC): Petróleo, Marino, Índigo, Ciruela, Cacao y Grafito.
+  - Los elige el familiar en Ajustes → Inicio y apariencia → Color.
+  - Todos pasan AAA en claro y en oscuro.
+  - El verde, el rojo y el ámbar quedan fijos.
+  - Es una lista medida, no un selector libre.
+- **Plan 019 antes del 018** (JC): primero el kit, que revisa JC, y después el código. Así las capturas de referencia del 018 nacen con el aspecto nuevo.
+
+## 2026-12-24 — Tonal profundo, la foto de la nieta y la prueba gratis
+
+Decisiones de JC del 2026-12-24.
+
+- **Tonal profundo reemplaza al Tonal pálido** (plan 019). La mesa de revisión vio que el tono al 14 % pierde el bloque de color que la persona reconoce, sobre todo con cataratas; el lienzo tiene una simulación aproximada. Queda así:
+  - el tono sube al 34 %;
+  - el nombre va en una tinta oscura del mismo color (7,1:1 o más);
+  - el borde va en el color pleno.
+- **La foto de la nieta** (JC: «la abuela siempre quiere tener en su celular la foto de la nieta»). El lienzo dibuja tres maneras:
+  - F1: detrás de todo, como hoy; los botones la tapan.
+  - F2: arriba, en su marco, con el reloj encima; caben 4 botones.
+  - F3: en un círculo junto al reloj.
+  - En las tres se puede ofrecer poner la misma foto en la pantalla de bloqueo.
+  - **JC eligió las tres como opción**, más poner la foto en la pantalla de bloqueo (plan 021). Por defecto va junto al reloj (F3); quien ya tiene una foto de fondo se queda con F1.
+- **Prueba gratis de 7 días y compra única** (plan 020): JC quiere que las familias lo prueben, «dejando muy claro que vence, porque un hijo descuidado puede dejar a su mamá sin celular».
+  - Al vencer, **lo que protege nunca se apaga**: solo se bloquea cambiar ajustes, salvo lo que deshace algo.
+  - Aviso en el teléfono de la persona: **una banda que aparece cada tanto, se descarta y avisa al familiar** (idea de JC). Es la banda del inicio, con prioridad baja, y nunca pide dinero a la persona: dice «Nonno nunca te va a pedir que pagues tú». La compra está solo en Ajustes, con PIN.
+  - Reemplaza «de pago en Play, sin compras dentro de la app» (`DECISIONS.md`, 2026-12-03 y 2026-12-07; `SCOPE.md`).
+  - Pasar a gratis es irreversible.
+  - Riesgo abierto: la librería de pagos de Play podría agregar el permiso de Internet. Se comprueba antes de seguir (plan 020, paso 2).

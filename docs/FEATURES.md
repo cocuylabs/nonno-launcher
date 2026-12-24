@@ -16,7 +16,8 @@ Una sola a la vez. Gana la de número menor.
 | 4 | Batería baja | 004 | Encendido |
 | 5 | Entrega abierta | Existe | Al abrirla |
 | 5 | «¿Le avisas a tu familia que estás bien?» | 015 | Apagado |
-| 6 | Tarjeta de la semana | 006 | Encendido (propuesta) |
+| 6 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
+| 7 | Tarjeta de la semana | 006 | Encendido (propuesta) |
 
 La entrega y «estoy bien» comparten la prioridad 5: no coinciden, porque «estoy bien» se va solo a las 2 horas (plan 015). Si el catálogo los encuentra juntos, el plan 018 los separa.
 
@@ -39,6 +40,7 @@ El familiar los agrega, ordena y oculta en «Botones del inicio». Ninguno apare
 | --- | --- | --- |
 | Hora y fecha | Existe | Siempre |
 | «por la mañana», «por la tarde»… | 011 | Encendido en el Básico (propuesta) |
+| La foto de la familia junto al reloj (F3) | 021 | La manera por defecto cuando hay foto |
 
 ## Ajustes, por página
 
@@ -50,7 +52,9 @@ El familiar los agrega, ordena y oculta en «Botones del inicio». Ninguno apare
 | Inicio y apariencia | Botones del inicio | Existe | Lista | El orden de fábrica |
 | Inicio y apariencia | Tamaño del texto | Existe | Opciones | — |
 | Inicio y apariencia | Tema | Existe | Sistema, Claro u Oscuro | Sistema |
-| Inicio y apariencia | Foto de fondo | Existe | Elegir o quitar | Sin foto |
+| Inicio y apariencia | Color | 019 | Petróleo, Marino, Índigo, Ciruela, Cacao o Grafito | Petróleo |
+| Inicio y apariencia | Foto de la familia | Existe; 021 suma las maneras | Elegir o quitar la foto; de fondo, en su marco o junto al reloj | Sin foto; con foto, junto al reloj (quien ya tiene foto de fondo, de fondo) |
+| Inicio y apariencia | Ponerla también en la pantalla de bloqueo | 021 | Interruptor | Apagado |
 | Inicio y apariencia | Decir el momento del día | 011 | Interruptor | Encendido en el Básico (propuesta) |
 | Inicio y apariencia | Leer en voz alta | 009 | No, con «Escuchar» o solo | No |
 | Inicio y apariencia | Ignorar toques repetidos | 012 | No, medio segundo o un segundo | No |

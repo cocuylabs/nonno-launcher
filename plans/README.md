@@ -10,21 +10,24 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 
 | Orden | Plan | Qué | Columna | Estado |
 | --- | --- | --- | --- | --- |
-| 0 | [018](018-base-de-integracion.md) | Base de integración: catálogo de funciones, «Así se ve», mapa del espacio y guardia en CI | Todas | POR HACER (siguiente) |
-| 1 | [001](001-rechazar-numeros.md) | Rechazar números: silenciar o rechazar, número por número, con una nota | Llamadas | POR HACER |
-| 2 | [004](004-estado-del-telefono.md) | El estado del teléfono en el inicio: silencio, señal, batería | Accesibilidad | POR HACER |
-| 3 | [005](005-asistente-de-configuracion.md) | Asistente de la primera configuración e información de emergencia | Familiar | POR HACER |
-| 4 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | POR HACER |
-| 5 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | POR HACER |
-| 6 | [007](007-compartir-un-mensaje.md) | Compartir un mensaje con Nonno | Apps y estafas | POR HACER |
-| 7 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | POR HACER |
-| 8 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | POR HACER |
-| 9 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | POR HACER |
-| 10 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | POR HACER |
-| 11 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | POR HACER |
-| 12 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | POR HACER |
-| 13 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | POR HACER |
-| 14 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | POR HACER |
-| 15 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | POR HACER |
-| 16 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | POR HACER |
-| 17 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | POR HACER |
+| 1 | [019](019-design-system-tonal.md) | Design system Tonal profundo y color principal configurable (seis colores, Petróleo por defecto) | Accesibilidad | POR HACER (siguiente) |
+| 2 | [018](018-base-de-integracion.md) | Base de integración: catálogo de funciones, «Así se ve», mapa del espacio y guardia en CI | Todas | POR HACER |
+| 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | POR HACER |
+| 4 | [001](001-rechazar-numeros.md) | Rechazar números: silenciar o rechazar, número por número, con una nota | Llamadas | POR HACER |
+| 5 | [004](004-estado-del-telefono.md) | El estado del teléfono en el inicio: silencio, señal, batería | Accesibilidad | POR HACER |
+| 6 | [021](021-foto-de-la-familia.md) | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | Accesibilidad | POR HACER |
+| 7 | [005](005-asistente-de-configuracion.md) | Asistente de la primera configuración e información de emergencia | Familiar | POR HACER |
+| 8 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | POR HACER |
+| 9 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | POR HACER |
+| 10 | [007](007-compartir-un-mensaje.md) | Compartir un mensaje con Nonno | Apps y estafas | POR HACER |
+| 11 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | POR HACER |
+| 12 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | POR HACER |
+| 13 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | POR HACER |
+| 14 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | POR HACER |
+| 15 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | POR HACER |
+| 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | POR HACER |
+| 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | POR HACER |
+| 18 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | POR HACER |
+| 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | POR HACER |
+| 20 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | POR HACER |
+| 21 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | POR HACER |

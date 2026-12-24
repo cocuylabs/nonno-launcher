@@ -49,9 +49,10 @@ Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
 
 ## Distribución y precio
 
-- **Un cobro y listo:** un solo producto, de pago, en Play: base US$2,35 para un neto de unos US$2 (`PLAN.md` §11; `DECISIONS.md`, 2026-12-07). Sin compras dentro de la app, sin suscripción, sin anuncios.
-- **`foss` tiene las mismas funciones** y se compila gratis. No hay candados de pago en el código (`BuildConfig.DISTRIBUTION` solo distingue la tienda).
-- Una versión gratis pide otra ficha con otro paquete: Play no deja pasar una app de gratis a pago.
+- **Prueba gratis de 7 días y un cobro y listo** (JC, 2026-12-24; plan 020): Nonno es gratis en Play, y al terminar la prueba se compra una sola vez dentro de la app (base US$2,35, un neto de unos US$2). Sin suscripción ni anuncios.
+- **Lo que protege nunca se apaga por falta de pago.** Al vencer la prueba, el teléfono de la persona sigue igual que estaba. Solo se bloquea cambiar ajustes, salvo lo que deshace algo. A la persona nunca se le pide dinero; la compra está solo en Ajustes, con PIN.
+- **`foss` tiene todas las funciones**, se compila gratis y no tiene prueba ni compra (`BuildConfig.DISTRIBUTION` distingue la tienda).
+- Pasar de pago a gratis no tiene vuelta atrás: una app gratis no vuelve a ser de pago sin otra ficha con otro paquete.
 
 ## Lo que no se hace
 
@@ -80,7 +81,7 @@ Además:
 - **Se siente parte de Nonno y se configura fácil** (regla 15): cumple [`INTEGRATION.md`](INTEGRATION.md), con su lugar en el inicio, su fila en Ajustes y su valor por defecto escritos en el plan.
 - **Se mantiene sola.** Nonno lo lleva una persona, y una vez publicado no debe pedir mantenimiento. Una función que necesite un servidor, una cuenta, un costo mensual o una API de terceros no entra en Nonno; si vale la pena, se anota para Nonno Pro.
 - **Una entrega por versión.** Cada entrega del roadmap sale en su propia versión y se prueba antes de seguir (`DECISIONS.md`, 2026-12-15).
-- **No se cobra aparte.** No hay funciones de pago dentro de la app.
+- **No se cobra aparte.** Hay una sola compra, la de Nonno completo (plan 020). Ninguna función se vende por separado.
 
 ## Para quien audite o proponga planes
 
