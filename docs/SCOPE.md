@@ -14,6 +14,10 @@ Las reglas que ninguna función puede romper están en [`CRITICAL.md`](CRITICAL.
 
 **Nonno es un regalo para el mundo** (JC, 2026-12-24). Por eso tiene el código abierto, se cobra una sola vez y no tiene servidores. Una vez que la familia lo compra, funciona sin que nadie mantenga nada: no hay cuentas, ni un servidor que se caiga o que haya que pagar cada mes, ni datos que custodiar. Si Cocuy Labs desaparece, Nonno sigue funcionando y cualquiera puede compilarlo.
 
+## Lo primero
+
+**Pulir Nonno y hacerlo de verdad útil para las personas mayores** (JC, 2026-12-24). Una función nueva vale menos que arreglar lo que ya existe y no le sirve a la persona que lo usa: un texto que no se entiende, un botón que no se encuentra, un aviso que asusta o un paso que la deja sin salida. La prueba es la persona mayor usándolo en su teléfono, no el emulador.
+
 ## Métrica principal
 
 **Instalaciones activas** en Play Console (dispositivos con Nonno instalado). Mide si las familias lo mantienen, no solo si lo compran. JC, 2026-12-24.
@@ -49,7 +53,7 @@ Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
 
 No se construye, no se planifica ni se recomienda en una auditoría sin enmendar antes este archivo:
 
-- **Servidor o permiso de Internet en Nonno.** Nonno nunca depende de un servidor. Lo que necesita uno (la asistencia remota en vivo, el control a distancia, cualquier backend) solo cabe en un posible **Nonno Pro**, aparte. Nonno Pro no existe todavía: su forma (una app aparte o un plan dentro de esta), su precio y su licencia se deciden en una entrada propia de JC en `DECISIONS.md`, y no pueden quitarle nada a Nonno.
+- **Servidor o permiso de Internet en Nonno.** Nonno nunca depende de un servidor. Lo que necesita uno (la asistencia remota en vivo, el control a distancia, cualquier backend) solo cabría en un posible **Nonno Pro**, aparte. Nonno Pro es una idea tentativa, no un plan, y no se trabaja en ella mientras Nonno no esté pulido (Lo primero): su forma (una app aparte o un plan dentro de esta), su precio y su licencia se deciden en una entrada propia de JC en `DECISIONS.md`, y no pueden quitarle nada a Nonno.
 - **Analítica, telemetría o informes de fallos que salgan del teléfono** (regla 10).
 - **Rechazar o silenciar por defecto** (regla 5). Rechazar o silenciar es siempre una decisión del familiar, número por número o con su opt-in explícito.
 - **`AccessibilityService` y lectura de SMS** (políticas de Play). El registro de llamadas entra solo con la app de teléfono propia (plan 003), como app de teléfono predeterminada y con la declaración de Play.

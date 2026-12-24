@@ -15,15 +15,15 @@ Las etapas grandes tienen su plan en [`plans/`](../plans/README.md).
 | Seguridad: aviso de apps de control remoto, apps con acceso especial, lista de protección, estado del teléfono por mensaje | 0.2.0 |
 | Ayuda sin PIN, «Necesito ayuda» llama con un toque, ajustes en páginas, términos de uso | 0.3.0 |
 
-## Ahora: el teléfono, en tres entregas
+## Ahora: pulir el teléfono, en tres entregas
 
-Decidido por JC el 2026-12-15. Cada una sale en su propia versión y se prueba antes de empezar la siguiente.
+Decidido por JC el 2026-12-15. Estas tres entregas son el pulido de Nonno (`SCOPE.md` → Lo primero; JC, 2026-12-24): hacen útil lo que la persona mayor más usa, que es el teléfono. Cada una sale en su propia versión y se prueba con los papás de JC en sus teléfonos antes de empezar la siguiente. Lo que se trabe en esa prueba, también en lo que ya estaba publicado, entra en la versión siguiente.
 
 | # | Entrega | Plan | Se cierra cuando |
 | --- | --- | --- | --- |
-| 1 | Rechazar números (el familiar elige silenciar o rechazar, número por número) | [001](../plans/001-rechazar-numeros.md) | Publicada en Play y probada con una llamada real rechazada y una silenciada |
-| 2 | Contactos favoritos en su propia pantalla | [002](../plans/002-contactos-favoritos.md) | Publicada y probada llamando a un favorito con el botón Teléfono oculto |
-| 3 | App de teléfono de Nonno (`ROLE_DIALER`) | [003](../plans/003-app-de-telefono.md) | Publicada después de probarla en un teléfono real, incluida la vuelta a la app de teléfono del sistema |
+| 1 | Rechazar números (el familiar elige silenciar o rechazar, número por número) | [001](../plans/001-rechazar-numeros.md) | Publicada en Play y probada por los papás de JC: una llamada real rechazada y una silenciada |
+| 2 | Contactos favoritos en su propia pantalla | [002](../plans/002-contactos-favoritos.md) | Publicada y probada por los papás de JC: llaman a un favorito con el botón Teléfono oculto |
+| 3 | App de teléfono de Nonno (`ROLE_DIALER`) | [003](../plans/003-app-de-telefono.md) | Publicada después de probarla en los teléfonos de los papás de JC, incluida la vuelta a la app de teléfono del sistema |
 
 ## Antes de cada entrega
 
@@ -31,6 +31,7 @@ No es una etapa: se repite en cada versión.
 
 - Pasar las 14 reglas de [`CRITICAL.md`](CRITICAL.md) y anotar el resultado.
 - Los pasos de [`PUBLISHING.md`](PUBLISHING.md).
+- Después de publicarla, la prueba con los papás de JC: qué usaron, dónde se trabaron, qué no entendieron. Va a `DECISIONS.md` y a la versión siguiente.
 
 ## Después (v1.1, sin servidor)
 
@@ -45,9 +46,9 @@ Sin orden fijo. Cada una necesita su plan y pasar por `SCOPE.md` antes de empeza
 - Rotación de fotos de fondo.
 - Tolerancia al temblor y recordatorios de medicamentos.
 
-## Nonno Pro (con servidor, sin decidir)
+## Nonno Pro (idea tentativa)
 
-Lo que necesita un servidor no entra en Nonno (`SCOPE.md` → Lo que no se hace). Si algún día existe un Nonno Pro, estas son las ideas que esperan ahí: asistencia remota en vivo y configurar a distancia. Device Owner no necesita servidor, pero sigue fuera por las políticas de Play (`PLAN.md` §4).
+No es una etapa ni un plan: no se trabaja en él mientras Nonno no esté pulido (`SCOPE.md` → Lo primero). Lo que necesita un servidor no entra en Nonno (`SCOPE.md` → Lo que no se hace). Si algún día existe un Nonno Pro, estas son las ideas que esperan ahí: asistencia remota en vivo y configurar a distancia. Device Owner no necesita servidor, pero sigue fuera por las políticas de Play (`PLAN.md` §4).
 
 ## Lo que puede mover el orden
 

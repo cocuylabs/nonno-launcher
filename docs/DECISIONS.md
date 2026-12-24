@@ -853,3 +853,11 @@ Decisión de JC del 2026-12-24: «Nonno es un regalo para el mundo, por eso evit
 - Nonno nunca depende de un servidor, una cuenta ni un costo mensual. Una vez publicado, funciona sin mantenimiento.
 - Lo que necesite servidor (asistencia remota en vivo, configurar a distancia) deja de ser la «fase 2» de Nonno y pasa a un posible **Nonno Pro**, aparte, sin decidir. Su forma, su precio y su licencia se deciden en su propia entrada, y no le quitan nada a Nonno.
 - Reflejado en `SCOPE.md` (Qué es Nonno, Distribución, Lo que no se hace, Reglas) y `ROADMAP.md`.
+
+## 2026-12-24 — Lo primero es pulir Nonno; Nonno Pro es tentativo
+
+Decisión de JC del 2026-12-24: «Nonno Pro es una idea tentativa. Lo que primero queremos es pulir y hacer verdaderamente útil Nonno para nuestros adultos mayores.»
+
+- Nonno Pro no es un plan ni una etapa del roadmap. No se trabaja en él mientras Nonno no esté pulido.
+- La prioridad es que lo que ya existe le sirva de verdad a la persona mayor, probado en su teléfono. Reflejado en `SCOPE.md` (Lo primero) y `ROADMAP.md`.
+- **Orden (JC):** rechazar números, favoritos y la app de teléfono **son** el pulido; el orden no cambia. Cada entrega se prueba con los papás de JC en sus teléfonos, y lo que se trabe (también en lo ya publicado) entra en la versión siguiente.
