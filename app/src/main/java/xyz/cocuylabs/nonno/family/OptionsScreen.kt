@@ -80,6 +80,8 @@ import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
+import xyz.cocuylabs.nonno.remote.ReceivedChange
+import xyz.cocuylabs.nonno.remote.changeText
 import xyz.cocuylabs.nonno.scam.SharedMessages
 import xyz.cocuylabs.nonno.setup.SetupStep
 import xyz.cocuylabs.nonno.setup.stepName
@@ -165,6 +167,10 @@ internal fun OptionsScreen(
     onTextSize: (TextSize) -> Unit,
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
+    onSendChange: () -> Unit,
+    receiveChanges: Boolean,
+    onReceiveChanges: (Boolean) -> Unit,
+    receivedChanges: List<ReceivedChange>,
     onNumbers: () -> Unit,
     onFavorites: () -> Unit,
     onMedicines: () -> Unit,
@@ -479,6 +485,19 @@ internal fun OptionsScreen(
                                 HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
                             }
 
+                            FeatureCatalog.RECEIVE_CHANGES -> {
+                                FeatureToggle(feature, if (receiveChanges) 1 else 0) { onReceiveChanges(it == 1) }
+                                if (receivedChanges.isNotEmpty()) {
+                                    Text(stringResource(R.string.changes_recent), style = NonnoType.label)
+                                    receivedChanges.forEach {
+                                        Text(
+                                            "• " + changeText(it.kind, it.value, it.name),
+                                            style = NonnoType.body,
+                                        )
+                                    }
+                                }
+                            }
+
                             FeatureCatalog.CHECK_IN -> {
                                 val index = CheckInRules.HOURS.indexOf(checkIn.hour).coerceAtLeast(0)
                                 FeatureToggle(feature, index) { onCheckInHour(CheckInRules.HOURS[it]) }
@@ -619,6 +638,10 @@ internal fun OptionsScreen(
                                     ActionRow(
                                         stringResource(R.string.delivery_send),
                                         go(OptionsViewModel.SECTION_CALLS, onSendDelivery),
+                                    )
+                                    ActionRow(
+                                        stringResource(R.string.change_send_title),
+                                        go(OptionsViewModel.SECTION_CALLS, onSendChange),
                                     )
                                 }
                             }

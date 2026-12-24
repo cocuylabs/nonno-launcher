@@ -783,4 +783,35 @@
         <item quantity="other">%d apps novos</item>
     </plurals>
     <string name="summary_off">Nenhum resumo é enviado.</string>
+    <string name="change_title">Uma mudança do seu familiar</string>
+    <string name="change_from_helper">Seu familiar quer:</string>
+    <string name="change_accept_number">Voltar a aceitar o %1$s</string>
+    <string name="change_silence_number">Silenciar o %1$s</string>
+    <string name="change_reject_number">Rejeitar o %1$s</string>
+    <string name="change_add_favorite">Adicionar %1$s (%2$s) aos Favoritos</string>
+    <string name="change_remove_favorite">Tirar o %1$s dos Favoritos</string>
+    <string name="change_allow_app">Permitir o app %1$s</string>
+    <string name="change_yes">Aceitar</string>
+    <string name="change_no">Não</string>
+    <string name="change_done">Pronto. Dá para ver, e desfazer, nos Ajustes do Nonno.</string>
+    <string name="change_bad">Este link não vem do seu familiar, ou já foi usado ou é muito antigo. Nada mudou.</string>
+    <string name="change_off">Receber mudanças está desligado nos Ajustes do Nonno. Nada mudou.</string>
+    <string name="change_send_title">Mandar uma mudança</string>
+    <string name="change_send_body">Escolha a mudança e mande o link por WhatsApp ou mensagem. A pessoa abre e toca em Aceitar. O link vale uma vez, por uma semana, e só no telefone pareado.</string>
+    <string name="change_send">Enviar o link</string>
+    <string name="change_send_invalid">Confira o número ou o app.</string>
+    <string name="change_share_body">Uma mudança para o seu Nonno. Abra e toque em Aceitar:</string>
+    <string name="change_package_hint">O nome do pacote do app, como no link da Play Store (por exemplo com.example.app).</string>
+    <string name="change_name_hint">O nome que a pessoa vai ver.</string>
+    <string name="change_kind_accept">Voltar a aceitar um número</string>
+    <string name="change_kind_silence">Silenciar um número</string>
+    <string name="change_kind_reject">Rejeitar um número</string>
+    <string name="change_kind_fav_add">Adicionar um favorito</string>
+    <string name="change_kind_fav_remove">Tirar um favorito</string>
+    <string name="change_kind_app">Permitir um app novo</string>
+    <string name="changes_title">Receber mudanças do seu familiar</string>
+    <string name="changes_body">Seu familiar pode mandar um link assinado com uma mudança (um número, um favorito, um app). Nada muda até a pessoa tocar em Aceitar, e cada mudança se desfaz aqui.</string>
+    <string name="changes_recent">Últimas mudanças recebidas</string>
+    <string name="changes_preview">Seu familiar quer: voltar a aceitar o +1 650 555 0101</string>
+    <string name="changes_preview_off">Os links de mudanças não fazem nada.</string>
 </resources>

@@ -88,6 +88,7 @@ import xyz.cocuylabs.nonno.medicine.MedicineAddScreen
 import xyz.cocuylabs.nonno.medicine.MedicinesScreen
 import xyz.cocuylabs.nonno.medicine.medicineNotice
 import xyz.cocuylabs.nonno.medicine.rememberMinute
+import xyz.cocuylabs.nonno.remote.ChangeSendScreen
 import xyz.cocuylabs.nonno.scam.ScamCardScreen
 import xyz.cocuylabs.nonno.scam.ScamCheckScreen
 import xyz.cocuylabs.nonno.setup.SetupScreen
@@ -171,6 +172,9 @@ data object MedicinesKey : NavKey
 
 @Serializable
 data object SecretWordKey : NavKey
+
+@Serializable
+data object ChangeSendKey : NavKey
 
 @Serializable
 data object MedicineAddKey : NavKey
@@ -476,6 +480,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
+                        onSendChange = { backStack.add(ChangeSendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
@@ -511,6 +516,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
+                        onSendChange = { backStack.add(ChangeSendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
@@ -639,6 +645,9 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<ChangeSendKey> {
+                    ChangeSendScreen(pairing = container.pairingStore, onBack = { backStack.removeLastOrNull() })
                 }
                 entry<SecretWordKey> {
                     val word by container.secretWord.word.collectAsState()
@@ -928,6 +937,7 @@ private fun OptionsRoute(
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onSendDelivery: () -> Unit,
+    onSendChange: () -> Unit,
     onAllowed: () -> Unit,
     onHomeTiles: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
@@ -952,6 +962,8 @@ private fun OptionsRoute(
     val dayPart by container.familySettings.dayPart.collectAsState()
     val tapGuard by container.familySettings.tapGuard.collectAsState()
     val checkIn by container.checkIn.state.collectAsState()
+    val receiveChanges by container.changes.receive.collectAsState()
+    val receivedChanges by container.changes.received.collectAsState()
     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
     val pendingApps =
@@ -999,6 +1011,10 @@ private fun OptionsRoute(
         onTextSize = viewModel::setTextSize,
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,
+        onSendChange = onSendChange,
+        receiveChanges = receiveChanges,
+        onReceiveChanges = container.changes::setReceive,
+        receivedChanges = receivedChanges,
         onNumbers = {
             viewModel.rememberSection(OptionsViewModel.SECTION_CALLS)
             onNumbers()

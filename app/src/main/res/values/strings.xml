@@ -775,4 +775,35 @@
         <item quantity="other">%d new apps</item>
     </plurals>
     <string name="summary_off">No summary is sent.</string>
+    <string name="change_title">A change from your helper</string>
+    <string name="change_from_helper">Your helper wants to:</string>
+    <string name="change_accept_number">Let %1$s ring again</string>
+    <string name="change_silence_number">Silence %1$s</string>
+    <string name="change_reject_number">Reject %1$s</string>
+    <string name="change_add_favorite">Add %1$s (%2$s) to Favorites</string>
+    <string name="change_remove_favorite">Remove %1$s from Favorites</string>
+    <string name="change_allow_app">Allow the app %1$s</string>
+    <string name="change_yes">Accept</string>
+    <string name="change_no">No</string>
+    <string name="change_done">Done. You can see it, and undo it, in Nonno Settings.</string>
+    <string name="change_bad">This link does not come from your helper, or it was already used or is too old. Nothing changed.</string>
+    <string name="change_off">Receiving changes is off in Nonno Settings. Nothing changed.</string>
+    <string name="change_send_title">Send a change</string>
+    <string name="change_send_body">Pick the change and send the link by WhatsApp or a message. The person opens it and taps Accept. The link works once, for a week, and only on the paired phone.</string>
+    <string name="change_send">Send the link</string>
+    <string name="change_send_invalid">Check the number or the app.</string>
+    <string name="change_share_body">A change for your Nonno. Open it and tap Accept:</string>
+    <string name="change_package_hint">The app\'s package name, as in its Play Store link (for example com.example.app).</string>
+    <string name="change_name_hint">The name the person will see.</string>
+    <string name="change_kind_accept">Let a number ring again</string>
+    <string name="change_kind_silence">Silence a number</string>
+    <string name="change_kind_reject">Reject a number</string>
+    <string name="change_kind_fav_add">Add a favorite</string>
+    <string name="change_kind_fav_remove">Remove a favorite</string>
+    <string name="change_kind_app">Allow a new app</string>
+    <string name="changes_title">Receive changes from your helper</string>
+    <string name="changes_body">Your helper can send a signed link with a change (a number, a favorite, an app). Nothing changes until the person taps Accept, and every change can be undone here.</string>
+    <string name="changes_recent">Last changes received</string>
+    <string name="changes_preview">Your helper wants to: let +1 650 555 0101 ring again</string>
+    <string name="changes_preview_off">Change links do nothing.</string>
 </resources>

@@ -60,6 +60,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
 | Familia y PIN | 30 | Aviso diario «estoy bien» | No, A las %1$s, A las %1$s, A las %1$s, A las %1$s, con «Así se ve» | Banda `CHECK_IN` | No |
 | Familia y PIN | 31 | Resumen semanal | Interruptor, con «Así se ve» | — | Apagado; usa la banda del aviso diario |
+| Familia y PIN | 32 | Recibir cambios de tu familiar | Interruptor, con «Así se ve» | — | Encendido |
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |
 | Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Banda `NO_SIGNAL` | Encendido |
 | Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Banda `LOW_BATTERY` | Encendido |

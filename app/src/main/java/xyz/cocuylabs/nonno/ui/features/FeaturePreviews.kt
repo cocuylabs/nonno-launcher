@@ -349,3 +349,8 @@ internal fun SummaryPreview(on: Boolean) {
         InfoNote(explanation = stringResource(R.string.summary_off))
     }
 }
+
+@Composable
+internal fun ChangesPreview(on: Boolean) {
+    InfoNote(explanation = stringResource(if (on) R.string.changes_preview else R.string.changes_preview_off))
+}

@@ -151,6 +151,7 @@ internal object FeatureCatalog {
     const val SECRET_WORD = "secret_word"
     const val CHECK_IN = "check_in"
     const val WEEKLY_SUMMARY = "weekly_summary"
+    const val RECEIVE_CHANGES = "receive_changes"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -598,6 +599,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.FREE,
                 docName = "Apps de orígenes desconocidos",
                 defaultNote = "El ajuste del teléfono",
+            ),
+            Feature(
+                RECEIVE_CHANGES,
+                SettingsPage.FAMILY,
+                32,
+                FeatureControl.Switch(defaultOn = true, preview = { ChangesPreview(it) }),
+                title = R.string.changes_title,
+                explanation = R.string.changes_body,
+                places = emptyList(),
+                afterTrial = AfterTrial.MIXED,
+                docName = "Recibir cambios de tu familiar",
+                defaultNote = "Encendido",
             ),
             Feature(
                 CHECK_IN,
