@@ -1,0 +1,3 @@
+• The home screen now tells the person when the phone is on silent or in Do not disturb, in airplane mode, or low on battery, one notice at a time, with the button that fixes it ("Turn the sound on").
+• The helper can turn each notice off in Settings → This phone.
+• The phone status message now includes the battery and the sound.

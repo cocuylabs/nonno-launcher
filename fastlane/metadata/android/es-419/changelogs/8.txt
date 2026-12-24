@@ -1,0 +1,3 @@
+• El inicio ahora le avisa a la persona si el teléfono está en silencio o en No molestar, en modo avión o con poca batería, un aviso a la vez, con el botón que lo arregla («Activar el sonido»).
+• El familiar puede apagar cada aviso en Ajustes → Este teléfono.
+• El mensaje con el estado del teléfono ahora incluye la batería y el sonido.

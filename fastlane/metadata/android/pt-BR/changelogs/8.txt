@@ -1,0 +1,3 @@
+• O início agora avisa a pessoa se o telefone está no silencioso ou em Não perturbe, no modo avião ou com pouca bateria, um aviso de cada vez, com o botão que resolve («Ligar o som»).
+• O familiar pode desligar cada aviso em Ajustes → Este telefone.
+• A mensagem com o estado do telefone agora inclui a bateria e o som.
