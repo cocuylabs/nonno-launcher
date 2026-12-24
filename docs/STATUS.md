@@ -28,7 +28,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 005](../plans/005-asistente-de-configuracion.md), LISTO PARA PUBLICAR como 0.10.0:** el asistente paso a paso y la información de emergencia.
 - **[Plan 002](../plans/002-contactos-favoritos.md), LISTO PARA PUBLICAR como 0.11.0:** favoritos.
 - **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0; JC decide si sale antes como 0.3.1.
-- Lo siguiente es el [006](../plans/006-esto-es-una-estafa.md) («¿Esto es una estafa?»).
+- **[Plan 006](../plans/006-esto-es-una-estafa.md), LISTO PARA PUBLICAR como 0.12.0:** «¿Esto es una estafa?» y la tarjeta de la semana.
+- Lo siguiente es el [007](../plans/007-compartir-un-mensaje.md) (compartir un mensaje).
 
 ## Falta (abierto)
 

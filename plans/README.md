@@ -18,7 +18,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 6 | [021](021-foto-de-la-familia.md) | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | Accesibilidad | EN CURSO (0.9.0 listo: maneras, foto en grande, bloqueo; falta el carrusel) |
 | 7 | [005](005-asistente-de-configuracion.md) | Asistente de la primera configuración e información de emergencia | Familiar | LISTO PARA PUBLICAR (0.10.0) |
 | 8 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | LISTO PARA PUBLICAR (0.11.0) |
-| 9 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | POR HACER |
+| 9 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | LISTO PARA PUBLICAR (0.12.0) |
 | 10 | [007](007-compartir-un-mensaje.md) | Compartir un mensaje con Nonno | Apps y estafas | POR HACER |
 | 11 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | POR HACER |
 | 12 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | POR HACER |

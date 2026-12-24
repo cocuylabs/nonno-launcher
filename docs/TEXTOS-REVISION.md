@@ -751,3 +751,11 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `favorites_empty`: Tu familiar todavía no eligió favoritos.
 - `favorites_edit_body`: Hasta 8 personas que se llaman con un toque, desde el botón Favoritos. Se pueden llamar aunque Teléfono esté oculto, y siempre suenan.
 - `favorites_add_contact` / `favorites_add_number`: Agregar desde la agenda / Escribir un número
+
+## ¿Esto es una estafa? y la tarjeta de la semana (0.12.0, plan 006)
+
+- `scam_q1` a `scam_q5`: las cinco preguntas.
+- `scam_result_signs`: Esto tiene señales de estafa. Puedes colgar o no responder. Está bien no hacer nada.
+- `scam_result_none`: No vemos señales. Si dudas, pregúntale a tu familiar.
+- `scam_card_1` a `scam_card_12` (título y cuerpo): ver `docs/ESTAFAS.md`.
+- `weekly_card_switch`, `weekly_card_body`, `scam_check_body`.

@@ -995,3 +995,10 @@ Decisiones de JC del 2026-12-24.
 
 - **Favoritos:** hasta 8, el botón empieza oculto, siempre suenan, sin foto. Son las propuestas del Abierto, tomadas por defecto.
 - **`sameDigits` daba «iguales» a dos números distintos del mismo largo.** Un número de la lista silenciaba cualquier llamada que llegara en el mismo formato. Venía desde 0.2.0. Corregido con prueba. JC decide si sale antes como 0.3.1.
+
+## 2026-12-24 — 0.12.0: «¿Esto es una estafa?» y la tarjeta de la semana (plan 006)
+
+- Un «Sí» basta, y el resultado nunca dice «es seguro» (regla 11).
+- Las preguntas siempre están en Ayuda, sin PIN; el botón del inicio empieza oculto, como Favoritos (`HomeTiles.OPTIONAL`).
+- La tarjeta de la semana nace encendida (propuesta del Abierto) y es la banda de prioridad más baja.
+- 12 tarjetas, no 20 a 30: las más comunes en EE. UU., con fuente en `docs/ESTAFAS.md`.

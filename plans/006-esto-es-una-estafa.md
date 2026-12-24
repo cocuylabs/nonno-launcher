@@ -1,6 +1,6 @@
 # Plan 006 — «¿Esto es una estafa?» y la tarjeta de la semana
 
-**Estado: POR HACER.** Va quinto, después del 002 (`docs/ROADMAP.md`). Junta las ideas 7 (¿esto es una estafa?) y 9 (tarjeta de la semana) del 2026-12-24.
+**Estado: LISTO PARA PUBLICAR** como 0.12.0 (`versionCode` 12), 2026-12-24. Falta lo de JC (ver «Resultado»). Va quinto, después del 002 (`docs/ROADMAP.md`). Junta las ideas 7 (¿esto es una estafa?) y 9 (tarjeta de la semana) del 2026-12-24.
 
 ## Por qué
 
@@ -48,6 +48,26 @@ Pasa `SCOPE.md` por la regla 2.
 - En emulador: el recorrido con un «Sí» y con todo «No»; la tarjeta con un aviso del plan 004 activo (no se ve).
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC: ¿entienden las preguntas sin ayuda?
+
+## Resultado (0.12.0, 2026-12-24)
+
+**Hecho:**
+- `scam/ScamCheck.kt`: `ScamCheck.result` (un «Sí» basta; el resultado nunca dice «es seguro», D3) y `WeeklyCard.index` (cambia cada lunes, pasa por todas antes de repetir, sirve con fechas viejas). Probados en `ScamCheckTest`.
+- «¿Esto es una estafa?»: una pregunta por pantalla, «Pregunta N de 5», «Sí» y «No» grandes. Con un «Sí», «Esto tiene señales de estafa…» + «Llamar a mi familiar» (si hay uno emparejado). Siempre en Ayuda, sin PIN; además, botón del inicio `scam_check` que **empieza oculto** (lo muestra el familiar).
+- Tarjeta de la semana: la banda del inicio con `BannerSlot.WEEKLY_CARD` (la más baja: cualquier aviso real gana), con «Leer más» que abre la tarjeta entera. **Nace encendida** (propuesta del Abierto). Interruptor con «Así se ve» en Ajustes → Seguridad.
+- 12 tarjetas en tres idiomas con su fuente en [`docs/ESTAFAS.md`](../docs/ESTAFAS.md).
+
+**No hecho:** el plan pide de 20 a 30 tarjetas; hay 12 (las que más se ven en EE. UU.). El diseño en el kit (usa la banda y las piezas que ya existen). «Para revisar» no cambia.
+
+**Comprobado en emulador:** la tarjeta en la banda del inicio y «Leer más»; Ayuda → «¿Esto es una estafa?» → un «No» y un «Sí» → resultado con señales.
+
+**Las 15 reglas:** 2 (cada pantalla con Volver arriba); 6 (la tarjeta sale de la fecha, sin estado guardado); 9 (el interruptor y el botón, detrás del PIN; las preguntas, sin PIN, porque no cambian nada); 10 (nada sale del teléfono); 11 (D3, nunca «es seguro»); 12 (una pregunta corta por pantalla); 13 (el inicio no cambia al actualizar: el botón empieza oculto; la tarjeta sí aparece, ver pregunta); 14 (tres idiomas); 15 (la banda de siempre, prioridad más baja).
+
+**Le toca a JC:**
+1. Revisar las 12 tarjetas y sus fuentes (`docs/ESTAFAS.md`), y decidir si se suman más.
+2. Confirmar que la tarjeta nace encendida también para quien actualiza (cambia el inicio sin que el familiar lo decida).
+3. Con tus papás: ¿entienden las preguntas sin ayuda?
+4. El AAB de 0.12.0 y `changelogs/12.txt`.
 
 ## Abierto
 
