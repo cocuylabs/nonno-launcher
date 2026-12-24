@@ -788,3 +788,9 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 
 - `tap_guard_title`, `tap_guard_body`, `tap_guard_off` / `_half` / `_one`, `tap_guard_limit`, `tap_guard_preview_on` / `_off`
 - `checklist_touch_title`, `checklist_touch_body`
+
+## Palabra secreta (0.18.0, plan 014)
+
+- `secret_word_in_warning`: Si dice que es de tu familia, pídele la palabra secreta.
+- `secret_word_compare`: Si quien llama dice «{palabra}», es de tu familia.
+- `secret_word_body`, `secret_word_tip`, `secret_word_settings_body`, `secret_word_remove_question`

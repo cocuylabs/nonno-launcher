@@ -1,6 +1,6 @@
 # Plan 013 — Listas que viajan con la app: números de estafa y apps de cuidado
 
-**Estado: POR HACER.** Va después del 012 (`docs/ROADMAP.md`). Junta las ideas 3 (números de estafa) y 10 (más apps de cuidado) del 2026-12-24.
+**Estado: BLOQUEADO, espera a JC** (2026-12-24). Las dos listas necesitan datos de afuera: bajar los reportes de la FTC (descargar archivos pide el permiso de JC, y el Abierto pide confirmar la fuente) y decidir qué apps se marcan «se usan en estafas» (cada id verificado en Play, una afirmación delicada por la regla 11). Sin las listas, la infraestructura sola no le da nada a la persona, así que no se publicó a medias. Va después del 012 (`docs/ROADMAP.md`). Junta las ideas 3 (números de estafa) y 10 (más apps de cuidado) del 2026-12-24.
 
 ## Por qué
 

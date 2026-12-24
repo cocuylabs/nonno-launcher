@@ -35,7 +35,9 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 010](../plans/010-recordatorios-de-medicamentos.md), LISTO PARA PUBLICAR como 0.15.0:** recordatorios de medicamentos.
 - **[Plan 011](../plans/011-reloj-lupa-y-linterna.md), EN CURSO:** el momento del día y la linterna, LISTOS PARA PUBLICAR como 0.16.0; la lupa espera CameraX.
 - **[Plan 012](../plans/012-tolerancia-al-temblor.md), LISTO PARA PUBLICAR como 0.17.0:** ignorar toques repetidos.
-- Lo siguiente es el [013](../plans/013-listas-dentro-de-la-app.md) (listas dentro de la app).
+- **[Plan 013](../plans/013-listas-dentro-de-la-app.md), BLOQUEADO:** espera la fuente de datos (ver el plan).
+- **[Plan 014](../plans/014-palabra-secreta.md), LISTO PARA PUBLICAR como 0.18.0:** palabra secreta.
+- Lo siguiente es el [015](../plans/015-estoy-bien-y-resumen-semanal.md) («Estoy bien» y resumen semanal).
 
 ## Falta (abierto)
 

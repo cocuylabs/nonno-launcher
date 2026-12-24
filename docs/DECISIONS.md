@@ -1031,3 +1031,9 @@ Decisiones de JC del 2026-12-24.
 
 - Un solo reloj de toques para todo Nonno, no uno por botón: el toque repetido de un temblor suele caer en el botón de al lado.
 - El filtro vive en las piezas comunes de `ui/` y en los botones del inicio; con TalkBack la ventana es 0.
+
+## 2026-12-24 — El 013 espera la fuente de datos; 0.18.0: palabra secreta (plan 014)
+
+- **El 013 no se empezó:** las dos listas necesitan datos de afuera (descargar los reportes de la FTC, y marcar apps como «se usan en estafas»). Sin ellas no hay nada útil que publicar.
+- **La palabra secreta no va en el aviso de llamada**, solo el recordatorio de pedirla: el aviso se ve con el teléfono bloqueado. En Familia se ve sin PIN.
+- El inglés usa comillas inglesas, no «».

@@ -1,6 +1,6 @@
 # Plan 014 — Palabra secreta familiar
 
-**Estado: POR HACER.** Va después del 013 (`docs/ROADMAP.md`). Es la idea 2 del 2026-12-24 (estaba en v1.1).
+**Estado: LISTO PARA PUBLICAR** como 0.18.0 (`versionCode` 18), 2026-12-24. Falta lo de JC (ver «Resultado»). Va después del 013 (`docs/ROADMAP.md`). Es la idea 2 del 2026-12-24 (estaba en v1.1).
 
 ## Por qué
 
@@ -44,6 +44,25 @@ Pasa `SCOPE.md` por la regla 2.
 - En emulador: llamada simulada de un desconocido con y sin palabra puesta.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC: ¿se acuerdan de preguntar?
+
+## Resultado (0.18.0, 2026-12-24)
+
+**Hecho:**
+- `family/SecretWord.kt`: `SecretWordStore` (una línea corta, hasta 30 caracteres; vacía o rota = sin palabra), con prueba.
+- **Aviso de llamada** (amarillo o más): suma «Si dice que es de tu familia, pídele la palabra secreta.» **La palabra no va en el aviso**: las notificaciones se ven con el teléfono bloqueado (decidido al hacerlo).
+- **Familia:** «Si quien llama dice "mariposa", es de tu familia.», sin PIN (propuesta del Abierto), con o sin familiar emparejado.
+- **Ajustes → Llamadas → Palabra secreta:** escribirla, cambiarla y quitarla con confirmación, con el consejo de cómo elegirla.
+- Corregido de paso: el inglés usaba «» en textos nuevos desde 0.13.0; ahora usa comillas inglesas como el resto.
+
+**No hecho:** el paso opcional del asistente (plan 005); la frase en la pantalla de llamada (plan 003). El diseño en el kit.
+
+**Comprobado en emulador:** Familia muestra la palabra para comparar.
+
+**Las 15 reglas:** 1 (D2: los textos piden que la diga quien llama); 6 (vacía o rota = sin palabra); 9 (se elige con PIN); 10 (solo en el teléfono; ni en el aviso, ni en el estado, ni en mensajes); 14 (tres idiomas).
+
+**Le toca a JC:**
+1. Con tus papás: ¿se acuerdan de pedir la palabra?
+2. El AAB de 0.18.0 y `changelogs/18.txt`.
 
 ## Abierto
 
