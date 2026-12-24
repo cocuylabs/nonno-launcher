@@ -1,0 +1,2 @@
+• Rechazar un número: en Ajustes → Llamadas, el familiar ahora puede silenciar o rechazar un número, anotar quién es y volver a aceptarlo con un toque. Una llamada rechazada no suena y no queda en perdidas. Los números de emergencia y el familiar emparejado siempre suenan.
+• La lista muestra cuántas llamadas detuvo cada número y cuándo fue la última.

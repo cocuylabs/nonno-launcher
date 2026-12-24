@@ -1,0 +1,2 @@
+• Reject a number: in Settings → Calls, the helper can now silence or reject a number, add a short note about who it is, and accept it again with one tap. A rejected call does not ring and does not stay in missed calls. Emergency numbers and the paired helper always ring.
+• The list shows how many calls each number stopped and when the last one came.

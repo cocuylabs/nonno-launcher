@@ -1,0 +1,2 @@
+• Rejeitar um número: em Ajustes → Ligações, o familiar agora pode silenciar ou rejeitar um número, anotar quem é e aceitar de novo com um toque. Uma ligação rejeitada não toca e não fica nas perdidas. Números de emergência e o familiar pareado sempre tocam.
+• A lista mostra quantas ligações cada número parou e quando foi a última.
