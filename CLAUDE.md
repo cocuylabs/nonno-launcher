@@ -8,7 +8,7 @@ Open-source Android launcher for older adults (anti-scam, anti-malicious apps, a
 
 ## Before you start
 
-Read `docs/NEXT.md` first, then `docs/DECISIONS.md` and `docs/PLAN.md`. Those files are the source of truth from the planning chat. Do not contradict them. Also read `docs/CRITICAL.md`: 14 critical rules (user safety first, never a dead end, fail open, emergency calls always reachable) that no feature may break. When two of them clash, the lower number wins. The docs are written in Spanish. `docs/UX-RECOMPOSITION.md` maps each screen to its redesign, and `docs/TEXTOS-REVISION.md` lists user-facing copy still waiting for legal review.
+Read `docs/STATUS.md` first (what is live, in flight, and open), then `docs/SCOPE.md` (what Nonno is, the north-star metric, the non-goals, and the rules every new feature must pass) and `docs/CRITICAL.md`: 14 critical rules (user safety first, never a dead end, fail open, emergency calls always reachable) that no feature may break. When two of them clash, the lower number wins, and `CRITICAL.md` wins over `SCOPE.md`. Then `docs/ROADMAP.md` and the plan in `plans/` for the work at hand. `docs/DECISIONS.md` is the dated decision log and `docs/NEXT.md` the work log; `docs/PLAN.md` is the original plan. Do not contradict them. The docs are written in Spanish. `docs/VOICE.md` is the copy voice (read it before touching strings), `docs/PUBLISHING.md` the release steps, `docs/UX-RECOMPOSITION.md` maps each screen to its redesign, and `docs/TEXTOS-REVISION.md` lists user-facing copy still waiting for review.
 
 ## Differences from the other projects
 
@@ -66,7 +66,7 @@ Atkinson Hyperlegible Next. Cream `#FFFCF5` background, navy `#14213D` text, sec
 - `app/src/main/res/` strings in `values/` (English source), `values-es/`, `values-pt-rBR/`; font in `font/`.
 - `app/src/test/` unit tests, one package per feature.
 - `.github/workflows/ci.yml` CI, `.github/dependabot.yml`.
-- `docs/` — start with `NEXT.md`, then `DECISIONS.md` and `PLAN.md`. `design/` logo sketches. `store-listing/` Google Play texts per locale (`en-US`, `es-419`, `pt-BR`).
+- `docs/` — start with `STATUS.md`, `SCOPE.md` and `CRITICAL.md`; index in `docs/README.md`. `plans/` one file per roadmap delivery, indexed in `plans/README.md`. `design/` logo sketches. `store-listing/` Google Play texts per locale (`en-US`, `es-419`, `pt-BR`).
 - `third_party/` licenses of bundled assets (Atkinson Hyperlegible Next, OFL).
 
 ## Current behavior (keep consistent)

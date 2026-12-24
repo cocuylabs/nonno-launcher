@@ -3,7 +3,7 @@ description: Global standards for Nonno Launcher
 alwaysApply: true
 ---
 
-- Before starting work, read `docs/NEXT.md`, then `docs/DECISIONS.md` and `docs/PLAN.md`. Do not contradict those decisions.
+- Before starting work, read `docs/STATUS.md`, `docs/SCOPE.md` and `docs/CRITICAL.md`, then `docs/ROADMAP.md` and the plan in `plans/` for the work at hand. `docs/DECISIONS.md` (decision log), `docs/NEXT.md` (work log) and `docs/PLAN.md` (original plan) stay the record. Do not contradict those decisions.
 - Native Android, Kotlin, Jetpack Compose. Strict null-safety, no `!!`.
 - Never reject a call by default; warn only unless the family helper opted in to silencing. Hidden numbers never reach `CallScreeningService`.
 - No hardcoded strings; English source, `es` and `pt-BR` translations.

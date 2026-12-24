@@ -397,3 +397,12 @@ Lo que solo JC puede hacer. El resto de lo de hoy está hecho y subido.
 - 0.3.0 publicada en producción el 2026-12-14 (aviso de Play Console).
 - Avisos de Play sobre la pantalla de borde a borde (revisado el 2026-12-15): las llamadas que marca (`Window.setStatusBarColor`, `setNavigationBarColor`, `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES`) están dentro de `androidx.activity` (`EdgeToEdgeApi26/29/35`, sacado del mapping de R8), o sea, dentro del mismo `enableEdgeToEdge()` que Play pide usar, y solo corren en Android 14 o anterior. Las 4 actividades ya lo llaman antes de `super.onCreate`. En emulador Android 16 con 3 botones, claro y oscuro, el inicio y Ayuda no quedan debajo de las barras y los botones de navegación se leen. `activity` 1.13.0 es la última estable. No hay cambio que hacer; volver a mirarlo cuando salga una versión estable nueva de `androidx.activity`.
 - Falta: probar en un teléfono real la ubicación en el estado del teléfono (el emulador no tenía posición).
+
+## Estado actual, 2026-12-16 12:25 (HEAD `c186cee`) — PM
+
+- **GitHub:** `HEAD` = `origin/main` = `c186cee`; 23 commits nuevos desde `a63fd0c`, todos subidos. CI verde (2 cancelados por el push siguiente). Solo `v0.1.0` como etiqueta. Árbol limpio. Dos PR de Dependabot abiertos (#1, #2).
+- **Play (según docs, no verificado en Play Console):** 0.1.0 publicada el 14 dic; 0.2.0 en producción el 14 dic; 0.3.0 (código 3) publicada el 14 dic; capturas nuevas y descripción enviadas a revisión el 15 dic. Tramo del 15 % hecho el 13 dic.
+- **Build (12:20, sin caché):** `BUILD SUCCESSFUL in 1m 30s`; lint sin problemas; 158 pruebas, 0 fallas; ambos APK.
+- **Hecho desde el 9 dic:** splash y placas commiteados; términos de uso; Ayuda sin PIN y «llamar primero» (`CALL_PHONE`); Ajustes en páginas; contraste de bordes; arreglo de la cola de apps nuevas.
+- **Abierto:** recientes/`finishAndRemoveTask` sin constancia; `TEXTOS-REVISION.md` (sin abogado por decisión de JC); `LABEL_EM` 0,51; `PLAN.md` §13; `uploads/` en el historial; pruebas en los teléfonos de los papás y ubicación en el estado; legibilidad de la placa al 85 %; revisar Dependabot.
+- **Próximo (JC, 15 dic):** rechazar números, luego contactos favoritos, luego app de teléfono propia.

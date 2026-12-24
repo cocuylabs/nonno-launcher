@@ -1,0 +1,76 @@
+# Alcance de Nonno
+
+Una página. Toda función nueva, plan o recomendación de auditoría pasa por este archivo antes de construirse. Revisado: 2026-12-24 (JC).
+
+Las reglas que ninguna función puede romper están en [`CRITICAL.md`](CRITICAL.md); este archivo dice **qué** se construye y qué no. Si chocan, gana `CRITICAL.md`.
+
+## Qué es Nonno
+
+**Un launcher Android para personas mayores en el que el familiar decide qué entra y Nonno avisa del resto.** Todo corre en el teléfono: sin servidor, sin permiso de Internet, sin analítica.
+
+- **Lo usa la persona mayor.** Se diseña para ella: una acción por pantalla, texto grande, sin gestos ocultos.
+- **Lo elige, lo paga y lo configura el familiar**, en persona y una vez, con el PIN. La ficha de Play le habla a él.
+- **La promesa es el control, no un escudo:** «Tú decides qué entra. Nonno avisa.» Nonno no promete filtrar todo (`DECISIONS.md`, 2026-12-03, Posicionamiento; regla 11).
+
+## Métrica principal
+
+**Instalaciones activas** en Play Console (dispositivos con Nonno instalado). Mide si las familias lo mantienen, no solo si lo compran. JC, 2026-12-24.
+
+Las acompañan: las ventas, el rating y las reseñas, y las desinstalaciones. No hay otra fuente, y no se crea: la regla 10 prohíbe la analítica, y ninguna función se mide agregando telemetría.
+
+## A quién primero
+
+**Hijos adultos en EE. UU. que configuran el teléfono de sus papás, en inglés y en español**, incluidas las familias latinas. Es el caso real (los papás de JC, con la app Teléfono de Google y la de Samsung) y es donde el precio en dólares rinde más. JC, 2026-12-24.
+
+El foco decide dónde se prueba primero, qué ficha se pule primero (en-US y es-419), y qué estafas se cubren antes (`PLAN.md` §8). La ficha sigue en los 177 países y en los tres idiomas. Chile y Latinoamérica siguen (el scareware de Facebook, `PLAN.md` §5), pero no son el foco.
+
+## Seguir o cambiar de rumbo
+
+Se revisa el **30 de junio de 2027**: **unas 100 instalaciones activas y un rating de 4,0 o más**. Si no se cumple, el producto no está encontrando su lugar: antes de sumar funciones se revisan el precio, la ficha y el foco. Si hay tan pocas reseñas que el rating no dice nada, se anota así y se decide con las instalaciones. JC, 2026-12-24.
+
+## Las cuatro columnas
+
+Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
+
+1. **Llamadas:** el aviso por niveles, la ventana «espero una entrega», los números silenciados o rechazados por el familiar, los contactos favoritos, la app de teléfono propia.
+2. **Apps:** la cuarentena de apps nuevas, la lista de apps permitidas, el aviso antes de abrir apps de cuidado, el espacio real del teléfono, las apps con acceso especial, la lista de protección.
+3. **Accesibilidad:** el inicio Básico y el Clásico, el tamaño del texto, el tema, TalkBack, la foto de fondo.
+4. **Familiar:** el emparejamiento, Ayuda sin PIN, «Necesito ayuda», el SOS, los mensajes y el estado del teléfono.
+
+## Distribución y precio
+
+- **Un solo producto, de pago, en Play:** base US$2,35 para un neto de unos US$2 (`PLAN.md` §11; `DECISIONS.md`, 2026-12-07). Sin compras dentro de la app, sin suscripción, sin anuncios.
+- **`foss` tiene las mismas funciones** y se compila gratis. No hay candados de pago en el código (`BuildConfig.DISTRIBUTION` solo distingue la tienda).
+- Una versión gratis pide otra ficha con otro paquete: Play no deja pasar una app de gratis a pago.
+
+## Lo que no se hace
+
+No se construye, no se planifica ni se recomienda en una auditoría sin enmendar antes este archivo:
+
+- **Servidor o permiso de Internet.** La asistencia remota en vivo, el control a distancia y cualquier backend son la fase 2, y empiezan solo con una entrada propia de JC en `DECISIONS.md`.
+- **Analítica, telemetría o informes de fallos que salgan del teléfono** (regla 10).
+- **Rechazar o silenciar por defecto** (regla 5). Rechazar o silenciar es siempre una decisión del familiar, número por número o con su opt-in explícito.
+- **`AccessibilityService` y lectura de SMS** (políticas de Play). El registro de llamadas entra solo con la app de teléfono propia (plan 003), como app de teléfono predeterminada y con la declaración de Play.
+- **Bloqueo duro de instalaciones con Device Owner** (fase 2).
+- **«Limpiadores», «optimizar» u otras promesas falsas de memoria.** Nonno muestra el espacio real y abre Ajustes (regla 11).
+- **Cubrir números ocultos** con `CallScreeningService`: no le llegan. Solo la app de teléfono propia podría verlos.
+- **Atrapar el teléfono:** nada impide cambiar de launcher desde Ajustes (regla 3).
+
+## Reglas para el trabajo nuevo
+
+Una función nueva tiene que cumplir al menos una de estas, y su plan lo dice:
+
+1. **Un familiar la pediría por su nombre** para elegir Nonno o para no desinstalarlo.
+2. **Le quita un riesgo real a la persona mayor**, con un caso concreto (una estafa vista, una llamada perdida, una app que se coló).
+3. **Destraba lo que sigue en el [`ROADMAP.md`](ROADMAP.md).**
+
+Además:
+
+- **Dice qué regla de `CRITICAL.md` podría romper y cómo lo evita.**
+- **Se mantiene sola.** Nonno lo lleva una persona. Una función que dependa de una API de terceros o que pida atención continua lo dice en su plan.
+- **Una entrega por versión.** Cada entrega del roadmap sale en su propia versión y se prueba antes de seguir (`DECISIONS.md`, 2026-12-15).
+- **No se cobra aparte.** No hay funciones de pago dentro de la app.
+
+## Para quien audite o proponga planes
+
+Revisa cada propuesta contra las columnas, lo que no se hace y las reglas de arriba. Si una propuesta choca con «Lo que no se hace», se rechaza con un enlace a este archivo y no entra a la cola. Enmendar este archivo es una decisión de JC, nunca algo que pase de paso dentro de un plan.

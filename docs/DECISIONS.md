@@ -796,3 +796,52 @@ Decisiones de JC del 2026-12-15. Cambian lo pendiente del 2026-12-03 (rechazar o
 - **App de teléfono de Nonno (JC):** «queremos hacer la app de teléfono de Nonno». Primera versión: llamada entrante con botones grandes de Contestar y Colgar (sin deslizar), pantalla en llamada (altavoz, silencio, teclado, colgar), teclado para marcar, favoritos y lista de recientes.
   - La lista de recientes pide `READ_CALL_LOG`, que Play solo permite a la app de teléfono predeterminada y con el formulario de declaración. Cambia la regla «sin permisos de registro de llamadas en el MVP» de `CLAUDE.md` cuando se haga.
   - Riesgo principal (reglas 3 y 5): si la pantalla de llamada de Nonno falla, la persona no puede contestar. Antes de publicarla hay que probarla en un teléfono real, también una llamada de emergencia de prueba sin marcarla de verdad y la vuelta a la app de teléfono del sistema.
+
+## 2026-12-16 — Observado (Claude/Cursor): commits `66ab21c` a `c186cee`
+
+Lo que el PM vio entre `a63fd0c` y `c186cee` (23 commits, 11 dic 10:09 a 15 dic 13:28, hora de Chile). Todo está en GitHub. Las decisiones ya figuran en las entradas de Claude de arriba; esto es lo que el PM contrastó con `CRITICAL.md` y las decisiones fijas.
+
+- **Splash y placas (`66ab21c`, `69a1ee8`, 11 dic):** lo que el 9 dic estaba sin commitear quedó commiteado: wordmark completo en la pantalla de lanzamiento y placas de la foto al 85 %.
+- **Play (`cd1641c` a `36c6928`, solo docs):** comisión del 15 % hecha el 13 dic (grupo «Cocuy Labs SpA»); 0.2.0 en prueba interna el 13 dic; 0.1.0 publicada el 14 dic; 0.2.0 enviada a producción el 14 dic sin esperar la prueba en los teléfonos de los papás (riesgo aceptado por JC); 0.3.0 publicada el 14 dic; capturas nuevas y descripción enviadas a revisión el 15 dic (todo según los docs, no verificado en Play Console). `README.md:15` dice «0.3.0 is on Google Play since 2026-12-14».
+- **Sin abogado (`b03fe5e`, decisión de JC del 14 dic):** se descartan la revisión legal de `TEXTOS-REVISION.md` y el registro de «Nonno». ButApps ya no está en Play (`516b2d9`, corrección de Claude).
+- **Términos (`d497ab4`):** `TERMS.md`, publicado en cocuylabs.xyz/nonno/terms (en/es/pt-BR), enlace desde Ayuda.
+- **Ayuda sin PIN, llamar primero (`840429c`, `9217bab`):** nuevo permiso `CALL_PHONE` (se pide al primer uso; si se niega, abre el marcador). `telephony` marcado no requerido. Llamar al familiar emparejado nunca se bloquea; regla 4 de `CRITICAL.md` reescrita. Sin `INTERNET` ni permisos prohibidos nuevos.
+- **Ajustes en páginas (`db0456e`, `03c804d`):** el PIN abre Ajustes; Ayuda ya no pide PIN. Notas de una línea; dos puntos nuevos en la lista de protección.
+- **Contraste y nombres (`c9576f9`, `dd7a54e`):** bordes de 2 dp y `outlineVariant` más contrastado; textos dicen «Help, then Nonno settings».
+- **Decisiones nuevas (`fd7e2f5`, JC, 15 dic):** rechazar números (solo el familiar con PIN, a mano, nunca emergencias ni el familiar emparejado, volver a aceptar), contactos favoritos, app de teléfono propia (`ROLE_DIALER`, con `READ_CALL_LOG` para recientes). Orden: rechazar, favoritos, app de teléfono, cada uno en su versión. Sin código todavía.
+- **Cuarentena de apps nuevas (`c186cee`):** faltaba la consulta `MAIN/LAUNCHER`; una app nueva que no coincidía con ninguna consulta no llegaba a la cola. Se agrega la consulta (no `QUERY_ALL_PACKAGES`) y una re-siembra única al actualizar.
+- **Dependabot:** dos PR abiertos desde el 10 dic (#1 `zxing` 3.5.3→3.5.4, #2 `libphonenumber` 8.13.55→9.0.45). No revisados por el PM.
+
+## 2026-12-16 — Revisión del PM: estado 2026-12-16
+
+Revisado a las 12:20–12:25 (hora de Chile), sobre `c186cee`. Árbol limpio (0 archivos, sin archivos nuevos). `git fetch` trajo solo dos ramas de Dependabot. No había `.git/index.lock` ni Gradle en curso; `claude` tenía procesos abiertos. Solo lecturas y un build; no hice push, commit ni mensajes.
+
+**GitHub y CI:**
+- `HEAD` local = `origin/main` = `c186cee` (15 dic 13:28). Sin commits locales sin subir. Etiqueta `v0.1.0` en GitHub; sin releases. Sin tags para 0.2.0 ni 0.3.0.
+- CI de los últimos 12: todos verdes salvo `db0456e` y `d497ab4` (cancelados por el push siguiente). El último, `c186cee`, verde.
+- Sensible: no hay keystore, `.jks`, `.aab`, claves de servicio ni llaves privadas en el árbol ni en el historial (por nombre y por contenido). Correos: `hello@cocuylabs.xyz` y `jcmujica@gmail.com` (firma). Números agregados: de prueba. `uploads/` sigue solo en el historial de `c1efbde` (3 archivos), no en el árbol.
+
+**Pantalla de bloqueo:** nada la toca. En `app/src/main` no hay `showWhenLocked`, `turnScreenOn`, keyguard, `lockNow`, `SYSTEM_ALERT_WINDOW` ni `fullScreenIntent`.
+
+**Reglas fijas:** `setRejectCall(false)` y `setDisallowCall(false)` siguen; `MAX_FONT_SCALE = 2f`; no hay `TextOverflow.Ellipsis`; `LABEL_EM = 0.51f` sin cambios; es y pt-BR con las mismas llaves que en (500 contra 501, falta `app_name`, como antes). «Nunca rechazar por defecto» sigue en el código; la decisión del 15 dic permite rechazar números que el familiar agrega a mano, sin implementar.
+
+**Build** (`/tmp/nonno_check10.log`, 12:20, con `--no-build-cache`): `BUILD SUCCESSFUL in 1m 30s`. Pruebas ejecutadas de verdad: **158 en 32 clases, 0 fallas, 0 errores, 0 omitidas** (156 el 9 dic). `lintPlayDebug`: «No issues found». `assemblePlayRelease` y `assembleFossRelease` bien (APK del 16 dic 12:21–12:22). Los APK de release llevan firma solo si existe `keystore.properties`; no lo comprobé. No hay AAB.
+
+**Pendientes de la ronda del 9 dic:**
+- Resueltos: commit del splash y las placas (`66ab21c`, `69a1ee8`); AAB 0.2.0 (docs: prueba interna el 13 dic, producción el 14 dic); tramo del 15 % (13 dic); subir capturas a Play (docs: enviadas a revisión el 15 dic); abogado (`TEXTOS-REVISION.md` y registro de «Nonno» descartados por JC el 14 dic); ButApps (ya no está en Play, según docs).
+- Abiertos: `finishAndRemoveTask`/recientes (`MainActivity.kt:33`, `AndroidManifest.xml:95-96`; sigue sin constancia escrita de la prueba); `docs/TEXTOS-REVISION.md` (creció con los textos de 0.3.0; ahora sin revisión de abogado por decisión de JC); `LABEL_EM = 0.51f` (`GridColumns.kt:21`); `PLAN.md` §13 (sigue «Actualizado el 3 de diciembre»); `uploads/` en el historial; pruebas en los teléfonos de los papás (incluida la ubicación en el estado del teléfono); legibilidad de la placa al 85 % (sin constancia de prueba).
+- Nuevos: dependabot #1 y #2 sin revisar; plan de rechazar números, favoritos y app de teléfono propia (JC, 15 dic), sin código.
+
+**Desfasado en secciones anteriores (no lo reescribo):** en «Estado actual, 2026-12-09 07:35» de `NEXT.md`, «splash y placas sin commitear», «0.2.0 sin AAB», «tramo del 15 %», «subir capturas» y «abogado» ya no valen; ver esta entrada.
+
+## 2026-12-24 — Documentación de producto: métrica, foco, rumbo y planes
+
+Decisiones de JC del 2026-12-24, al armar la documentación de producto con la misma forma que waitless e It's a Trash.
+
+- **Métrica principal: instalaciones activas** en Play Console. La acompañan las ventas, el rating, las reseñas y las desinstalaciones. Sin analítica nueva (regla 10).
+- **Seguir o cambiar de rumbo:** el 2027-06-30, unas 100 instalaciones activas y un rating de 4,0 o más. Si no se cumple, se revisan precio, ficha y foco antes de sumar funciones.
+- **Mercado foco: EE. UU., en inglés y español:** hijos adultos que configuran el teléfono de sus papás, incluidas las familias latinas. La ficha sigue en 177 países y tres idiomas.
+- **`STATUS.md` nuevo** con la foto de hoy, y se lee primero. `NEXT.md` queda como bitácora.
+- **Carpeta `plans/`** con un archivo por entrega: 001 rechazar números, 002 contactos favoritos, 003 app de teléfono.
+- **Rechazar números (plan 001):** al agregar un número, el familiar elige «Silenciar» (preseleccionado) o «Rechazar», número por número, con aviso del riesgo al rechazar. Cierra lo pendiente del 2026-12-03.
+- Docs nuevos: `SCOPE.md`, `STATUS.md`, `ROADMAP.md` (reemplaza `PLAN.md` §13), `VOICE.md`, `PUBLISHING.md` y `plans/`.

@@ -1,0 +1,40 @@
+# Estado de Nonno
+
+_Actualizado el 2026-12-24 (America/Santiago), sobre `c186cee`._
+
+Este archivo existe para que una sesión que arranca en frío sepa qué está publicado, qué está en curso y qué falta, sin reconstruirlo desde el código ni desde la bitácora. **Reescribe los bloques cuando dejen de ser ciertos**; no agregues entradas con fecha abajo. La historia va en [`NEXT.md`](NEXT.md) (bitácora) y [`DECISIONS.md`](DECISIONS.md) (decisiones).
+
+## Ahora
+
+- **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
+- **Repo:** `main` = `origin/main` = `c186cee`. CI verde. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Build (2026-12-16):** pruebas, lint y los APK de release de los dos sabores pasan. 158 pruebas.
+- **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
+- **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
+
+## En la app hoy
+
+Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
+
+## En curso
+
+Nada en código. Lo siguiente es el [plan 001](../plans/001-rechazar-numeros.md) (rechazar números).
+
+## Falta (abierto)
+
+| Qué | Quién | Nota |
+| --- | --- | --- |
+| Probar en los teléfonos de los papás (Google Phone y Samsung Phone), incluida una llamada oculta y la ubicación en el estado del teléfono | JC | 0.2.0 y 0.3.0 salieron sin prueba en teléfono real (riesgo aceptado, 2026-12-14) |
+| Constancia de la prueba de recientes / `finishAndRemoveTask` | Claude con JC | `MainActivity.kt`, `AndroidManifest.xml` |
+| Legibilidad de las placas de la foto al 85 % | JC | Sin constancia de prueba |
+| `LABEL_EM = 0.51f` | JC decide | `GridColumns.kt` |
+| `uploads/` en el historial de `c1efbde` | JC decide | Solo en el historial, no en el árbol |
+| Revisar Dependabot #1 y #2 | Claude | |
+| Etiquetas `v0.2.0` y `v0.3.0` | Claude, con okay de JC para subirlas | Ver [`PUBLISHING.md`](PUBLISHING.md) |
+| Confirmar en Play Console el nombre exacto de la métrica de instalaciones activas | JC | [`SCOPE.md`](SCOPE.md) → Métrica principal |
+
+## Próximas fechas
+
+- **Sin fecha:** planes 001, 002 y 003, en ese orden ([`ROADMAP.md`](ROADMAP.md)).
+- **Enero de 2027:** vence la verificación de desarrollador de Google (`PLAN.md` §13).
+- **2027-06-30:** se decide si seguir o cambiar de rumbo ([`SCOPE.md`](SCOPE.md)).

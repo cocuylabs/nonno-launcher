@@ -491,7 +491,7 @@ Esto es un resumen informativo y no reemplaza la asesoría de un abogado, sobre 
 
 ## 13. Roadmap
 
-Actualizado el 3 de diciembre de 2026 (America/Santiago); el estado más reciente está en `NEXT.md` y `DECISIONS.md`. Las fechas son **estimaciones** según el ritmo del primer día y dependen del tiempo de JC y de poder probar en los teléfonos de los papás (viven en EE. UU.). No son compromisos.
+**Historia.** El roadmap vigente es [`ROADMAP.md`](ROADMAP.md) (desde el 2026-12-24) y el estado, [`STATUS.md`](STATUS.md). Esta sección se deja como estaba el 3 de diciembre de 2026 (America/Santiago). Las fechas son **estimaciones** según el ritmo del primer día y dependen del tiempo de JC y de poder probar en los teléfonos de los papás (viven en EE. UU.). No son compromisos.
 
 | Fase | Fechas estimadas | Entregable |
 | --- | --- | --- |
