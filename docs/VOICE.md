@@ -14,7 +14,7 @@ Nunca suena a: alarma de antivirus, banco, soporte técnico, «app para viejitos
 2. **Primero lo que pasa, después qué hacer.** «Esta app puede dejar que otra persona controle tu teléfono. […] Cuelga y llama a tu familia.»
 3. **Siempre hay algo que hacer, y casi siempre es llamar al familiar o no hacer nada.** «Está bien no hacer nada» es una respuesta válida.
 4. **Nunca culpar.** Si ya cayó, no se le reprocha: se le dice qué hacer ahora.
-5. **Honestidad (regla 11).** Nada de «protege», «bloquea todas las estafas», «100 %», «seguro». Se dice lo que Nonno hace y lo que no: «Nonno nunca rechaza una llamada. No ve los números ocultos.»
+5. **Honestidad (regla 11).** Nada de «protege», «bloquea todas las estafas», «100 %», «seguro». Se dice lo que Nonno hace y lo que no: «Nonno nunca rechaza una llamada si tu familiar no lo pidió. No ve los números ocultos.»
 6. **Sin tecnicismos.** «Espacio del teléfono», no «almacenamiento»; «Ajustes de Nonno», no «configuración»; nada de «RAM», «caché», «permisos» o «servicio» en lo que ve la persona mayor. En las pantallas del familiar se puede ser más preciso, pero en llano.
 7. **Tuteo** en español y «você» en portugués, en toda la app y en la ficha.
 8. **El familiar tiene nombre cuando se conoce.** «Pregúntale a Ana», no «pregúntale a tu contacto de confianza».

@@ -48,7 +48,7 @@ Gradle project at the repo root (Kotlin DSL, version catalog in `gradle/libs.ver
 
 ## Product rules (do not break)
 
-1. **Never reject a call by default.** Missing a medicine delivery or a doctor is worse than spam. Only warn; silencing needs explicit opt-in from the family helper.
+1. **Never reject a call by default.** Missing a medicine delivery or a doctor is worse than spam. Nonno warns; the helper may silence orange and red calls (opt-in, silence only), or silence or reject a number they add by hand (plan 001). Emergency numbers and the paired helper always ring.
 2. Avoid `AccessibilityService` and SMS/call-log permissions in the MVP (Google Play restrictions). Use `CallScreeningService`, the HOME role and Android's own APIs.
 3. Hidden/unknown numbers never reach `CallScreeningService`; do not claim to cover them.
 4. Nothing leaves the phone without consent. No analytics by default.
@@ -73,7 +73,7 @@ Atkinson Hyperlegible Next. Tonal profundo (plan 019): cream `#FFFCF5` backgroun
 ## Current behavior (keep consistent)
 
 - The PIN is chosen on the phone and stored as a salted hash (`HashedPinStore`). There is no default PIN.
-- The family tile opens a paired helper, or explains that pairing is in Help. Call warnings are notifications. The service always allows the call, and silences only after an explicit opt-in.
+- The family tile opens a paired helper, or explains that pairing is in Help. Call warnings are notifications. The service rings unless the helper silenced or rejected that number by hand, or opted in to silencing orange and red; a rejected call stays in the system call log, and any error rings.
 - A new app stays off the home screen until the helper allows it in Options. Nonno cannot block the install or close other apps. The helper can reorder and hide any home button, including Phone and Help. If Help is hidden, a button stays so settings are reachable. Messages, Camera, and Photos start on the home screen.
 - The delivery window is 1, 2, or 4 hours, or the rest of today until local midnight. Calls still ring. A signed `nonno://delivery` link can start it. Ending it early asks for the PIN.
 - Brand: the third letter of «Nonno» is a solid shield with a cut-out «n»; the shield alone is the launcher icon (navy field, cream shield, monochrome layer) and the notification icon (`ic_stat_nonno`). Final assets and usage rules live in `design/brand/` (copy them as is, never redraw). The wordmark (`nonno_wordmark`, tinted with `onBackground`) sits at the foot of Help and is never used as an icon.

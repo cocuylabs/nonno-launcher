@@ -17,7 +17,7 @@ All of this is kept in Nonno's private storage on the phone, where other apps ca
 - **The paired family member's phone number**, and a random secret created when you pair in person. Nothing is sent to anyone when you pair.
 - **Recent incoming call numbers** with their time (at most 100; numbers older than one hour are dropped when the next call comes in): to notice the same number calling again and again, or many numbers that start the same way.
 - **Numbers you marked as "It is a delivery"**, for 24 hours, so their next call is not warned about.
-- **Silenced and always-ring numbers** the helper chose, and a log of the last calls Nonno silenced (number, date, warning level; at most 100). You can remove entries.
+- **Silenced, rejected and always-ring numbers** the helper chose, with an optional short note the helper writes for each one (why, or who it is; at most 80 characters), how many calls each one stopped and when the last one came, and a log of the last calls Nonno silenced or rejected (number, date, warning level, what was done; at most 100). You can remove entries.
 - **A reduced copy of the home photo** you pick. Turning the photo off deletes it.
 - **Which apps are installed and which ones the helper allowed**, so a new app can wait for approval.
 - **The phone's two-letter country code**, read from the SIM (see below).
@@ -27,8 +27,8 @@ None of this is included in Android backups or device-to-device transfers, and n
 
 ## What Nonno reads, and why
 
-- **Incoming call numbers** (call-screening role, which you turn on): to show a warning and, only if the helper turned it on, to silence a suspicious call. The check runs on the phone. A call is never rejected. Calls that hide their number are not seen by any screening app.
-- **Contacts** (optional permission): only to check whether a number is saved, so a saved contact is never silenced or warned about, and to show the helper if a number is saved. Contacts are not copied or sent anywhere.
+- **Incoming call numbers** (call-screening role, which you turn on): to show a warning and, only if the helper turned it on, to silence a suspicious call, or to silence or reject a number the helper put on the list by hand. The check runs on the phone. A call is never rejected unless the helper added that number and chose to reject it; emergency numbers and the paired helper always ring. Calls that hide their number are not seen by any screening app.
+- **Contacts** (optional permission): only to check whether a number is saved, so a saved contact is never silenced by the risky-call option or warned about, and to tell the helper that a number they are adding is a saved contact. Contacts are not copied or sent anywhere.
 - **Approximate location** (optional permission): only after you tap "I need help", or turn on "Include where I am" before sending the phone status, to add a map link to that one message. You press Send yourself. If you say no, the message still works without a map.
 - **Phone calls** (optional permission): only so that "I need help" can call your paired helper with one tap. Nonno calls no other number by itself and does not read your call history. If you say no, the phone app opens with the helper's number and you press Call.
 - **Notifications** (optional permission): to show call warnings, new-app notices, and delivery-window reminders.

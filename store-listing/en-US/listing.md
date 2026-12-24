@@ -24,7 +24,7 @@ The helper decides which apps show on the home screen and which numbers to watch
 
 Nonno Launcher is a calm home screen for an older adult, with a family helper beside them. The type is large. Each screen asks for one clear action. The phone still works as a phone.
 
-Calls still ring. Nonno never rejects a call. A warning can show for a number that is not saved. The helper can turn on silence for risky calls. That choice stays off until they turn it on. Calls that hide their number never reach Nonno, so those still ring with no warning from this app.
+Calls still ring. Nonno never rejects a call on its own. A warning can show for a number that is not saved. The helper can turn on silence for risky calls, and can silence or reject a number they add by hand, with a note. Both stay off until they choose. Emergency numbers and the paired helper always ring. Calls that hide their number never reach Nonno, so those still ring with no warning from this app.
 
 Phone, Messages, Camera, and Photos stay on the home screen. A new app, including one from Google Play, stays off until the helper allows it. The helper can hide an app that is already installed and open the phone screen that asks before deleting it. Nonno cannot stop an install and cannot close other apps. An app hidden from this home screen can still open from a notification or from another app. An ad that says the phone will fill up in minutes is a scam. Nonno shows the real free space for photos and files. It does not clean memory.
 

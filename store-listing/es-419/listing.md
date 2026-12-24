@@ -24,7 +24,7 @@ El familiar decide qué apps se ven en el inicio y qué números vigilar. Nonno 
 
 Nonno Launcher es una pantalla de inicio tranquila para un adulto mayor, con un familiar al lado. La letra es grande. Cada pantalla pide una sola acción clara. El teléfono sigue siendo un teléfono.
 
-Las llamadas siguen sonando. Nonno nunca rechaza una llamada. Puede aparecer un aviso si el número no está guardado. El familiar puede activar el silencio de las llamadas con señales de riesgo. Esa opción queda apagada hasta que la encienda. Las llamadas que ocultan el número no llegan a Nonno, así que siguen sonando sin un aviso de esta app.
+Las llamadas siguen sonando. Nonno nunca rechaza una llamada por su cuenta. Puede aparecer un aviso si el número no está guardado. El familiar puede activar el silencio de las llamadas con señales de riesgo, y puede silenciar o rechazar un número que agregue a mano, con una nota. Las dos cosas quedan apagadas hasta que las elija. Los números de emergencia y el familiar emparejado siempre suenan. Las llamadas que ocultan el número no llegan a Nonno, así que siguen sonando sin un aviso de esta app.
 
 Teléfono, Mensajes, Cámara y Fotos se quedan en el inicio. Una app nueva, también si viene de Google Play, queda fuera hasta que el familiar la permita. El familiar puede ocultar una app ya instalada y abrir la pantalla del teléfono, que pregunta antes de borrarla. Nonno no puede impedir una instalación ni cerrar otras apps. Una app oculta del inicio puede abrirse desde una notificación o desde otra app. Un anuncio que dice que el teléfono se va a llenar en minutos es una estafa. Nonno muestra el espacio real para fotos y archivos. No limpia la memoria.
 

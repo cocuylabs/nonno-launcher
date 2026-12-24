@@ -24,7 +24,7 @@ O familiar decide quais apps aparecem na tela inicial e quais números acompanha
 
 O Nonno Launcher é uma tela inicial calma para uma pessoa mais velha, com um familiar ao lado. A letra é grande. Cada tela pede uma ação clara. O telefone continua sendo um telefone.
 
-As ligações continuam tocando. O Nonno nunca recusa uma ligação. Pode aparecer um aviso se o número não está salvo. O familiar pode ativar o silêncio das ligações com sinais de risco. Essa opção fica desligada até que ele a ligue. Ligações que escondem o número não chegam ao Nonno, então continuam tocando sem um aviso deste app.
+As ligações continuam tocando. O Nonno nunca recusa uma ligação por conta própria. Pode aparecer um aviso se o número não está salvo. O familiar pode ativar o silêncio das ligações com sinais de risco, e pode silenciar ou rejeitar um número que adicionar à mão, com uma nota. As duas coisas ficam desligadas até que ele escolha. Números de emergência e o familiar pareado sempre tocam. Ligações que escondem o número não chegam ao Nonno, então continuam tocando sem um aviso deste app.
 
 Telefone, Mensagens, Câmera e Fotos ficam na tela inicial. Um app novo, mesmo vindo do Google Play, fica de fora até o familiar permitir. O familiar pode ocultar um app já instalado e abrir a tela do telefone, que pergunta antes de apagar. O Nonno não consegue impedir uma instalação nem fechar outros apps. Um app oculto da tela inicial ainda pode abrir por uma notificação ou por outro app. Um anúncio que diz que o telefone vai encher em minutos é um golpe. O Nonno mostra o espaço real para fotos e arquivos. Ele não limpa a memória.
 

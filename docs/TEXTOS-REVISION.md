@@ -561,7 +561,7 @@ Lo que Nonno no puede hacer
 
 ## `what_cannot`
 
-Nonno nunca rechaza una llamada. No ve los números ocultos. No puede impedir que se instale una app ni cerrar otras apps. No lee tus mensajes. No llama a emergencias.
+Nonno nunca rechaza una llamada si tu familiar no lo pidió. No ve los números ocultos. No puede impedir que se instale una app ni cerrar otras apps. No lee tus mensajes. No llama a emergencias.
 
 ## `status_place`
 
@@ -708,3 +708,16 @@ Por ejemplo, los botones del inicio. Teléfono sigue verde y Necesito ayuda sigu
 ## `palette_*` (0.4.0, plan 019)
 
 Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «Teal».
+
+## Rechazar números (0.7.0, plan 001)
+
+- `ban_confirm_title`: ¿Silenciar o rechazar este número?
+- `ban_action_silence` / `ban_action_reject`: Silenciar / Rechazar
+- `ban_reject_risk`: No sonará y no quedará en perdidas, así que la persona no podrá devolver la llamada. Si es un error, quítalo de esta lista.
+- `ban_summary_reject`: Este número se rechaza hasta el {fecha}. No sonará ni quedará en perdidas.
+- `ban_in_contacts`: Está en tu agenda como {nombre}.
+- `ban_helper`: Es tu familiar emparejado. Siempre suena.
+- `ban_note_label`: Nota (opcional): por qué, o quién es
+- `ban_accept_again`: Volver a aceptar
+- `help_calls_note` (cambia): Nonno nunca rechaza una llamada si tu familiar no lo pidió.
+- `options_numbers_body` (cambia): Una llamada silenciada suena sin sonido y queda en perdidas. Una rechazada no suena y no queda en perdidas. Los números de emergencia, tu familiar emparejado y los que siempre suenan siguen sonando. Uno nuevo dura 30 días, salvo que elijas otra duración.
