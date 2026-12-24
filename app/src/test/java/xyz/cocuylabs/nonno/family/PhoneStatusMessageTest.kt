@@ -25,6 +25,10 @@ class PhoneStatusMessageTest {
             accessNone = "Apps with special access: none",
             accessSome = "Apps with special access: %1\$s",
             trustedApp = "%1\$s (trusted)",
+            battery = "Battery: %1\$d %%",
+            batteryUnknown = "Battery: unknown",
+            soundOn = "Sound: on",
+            soundOff = "Sound: silent",
         )
 
     private val healthy =
@@ -37,6 +41,8 @@ class PhoneStatusMessageTest {
             freePercent = 42,
             accessApps = emptyList(),
             trusted = emptySet(),
+            batteryPercent = 80,
+            soundOn = true,
         )
 
     @Test
@@ -51,6 +57,8 @@ class PhoneStatusMessageTest {
                 "Call checks: on",
                 "Notifications: on",
                 "Free space: 42%",
+                "Battery: 80 %",
+                "Sound: on",
                 "Apps with special access: none",
             ),
             text.lines(),

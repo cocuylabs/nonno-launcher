@@ -10,6 +10,7 @@ import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PageColumns
+import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
 import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
 import xyz.cocuylabs.nonno.ui.theme.TextSize
@@ -45,6 +46,7 @@ class FamilySettings(
     private val _pageLayout = MutableStateFlow(readPageColumns())
     private val _textSize = MutableStateFlow(readTextSize())
     private val _palette = MutableStateFlow(readPalette())
+    private val _phoneNotices = MutableStateFlow(readPhoneNotices())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
@@ -67,9 +69,21 @@ class FamilySettings(
     /** The family's main color. Petróleo until the helper picks another. */
     val palette: StateFlow<NonnoPalette> = _palette.asStateFlow()
 
+    /** Plan 004: the home band warns about silence, airplane mode and low battery. All start on. */
+    val phoneNotices: StateFlow<PhoneNoticeToggles> = _phoneNotices.asStateFlow()
+
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
         _theme.value = choice
+    }
+
+    fun setPhoneNotices(toggles: PhoneNoticeToggles) {
+        prefs.edit {
+            putBoolean(KEY_NOTICE_SILENT, toggles.silent)
+            putBoolean(KEY_NOTICE_AIRPLANE, toggles.airplane)
+            putBoolean(KEY_NOTICE_BATTERY, toggles.battery)
+        }
+        _phoneNotices.value = toggles
     }
 
     fun setPalette(palette: NonnoPalette) {
@@ -250,6 +264,15 @@ class FamilySettings(
 
     private fun readTextSize(): TextSize = TextSize.fromName(prefs.getString(KEY_TEXT_SIZE, null))
 
+    private fun readPhoneNotices(): PhoneNoticeToggles =
+        runCatching {
+            PhoneNoticeToggles(
+                silent = prefs.getBoolean(KEY_NOTICE_SILENT, true),
+                airplane = prefs.getBoolean(KEY_NOTICE_AIRPLANE, true),
+                battery = prefs.getBoolean(KEY_NOTICE_BATTERY, true),
+            )
+        }.getOrDefault(PhoneNoticeToggles())
+
     private fun readPalette(): NonnoPalette =
         NonnoPalette.fromName(runCatching { prefs.getString(KEY_PALETTE, null) }.getOrNull())
 
@@ -340,5 +363,8 @@ class FamilySettings(
         private const val KEY_PAGE_LAYOUT = "classic_page_layout"
         private const val KEY_TEXT_SIZE = "text_size"
         private const val KEY_PALETTE = "palette"
+        private const val KEY_NOTICE_SILENT = "notice_silent"
+        private const val KEY_NOTICE_AIRPLANE = "notice_airplane"
+        private const val KEY_NOTICE_BATTERY = "notice_battery"
     }
 }

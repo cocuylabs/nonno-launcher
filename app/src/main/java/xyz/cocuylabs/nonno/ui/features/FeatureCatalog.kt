@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.home.HomeTiles
+import xyz.cocuylabs.nonno.home.PhoneProblem
 
 /** The seven settings pages (`INTEGRATION.md` §1). A new page needs its own entry in `DECISIONS.md`. */
 internal enum class SettingsPage(
@@ -142,6 +143,9 @@ internal object FeatureCatalog {
     const val UNKNOWN_SOURCES = "unknown_sources"
     const val PAIRING = "pairing"
     const val PIN = "pin"
+    const val NOTICE_SILENT = "notice_silent"
+    const val NOTICE_AIRPLANE = "notice_airplane"
+    const val NOTICE_BATTERY = "notice_battery"
     const val PERMISSIONS = "permissions"
     const val DEFAULT_APPS = "default_apps"
     const val ABOUT = "about"
@@ -454,6 +458,46 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.FREE,
                 docName = "Cambiar el PIN",
                 defaultNote = "Sin PIN de fábrica",
+            ),
+            Feature(
+                NOTICE_SILENT,
+                SettingsPage.STATUS,
+                1,
+                FeatureControl.Switch(defaultOn = true, preview = { PhoneNoticePreview(PhoneProblem.SILENT, it) }),
+                title = R.string.notice_silent_switch,
+                explanation = R.string.notices_body,
+                example = R.string.notices_body,
+                places = listOf(HomePlace.Banner(BannerSlot.SILENT)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: el teléfono en silencio",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_AIRPLANE,
+                SettingsPage.STATUS,
+                2,
+                FeatureControl.Switch(defaultOn = true, preview = { PhoneNoticePreview(PhoneProblem.AIRPLANE, it) }),
+                title = R.string.notice_airplane_switch,
+                explanation = R.string.notices_body,
+                example = R.string.notices_body,
+                limit = R.string.notice_airplane_limit,
+                places = listOf(HomePlace.Banner(BannerSlot.NO_SIGNAL)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: modo avión",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_BATTERY,
+                SettingsPage.STATUS,
+                3,
+                FeatureControl.Switch(defaultOn = true, preview = { PhoneNoticePreview(PhoneProblem.LOW_BATTERY, it) }),
+                title = R.string.notice_battery_switch,
+                explanation = R.string.notice_battery_body,
+                example = R.string.notices_body,
+                places = listOf(HomePlace.Banner(BannerSlot.LOW_BATTERY)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: batería baja",
+                defaultNote = "Encendido",
             ),
             Feature(
                 PERMISSIONS,

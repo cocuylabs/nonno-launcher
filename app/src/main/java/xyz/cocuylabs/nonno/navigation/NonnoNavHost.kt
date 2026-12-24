@@ -235,6 +235,7 @@ fun NonnoNavHost(container: AppContainer) {
                     val classicDragLocked by container.familySettings.classicDragLocked.collectAsState()
                     val fixedLayout by container.familySettings.fixedLayout.collectAsState()
                     val pageLayout by container.familySettings.pageLayout.collectAsState()
+                    val phoneNotices by container.familySettings.phoneNotices.collectAsState()
                     val factory = remember { container.appDirectory.factoryPackages() }
                     val extras =
                         remember(watch.approved, factory) {
@@ -297,6 +298,7 @@ fun NonnoNavHost(container: AppContainer) {
                             classic = homeMode == HomeMode.CLASSIC,
                             classicLayout = layout,
                             classicDragLocked = classicDragLocked,
+                            noticeToggles = phoneNotices,
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
                             onClassicDrop = { id, drop ->
@@ -780,6 +782,7 @@ private fun OptionsRoute(
         onToggleSilence = viewModel::toggleSilence,
         onTheme = viewModel::setTheme,
         onPalette = viewModel::setPalette,
+        onPhoneNotices = viewModel::setPhoneNotices,
         onTextSize = viewModel::setTextSize,
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,

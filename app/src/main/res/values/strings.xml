@@ -548,4 +548,25 @@
     <string name="tiles_short">Drag a row to change the order. Any button can be turned off.</string>
     <string name="apps_settings_short">These apps stay off the home screen until you choose Allow or Remove.</string>
     <string name="delivery_options_short">Who can start a delivery window: anyone, only with the PIN, or no one.</string>
+    <string name="notice_airplane_title">You are in airplane mode.</string>
+    <string name="notice_airplane_status">Calls cannot come in.</string>
+    <string name="notice_airplane_action">Turn off airplane mode</string>
+    <string name="notice_silent_title">Your phone is on silent.</string>
+    <string name="notice_silent_status">You will not hear calls.</string>
+    <string name="notice_silent_action">Turn the sound on</string>
+    <string name="notice_dnd_title">Do not disturb is on.</string>
+    <string name="notice_dnd_status">Calls may not ring.</string>
+    <string name="notice_dnd_action">Open the sound settings</string>
+    <string name="notice_battery_title">The battery is low.</string>
+    <string name="notice_battery_status">Plug in the charger.</string>
+    <string name="notices_body">They show on the home screen, one at a time, with the button that fixes them.</string>
+    <string name="notice_silent_switch">When the phone is on silent</string>
+    <string name="notice_airplane_switch">In airplane mode</string>
+    <string name="notice_airplane_limit">Nonno sees airplane mode. It does not measure the signal.</string>
+    <string name="notice_battery_switch">When the battery is low</string>
+    <string name="notice_battery_body" formatted="false">Below 15 % and not charging.</string>
+    <string name="status_battery">Battery: %1$d %%</string>
+    <string name="status_battery_unknown">Battery: unknown</string>
+    <string name="status_sound_on">Sound: on</string>
+    <string name="status_sound_off">Sound: silent</string>
 </resources>

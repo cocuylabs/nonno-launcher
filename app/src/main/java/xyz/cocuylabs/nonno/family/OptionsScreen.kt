@@ -74,6 +74,7 @@ import xyz.cocuylabs.nonno.apps.RemoteControlApps
 import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
+import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.ui.ActionRow
 import xyz.cocuylabs.nonno.ui.ChipState
 import xyz.cocuylabs.nonno.ui.ChoiceCard
@@ -130,6 +131,7 @@ internal fun OptionsScreen(
     onToggleSilence: () -> Unit,
     onTheme: (ThemeChoice) -> Unit,
     onPalette: (NonnoPalette) -> Unit,
+    onPhoneNotices: (PhoneNoticeToggles) -> Unit,
     onTextSize: (TextSize) -> Unit,
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
@@ -600,6 +602,24 @@ internal fun OptionsScreen(
                             FeatureCatalog.PIN -> {
                                 ActionRow(stringResource(R.string.pin_change), onChangePin)
                                 DisclaimerNote(stringResource(R.string.notice_pin))
+                            }
+
+                            FeatureCatalog.NOTICE_SILENT -> {
+                                FeatureToggle(feature, if (state.phoneNotices.silent) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(silent = it == 1))
+                                }
+                            }
+
+                            FeatureCatalog.NOTICE_AIRPLANE -> {
+                                FeatureToggle(feature, if (state.phoneNotices.airplane) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(airplane = it == 1))
+                                }
+                            }
+
+                            FeatureCatalog.NOTICE_BATTERY -> {
+                                FeatureToggle(feature, if (state.phoneNotices.battery) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(battery = it == 1))
+                                }
                             }
 
                             FeatureCatalog.PERMISSIONS -> {

@@ -26,6 +26,9 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.home.ClassicIconsSample
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
+import xyz.cocuylabs.nonno.home.PhoneProblem
+import xyz.cocuylabs.nonno.home.phoneNotices
+import xyz.cocuylabs.nonno.ui.HomeBanner
 import xyz.cocuylabs.nonno.ui.Note
 import xyz.cocuylabs.nonno.ui.NoteTone
 import xyz.cocuylabs.nonno.ui.theme.Cream
@@ -111,6 +114,17 @@ internal fun DeliveryStartPreview(index: Int) {
                 },
             ),
         )
+    }
+}
+
+@Composable
+internal fun PhoneNoticePreview(
+    problem: PhoneProblem,
+    on: Boolean,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        if (on) phoneNotices(listOf(problem)).firstOrNull()?.let { HomeBanner(it.copy(onClick = null)) }
+        HomeTilesSample()
     }
 }
 

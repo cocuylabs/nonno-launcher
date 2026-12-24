@@ -14,10 +14,10 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 
 | Prioridad | Aviso | Función |
 | --- | --- | --- |
-| 1 | `NO_SIGNAL` | — (reservada por su plan) |
-| 2 | `SILENT` | — (reservada por su plan) |
+| 1 | `NO_SIGNAL` | Aviso: modo avión |
+| 2 | `SILENT` | Aviso: el teléfono en silencio |
 | 3 | `MEDICINE` | — (reservada por su plan) |
-| 4 | `LOW_BATTERY` | — (reservada por su plan) |
+| 4 | `LOW_BATTERY` | Aviso: batería baja |
 | 5 | `DELIVERY` | Ventana «espero una entrega» |
 | 6 | `CHECK_IN` | — (reservada por su plan) |
 | 7 | `TRIAL` | — (reservada por su plan) |
@@ -48,6 +48,9 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Seguridad del teléfono | 20 | Apps de orígenes desconocidos | Pantalla o lista | — | El ajuste del teléfono |
 | Familia y PIN | 10 | Emparejamiento | Pantalla o lista | — | Sin familiar |
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
+| Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |
+| Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Banda `NO_SIGNAL` | Encendido |
+| Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Banda `LOW_BATTERY` | Encendido |
 | Este teléfono | 10 | Permisos | Pantalla o lista | — | — |
 | Este teléfono | 20 | Apps predeterminadas | Pantalla o lista | — | — |
 | Acerca de Nonno | 10 | Versión, términos y privacidad | Pantalla o lista | — | — |
@@ -64,10 +67,7 @@ Una sola a la vez. Gana la de número menor; el número es el de `BannerSlot` (l
 
 | Prioridad | Aviso | Plan | Valor por defecto |
 | --- | --- | --- | --- |
-| 1 | Sin señal o modo avión | 004 | Encendido |
-| 2 | El teléfono en silencio | 004 | Encendido |
 | 3 | Un medicamento que toca ahora | 010 | Sin recordatorios hasta que el familiar agregue uno |
-| 4 | Batería baja | 004 | Encendido |
 | 6 | «¿Le avisas a tu familia que estás bien?» | 015 | Apagado |
 | 7 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
 | 8 | Tarjeta de la semana | 006 | Encendido (propuesta) |
@@ -114,7 +114,6 @@ El familiar los agrega, ordena y oculta en «Botones del inicio». Ninguno apare
 | Familia y PIN | Aviso diario «estoy bien» | 015 | Interruptor y hora | Apagado |
 | Familia y PIN | Resumen semanal | 015 | Interruptor | Apagado |
 | Familia y PIN | Recibir cambios del familiar | 016 | Interruptor | Encendido con un familiar emparejado |
-| Este teléfono | Avisos del teléfono en el inicio | 004 | Tres interruptores | Encendidos |
 | Este teléfono | Medicamentos | 010 | Lista | Vacía |
 | Este teléfono | Respaldo | 017 | Guardar o restaurar | — |
 | Acerca de Nonno | Volver a configurar paso a paso | 005 | Acción | — |

@@ -10,6 +10,8 @@ import android.os.StatFs
 import androidx.core.app.NotificationManagerCompat
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.home.PhoneReading
+import xyz.cocuylabs.nonno.home.readPhone
 import java.util.Locale
 
 /** What the remote helper needs to see. No phone numbers and no location, on purpose. */
@@ -24,6 +26,10 @@ internal data class PhoneStatus(
     val freePercent: Int?,
     val accessApps: List<AccessApp>,
     val trusted: Set<String>,
+    /** Null when the phone would not say (plan 004). */
+    val batteryPercent: Int? = null,
+    /** Null when the phone would not say. */
+    val soundOn: Boolean? = null,
 )
 
 /** Localized templates, so the builder stays plain Kotlin and testable. */
@@ -43,6 +49,10 @@ internal data class StatusWords(
     val accessNone: String,
     val accessSome: String,
     val trustedApp: String,
+    val battery: String,
+    val batteryUnknown: String,
+    val soundOn: String,
+    val soundOff: String,
 )
 
 internal object PhoneStatusMessage {
@@ -67,8 +77,14 @@ internal object PhoneStatusMessage {
             },
             if (status.notificationsOn) words.notificationsOn else words.notificationsOff,
             status.freePercent?.let { words.storage.format(locale, it) } ?: words.storageUnknown,
+            status.batteryPercent?.let { words.battery.format(locale, it) } ?: words.batteryUnknown,
+            when (status.soundOn) {
+                true -> words.soundOn
+                false -> words.soundOff
+                null -> null
+            },
             if (apps.isEmpty()) words.accessNone else words.accessSome.format(locale, apps.joinToString(", ")),
-        ).joinToString("\n")
+        ).filterNotNull().joinToString("\n")
     }
 
     /** Whole percent, rounded down. Null when the totals make no sense. */
@@ -89,6 +105,7 @@ internal fun phoneStatusMessage(
     accessApps: List<AccessApp>,
     trusted: Set<String>,
 ): String {
+    val phone = runCatching { readPhone(context) }.getOrDefault(PhoneReading())
     val storage =
         runCatching {
             val stat = StatFs(Environment.getDataDirectory().absolutePath)
@@ -105,6 +122,8 @@ internal fun phoneStatusMessage(
             freePercent = storage,
             accessApps = accessApps,
             trusted = trusted,
+            batteryPercent = phone.batteryPercent,
+            soundOn = phone.silent?.let { silent -> !silent && phone.doNotDisturb != true },
         )
     val words =
         StatusWords(
@@ -123,6 +142,10 @@ internal fun phoneStatusMessage(
             accessNone = context.getString(R.string.status_line_access_none),
             accessSome = context.getString(R.string.status_line_access_some),
             trustedApp = context.getString(R.string.status_line_trusted_app),
+            battery = context.getString(R.string.status_battery),
+            batteryUnknown = context.getString(R.string.status_battery_unknown),
+            soundOn = context.getString(R.string.status_sound_on),
+            soundOff = context.getString(R.string.status_sound_off),
         )
     return PhoneStatusMessage.build(status, words, context.resources.configuration.locales[0])
 }

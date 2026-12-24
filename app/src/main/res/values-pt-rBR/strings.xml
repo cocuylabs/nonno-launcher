@@ -552,4 +552,25 @@
     <string name="tiles_short">Arraste uma linha para mudar a ordem. Qualquer botão pode ser desligado.</string>
     <string name="apps_settings_short">Estes apps ficam fora da tela inicial até você escolher Permitir ou Remover.</string>
     <string name="delivery_options_short">Quem pode abrir uma janela de entrega: qualquer pessoa, só com o PIN, ou ninguém.</string>
+    <string name="notice_airplane_title">Você está no modo avião.</string>
+    <string name="notice_airplane_status">Não entram ligações.</string>
+    <string name="notice_airplane_action">Tirar o modo avião</string>
+    <string name="notice_silent_title">Seu telefone está no silencioso.</string>
+    <string name="notice_silent_status">Você não vai ouvir as ligações.</string>
+    <string name="notice_silent_action">Ligar o som</string>
+    <string name="notice_dnd_title">Não perturbe está ligado.</string>
+    <string name="notice_dnd_status">As ligações podem não tocar.</string>
+    <string name="notice_dnd_action">Abrir o som</string>
+    <string name="notice_battery_title">A bateria está fraca.</string>
+    <string name="notice_battery_status">Ligue o carregador.</string>
+    <string name="notices_body">Aparecem no início, um de cada vez, com o botão que resolve.</string>
+    <string name="notice_silent_switch">Se o telefone estiver no silencioso</string>
+    <string name="notice_airplane_switch">No modo avião</string>
+    <string name="notice_airplane_limit">O Nonno vê o modo avião. Não mede o sinal.</string>
+    <string name="notice_battery_switch">Se a bateria estiver fraca</string>
+    <string name="notice_battery_body" formatted="false">Abaixo de 15 % e sem carregar.</string>
+    <string name="status_battery">Bateria: %1$d %%</string>
+    <string name="status_battery_unknown">Bateria: não se sabe</string>
+    <string name="status_sound_on">Som: ligado</string>
+    <string name="status_sound_off">Som: no silencioso</string>
 </resources>
