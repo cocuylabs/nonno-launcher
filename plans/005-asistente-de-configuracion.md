@@ -1,6 +1,6 @@
 # Plan 005 — Asistente de la primera configuración
 
-**Estado: POR HACER.** Va tercero, después del 004 (`docs/ROADMAP.md`). Junta las ideas 18 (asistente) y 22 (información de emergencia de Android) del 2026-12-24.
+**Estado: LISTO PARA PUBLICAR** como 0.10.0 (`versionCode` 10), 2026-12-24. Falta lo de JC (ver «Resultado»). Va tercero, después del 004 (`docs/ROADMAP.md`). Junta las ideas 18 (asistente) y 22 (información de emergencia de Android) del 2026-12-24.
 
 ## Por qué
 
@@ -65,6 +65,26 @@ Pasa `SCOPE.md` por la regla 1 (un familiar lo pide) y la 2.
 - En emulador, recién instalado: el asistente completo, saltando todo, y retomándolo después de cerrar Nonno.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC: JC lo recorre en su teléfono y anota dónde dudó.
+
+## Resultado (0.10.0, 2026-12-24)
+
+**Hecho:**
+- `setup/SetupProgress.kt`: `SetupStep` (inicio, llamadas y permisos, emparejar, cómo se ve el inicio, apps, protección), `SetupProgress` (pura y probada: siguiente paso, hecho, saltado, volver a ofrecer lo saltado, lectura que descarta lo que no conoce) y `SetupStore`.
+- `ui/SetupStepScreen.kt`: «Paso N de M», «Siguiente» fijo abajo, «Saltar este paso», Volver arriba.
+- `setup/SetupScreen.kt`: cada paso abre lo que ya existe en Ajustes (D2): el rol de inicio, el rol de llamadas y los permisos de contactos y notificaciones, emparejar, el modo del inicio (la misma fila del catálogo) y los botones, las apps permitidas y la lista de protección. Al final, un resumen con lo hecho y lo saltado.
+- **Entrada** (Abierto, resuelto con la propuesta): desde Ayuda, la primera vez que se elige el PIN; nunca al tocar el inicio. Después, Ajustes → Acerca de Nonno → «Volver a configurar paso a paso».
+- Lo saltado queda en «Para revisar», y tocarlo vuelve a ofrecer los pasos saltados.
+- La lista de protección suma «Información de emergencia» (abre la pantalla de Android, y si el fabricante no la tiene, Ajustes).
+- Probado en emulador, recién instalado: PIN, código, paso 1 (ya era el inicio: «Listo»), saltar, siguiente, salir con Volver y verlo en «Para revisar».
+
+**No hecho:** el paso de favoritos (llega con el plan 002); el diseño del asistente en el kit (pendiente de dibujar; la pantalla usa solo piezas que ya están en el kit).
+
+**Las 15 reglas:** 2 (Volver y Saltar en cada paso); 3 (el rol de inicio se puede saltar); 9 (todo después del PIN); 6 (el estado corrupto vuelve al principio, prueba); 14 (tres idiomas); 15 (nada se configura solo en el asistente). El resto no cambia.
+
+**Le toca a JC:**
+1. Configurar un teléfono de cero con el asistente y anotar dónde dudó.
+2. Probar «Información de emergencia» en el Pixel y en el Samsung.
+3. El AAB de 0.10.0 y las notas de `changelogs/10.txt`.
 
 ## Abierto
 

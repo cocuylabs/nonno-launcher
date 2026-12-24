@@ -738,3 +738,8 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `photo_place_frame_limit`: Con la foto arriba, el inicio muestra los primeros 4 botones. Los eliges en Botones del inicio. El Clásico la pone junto al reloj.
 - `photo_lock_title` / `_body`: Ponerla también en la pantalla de bloqueo / Cambia el fondo de la pantalla de bloqueo del teléfono, no solo el de Nonno. Al apagarlo vuelve al fondo de fábrica del teléfono.
 - `photo_open`: Ver la foto en grande
+
+## El asistente (0.10.0, plan 005)
+
+- `setup_*`: los títulos y frases de cada paso («Nonno como inicio», «Avisos de llamadas», «Emparejar al familiar», «Cómo se ve el inicio», «Apps en el inicio», «Protección del teléfono»), «Paso N de M», «Siguiente», «Saltar este paso», «Listo», «Ir a Ajustes», «Volver a configurar paso a paso», «Saltado en la configuración paso a paso».
+- `checklist_emergency_title` / `_body` / `_open`: Información de emergencia / Los paramédicos ven los contactos de emergencia y los datos médicos con el teléfono bloqueado. Se llenan en Ajustes de Android, en Seguridad y emergencia. / Abrir la información de emergencia

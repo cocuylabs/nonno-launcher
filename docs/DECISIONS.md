@@ -985,3 +985,8 @@ Decisiones de JC del 2026-12-24.
 - **Tres maneras y la foto en grande**, como decidió JC. **Con la foto en su marco, «Necesito ayuda» siempre queda entre los 4 botones** (regla 1): una decisión tomada al hacerlo, para que el marco nunca esconda la ayuda.
 - **La pantalla de bloqueo usa `SET_WALLPAPER`**, nombrado en el plan. Apagarla o quitar la foto vuelve al fondo de fábrica, porque Nonno no puede leer el fondo anterior sin un permiso delicado. `PRIVACY.md` lo dice.
 - **El carrusel espera** las preguntas del Abierto (máximo de fotos, frecuencia por defecto).
+
+## 2026-12-24 — 0.10.0: el asistente de la primera configuración (plan 005)
+
+- **El asistente arranca desde Ayuda, después de elegir el PIN por primera vez**, nunca al tocar el inicio (la propuesta del Abierto). Cada paso abre lo que ya está en Ajustes y se puede saltar; lo saltado queda en «Para revisar».
+- **La información de emergencia de Android entra a la lista de protección.**
