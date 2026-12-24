@@ -36,11 +36,12 @@ import xyz.cocuylabs.nonno.ui.PaperCode
 import xyz.cocuylabs.nonno.ui.PinMask
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.outlineBorder
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
 
-private val KeyHeight = 72.dp
+private val KeyHeight = Measure.key
 
 @Composable
 fun PinScreen(

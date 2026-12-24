@@ -38,6 +38,15 @@ object Measure {
     val medal = 48.dp
     val tileMin = 132.dp
     val row = 72.dp
+    val quietMark = 28.dp
+    val previewCell = 20.dp
+
+    /** The three bars of a drag handle: each [handleBar] tall, [handleGap] apart. */
+    val handleBar = 3.dp
+    val handleGap = 6.dp
+
+    /** Side padding of a name on its plate over a photo. */
+    val labelInset = 6.dp
     val mark = 32.dp
     val qr = 240.dp
     val wordmark = 160.dp

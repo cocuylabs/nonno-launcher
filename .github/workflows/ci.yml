@@ -24,8 +24,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Format check
         run: ./gradlew spotlessCheck
-      - name: Unit tests
+      - name: UI guard
+        run: scripts/ui-guard.sh
+      - name: Unit tests, the feature catalog and its map
         run: ./gradlew testPlayDebugUnitTest testFossDebugUnitTest
+      - name: Reference screenshots
+        run: ./gradlew verifyRoborazziPlayDebug verifyRoborazziFossDebug
       - name: Lint
         run: ./gradlew lintPlayDebug lintFossDebug
       - name: Assemble debug (both flavors)

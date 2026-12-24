@@ -62,12 +62,13 @@ import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.StatusChip
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.outlineBorder
+import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 
-private val RowHeight = 72.dp
+private val RowHeight = Measure.row
 
 @Composable
 internal fun HomeTilesScreen(
@@ -310,8 +311,8 @@ private fun DraggableTile(
                         ),
             ) {
                 val barWidth = Space.lg.toPx()
-                val barHeight = 3.dp.toPx()
-                val gap = 6.dp.toPx()
+                val barHeight = Measure.handleBar.toPx()
+                val gap = Measure.handleGap.toPx()
                 val left = (size.width - barWidth) / 2f
                 val top = (size.height - (barHeight * 3f + gap * 2f)) / 2f
                 repeat(3) { index ->
