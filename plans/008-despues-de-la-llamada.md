@@ -1,6 +1,6 @@
 # Plan 008 — Después de la llamada y la pausa del banco
 
-**Estado: POR HACER.** Va después del plan 003, del que depende: necesita saber cuándo empieza y termina una llamada (`docs/ROADMAP.md`). Junta las ideas 4 (pregunta al colgar) y 5 (pausa al abrir el banco) del 2026-12-24.
+**Estado: BLOQUEADO** hasta el 003 (2026-12-24). Va después del plan 003, del que depende: necesita saber cuándo empieza y termina una llamada (`docs/ROADMAP.md`). Junta las ideas 4 (pregunta al colgar) y 5 (pausa al abrir el banco) del 2026-12-24.
 
 ## Por qué
 

@@ -766,3 +766,8 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `message_result_red` / `message_result_orange` / `message_result_none`
 - `message_reason_*`: las siete razones
 - `shared_messages_switch`, `shared_messages_body`, `checklist_share_title`, `checklist_share_body`
+
+## Leer en voz alta (0.14.0, plan 009)
+
+- `listen`: Escuchar
+- `read_aloud_title`, `read_aloud_body`, `read_aloud_off` / `read_aloud_button` / `read_aloud_auto`, `read_aloud_no_voice`, `read_aloud_voice_settings`

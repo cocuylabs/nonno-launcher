@@ -1,6 +1,6 @@
 # Plan 009 — Leer en voz alta
 
-**Estado: POR HACER.** Va después del 008 (`docs/ROADMAP.md`). Junta las ideas 17 (leer los avisos) y 6 (decir quién llama; necesita el plan 003) del 2026-12-24.
+**Estado: EN CURSO** (2026-12-24). Leer los avisos está LISTO PARA PUBLICAR como 0.14.0 (`versionCode` 14); decir quién llama espera al plan 003. Va después del 008 (`docs/ROADMAP.md`). Junta las ideas 17 (leer los avisos) y 6 (decir quién llama; necesita el plan 003) del 2026-12-24.
 
 ## Por qué
 
@@ -44,6 +44,27 @@ Pasa `SCOPE.md` por la regla 1 (un familiar lo pide para un papá que ve poco).
 - Pruebas, lint y los release de los dos sabores.
 - En emulador, en los tres idiomas; con TalkBack encendido (que no se pisen las dos voces).
 - Lista de `INTEGRATION.md` §4.
+
+## Resultado parcial (0.14.0, 2026-12-24)
+
+**Hecho:**
+- `ui/NonnoVoice.kt`: la voz del teléfono (`TextToSpeech`), una sola instancia, en el idioma de la app, sin internet. Lo que se pide antes de que el motor esté listo se dice cuando lo está (encontrado en emulador: sin eso, la lectura automática se perdía). Si no hay voz, no hace nada (regla 6).
+- `ReadAloud` (`OFF`, `BUTTON`, `AUTO`), apagado por defecto (D2), con su prueba. Con TalkBack encendido, Nonno no lee solo (propuesta del Abierto).
+- `ListenButton`: «Escuchar», con texto, debajo del resultado, en «¿Esto es una estafa?», la tarjeta de la semana y «Revisar un mensaje». Con «Leer los avisos solos», además lee al abrir.
+- Ajustes → Inicio y apariencia: «Leer en voz alta» con tres opciones y «Así se ve». Si el teléfono no tiene voz para el idioma, lo dice y ofrece «Abrir los ajustes de voz» (D3).
+
+**No hecho:**
+- Decir quién llama (necesita el 003) y su interruptor en Llamadas.
+- «Escuchar» en la banda del inicio (la banda ya es un botón; dos botones en la misma banda complican la regla 12) y en los avisos de llamada (son notificaciones del sistema). Queda para cuando exista la pantalla de llamada del 003.
+- El diseño en el kit.
+
+**Comprobado en emulador:** con «Leer los avisos solos», al compartir un mensaje aparece «Escuchar» y el motor de voz recibe el texto.
+
+**Las 15 reglas:** 6 (sin voz no pasa nada; un valor roto es «No»); 9 (detrás del PIN); 10 (voz del teléfono, sin internet); 12 («Escuchar» con texto, siempre debajo del resultado); 14 (tres idiomas); 15 (apagado por defecto; nunca habla sin que el familiar lo elija).
+
+**Le toca a JC:**
+1. Escuchar la voz en un teléfono real en español (¿se entiende?).
+2. El AAB de 0.14.0 y `changelogs/14.txt`.
 
 ## Abierto
 

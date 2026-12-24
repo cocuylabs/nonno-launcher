@@ -1,6 +1,6 @@
 # Plan 003 — App de teléfono de Nonno
 
-**Estado: POR HACER.** Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
+**Estado: BLOQUEADO, espera a JC** (2026-12-24). Antes de empezar hacen falta dos respuestas (JC pidió preguntarlas antes del 003): si Recientes (`READ_CALL_LOG`, toca «Lo que no se hace» de `SCOPE.md`) sale en otra versión, y si la llamada entrante puede mostrarse sobre la pantalla de bloqueo (`showWhenLocked`, `turnScreenOn`, `USE_FULL_SCREEN_INTENT`). Sin lo segundo no se puede contestar con el teléfono bloqueado (regla 3), así que no se empezó a medias. Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
 
 ## Por qué
 

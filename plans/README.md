@@ -20,9 +20,9 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 8 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | LISTO PARA PUBLICAR (0.11.0) |
 | 9 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | LISTO PARA PUBLICAR (0.12.0) |
 | 10 | [007](007-compartir-un-mensaje.md) | Compartir un mensaje con Nonno | Apps y estafas | LISTO PARA PUBLICAR (0.13.0) |
-| 11 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | POR HACER |
-| 12 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | POR HACER |
-| 13 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | POR HACER |
+| 11 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | BLOQUEADO (espera dos respuestas de JC) |
+| 12 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | BLOQUEADO (espera el 003) |
+| 13 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | EN CURSO (0.14.0 listo: leer los avisos; quién llama espera al 003) |
 | 14 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | POR HACER |
 | 15 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | POR HACER |
 | 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | POR HACER |

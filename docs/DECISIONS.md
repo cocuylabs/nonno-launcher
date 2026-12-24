@@ -1009,3 +1009,8 @@ Decisiones de JC del 2026-12-24.
 - Rojo solo con un enlace que imita una marca o es una IP, con un pedido de código o clave, o con dos señales. Un mensaje que solo **trae** un código (el de verificación de siempre) no cuenta.
 - «Enviar a mi familiar» usa SMS, que siempre está; WhatsApp no siempre.
 - Apagar «Revisar mensajes compartidos» apaga el componente: Nonno desaparece del menú Compartir.
+
+## 2026-12-24 — El 003 y el 008 esperan a JC; 0.14.0: leer en voz alta (parte del plan 009)
+
+- **El 003 (app de teléfono) no se empezó:** JC pidió preguntar antes si Recientes (`READ_CALL_LOG`) va en otra versión y si la llamada entrante se muestra sobre la pantalla de bloqueo. Sin lo segundo no se puede contestar con el teléfono bloqueado (regla 3). El 008 depende del 003. Se siguió con los planes que no dependen de él.
+- **Leer en voz alta:** apagado por defecto; con TalkBack, Nonno no lee solo; «Escuchar» va debajo del resultado de las pantallas de la persona, no en la banda del inicio.
