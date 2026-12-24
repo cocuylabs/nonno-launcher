@@ -11,6 +11,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import xyz.cocuylabs.nonno.NonnoApp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.FamilyAlertActivity
@@ -73,7 +74,20 @@ internal object CallWarningNotifier {
             val locale = context.resources.configuration.locales[0]
             return context.getString(R.string.call_warning_green, formatDeliveryTime(deliveryUntilMillis, locale))
         }
-        return context.getString(messageRes(risk))
+        val base = context.getString(messageRes(risk))
+        // Only the reminder to ask: the word itself never goes in a notification, which shows on the lock screen.
+        val hasWord =
+            runCatching {
+                (context.applicationContext as NonnoApp)
+                    .container.secretWord.word.value != null
+            }.getOrDefault(false)
+        return if (hasWord &&
+            risk.level != RiskLevel.GREEN
+        ) {
+            base + "\n" + context.getString(R.string.secret_word_in_warning)
+        } else {
+            base
+        }
     }
 
     private fun titleRes(risk: CallRisk): Int =

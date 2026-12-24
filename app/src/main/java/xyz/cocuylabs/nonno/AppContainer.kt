@@ -14,6 +14,7 @@ import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.FavoritesStore
 import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.SafetyStore
+import xyz.cocuylabs.nonno.family.SecretWordStore
 import xyz.cocuylabs.nonno.family.SharedPrefsPairingStore
 import xyz.cocuylabs.nonno.help.HashedPinStore
 import xyz.cocuylabs.nonno.help.PinAttemptStore
@@ -52,6 +53,7 @@ class AppContainer(
     val setupStore: SetupStore = SetupStore(appContext)
     val favorites: FavoritesStore = FavoritesStore(appContext)
     val medicines: MedicineStore = MedicineStore(appContext)
+    val secretWord: SecretWordStore = SecretWordStore(appContext)
 
     init {
         familySettings.settlePhotoPlace(hadPhotoBefore = homeBackground.photo.value != null)

@@ -739,4 +739,13 @@
     <string name="tap_guard_limit">Só dentro do Nonno. Para o resto do telefone, veja a lista de proteção.</string>
     <string name="checklist_touch_title">Ajustes de toque para o telefone todo</string>
     <string name="checklist_touch_body">Com tremor, os ajustes de acessibilidade do Android podem esperar mais um toque e ignorar os repetidos, onde o fabricante oferecer.</string>
+    <string name="secret_word_title">Palavra secreta</string>
+    <string name="secret_word_compare">Se quem liga disser «%1$s», é da sua família.</string>
+    <string name="secret_word_body">Uma palavra que só a família conhece. Se alguém ligar dizendo que é da família e que tem um problema, a pessoa pede a palavra. Quem liga diz; a pessoa nunca.</string>
+    <string name="secret_word_tip">Escolham juntos, fácil de lembrar e que não esteja nas redes sociais: nem o nome de um bicho nem um aniversário.</string>
+    <string name="secret_word_now">Agora: «%1$s».</string>
+    <string name="secret_word_remove">Tirar a palavra secreta</string>
+    <string name="secret_word_remove_question">Tirar a palavra secreta? Os avisos de ligação deixam de mencioná-la.</string>
+    <string name="secret_word_in_warning">Se disser que é da sua família, peça a palavra secreta.</string>
+    <string name="secret_word_settings_body">Uma palavra que só a família conhece, para a pessoa conferir uma ligação que diz ser da família. Só neste telefone.</string>
 </resources>

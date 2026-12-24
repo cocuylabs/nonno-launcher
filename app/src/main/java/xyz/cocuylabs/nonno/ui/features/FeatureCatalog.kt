@@ -143,6 +143,7 @@ internal object FeatureCatalog {
     const val MEDICINES = "medicines"
     const val DAY_PART = "day_part"
     const val TAP_GUARD = "tap_guard"
+    const val SECRET_WORD = "secret_word"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -446,6 +447,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Revisar mensajes compartidos",
                 defaultNote = "Encendido",
+            ),
+            Feature(
+                SECRET_WORD,
+                SettingsPage.CALLS,
+                17,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.secret_word_settings_body,
+                places = emptyList(),
+                afterTrial = AfterTrial.MIXED,
+                docName = "Palabra secreta",
+                defaultNote = "Sin palabra",
             ),
             Feature(
                 FAVORITES,

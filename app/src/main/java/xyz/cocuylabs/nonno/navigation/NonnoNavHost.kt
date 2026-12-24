@@ -62,6 +62,7 @@ import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.family.ProtectionChecklistScreen
 import xyz.cocuylabs.nonno.family.QuietLogScreen
 import xyz.cocuylabs.nonno.family.RemovePairScreen
+import xyz.cocuylabs.nonno.family.SecretWordScreen
 import xyz.cocuylabs.nonno.family.SendMessageScreen
 import xyz.cocuylabs.nonno.family.SilenceAddScreen
 import xyz.cocuylabs.nonno.family.SilenceConfirmScreen
@@ -163,6 +164,9 @@ data object ScamCheckKey : NavKey
 
 @Serializable
 data object MedicinesKey : NavKey
+
+@Serializable
+data object SecretWordKey : NavKey
 
 @Serializable
 data object MedicineAddKey : NavKey
@@ -441,6 +445,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onNumbers = { backStack.add(SilenceListKey) },
                         onFavorites = { backStack.add(FavoritesEditKey) },
                         onMedicines = { backStack.add(MedicinesKey) },
+                        onSecretWord = { backStack.add(SecretWordKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -475,6 +480,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onNumbers = { backStack.add(SilenceListKey) },
                         onFavorites = { backStack.add(FavoritesEditKey) },
                         onMedicines = { backStack.add(MedicinesKey) },
+                        onSecretWord = { backStack.add(SecretWordKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -585,11 +591,13 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<FamilyKey> {
+                    val secretWord by container.secretWord.word.collectAsState()
                     FamilyHomeScreen(
                         pairing = container.pairingStore,
                         onBack = { backStack.removeLastOrNull() },
                         onMessage = { body -> backStack.add(SendKey(body)) },
                         onSendStatus = { place -> backStack.add(StatusSendKey(place)) },
+                        secretWord = secretWord,
                     )
                 }
                 entry<PersonHelpKey> {
@@ -604,6 +612,17 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<SecretWordKey> {
+                    val word by container.secretWord.word.collectAsState()
+                    SecretWordScreen(
+                        word = word,
+                        onSave = {
+                            container.secretWord.set(it)
+                            backStack.removeLastOrNull()
+                        },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
                 }
                 entry<MedicinesKey> {
                     val medicines by container.medicines.medicines.collectAsState()
@@ -878,6 +897,7 @@ private fun OptionsRoute(
     onNumbers: () -> Unit,
     onFavorites: () -> Unit,
     onMedicines: () -> Unit,
+    onSecretWord: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onSendDelivery: () -> Unit,
@@ -921,6 +941,7 @@ private fun OptionsRoute(
     OptionsScreen(
         onFavorites = onFavorites,
         onMedicines = onMedicines,
+        onSecretWord = onSecretWord,
         setupSkipped = setupProgress.skipped.toList(),
         onSetupStep = {
             container.setupStore.update(setupProgress.again())

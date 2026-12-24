@@ -48,6 +48,7 @@ internal fun FamilyHomeScreen(
     onBack: () -> Unit,
     onMessage: (String) -> Unit,
     onSendStatus: (place: String?) -> Unit,
+    secretWord: String?,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -72,6 +73,7 @@ internal fun FamilyHomeScreen(
     if (record == null || record.role != PhoneRole.HOME || record.helperE164 == null) {
         NonnoScreen(modifier, onBack = onBack) {
             ScreenHeader(stringResource(R.string.family_screen_title))
+            secretWord?.let { SecretWordNote(it) }
             Text(
                 stringResource(R.string.family_unpaired),
                 style = NonnoType.body.copy(fontWeight = FontWeight.Bold),
@@ -123,6 +125,7 @@ internal fun FamilyHomeScreen(
                 )
             }
         }
+        secretWord?.let { SecretWordNote(it) }
         WideButton(stringResource(R.string.family_message), onClick = { onMessage(message) }, filled = false)
         WideButton(stringResource(R.string.status_send), onClick = handleSendStatus, filled = false)
         SwitchRow(

@@ -163,6 +163,7 @@ internal fun OptionsScreen(
     onNumbers: () -> Unit,
     onFavorites: () -> Unit,
     onMedicines: () -> Unit,
+    onSecretWord: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onAllowed: () -> Unit,
@@ -543,6 +544,14 @@ internal fun OptionsScreen(
                                 ActionRow(
                                     stringResource(R.string.medicines_title),
                                     go(OptionsViewModel.SECTION_STATUS, onMedicines),
+                                )
+                            }
+
+                            FeatureCatalog.SECRET_WORD -> {
+                                InfoNote(explanation = stringResource(R.string.secret_word_settings_body))
+                                ActionRow(
+                                    stringResource(R.string.secret_word_title),
+                                    go(OptionsViewModel.SECTION_CALLS, onSecretWord),
                                 )
                             }
 

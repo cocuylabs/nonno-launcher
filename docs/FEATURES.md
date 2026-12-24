@@ -43,6 +43,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Inicio y apariencia | 97 | Ignorar toques repetidos | No, Medio segundo, Un segundo, con «Así se ve» | — | No |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
 | Llamadas | 15 | Favoritos | Pantalla o lista | Botón `favorites` | Vacía; el botón empieza oculto |
+| Llamadas | 17 | Palabra secreta | Pantalla o lista | — | Sin palabra |
 | Llamadas | 20 | Números silenciados y rechazados | Pantalla o lista | — | Vacía |
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |
 | Llamadas | 40 | Llamadas silenciadas y rechazadas | Pantalla o lista | — | — |
