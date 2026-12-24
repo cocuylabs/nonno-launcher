@@ -18,9 +18,11 @@ object Space {
     val xxl = 48.dp
 }
 
-/** Card and button, field and note, home icon, and the label that sits on a photo. */
+/** Home tile, card and button, quiet row, field and note, home icon, and the label that sits on a photo. */
 object Radius {
+    val tile = 28.dp
     val card = 24.dp
+    val row = 20.dp
     val field = 12.dp
     val icon = 16.dp
     val label = 8.dp
@@ -33,7 +35,8 @@ object Measure {
     val icon = 64.dp
     val iconMin = 48.dp
     val logoPlate = 48.dp
-    val tileMin = 112.dp
+    val medal = 48.dp
+    val tileMin = 132.dp
     val row = 72.dp
     val mark = 32.dp
     val qr = 240.dp

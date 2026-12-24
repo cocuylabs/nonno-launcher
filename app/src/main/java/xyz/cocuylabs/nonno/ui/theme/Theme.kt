@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -17,9 +18,9 @@ import xyz.cocuylabs.nonno.family.ThemeChoice
 /** Minimum touch target size for every interactive element (product rule). */
 val MinTouchTarget = Measure.touch
 
-private val LightColors =
+private fun lightColors(palette: NonnoPalette) =
     lightColorScheme(
-        primary = Primary,
+        primary = palette.full,
         onPrimary = Cream,
         secondary = Action,
         onSecondary = Cream,
@@ -40,9 +41,9 @@ private val LightColors =
         scrim = ScrimLight,
     )
 
-private val DarkColors =
+private fun darkColors(palette: NonnoPalette) =
     darkColorScheme(
-        primary = NightPrimary,
+        primary = palette.night,
         onPrimary = NightBackground,
         secondary = NightAction,
         onSecondary = NightBackground,
@@ -65,18 +66,23 @@ private val DarkColors =
 @Composable
 fun NonnoTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    palette: NonnoPalette = NonnoPalette.DEFAULT,
     content: @Composable () -> Unit,
 ) {
-    CompositionLocalProvider(LocalNonnoSurfaces provides if (darkTheme) DarkSurfaces else LightSurfaces) {
+    val fontScale = LocalDensity.current.fontScale
+    val typography = remember(fontScale) { nonnoTypography(fontScale) }
+    val surfaces = remember(darkTheme, palette) { if (darkTheme) darkSurfaces(palette) else lightSurfaces(palette) }
+    val colors = remember(darkTheme, palette) { if (darkTheme) darkColors(palette) else lightColors(palette) }
+    CompositionLocalProvider(LocalNonnoSurfaces provides surfaces) {
         MaterialTheme(
-            colorScheme = if (darkTheme) DarkColors else LightColors,
-            typography = NonnoTypography,
+            colorScheme = colors,
+            typography = typography,
             content = content,
         )
     }
 }
 
-/** System theme unless the family helper chose light or dark in Options. */
+/** System theme unless the family helper chose light or dark in Options, in the family's main color. */
 @Composable
 internal fun NonnoThemeFrom(
     settings: FamilySettings,
@@ -84,6 +90,7 @@ internal fun NonnoThemeFrom(
 ) {
     val choice by settings.theme.collectAsState()
     val textSize by settings.textSize.collectAsState()
+    val palette by settings.palette.collectAsState()
     val dark =
         when (choice) {
             ThemeChoice.SYSTEM -> isSystemInDarkTheme()
@@ -98,6 +105,6 @@ internal fun NonnoThemeFrom(
                 fontScale = cappedFontScale(density.fontScale, textSize.scale),
             ),
     ) {
-        NonnoTheme(darkTheme = dark, content = content)
+        NonnoTheme(darkTheme = dark, palette = palette, content = content)
     }
 }

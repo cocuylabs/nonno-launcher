@@ -31,19 +31,32 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 
+/** SCREEN is cream or night. PAGE is the settings page: the cream container behind cream cards (plan 019). */
+enum class ScreenGround { SCREEN, PAGE }
+
 @Composable
 fun NonnoScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    ground: ScreenGround = ScreenGround.SCREEN,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    val color =
+        if (ground ==
+            ScreenGround.PAGE
+        ) {
+            LocalNonnoSurfaces.current.page
+        } else {
+            MaterialTheme.colorScheme.background
+        }
+    Surface(modifier = modifier.fillMaxSize(), color = color) {
         Column(
             modifier =
                 Modifier

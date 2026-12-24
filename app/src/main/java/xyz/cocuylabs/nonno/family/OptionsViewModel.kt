@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
+import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
 import xyz.cocuylabs.nonno.ui.theme.TextSize
 
 internal data class OptionsUiState(
@@ -17,6 +18,7 @@ internal data class OptionsUiState(
     val fixedLayout: FixedLayout,
     val pageLayout: PageColumns,
     val textSize: TextSize,
+    val palette: NonnoPalette,
     val deliveryStart: DeliveryStart,
     val bans: List<NumberBan>,
     val alwaysRing: List<String>,
@@ -49,6 +51,11 @@ internal class OptionsViewModel(
 
     fun setTheme(choice: ThemeChoice) {
         settings.setTheme(choice)
+        refresh()
+    }
+
+    fun setPalette(palette: NonnoPalette) {
+        settings.setPalette(palette)
         refresh()
     }
 
@@ -141,6 +148,7 @@ internal class OptionsViewModel(
             fixedLayout = settings.fixedLayout.value,
             pageLayout = settings.pageLayout.value,
             textSize = settings.textSize.value,
+            palette = settings.palette.value,
             deliveryStart = settings.deliveryStart.value,
             bans = settings.bans.value,
             alwaysRing = settings.alwaysRing.value,

@@ -114,6 +114,14 @@
     <string name="options_theme_name_system">o do telefone</string>
     <string name="options_theme_name_light">claro</string>
     <string name="options_theme_name_dark">escuro</string>
+    <string name="options_color">Cor</string>
+    <string name="options_color_body">Por exemplo, os botões do início. Telefone continua verde e Preciso de ajuda continua vermelho.</string>
+    <string name="palette_petroleo">Petróleo</string>
+    <string name="palette_marino">Marinho</string>
+    <string name="palette_indigo">Índigo</string>
+    <string name="palette_ciruela">Ameixa</string>
+    <string name="palette_cacao">Cacau</string>
+    <string name="palette_grafito">Grafite</string>
     <string name="options_numbers">Números para silenciar</string>
     <string name="options_numbers_body">Estas ligações ficam em silêncio e continuam nas perdidas. Contatos, números que sempre tocam e emergências continuam tocando. Um número novo dura 30 dias, a menos que você escolha outra duração.</string>
     <string name="options_numbers_add">Adicionar um número</string>

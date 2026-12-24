@@ -11,6 +11,7 @@ import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
+import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
 import xyz.cocuylabs.nonno.ui.theme.TextSize
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
@@ -43,6 +44,7 @@ class FamilySettings(
     private val _classicFit = MutableStateFlow<ClassicFit?>(null)
     private val _pageLayout = MutableStateFlow(readPageColumns())
     private val _textSize = MutableStateFlow(readTextSize())
+    private val _palette = MutableStateFlow(readPalette())
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
@@ -62,9 +64,17 @@ class FamilySettings(
     val pageLayout: StateFlow<PageColumns> = _pageLayout.asStateFlow()
     val textSize: StateFlow<TextSize> = _textSize.asStateFlow()
 
+    /** The family's main color. Petróleo until the helper picks another. */
+    val palette: StateFlow<NonnoPalette> = _palette.asStateFlow()
+
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
         _theme.value = choice
+    }
+
+    fun setPalette(palette: NonnoPalette) {
+        prefs.edit { putString(KEY_PALETTE, palette.name) }
+        _palette.value = palette
     }
 
     fun setHomeMode(mode: HomeMode) {
@@ -238,6 +248,9 @@ class FamilySettings(
 
     private fun readTextSize(): TextSize = TextSize.fromName(prefs.getString(KEY_TEXT_SIZE, null))
 
+    private fun readPalette(): NonnoPalette =
+        NonnoPalette.fromName(runCatching { prefs.getString(KEY_PALETTE, null) }.getOrNull())
+
     private fun readHomeMode(): HomeMode =
         runCatching { HomeMode.valueOf(prefs.getString(KEY_HOME_MODE, null) ?: HomeMode.BASIC.name) }
             .getOrDefault(HomeMode.BASIC)
@@ -324,5 +337,6 @@ class FamilySettings(
         private const val KEY_FIXED_LAYOUT = "classic_fixed_layout"
         private const val KEY_PAGE_LAYOUT = "classic_page_layout"
         private const val KEY_TEXT_SIZE = "text_size"
+        private const val KEY_PALETTE = "palette"
     }
 }

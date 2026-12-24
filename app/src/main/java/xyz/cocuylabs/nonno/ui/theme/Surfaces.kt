@@ -5,17 +5,20 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Color by role. [groupFlat] is true in dark theme: one tone, no gradient.
- * Light [groupTop] to [groupBottom] is a very small lightness step.
+ * Color by role, for the chosen [NonnoPalette] (plan 019, Tonal profundo). [dark] is true in dark theme:
+ * raised surfaces change tone and draw no shadow. [page] and [card] are the settings page and its cards.
+ * [tone], [onTone] and [toneEdge] draw an everyday home button; [medal] and [onMedal] its round mark;
+ * [accent] the weekday, quiet-row marks and chevrons; [edge] the neutral border of quiet rows and the band.
  */
 @Immutable
 internal data class NonnoSurfaces(
+    val dark: Boolean,
     val screen: Color,
     val onScreen: Color,
-    val groupTop: Color,
-    val groupBottom: Color,
-    val groupFlat: Boolean,
+    val page: Color,
+    val card: Color,
     val selected: Color,
+    val onSelected: Color,
     val info: Color,
     val onInfo: Color,
     val warning: Color,
@@ -24,17 +27,25 @@ internal data class NonnoSurfaces(
     val onDanger: Color,
     val raised: Color,
     val onRaised: Color,
+    val tone: Color,
+    val onTone: Color,
+    val toneEdge: Color,
+    val medal: Color,
+    val onMedal: Color,
+    val accent: Color,
+    val edge: Color,
 )
 
-internal val LightSurfaces =
+internal fun lightSurfaces(palette: NonnoPalette) =
     NonnoSurfaces(
+        dark = false,
         screen = Cream,
         onScreen = Navy,
-        groupTop = Cream,
-        groupBottom = SurfaceGroupBottom,
-        groupFlat = false,
-        selected = CreamContainer,
-        info = SurfaceInfo,
+        page = CreamContainer,
+        card = Cream,
+        selected = palette.soft,
+        onSelected = palette.ink,
+        info = palette.soft,
         onInfo = Navy,
         warning = SurfaceWarning,
         onWarning = Navy,
@@ -42,17 +53,25 @@ internal val LightSurfaces =
         onDanger = Danger,
         raised = SurfaceRaised,
         onRaised = Navy,
+        tone = palette.tone,
+        onTone = palette.ink,
+        toneEdge = palette.full,
+        medal = palette.full,
+        onMedal = Cream,
+        accent = palette.full,
+        edge = CreamEdge,
     )
 
-internal val DarkSurfaces =
+internal fun darkSurfaces(palette: NonnoPalette) =
     NonnoSurfaces(
+        dark = true,
         screen = NightBackground,
         onScreen = Cream,
-        groupTop = NightContainer,
-        groupBottom = NightContainer,
-        groupFlat = true,
-        selected = NightRaised,
-        info = NightInfo,
+        page = NightBackground,
+        card = NightContainer,
+        selected = palette.softNight,
+        onSelected = Cream,
+        info = palette.softNight,
         onInfo = Cream,
         warning = NightWarning,
         onWarning = Cream,
@@ -60,6 +79,13 @@ internal val DarkSurfaces =
         onDanger = Cream,
         raised = NightRaised,
         onRaised = Cream,
+        tone = palette.toneNight,
+        onTone = Cream,
+        toneEdge = palette.night,
+        medal = palette.night,
+        onMedal = NightBackground,
+        accent = palette.night,
+        edge = NightOutline,
     )
 
-internal val LocalNonnoSurfaces = staticCompositionLocalOf { LightSurfaces }
+internal val LocalNonnoSurfaces = staticCompositionLocalOf { lightSurfaces(NonnoPalette.DEFAULT) }

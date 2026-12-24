@@ -168,15 +168,8 @@ internal fun OptionGroup(
             modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .drawBehind {
-                    val brush =
-                        if (surfaces.groupFlat) {
-                            SolidColor(surfaces.groupTop)
-                        } else {
-                            Brush.verticalGradient(listOf(surfaces.groupTop, surfaces.groupBottom))
-                        }
-                    drawRect(brush)
-                }.padding(Space.md),
+                .background(surfaces.card)
+                .padding(Space.md),
         verticalArrangement = Arrangement.spacedBy(Space.sm),
         content = content,
     )
@@ -566,7 +559,7 @@ internal fun RaisedDialogSurface(
     content: @Composable () -> Unit,
 ) {
     val surfaces = LocalNonnoSurfaces.current
-    val dark = surfaces.groupFlat
+    val dark = surfaces.dark
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(Radius.card),
@@ -609,8 +602,8 @@ internal fun Chevron(
 internal fun Chevron(
     facing: ChevronFacing,
     size: Dp = Space.lg,
+    color: Color = MaterialTheme.colorScheme.onSurface,
 ) {
-    val color = MaterialTheme.colorScheme.onSurface
     Box(
         modifier =
             Modifier.size(size).drawBehind {
@@ -861,7 +854,7 @@ private fun SheetPanel(
         shape = shape,
         color = surfaces.raised,
         contentColor = surfaces.onRaised,
-        shadowElevation = if (surfaces.groupFlat) Elevation.flat else Elevation.raised,
+        shadowElevation = if (surfaces.dark) Elevation.flat else Elevation.raised,
     ) {
         Column(
             Modifier.padding(horizontal = Space.lg, vertical = Space.lg),

@@ -778,6 +778,7 @@ private fun OptionsRoute(
         onRemovePairing = onRemovePairing,
         onToggleSilence = viewModel::toggleSilence,
         onTheme = viewModel::setTheme,
+        onPalette = viewModel::setPalette,
         onTextSize = viewModel::setTextSize,
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,

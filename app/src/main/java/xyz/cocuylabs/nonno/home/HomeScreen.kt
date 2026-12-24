@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -64,9 +65,12 @@ import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.ui.Chevron
+import xyz.cocuylabs.nonno.ui.ChevronFacing
 import xyz.cocuylabs.nonno.ui.NonnoSheet
 import xyz.cocuylabs.nonno.ui.SheetKind
 import xyz.cocuylabs.nonno.ui.theme.Cream
+import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.Navy
@@ -82,8 +86,10 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
-private val LogoPlate = Measure.logoPlate
-private val RowMark = 40.dp
+private val QuietMark = 28.dp
+
+/** Padding on both sides of a tile name plus the 2 dp border. */
+private const val TILE_TEXT_INSET_DP = 36f
 
 /** Keeps a name on whole words. A word that does not fit narrows the grid instead. */
 private val unbrokenWords =
@@ -248,14 +254,15 @@ private fun ClockHeader(
         remember(locale, is24Hour) {
             DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm"), locale)
         }
+    val weekdayFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEEE", locale) }
     val dateFormatter =
         remember(locale) {
-            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMMd"), locale)
         }
     val shown = now ?: remember { LocalDateTime.ofInstant(Date().toInstant(), ZoneId.systemDefault()) }
     val timeText = timeFormatter.format(shown)
     Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = Space.lg),
+        modifier = Modifier.fillMaxWidth().padding(bottom = Space.md),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -271,8 +278,20 @@ private fun ClockHeader(
             )
         }
         Text(
-            text = keepDayTogether(dateFormatter.format(shown).replaceFirstChar { it.titlecase(locale) }),
-            style = NonnoType.help.copy(hyphens = Hyphens.None, lineBreak = LineBreak.Heading),
+            text = weekdayFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
+            style = NonnoType.label.copy(hyphens = Hyphens.None),
+            color = LocalNonnoSurfaces.current.accent,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            text = keepDayTogether(dateFormatter.format(shown)),
+            style =
+                NonnoType.body.copy(
+                    lineHeight = NonnoType.help.lineHeight,
+                    hyphens = Hyphens.None,
+                    lineBreak = LineBreak.Heading,
+                ),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -515,7 +534,7 @@ private fun HelpDoor(
     onHelp: () -> Unit,
     onPhoto: Boolean,
 ) {
-    val shape = RoundedCornerShape(Radius.card)
+    val shape = RoundedCornerShape(Radius.row)
     val fill =
         if (onPhoto) {
             MaterialTheme.colorScheme.background.asPhotoPlate()
@@ -526,29 +545,28 @@ private fun HelpDoor(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = MinTouchTarget)
+                .heightIn(min = Measure.row)
                 .clip(shape)
                 .background(fill)
-                .border(Stroke, MaterialTheme.colorScheme.outline, shape)
+                .border(Stroke, LocalNonnoSurfaces.current.edge, shape)
                 .clickable(onClick = onHelp, role = Role.Button)
                 .padding(horizontal = Space.md, vertical = Space.xs),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
+        horizontalArrangement = Arrangement.spacedBy(Space.md),
     ) {
         Icon(
             painterResource(R.drawable.ic_tile_help),
             contentDescription = null,
-            modifier = Modifier.size(28.dp),
-            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(QuietMark),
+            tint = LocalNonnoSurfaces.current.accent,
         )
-        Spacer(Modifier.size(Space.xs))
         Text(
             stringResource(R.string.home_help_button),
-            style = NonnoType.button.copy(hyphens = Hyphens.None),
-            maxLines = 1,
-            softWrap = false,
-            overflow = TextOverflow.Clip,
+            modifier = Modifier.weight(1f),
+            style = NonnoType.button.copy(fontWeight = FontWeight.SemiBold, hyphens = Hyphens.None),
+            color = MaterialTheme.colorScheme.onSurface,
         )
+        Chevron(facing = ChevronFacing.RIGHT, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -679,19 +697,19 @@ private fun BasicHome(
     }
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(Space.lg),
+        verticalArrangement = Arrangement.spacedBy(Space.md),
     ) {
         val banner = placed.banner.mapNotNull { present(it) }
         val grid = placed.grid.mapNotNull { present(it) }
         val quiet = placed.quiet.mapNotNull { present(it) }
         if (banner.isNotEmpty() || grid.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 banner.forEach { Tile(it, Modifier.fillMaxWidth()) }
                 TileGrid(grid)
             }
         }
         if (quiet.isNotEmpty() || showHelpDoor) {
-            Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 quiet.forEach { Tile(it, Modifier.fillMaxWidth()) }
                 if (showHelpDoor) HelpDoor(onHelp, onPhoto)
             }
@@ -710,13 +728,14 @@ private fun TileGrid(cells: List<HomeCell>) {
                 chosenColumns = 2,
                 names = cells.map { it.label },
                 fontSizeSp = BASIC_FONT_SP,
-                textInsetDp = 16f,
+                gapDp = Space.sm.value,
+                textInsetDp = TILE_TEXT_INSET_DP,
             )
-        Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
             cells.chunked(columns).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(Space.xs),
+                    horizontalArrangement = Arrangement.spacedBy(Space.sm),
                 ) {
                     row.forEach { cell ->
                         Tile(cell, Modifier.weight(1f).fillMaxHeight())
@@ -728,44 +747,59 @@ private fun TileGrid(cells: List<HomeCell>) {
     }
 }
 
+/** How a home button is drawn in Tonal profundo (plan 019): fill, words, border and its round mark. */
+private class TileLook(
+    val fill: Color,
+    val content: Color,
+    val edge: Color,
+    val medal: Color,
+    val onMedal: Color,
+)
+
 @Composable
-private fun tileColors(tone: TileTone) =
-    when (tone) {
-        TileTone.DANGER -> {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError,
+private fun tileLook(tone: TileTone): TileLook {
+    val surfaces = LocalNonnoSurfaces.current
+    val scheme = MaterialTheme.colorScheme
+    return when (tone) {
+        TileTone.NORMAL -> {
+            TileLook(surfaces.tone, surfaces.onTone, surfaces.toneEdge, surfaces.medal, surfaces.onMedal)
+        }
+
+        TileTone.ACTION -> {
+            TileLook(
+                scheme.secondary,
+                scheme.onSecondary,
+                scheme.secondary,
+                scheme.onSecondary,
+                scheme.secondary,
             )
         }
 
+        TileTone.DANGER -> {
+            TileLook(scheme.error, scheme.onError, scheme.error, scheme.onError, scheme.error)
+        }
+
         TileTone.WARNING -> {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.tertiary,
-                contentColor = MaterialTheme.colorScheme.onTertiary,
+            TileLook(
+                surfaces.warning,
+                surfaces.onWarning,
+                surfaces.edge,
+                scheme.tertiary,
+                scheme.onTertiary,
             )
         }
 
         TileTone.HELP, TileTone.QUIET -> {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.background,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            )
-        }
-
-        TileTone.ACTION -> {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondary,
-                contentColor = MaterialTheme.colorScheme.onSecondary,
-            )
-        }
-
-        TileTone.NORMAL -> {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
+            TileLook(
+                scheme.background,
+                scheme.onSurface,
+                surfaces.edge,
+                surfaces.accent,
+                scheme.background,
             )
         }
     }
+}
 
 @Composable
 internal fun ClassicCell(
@@ -886,43 +920,85 @@ private fun Tile(
     cell: HomeCell,
     modifier: Modifier = Modifier,
 ) {
-    val row = cell.weight != TileWeight.HALF
+    val look = tileLook(cell.tone)
     val compact = cell.weight == TileWeight.ROW
-    val shape = RoundedCornerShape(Radius.card)
-    val quiet = cell.tone == TileTone.QUIET || cell.tone == TileTone.HELP
-    val minHeight = if (compact) Measure.row else Measure.tileMin
+    val row = cell.weight == TileWeight.WIDE
+    val shape = RoundedCornerShape(if (compact) Radius.row else Radius.tile)
     Button(
         onClick = cell.onClick,
-        modifier = modifier.heightIn(min = minHeight),
+        modifier = modifier.heightIn(min = if (compact) Measure.row else Measure.tileMin),
         shape = shape,
-        colors = tileColors(cell.tone),
-        border = if (quiet) BorderStroke(Stroke, MaterialTheme.colorScheme.outline) else null,
-        contentPadding =
-            PaddingValues(
-                horizontal = if (compact || row) Space.md else Space.xs,
-                vertical = if (compact) Space.xs else Space.sm,
-            ),
+        colors = ButtonDefaults.buttonColors(containerColor = look.fill, contentColor = look.content),
+        border = BorderStroke(Stroke, look.edge),
+        contentPadding = PaddingValues(horizontal = Space.md, vertical = if (compact) Space.xs else Space.md),
     ) {
-        if (row) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Space.md),
-            ) {
-                Logo(cell.mark, cell.label, if (compact) RowMark else LogoPlate)
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    TileName(cell.label, TextAlign.Start)
-                    if (cell.status != null) {
-                        Text(cell.status, style = NonnoType.help.copy(fontWeight = FontWeight.SemiBold))
+        when {
+            compact -> {
+                QuietRowContent(cell, look)
+            }
+
+            row -> {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Space.md),
+                ) {
+                    Medal(cell.mark, cell.label, look)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        TileName(cell.label, TextAlign.Start)
+                        if (cell.status != null) {
+                            Text(cell.status, style = NonnoType.help.copy(fontWeight = FontWeight.SemiBold))
+                        }
                     }
                 }
             }
-        } else {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Logo(cell.mark, cell.label, LogoPlate)
-                Spacer(Modifier.height(Space.xs))
-                TileName(cell.label, TextAlign.Center)
+
+            else -> {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Medal(cell.mark, cell.label, look)
+                    Spacer(Modifier.height(Space.sm))
+                    TileName(cell.label, TextAlign.Center)
+                }
             }
         }
+    }
+}
+
+/** Quiet row: the mark in the main color, the name, and a chevron. No fill behind the words but the screen. */
+@Composable
+private fun QuietRowContent(
+    cell: HomeCell,
+    look: TileLook,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Space.md),
+    ) {
+        val drawn = cell.mark as? TileMark.Drawn
+        if (drawn != null) {
+            Icon(
+                painterResource(drawn.res),
+                contentDescription = null,
+                modifier = Modifier.size(QuietMark),
+                tint = look.medal,
+            )
+        } else {
+            Medal(cell.mark, cell.label, look, size = QuietMark)
+        }
+        Text(
+            cell.label,
+            modifier = Modifier.weight(1f),
+            style =
+                NonnoType.button.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    hyphens = Hyphens.None,
+                    lineBreak = unbrokenWords,
+                ),
+            softWrap = true,
+            overflow = TextOverflow.Clip,
+        )
+        Chevron(facing = ChevronFacing.RIGHT, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -944,11 +1020,16 @@ private fun TileName(
     )
 }
 
+/**
+ * The round mark of a home button. A real app icon sits on a cream disc; Nonno's own marks and the letter
+ * fallback sit on the medallion in the tile's color.
+ */
 @Composable
-private fun Logo(
+private fun Medal(
     mark: TileMark,
     label: String,
-    plate: Dp = LogoPlate,
+    look: TileLook,
+    size: Dp = Measure.medal,
 ) {
     val context = LocalContext.current
     val bitmap =
@@ -962,7 +1043,7 @@ private fun Logo(
             }
         }
     Box(
-        modifier = Modifier.size(plate).background(Cream, RoundedCornerShape(Radius.icon)),
+        modifier = Modifier.size(size).background(if (bitmap != null) Cream else look.medal, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         when {
@@ -970,7 +1051,7 @@ private fun Logo(
                 Image(
                     bitmap,
                     contentDescription = null,
-                    modifier = Modifier.size(plate * 2f / 3f),
+                    modifier = Modifier.size(size * 2f / 3f),
                     contentScale = ContentScale.Fit,
                 )
             }
@@ -979,16 +1060,16 @@ private fun Logo(
                 Icon(
                     painterResource(mark.res),
                     contentDescription = null,
-                    modifier = Modifier.size(plate * 2f / 3f),
-                    tint = Navy,
+                    modifier = Modifier.size(size * 7f / 12f),
+                    tint = look.onMedal,
                 )
             }
 
             else -> {
                 Text(
                     label.take(1).uppercase(),
-                    color = Navy,
-                    style = MaterialTheme.typography.titleLarge,
+                    color = look.onMedal,
+                    style = NonnoType.button,
                 )
             }
         }
