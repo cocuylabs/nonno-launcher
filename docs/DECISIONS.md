@@ -972,3 +972,10 @@ Decisiones de JC del 2026-12-24.
 - **Un número de la lista aplica aunque sea un contacto y aunque falte el permiso de contactos** (D4 del plan, JC, 2026-12-15). El permiso se sigue pidiendo para avisar al familiar que el número está en la agenda.
 - **Sin notificación al rechazar, y la nota con 80 caracteres como máximo:** las propuestas del Abierto, tomadas por defecto.
 - **Pendiente de JC:** si rechazar un contacto necesita además la confirmación de la persona en su pantalla.
+
+## 2026-12-24 — 0.8.0: el estado del teléfono en el inicio (plan 004)
+
+- **La banda del inicio avisa de modo avión, silencio o No molestar, y batería baja**, una a la vez y con el botón que lo arregla. Los tres nacen encendidos.
+- **«Sin señal» es solo el modo avión:** no se mide la señal (regla 11). **Batería: 15 %, sin cargar.** Las dos, propuestas del plan tomadas por defecto.
+- **«Sin datos ni Wi-Fi» espera a JC:** pide el permiso `ACCESS_NETWORK_STATE`.
+- **Nonno no cambia el modo avión ni No molestar:** abre sus ajustes. Solo vuelve a poner el timbre, si Android lo deja.

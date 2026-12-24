@@ -721,3 +721,12 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `ban_accept_again`: Volver a aceptar
 - `help_calls_note` (cambia): Nonno nunca rechaza una llamada si tu familiar no lo pidió.
 - `options_numbers_body` (cambia): Una llamada silenciada suena sin sonido y queda en perdidas. Una rechazada no suena y no queda en perdidas. Los números de emergencia, tu familiar emparejado y los que siempre suenan siguen sonando. Uno nuevo dura 30 días, salvo que elijas otra duración.
+
+## El estado del teléfono en el inicio (0.8.0, plan 004)
+
+- `notice_silent_title` / `_status` / `_action`: Tu teléfono está en silencio. / No vas a escuchar las llamadas. / Activar el sonido
+- `notice_dnd_title` / `_status` / `_action`: No molestar está activado. / Puede que las llamadas no suenen. / Abrir el sonido
+- `notice_airplane_title` / `_status` / `_action`: Estás en modo avión. / No entran llamadas. / Quitar el modo avión
+- `notice_battery_title` / `_status`: Queda poca batería. / Conecta el cargador.
+- `notices_body`: Salen en el inicio, uno a la vez, con el botón que los arregla.
+- `notice_airplane_limit`: Nonno ve el modo avión. No mide la señal.

@@ -1,6 +1,6 @@
 # Plan 004 — El estado del teléfono en el inicio
 
-**Estado: POR HACER.** Va segundo, después del plan 001 (`docs/ROADMAP.md`). Junta las ideas 1 (en silencio), 11 (sin señal) y 12 (batería baja) del 2026-12-24.
+**Estado: LISTO PARA PUBLICAR** como 0.8.0 (`versionCode` 8), 2026-12-24. Falta lo de JC (ver «Resultado»). Va segundo, después del plan 001 (`docs/ROADMAP.md`). Junta las ideas 1 (en silencio), 11 (sin señal) y 12 (batería baja) del 2026-12-24.
 
 ## Por qué
 
@@ -58,6 +58,33 @@ Pasa `SCOPE.md` por la regla 2 (una llamada perdida es un riesgo real) y la 1.
 - En emulador: silencio, vibración, No molestar, modo avión, batería al 10 % sin cargar (`adb shell dumpsys battery`), y la entrega abierta a la vez que un aviso.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC (`ROADMAP.md`): ¿entienden el aviso y lo arreglan solos?
+
+## Resultado (0.8.0, 2026-12-24)
+
+**Hecho:**
+- `home/PhoneHealth.kt`: `PhoneReading` (cada lectura falla sola y queda en «no se sabe», que nunca avisa), `PhoneHealth.problems` (pura y probada) y `rememberPhoneReading`, que vuelve a leer con el timbre, el volumen, No molestar, el modo avión, la batería y el cargador.
+- La banda del inicio (`HomeBanner`, con `BannerSlot` 1, 2 y 4) en el Básico, arriba de la grilla, y en el Clásico, bajo el reloj (ahí también la entrega abierta). Una sola a la vez; un problema le gana a la entrega. `HomeBanner` suma el botón que arregla, y una banda sin arreglo (la batería) no es un botón.
+- Arreglar: «Activar el sonido» vuelve a poner el timbre si Android lo deja; si no, abre el panel de volumen. «Quitar el modo avión» y «No molestar» abren sus ajustes: Nonno no los cambia solo.
+- Ajustes → Este teléfono: tres interruptores en el catálogo, encendidos, con «Así se ve» (la banda real).
+- El estado que se manda al familiar suma la batería y el sonido.
+- Kit: el estado «En silencio» del inicio Básico.
+- Pruebas: `PhoneHealthTest` y el mensaje de estado. 196 pruebas, 44 capturas.
+
+**Decidido al hacerlo (JC confirma al final):**
+- **«Sin señal» es solo el modo avión.** Medir la señal sin permiso no es confiable en todos los teléfonos, y decir «sin señal» con señal rompería la regla 11. La fila lo dice: «Nonno ve el modo avión. No mide la señal.»
+- **El umbral de batería es 15 %, sin cargar** (la propuesta del Abierto).
+- **«Sin datos ni Wi-Fi» no entra:** pide `ACCESS_NETWORK_STATE`, un permiso que el plan no tiene aprobado. Queda como pregunta.
+
+**No hecho:** «Para revisar» cuando un aviso lleva más de un día (necesita guardar desde cuándo; va en una versión siguiente).
+
+**Comprobado en emulador:** modo avión, batería al 9 % sin cargar y No molestar muestran su banda, y se van al arreglarse; el modo avión le gana a la batería. El timbre en silencio no se pudo poner desde la consola del emulador: probado solo con las pruebas.
+
+**Las 15 reglas:** 1, 4 y 5 sin cambios (los avisos no tocan las llamadas); 2 (los ajustes que abre tienen su Volver del sistema); 6 (una lectura que falla no avisa; prueba); 10 (sin permisos nuevos); 11 (solo lo que Android confirma); 12 (la banda es una fila ancha, palabras y marca, no solo color; capturas al 200 %); 14 (tres idiomas); 15 (una banda, la de `HomeBanner`). 3, 7, 8, 9 y 13: no los toca (los interruptores van detrás del PIN y nacen encendidos para quien actualiza).
+
+**Le toca a JC:**
+1. Decidir si entra «Sin datos ni Wi-Fi» (permiso `ACCESS_NETWORK_STATE`).
+2. Probar en los teléfonos de tus papás: poner el teléfono en silencio y ver si lo arreglan solos con «Activar el sonido».
+3. El AAB de 0.8.0 y las notas de `changelogs/8.txt`.
 
 ## Abierto
 
