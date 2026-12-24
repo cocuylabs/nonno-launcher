@@ -929,3 +929,10 @@ Decisiones de JC del 2026-12-24, al pasar el kit a Tonal profundo (plan 019, pas
 - **El ajuste se llama «Color»**, con la ayuda «Por ejemplo, los botones del inicio.» Era lo único abierto del plan 019. «Color principal» era más largo, y «Color de los botones» no era exacto: también cambian el interruptor, lo elegido y el botón principal.
 - **El reloj y los botones de cada día van centrados.** JC, al ver el kit: «está feo que no vayan centradas las cosas». El medallón y el nombre van al centro del botón, y el reloj al centro de la pantalla. Corrige «nombre a la izquierda» de la dirección Tonal profundo (D1). Las filas tranquilas (Espacio, Ayuda) y la banda del inicio siguen como filas: el ícono y el nombre a la izquierda, con el chevron.
 - **Medido, para que JC decida:** Teléfono (crema sobre el verde `#0A6B3F`) da 6,4:1. Pasa AAA como texto grande, pero no el 7:1 que pide D4 para los seis colores. El verde es fijo (D3), así que no se cambió.
+- **Texto grande sin desbordes y con menos interlineado.** JC: «en 1.75x se desborda el texto», y «los textos que caen en 2 líneas ocupan mucho espacio».
+  - El interlineado baja: unos 1,15 en filas y botones, 1,35 en el cuerpo y 1,4 en la ayuda.
+  - El título y las filas crecen menos que el cuerpo con el tamaño de texto de Nonno, como la escala no lineal de Android 14.
+  - El reloj se achica al ancho de la pantalla.
+  - El inicio pasa a una columna cuando un nombre no cabe.
+  - Las filas bajan el control debajo del título.
+  - Un botón puede ir en dos líneas entre palabras. Cambia la regla del brief «etiquetas de botón en una línea», porque gana la regla 12. Una palabra nunca se parte.

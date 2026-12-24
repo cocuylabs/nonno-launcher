@@ -100,6 +100,18 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 - **Teléfono** (crema sobre `#0A6B3F`) da **6,4:1**. Es un color fijo (D3): pasa AAA como texto grande (24 negrita), no 7:1. Queda anotado; JC decide si se oscurece el verde.
 - **El borde neutro `#878C99`** da 3,3:1 sobre crema pero **2,9:1 sobre el contenedor** `#F3ECDC`. Por eso en Ajustes las tarjetas no llevan borde, y la banda y las filas tranquilas van sobre crema.
 
+## Texto grande (JC, 2026-12-24, al revisar el kit)
+
+JC: «en 1.75x se desborda el texto», y los textos que caen en dos líneas ocupan mucho espacio. El kit queda así, y el paso 2 lo lleva a Compose:
+
+- **Interlineado ajustado:** título 32/38, fila 26/30, botón 24/28, cuerpo 22/30, ayuda 20/28, nombre de ícono 20/24, día 26/30, fecha 22/28. Va a `ui/theme/Type.kt`.
+- **Lo grande crece menos** con el tamaño de texto de Nonno: el título al 35 % de la escala y la fila al 60 %, como la escala no lineal de Android 14. Medido en la fuente: «emparejamiento» (242 px a 32) cabe en 360 dp a 1,75.
+- **El reloj se achica al ancho** de la pantalla; el día y la fecha se parten en líneas.
+- **El inicio Básico pasa a una columna** cuando un nombre no cabe en dos líneas, con la regla que ya usa `visibleColumns()` (`GridColumns.kt`). C-CHOICE pasa a una por fila.
+- **Las filas de Ajustes** bajan el interruptor o el estado debajo del título cuando no caben al lado.
+- **Un botón puede ir en dos líneas, entre palabras.** Nunca se parte una palabra. Esto cambia la regla del brief «etiquetas de botón en una línea»: gana la regla 12 (funciona al 200 %).
+- Verificado en el kit: todas las pantallas y estados a 1, 1,25, 1,5 y 1,75, sin texto fuera de su caja ni de la pantalla.
+
 ## Abierto
 
 Nada. El nombre del ajuste quedó en «Color» (D6).
