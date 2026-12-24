@@ -1,0 +1,4 @@
+• Un aspecto nuevo: los botones del inicio son un bloque de color con una marca redonda, y el nombre va al centro.
+• Eliges el color principal en Ajustes → Inicio y apariencia → Color: Petróleo (el de siempre), Marino, Índigo, Ciruela, Cacao o Grafito. Teléfono sigue verde y Necesito ayuda sigue roja.
+• El texto grande cabe mejor: los títulos crecen un poco menos, las líneas van más juntas y el inicio pasa a una columna cuando un nombre no cabe.
+• Los ajustes van en tarjetas.

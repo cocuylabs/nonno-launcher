@@ -1,0 +1,4 @@
+• A new look: home buttons are a block of color with a round mark, and the name sits in the middle.
+• You choose the main color in Settings → Home and look → Color: Teal (as before), Navy, Indigo, Plum, Cocoa or Graphite. Phone stays green and I need help stays red.
+• Large text fits better: titles grow a little less, lines sit closer, and the home goes to one column when a name does not fit.
+• Settings sit in cards.
