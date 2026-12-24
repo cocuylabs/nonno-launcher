@@ -4,7 +4,7 @@ Los pasos para sacar una versión a Google Play, en orden. Salen de cómo se pub
 
 ## 1. Antes del build
 
-1. **Pasar las 14 reglas de [`CRITICAL.md`](CRITICAL.md)** sobre lo que cambió, y anotar el resultado en la entrada de la versión en `DECISIONS.md`.
+1. **Pasar las 15 reglas de [`CRITICAL.md`](CRITICAL.md)** sobre lo que cambió, y anotar el resultado en la entrada de la versión en `DECISIONS.md`.
 2. **Revisar el manifiesto:** sin `INTERNET`. Cualquier permiso nuevo lleva su entrada en `DECISIONS.md` y, si Play lo pide, su declaración.
 3. **Si cambió qué datos toca la app** (un permiso, algo que se guarda, algo que se envía): actualizar `PRIVACY.md` y las páginas de cocuylabs.xyz en los tres idiomas, y la sección «Seguridad de los datos» en Play Console **(JC)**.
 4. **Textos:** los tres idiomas con las mismas llaves (regla 14), y la [voz](VOICE.md) respetada. Los textos nuevos de Ajustes van a [`TEXTOS-REVISION.md`](TEXTOS-REVISION.md).

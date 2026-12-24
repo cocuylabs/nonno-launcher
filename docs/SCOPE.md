@@ -14,6 +14,10 @@ Las reglas que ninguna función puede romper están en [`CRITICAL.md`](CRITICAL.
 
 **Nonno es un regalo para el mundo** (JC, 2026-12-24). Por eso tiene el código abierto, se cobra una sola vez y no tiene servidores. Una vez que la familia lo compra, funciona sin que nadie mantenga nada: no hay cuentas, ni un servidor que se caiga o que haya que pagar cada mes, ni datos que custodiar. Si Cocuy Labs desaparece, Nonno sigue funcionando y cualquiera puede compilarlo.
 
+## Lo que vendemos
+
+**La experiencia, no una lista de funciones** (JC, 2026-12-24). Cada función se ve parte del mismo diseño, respeta su espacio en el inicio y el de las demás, y se enciende con un toque viendo un ejemplo de lo que hace. El contrato está en [`INTEGRATION.md`](INTEGRATION.md) y lo garantiza el código (plan 018).
+
 ## Lo primero
 
 **Pulir Nonno y hacerlo de verdad útil para las personas mayores** (JC, 2026-12-24). Una función nueva vale menos que arreglar lo que ya existe y no le sirve a la persona que lo usa: un texto que no se entiende, un botón que no se encuentra, un aviso que asusta o un paso que la deja sin salida. La prueba es la persona mayor usándolo en su teléfono, no el emulador.
@@ -38,10 +42,10 @@ Se revisa el **30 de junio de 2027**: **unas 100 instalaciones activas y un rati
 
 Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
 
-1. **Llamadas:** el aviso por niveles, la ventana «espero una entrega», los números silenciados o rechazados por el familiar, los contactos favoritos, la app de teléfono propia.
-2. **Apps:** la cuarentena de apps nuevas, la lista de apps permitidas, el aviso antes de abrir apps de cuidado, el espacio real del teléfono, las apps con acceso especial, la lista de protección.
-3. **Accesibilidad:** el inicio Básico y el Clásico, el tamaño del texto, el tema, TalkBack, la foto de fondo.
-4. **Familiar:** el emparejamiento, Ayuda sin PIN, «Necesito ayuda», el SOS, los mensajes y el estado del teléfono.
+1. **Llamadas:** el aviso por niveles, la ventana «espero una entrega», los números silenciados o rechazados por el familiar, los contactos favoritos, la app de teléfono propia, la pregunta al colgar, la palabra secreta, la lista de números con reportes.
+2. **Apps:** la cuarentena de apps nuevas, la lista de apps permitidas, el aviso antes de abrir apps de cuidado, el espacio real del teléfono, las apps con acceso especial, la lista de protección, «¿Esto es una estafa?», compartir un mensaje con Nonno.
+3. **Accesibilidad:** el inicio Básico y el Clásico, el tamaño del texto, el tema, TalkBack, la foto de fondo, el estado del teléfono en el inicio, leer en voz alta, los medicamentos, el reloj, la lupa y la linterna, la tolerancia al temblor.
+4. **Familiar:** el emparejamiento, Ayuda sin PIN, «Necesito ayuda», el SOS, los mensajes y el estado del teléfono, el asistente de configuración, «estoy bien», los cambios firmados, el respaldo.
 
 ## Distribución y precio
 
@@ -73,6 +77,7 @@ Una función nueva tiene que cumplir al menos una de estas, y su plan lo dice:
 Además:
 
 - **Dice qué regla de `CRITICAL.md` podría romper y cómo lo evita.**
+- **Se siente parte de Nonno y se configura fácil** (regla 15): cumple [`INTEGRATION.md`](INTEGRATION.md), con su lugar en el inicio, su fila en Ajustes y su valor por defecto escritos en el plan.
 - **Se mantiene sola.** Nonno lo lleva una persona, y una vez publicado no debe pedir mantenimiento. Una función que necesite un servidor, una cuenta, un costo mensual o una API de terceros no entra en Nonno; si vale la pena, se anota para Nonno Pro.
 - **Una entrega por versión.** Cada entrega del roadmap sale en su propia versión y se prueba antes de seguir (`DECISIONS.md`, 2026-12-15).
 - **No se cobra aparte.** No hay funciones de pago dentro de la app.

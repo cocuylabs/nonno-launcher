@@ -1,6 +1,6 @@
 # Plan 001 — Rechazar números
 
-**Estado: POR HACER.** Es la primera de las tres entregas del teléfono (`docs/ROADMAP.md`). Sale en su propia versión (0.4.0).
+**Estado: POR HACER.** Va segundo, después del plan 018 (la base de integración), y nace sobre su catálogo, con su «Así se ve» (`docs/ROADMAP.md`). Sale en su propia versión.
 
 ## Por qué
 
@@ -56,6 +56,7 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real a la persona: el número
 
 ## Verificación
 
+- Diseño en el kit de `design/system/` revisado por JC antes del código, y la lista de `docs/INTEGRATION.md` §4 (regla 15).
 - `./gradlew spotlessCheck`, pruebas, lint y los release de los dos sabores.
 - En emulador (llamada entrante simulada): un número rechazado no suena y queda en el registro del sistema; uno silenciado no suena y queda en perdidas; uno de emergencia y el del familiar suenan aunque estén en la lista; «Volver a aceptar» hace que vuelva a sonar.
 - Actualizar sobre 0.3.0 con números silenciados guardados: siguen ahí, como «Silenciado».

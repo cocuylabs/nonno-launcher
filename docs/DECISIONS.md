@@ -861,3 +861,26 @@ Decisión de JC del 2026-12-24: «Nonno Pro es una idea tentativa. Lo que primer
 - Nonno Pro no es un plan ni una etapa del roadmap. No se trabaja en él mientras Nonno no esté pulido.
 - La prioridad es que lo que ya existe le sirva de verdad a la persona mayor, probado en su teléfono. Reflejado en `SCOPE.md` (Lo primero) y `ROADMAP.md`.
 - **Orden (JC):** rechazar números, favoritos y la app de teléfono **son** el pulido; el orden no cambia. Cada entrega se prueba con los papás de JC en sus teléfonos, y lo que se trabe (también en lo ya publicado) entra en la versión siguiente.
+
+## 2026-12-24 — Entran 22 ideas sin servidor; integradas y fáciles de configurar
+
+Decisiones de JC del 2026-12-24, sobre una lista de 22 ideas que no necesitan servidor: «metamos todas, pero todas deben ir con una buena UI para que se sienta bien integrado, no un mess (esto es crítico y es el producto) y deben ser configurables de manera fácil. Todo esto es nuestro producto.»
+
+- **Entran las 22**, agrupadas en 14 planes nuevos (004 a 017). Absorben lo que estaba en la lista de v1.1, salvo la rotación de fotos de fondo.
+- **Regla crítica 15, «se siente un solo producto»**, en `CRITICAL.md`, y su contrato en `docs/INTEGRATION.md`: un lugar en el inicio (una sola banda de aviso a la vez, por prioridad), una fila en su página de Ajustes, las mismas piezas y tokens, el valor por defecto escrito en el plan, el diseño en el kit de `design/system/` revisado por JC antes del código, y una lista antes de salir.
+- **Orden intercalado** (JC): 001, 004, 005, 002, 006, 007, 003, y después 008 a 017 (este último tramo, propuesto). Ver `ROADMAP.md` y `plans/README.md`.
+- Cada plan deja en «Abierto» lo que JC decide en el camino (valores por defecto, umbrales, la fuente de la lista de números).
+
+## 2026-12-24 — La base de integración va primero (plan 018)
+
+JC, 2026-12-24: «cómo nos aseguramos que cada feature salga con su UI consistente con nuestro design system, que cada feature considere dónde está su espacio y el espacio de las demás, y que encender el flag que habilita la feature sea intuitivo y fácil con un ejemplo visual de qué hace. Eso en sí mismo es lo que estamos vendiendo.»
+
+- **Lo que vendemos es la experiencia integrada** (`SCOPE.md` → Lo que vendemos).
+- **Plan 018, base de integración, va antes que todo, también antes del 001** (JC). Lleva:
+  - el catálogo de funciones, que es de donde salen las filas de Ajustes, con una prueba contra los choques;
+  - el mapa del espacio, `docs/FEATURES.md`, que la prueba genera;
+  - «Así se ve» junto a cada interruptor, una miniatura hecha con los componentes reales;
+  - `HomeBanner` con prioridad fija;
+  - un guardia en CI.
+- **Capturas con Roborazzi y Robolectric** (JC): dependencias nuevas, solo de prueba, aprobadas.
+- `docs/FEATURES.md` se escribe a mano hasta que el plan 018 lo genere.

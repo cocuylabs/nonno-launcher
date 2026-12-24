@@ -18,7 +18,7 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 
 ## En curso
 
-Nada en código. Lo siguiente es el [plan 001](../plans/001-rechazar-numeros.md) (rechazar números).
+Nada en código. Lo siguiente es el [plan 018](../plans/018-base-de-integracion.md) (base de integración), y después el [001](../plans/001-rechazar-numeros.md) (rechazar números).
 
 ## Falta (abierto)
 
@@ -35,6 +35,6 @@ Nada en código. Lo siguiente es el [plan 001](../plans/001-rechazar-numeros.md)
 
 ## Próximas fechas
 
-- **Sin fecha:** planes 001, 002 y 003, en ese orden ([`ROADMAP.md`](ROADMAP.md)).
+- **Sin fecha:** las 18 entregas, en el orden de [`ROADMAP.md`](ROADMAP.md) (018, 001, 004, 005, 002, 006, 007, 003 y el resto).
 - **Enero de 2027:** vence la verificación de desarrollador de Google (`PLAN.md` §13).
 - **2027-06-30:** se decide si seguir o cambiar de rumbo ([`SCOPE.md`](SCOPE.md)).

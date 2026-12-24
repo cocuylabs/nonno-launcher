@@ -8,7 +8,7 @@ Esta carpeta es la fuente de verdad del producto para quien itere en el repo (Cu
 | --- | --- |
 | [`STATUS.md`](STATUS.md) | Qué está publicado, qué está en curso y qué falta. Se reescribe, no se agrega abajo. |
 | [`SCOPE.md`](SCOPE.md) | Qué es Nonno, la métrica principal, a quién primero, lo que no se hace y las reglas para el trabajo nuevo. Toda función pasa por aquí. |
-| [`CRITICAL.md`](CRITICAL.md) | Las 14 reglas que ninguna función puede romper. |
+| [`CRITICAL.md`](CRITICAL.md) | Las 15 reglas que ninguna función puede romper. |
 | [`ROADMAP.md`](ROADMAP.md) | Las etapas, en orden, con su criterio de cierre. Los planes de cada una están en [`../plans/`](../plans/README.md). |
 
 ## Producto
@@ -17,6 +17,8 @@ Esta carpeta es la fuente de verdad del producto para quien itere en el repo (Cu
 | --- | --- |
 | [`DECISIONS.md`](DECISIONS.md) | Decisiones ya tomadas y su razón, por fecha. No las cambies por tu cuenta. |
 | [`PLAN.md`](PLAN.md) | Plan inicial completo: nombre, competidores, funciones, llamadas, arquitectura, políticas de Play, precios, contexto de EE. UU., legal, riesgos y fuentes. Su roadmap (§13) es historia: el vigente es `ROADMAP.md`. |
+| [`FEATURES.md`](FEATURES.md) | El mapa del espacio: cada función, su lugar en el inicio y en Ajustes, y su valor por defecto. Desde el plan 018 lo genera una prueba. |
+| [`INTEGRATION.md`](INTEGRATION.md) | Cómo entra una función: su lugar en el inicio, su fila en Ajustes, las mismas piezas, diseño antes del código y la lista antes de salir (regla 15). |
 | [`VOICE.md`](VOICE.md) | Cómo hablan los textos. Léelo antes de tocar `strings.xml`, la ficha o los changelogs. |
 | [`UX-RECOMPOSITION.md`](UX-RECOMPOSITION.md) | Cada pantalla y su rediseño. |
 | [`TEXTOS-REVISION.md`](TEXTOS-REVISION.md) | Textos de la app que esperan revisión. |

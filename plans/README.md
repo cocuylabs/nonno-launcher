@@ -1,15 +1,30 @@
 # Planes de Nonno
 
-Un archivo por entrega grande: `NNN-nombre.md`, numerado en el orden en que se decidió. Cada plan dice su estado arriba, por qué se hace, lo que ya está decidido, cómo está el código hoy, los pasos, las reglas de [`CRITICAL.md`](../docs/CRITICAL.md) que podría romper y cómo se comprueba que quedó hecho.
+Un archivo por entrega: `NNN-nombre.md`. Cada plan dice arriba su estado y su lugar en el orden. Después explica por qué se hace, lo ya decidido, cómo se integra, cómo está el código hoy, los pasos, las reglas de [`CRITICAL.md`](../docs/CRITICAL.md) que podría romper y cómo se comprueba que quedó hecho.
 
-Un plan se escribe cuando JC decide la entrega, y tiene que pasar antes por [`docs/SCOPE.md`](../docs/SCOPE.md). Las decisiones que tome JC en el camino van al plan **y** a `docs/DECISIONS.md`. Cuando la entrega sale en Play, el estado del plan pasa a HECHO con la versión y la fecha, y [`docs/STATUS.md`](../docs/STATUS.md) se reescribe.
+**Todo plan cumple [`docs/INTEGRATION.md`](../docs/INTEGRATION.md)** (regla 15): su lugar en el inicio, su fila en Ajustes y su valor por defecto quedan escritos en el plan; desde el 018 se declaran en el catálogo de funciones con su vista previa «Así se ve» y aparecen en [`docs/FEATURES.md`](../docs/FEATURES.md); su diseño pasa por el kit de `design/system/` antes del código. Un plan se escribe cuando JC decide la entrega, y tiene que pasar antes por [`docs/SCOPE.md`](../docs/SCOPE.md). Las decisiones que tome JC en el camino van al plan **y** a `docs/DECISIONS.md`. Cuando la entrega sale en Play, el estado del plan pasa a HECHO con la versión y la fecha, y [`docs/STATUS.md`](../docs/STATUS.md) se reescribe.
 
-## Índice
+El número es el orden en que se escribió el plan, no el orden de trabajo. El orden de trabajo es el de esta tabla y el de [`docs/ROADMAP.md`](../docs/ROADMAP.md): intercalado (JC, 2026-12-24); del 008 en adelante es una propuesta.
 
-Orden fijado por JC el 2026-12-15: cada plan sale en su propia versión y se prueba antes de empezar el siguiente.
+## Índice, en orden de trabajo
 
-| Plan | Qué | Columna | Estado |
-| --- | --- | --- | --- |
-| [001](001-rechazar-numeros.md) | Rechazar números: el familiar elige silenciar o rechazar, número por número, con una nota | Llamadas | POR HACER (siguiente) |
-| [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla, que se llaman aunque Teléfono esté oculto | Llamadas | POR HACER (después de 001) |
-| [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`): contestar sin deslizar, en llamada, teclado, favoritos, recientes | Llamadas | POR HACER (después de 002) |
+| Orden | Plan | Qué | Columna | Estado |
+| --- | --- | --- | --- | --- |
+| 0 | [018](018-base-de-integracion.md) | Base de integración: catálogo de funciones, «Así se ve», mapa del espacio y guardia en CI | Todas | POR HACER (siguiente) |
+| 1 | [001](001-rechazar-numeros.md) | Rechazar números: silenciar o rechazar, número por número, con una nota | Llamadas | POR HACER |
+| 2 | [004](004-estado-del-telefono.md) | El estado del teléfono en el inicio: silencio, señal, batería | Accesibilidad | POR HACER |
+| 3 | [005](005-asistente-de-configuracion.md) | Asistente de la primera configuración e información de emergencia | Familiar | POR HACER |
+| 4 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | POR HACER |
+| 5 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | POR HACER |
+| 6 | [007](007-compartir-un-mensaje.md) | Compartir un mensaje con Nonno | Apps y estafas | POR HACER |
+| 7 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | POR HACER |
+| 8 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | POR HACER |
+| 9 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | POR HACER |
+| 10 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | POR HACER |
+| 11 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | POR HACER |
+| 12 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | POR HACER |
+| 13 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | POR HACER |
+| 14 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | POR HACER |
+| 15 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | POR HACER |
+| 16 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | POR HACER |
+| 17 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | POR HACER |

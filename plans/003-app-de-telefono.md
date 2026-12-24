@@ -1,6 +1,6 @@
 # Plan 003 — App de teléfono de Nonno
 
-**Estado: POR HACER**, después del plan 002. Es la tercera de las tres entregas del teléfono (`docs/ROADMAP.md`) y la más riesgosa. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
+**Estado: POR HACER.** Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
 
 ## Por qué
 
@@ -48,6 +48,7 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real: perder llamadas por no 
 
 ## Verificación
 
+- Diseño en el kit de `design/system/` revisado por JC antes del código, y la lista de `docs/INTEGRATION.md` §4 (regla 15).
 - Pruebas, lint y los release de los dos sabores.
 - En emulador: contestar y colgar con un toque, con la pantalla bloqueada y desbloqueada; altavoz, silencio y teclado; marcar; recientes; Teléfono oculto; quitar el rol y volver al sistema.
 - **En un teléfono real (JC), antes de publicar:** Google Phone y Samsung Phone de los papás, una llamada entrante real con la pantalla bloqueada, la prueba de emergencia acordada, forzar el cierre de Nonno durante una llamada, y la vuelta a la app de teléfono del sistema.

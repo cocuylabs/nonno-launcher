@@ -1,6 +1,6 @@
 # Plan 002 — Contactos favoritos
 
-**Estado: POR HACER**, después del plan 001. Es la segunda de las tres entregas del teléfono (`docs/ROADMAP.md`). Sale en su propia versión.
+**Estado: POR HACER.** Va cuarto, después del plan 005 (`docs/ROADMAP.md`). Sale en su propia versión.
 
 ## Por qué
 
@@ -45,6 +45,7 @@ Pasa `SCOPE.md` por la regla 1 (un familiar lo pide por su nombre) y la 3 (la ap
 
 ## Verificación
 
+- Diseño en el kit de `design/system/` revisado por JC antes del código, y la lista de `docs/INTEGRATION.md` §4 (regla 15).
 - Pruebas, lint y los release de los dos sabores.
 - En emulador: con Teléfono oculto, llamar a un favorito funciona; con `CALL_PHONE` negado, abre el marcador con el número; al 200 % de fuente, con TalkBack y en modo oscuro la pantalla se lee entera.
 - Actualizar sobre la versión anterior: el inicio queda igual.

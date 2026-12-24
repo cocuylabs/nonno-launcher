@@ -18,9 +18,10 @@ Son invariantes: si una función las rompe, la función no sale. Cada una tiene 
 | 12 | **Accesible siempre.** Sin gestos en lo que usa la persona mayor en el modo Básico, botones de al menos 56 dp, texto de al menos 20 sp, funciona al 200 % de fuente, con TalkBack y en modo claro y oscuro. El color nunca es la única señal. El arrastre del familiar, detrás del PIN, ordena los botones del inicio, y TalkBack puede subir y bajar esa fila. En el modo Clásico los íconos se arrastran como en un launcher: al borde cambian de pantalla, la pulsación larga en el fondo agrega o quita pantallas, y los puntos de página se tocan. TalkBack tiene las mismas acciones. «Bloquear íconos del clásico» nace encendido y deja todo quieto. Apagado (decisión del familiar, detrás del PIN), se mueven íconos, se quitan del inicio, se pide desinstalar con la confirmación de Android y se cambia la foto. | Recorrer en emulador con fuente al 200 %, TalkBack y tema oscuro. Recién instalado, el inicio clásico no se arrastra ni abre el menú de pantallas. |
 | 13 | **Una actualización no rompe nada.** Los ajustes, el PIN y las apps permitidas sobreviven a una actualización, a un reinicio, a girar la pantalla y a cambiar el idioma. | Probar actualizando sobre la versión anterior. |
 | 14 | **Los idiomas nunca dejan huecos.** Sin textos fijos en el código; si falta una traducción, se muestra el inglés, nunca un texto vacío. | Lint de recursos y revisión de en, es y pt-BR. |
+| 15 | **Se siente un solo producto.** Toda función usa las mismas pantallas, piezas, tokens y voz; tiene un solo lugar en el inicio y una fila en su página de Ajustes, con «Así se ve»; se configura con un toque y nace con el valor más seguro. Nada de avisos apilados ni pantallas con estilo propio (JC, 2026-12-24). | En código: la prueba del catálogo de funciones, las capturas de referencia y `scripts/ui-guard.sh`, en CI. En revisión: la lista de [`INTEGRATION.md`](INTEGRATION.md) §4, por función. |
 
 ## Cómo usar esta lista
 
-- Antes de publicar cada versión se recorren las 14 reglas y se anota el resultado.
+- Antes de publicar cada versión se recorren las 15 reglas y se anota el resultado.
 - Una función nueva debe decir qué regla podría romper y cómo se evita.
 - Si dos reglas chocan, gana la de número menor.
