@@ -289,31 +289,41 @@ function PairScreen({ v, setV, back, say }) {
 
 function SilenceScreen({ v, setV, back, say }) {
   const [d, setD] = React.useState('30');
+  const [act, setAct] = React.useState('silence');
+  const [note, setNote] = React.useState('');
   const until = { '7': 'el 11 de diciembre', '30': 'el 3 de enero', '90': 'el 4 de marzo', 'x': 'que lo quites' }[d];
   const big = (n) => <div style={{ font: '700 var(--nn-title-size)/var(--nn-title-line) var(--nn-font)', fontVariantNumeric: 'tabular-nums', padding: '8px 0' }}>{n}</div>;
-  if (v === 'confirm') return (
-    <F.Screen onBack={() => setV('list')} footer={<F.Button onClick={() => { say('Número silenciado.'); setV('list'); }}>Silenciarlo</F.Button>}>
-      <F.ScreenHeader>¿Silenciar este número?</F.ScreenHeader>
-      {big('+56 9 4444 1200')}
-      <F.Choice value={d} onChange={setD} options={[{ value: '7', label: '7 días' }, { value: '30', label: '30 días' }, { value: '90', label: '90 días' }, { value: 'x', label: 'Hasta quitarlo' }]} />
-      <F.Body strong>Este número sonará en silencio hasta {until}. Queda en las perdidas.</F.Body>
-      <F.Help>Los contactos, los que siempre suenan y las emergencias siguen sonando.</F.Help>
+  const reject = act === 'reject';
+  const summary = reject
+    ? (d === 'x' ? 'Este número se rechaza hasta que lo quites de la lista. No sonará ni quedará en perdidas.' : `Este número se rechaza hasta ${until}. No sonará ni quedará en perdidas.`)
+    : `Este número sonará en silencio hasta ${until}. Queda en las perdidas.`;
+  if (v === 'confirm' || v === 'contact') return (
+    <F.Screen onBack={() => setV('list')} footer={<F.Button onClick={() => { say(reject ? 'Número rechazado.' : 'Número silenciado.'); setV('list'); }}>Guardar</F.Button>}>
+      <F.ScreenHeader>¿Silenciar o rechazar este número?</F.ScreenHeader>
+      {big(v === 'contact' ? '+56 2 2345 6789' : '+56 9 4444 1200')}
+      {v === 'contact' && <F.Note tone="warn">Está en tu agenda como Marta (farmacia).</F.Note>}
+      <F.Choice value={act} onChange={setAct} options={[{ value: 'silence', label: 'Silenciar' }, { value: 'reject', label: 'Rechazar' }]} />
+      {reject && <F.Note tone="warn">No sonará y no quedará en perdidas, así que la persona no podrá devolver la llamada. Si es un error, quítalo de esta lista.</F.Note>}
+      <F.Choice value={d} onChange={setD} options={[{ value: '7', label: '7 días' }, { value: '30', label: '30 días' }, { value: '90', label: '90 días' }, { value: 'x', label: 'Para siempre' }]} />
+      <F.Field label="Nota (opcional): por qué, o quién es" value={note} onChange={setNote} placeholder="Llama todos los días diciendo que es del banco" />
+      <F.Body strong>{summary}</F.Body>
+      <F.Help>Los números de emergencia, tu familiar emparejado y los que siempre suenan siguen sonando.</F.Help>
     </F.Screen>);
-  if (v === 'contact') return <F.Screen onBack={() => setV('list')}><F.ScreenHeader>¿Silenciar este número?</F.ScreenHeader>{big('+56 2 2345 6789')}<F.Body>Es Marta (farmacia), un contacto guardado. Nonno no lo silencia.</F.Body></F.Screen>;
-  if (v === 'emergency') return <F.Screen onBack={() => setV('list')}><F.ScreenHeader>¿Silenciar este número?</F.ScreenHeader>{big('131')}<F.Body>Es un número de emergencia. Siempre suena.</F.Body></F.Screen>;
-  if (v === 'nocontacts') return <F.Screen onBack={() => setV('list')} footer={<F.Button onClick={() => say('Pide el permiso de contactos.')}>Permitir contactos</F.Button>}><F.ScreenHeader>Antes, los contactos</F.ScreenHeader><F.Body>Nonno necesita ver los contactos antes de silenciar un número. Si no, podría silenciar a alguien guardado.</F.Body></F.Screen>;
+  if (v === 'emergency') return <F.Screen onBack={() => setV('list')}><F.ScreenHeader>¿Silenciar o rechazar este número?</F.ScreenHeader>{big('131')}<F.Body>Es un número de emergencia. Siempre suena.</F.Body></F.Screen>;
+  if (v === 'helper') return <F.Screen onBack={() => setV('list')}><F.ScreenHeader>¿Silenciar o rechazar este número?</F.ScreenHeader>{big('+56 9 5555 0123')}<F.Body>Es tu familiar emparejado. Siempre suena.</F.Body></F.Screen>;
+  if (v === 'nocontacts') return <F.Screen onBack={() => setV('list')} footer={<F.Button onClick={() => say('Pide el permiso de contactos.')}>Permitir contactos</F.Button>}><F.ScreenHeader>Antes, los contactos</F.ScreenHeader><F.Body>Nonno necesita ver los contactos primero, para decirte si este número es alguien que guardaste.</F.Body></F.Screen>;
   return (
     <F.Screen onBack={back} gap={12}>
-      <F.ScreenHeader>Números para silenciar</F.ScreenHeader>
-      <F.Help>Suenan sin sonido y quedan en las perdidas.</F.Help>
-      <F.ListRow title="+56 9 4444 1200" detail="Desde el 2 de dic. · hasta el 1 de ene. · 3 veces" actions={[{ label: 'Quitar' }]} />
-      <F.ListRow title="+56 2 2987 0000" detail="Desde el 28 de nov. · hasta quitarlo · 1 vez" actions={[{ label: 'Quitar' }]} />
+      <F.ScreenHeader>Números para silenciar o rechazar</F.ScreenHeader>
+      <F.Help>Una silenciada suena sin sonido y queda en perdidas. Una rechazada no suena y no queda en perdidas.</F.Help>
+      <F.ListRow title="+56 9 4444 1200" status={<F.Chip state="neutral">Rechazado</F.Chip>} detail="Llama todos los días diciendo que es del banco · desde el 2 de dic. · para siempre · detenidas: 3 · última: 23 de dic." actions={[{ label: 'Volver a aceptar' }]} />
+      <F.ListRow title="+56 2 2987 0000" status={<F.Chip state="neutral">Silenciado</F.Chip>} detail="Desde el 28 de nov. · hasta el 28 de dic. · detenidas: 1" actions={[{ label: 'Volver a aceptar' }]} />
       <F.Button variant="secondary" onClick={() => setV('confirm')}>Agregar un número</F.Button>
       <F.ScreenHeader>Siempre suenan</F.ScreenHeader>
       <F.ListRow title="+56 2 2600 1000" detail="Clínica" actions={[{ label: 'Quitar' }]} />
-      <F.ScreenHeader>Llamadas quietas</F.ScreenHeader>
-      <F.Help>Solo el número, el día y el nivel. Nada sale del teléfono.</F.Help>
-      <F.ListRow title="+56 9 4444 1200" detail="3 de diciembre" status={<F.Chip state="neutral">Riesgo</F.Chip>} />
+      <F.ScreenHeader>Llamadas silenciadas y rechazadas</F.ScreenHeader>
+      <F.Help>Solo el número, el día, el nivel y qué se hizo. Nada sale del teléfono.</F.Help>
+      <F.ListRow title="+56 9 4444 1200" detail="23 de diciembre" status={<><F.Chip state="neutral">Rechazada</F.Chip><F.Chip state="neutral">Riesgo</F.Chip></>} />
       <F.ListRow title="+56 2 2987 0000" detail="1 de diciembre" status={<F.Chip state="neutral">Alerta</F.Chip>} divider={false} />
     </F.Screen>);
 }
