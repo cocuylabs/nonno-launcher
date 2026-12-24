@@ -15,7 +15,7 @@ function App(){const [pg,setPg]=React.useState(0);
 return <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:24,padding:24}}>
 <div style={{display:'flex',flexDirection:'column',gap:10}}>
 <L t="C-CLOCK"><Clock /></L>
-<L t="C-TILE · Tonal profundo: media, ancha, fila"><div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
+<L t="C-TILE · Tonal profundo: media, ancha, fila"><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))',gap:12}}>
 <Tile label="Mensajes" glyph="messages" /><Tile label="Familia" glyph="family" />
 <Tile label="Teléfono" glyph="phone" tone="action" /><Tile label="Necesito ayuda" tone="danger" glyph="sos" />
 <Tile label="Entrega hasta las 14:30" tone="warning" glyph="delivery" size="wide" />

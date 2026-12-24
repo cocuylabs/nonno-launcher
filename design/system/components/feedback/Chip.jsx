@@ -10,7 +10,7 @@ export function Chip({ state = 'on', children }) {
     neutral: { bg: 'var(--nn-page)', fg: 'var(--nn-fg)', border: '2px solid transparent', label: '', mark: null },
   }[state];
   return (
-    <span style={{ ...T('help'), display: 'inline-flex', alignItems: 'center', gap: 6, padding: '2px 12px', borderRadius: 'var(--nn-radius-pill)', background: s.bg, color: s.fg, border: s.border, whiteSpace: 'nowrap', fontWeight: 600 }}>
+    <span style={{ ...T('help'), display: 'inline-flex', alignItems: 'center', gap: 6, padding: '2px 12px', borderRadius: 'var(--nn-radius-pill)', background: s.bg, color: s.fg, border: s.border, fontWeight: 600, maxWidth: '100%', boxSizing: 'border-box', hyphens: 'none' }}>
       {s.mark && <span aria-hidden="true" style={{ fontWeight: 800 }}>{s.mark}</span>}
       {children || s.label}
     </span>

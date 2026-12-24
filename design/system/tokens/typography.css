@@ -1,4 +1,5 @@
-/* Six roles from ui/theme/Type.kt (NonnoType) plus the clock (Tonal profundo: 84/88 semibold, the weekday in the main color) and icon name.
+/* Line heights are tight on purpose (JC, 2026-12-24): labels and buttons ~1.15, body ~1.35, help 1.4, so a name or a line
+   that wraps to two lines does not eat the screen. Six roles from ui/theme/Type.kt (NonnoType) plus the clock (Tonal profundo: 84/88 semibold, the weekday in the main color) and icon name.
    --nn-text-scale is Nonno's own text size (1, 1.25, 1.5, 1.75) on top of the system's. Nothing body-level goes below 20.
    Set it on the phone container: <div data-nn style="--nn-text-scale:1.5">. */
 :root{
@@ -8,15 +9,19 @@
 /* Size tokens are re-declared on any scale container so changing --nn-text-scale there recalculates them
    (a calc() on :root alone resolves once and descendants inherit the fixed value). */
 :root,[data-nn],.nn-root,[data-text-scale]{
+/* Big roles grow less than body text, like Android 14's nonlinear font scaling. Measured on the font: the longest
+   title word we ship («emparejamiento», 242 px at 32) still fits a 360 dp screen at 1.75. */
+--nn-scale-title:calc(1 + (var(--nn-text-scale) - 1) * .35);
+--nn-scale-label:calc(1 + (var(--nn-text-scale) - 1) * .6);
 --nn-clock-size:calc(84px*var(--nn-text-scale));--nn-clock-line:calc(88px*var(--nn-text-scale));--nn-clock-weight:600;--nn-clock-tracking:-.03em;
---nn-weekday-size:calc(26px*var(--nn-text-scale));--nn-weekday-line:calc(34px*var(--nn-text-scale));--nn-weekday-weight:600;
---nn-date-size:calc(22px*var(--nn-text-scale));--nn-date-line:calc(30px*var(--nn-text-scale));--nn-date-weight:400;
---nn-title-size:calc(32px*var(--nn-text-scale));--nn-title-line:calc(40px*var(--nn-text-scale));--nn-title-weight:700;
---nn-label-size:calc(26px*var(--nn-text-scale));--nn-label-line:calc(34px*var(--nn-text-scale));--nn-label-weight:600;
---nn-button-size:calc(24px*var(--nn-text-scale));--nn-button-line:calc(30px*var(--nn-text-scale));--nn-button-weight:700;
---nn-body-size:calc(22px*var(--nn-text-scale));--nn-body-line:calc(32px*var(--nn-text-scale));--nn-body-weight:400;
---nn-help-size:calc(20px*var(--nn-text-scale));--nn-help-line:calc(30px*var(--nn-text-scale));--nn-help-weight:400;
---nn-iconname-size:calc(20px*var(--nn-text-scale));--nn-iconname-line:calc(26px*var(--nn-text-scale));--nn-iconname-weight:500;
+--nn-weekday-size:calc(26px*var(--nn-scale-label));--nn-weekday-line:calc(30px*var(--nn-scale-label));--nn-weekday-weight:600;
+--nn-date-size:calc(22px*var(--nn-text-scale));--nn-date-line:calc(28px*var(--nn-text-scale));--nn-date-weight:400;
+--nn-title-size:calc(32px*var(--nn-scale-title));--nn-title-line:calc(38px*var(--nn-scale-title));--nn-title-weight:700;
+--nn-label-size:calc(26px*var(--nn-scale-label));--nn-label-line:calc(30px*var(--nn-scale-label));--nn-label-weight:600;
+--nn-button-size:calc(24px*var(--nn-text-scale));--nn-button-line:calc(28px*var(--nn-text-scale));--nn-button-weight:700;
+--nn-body-size:calc(22px*var(--nn-text-scale));--nn-body-line:calc(30px*var(--nn-text-scale));--nn-body-weight:400;
+--nn-help-size:calc(20px*var(--nn-text-scale));--nn-help-line:calc(28px*var(--nn-text-scale));--nn-help-weight:400;
+--nn-iconname-size:calc(20px*var(--nn-text-scale));--nn-iconname-line:calc(24px*var(--nn-text-scale));--nn-iconname-weight:500;
 --nn-code-size:calc(48px*var(--nn-text-scale));--nn-code-line:calc(56px*var(--nn-text-scale));--nn-code-weight:700;--nn-code-tracking:.08em;
 --nn-key-size:calc(32px*var(--nn-text-scale));
 }

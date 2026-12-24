@@ -10,7 +10,8 @@ function HomeBasic({ v, go, say, setV }) {
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 0', gap: 12 }}>
         <Clock onPhoto={photo} time="10:42" weekday="Jueves" date="24 de diciembre" />
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 12 }}>
+          {/* Like visibleColumns() in GridColumns.kt: two per row while the longest name fits, else one. */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))', gap: 12 }}>
             {delivery && <Tile label="Entrega hasta las 14:30" status="El teléfono sigue sonando" tone="warning" glyph="delivery" size="wide" onClick={() => go('S-DELIVERY', 'open')} />}
             <Tile label="Teléfono" glyph="phone" tone="action" onClick={sys('Teléfono')} />
             <Tile label="Mensajes" glyph="messages" onClick={sys('Mensajes')} />

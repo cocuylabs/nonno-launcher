@@ -29,7 +29,7 @@ export function Note({ tone = 'info', title, children, example, limit, size = 'r
       </div>
       {action && (
         <button type="button" onClick={onAction}
-          style={{ ...T('button'), alignSelf: 'flex-start', minHeight: 'var(--nn-touch)', padding: '8px 20px', borderRadius: 'var(--nn-radius-pill)', border: 0, background: 'var(--nn-fill-primary)', color: 'var(--nn-on-primary)', cursor: 'pointer', whiteSpace: 'nowrap' }}>{action}</button>
+          style={{ ...T('button'), alignSelf: 'flex-start', minHeight: 'var(--nn-touch)', padding: '8px 20px', borderRadius: 'var(--nn-radius-pill)', border: 0, background: 'var(--nn-fill-primary)', color: 'var(--nn-on-primary)', cursor: 'pointer', maxWidth: '100%', textAlign: 'left', hyphens: 'none', wordBreak: 'keep-all' }}>{action}</button>
       )}
     </div>
   );

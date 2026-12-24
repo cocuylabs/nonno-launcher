@@ -88,7 +88,7 @@ function SendScreen({ v, back, say }) {
       <P.ScreenHeader>Elige cómo enviarlo</P.ScreenHeader>
       <div style={{ border: '2px solid var(--nn-outline)', borderRadius: 24, padding: 16, display: 'flex', flexDirection: 'column', gap: 8, background: 'var(--nn-raised)' }}>
         <P.Help>Para: tu familiar · +56 9 5555 0123</P.Help>
-        <span style={{ font: '400 var(--nn-body-size)/var(--nn-body-line) var(--nn-font)', color: 'var(--nn-fg)' }}>«{msg}»</span>
+        <span style={{ font: '400 var(--nn-body-size)/var(--nn-body-line) var(--nn-font)', color: 'var(--nn-fg)', overflowWrap: 'anywhere' }}>«{msg}»</span>
         <P.Help>Esto se va a enviar</P.Help>
       </div>
       {v === 'noapp'

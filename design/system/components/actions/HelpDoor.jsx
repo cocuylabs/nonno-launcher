@@ -7,7 +7,7 @@ export function HelpDoor({ onClick, label = 'Ayuda' }) {
     <button type="button" onClick={onClick}
       style={{ width: '100%', minHeight: 'var(--nn-quiet-row)', borderRadius: 'var(--nn-radius-row)', border: '2px solid var(--nn-edge)', background: 'var(--nn-bg)', color: 'var(--nn-fg)', display: 'flex', alignItems: 'center', gap: 16, cursor: 'pointer', padding: '8px 16px', textAlign: 'left' }}>
       <span style={{ color: 'var(--nn-accent)', display: 'inline-flex' }}><Glyph name="help" size={28} /></span>
-      <span style={{ ...T('button'), fontWeight: 600, flex: 1, whiteSpace: 'nowrap' }}>{label}</span>
+      <span style={{ ...T('button'), fontWeight: 600, flex: 1, minWidth: 0, hyphens: 'none', wordBreak: 'keep-all' }}>{label}</span>
       <span style={{ color: 'var(--nn-fg-secondary)', display: 'inline-flex' }}><Glyph name="chevron-right" size={24} /></span>
     </button>
   );
