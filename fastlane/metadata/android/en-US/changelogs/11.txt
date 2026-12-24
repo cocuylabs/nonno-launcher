@@ -1,0 +1,2 @@
+• Favorites: up to 8 people the person can call with one tap, from a new Favorites button. They can be called even if Phone is hidden, and they always ring. The helper picks them in Settings → Calls and shows the button in Home buttons.
+• Fixed: a number on the silence list could match other numbers of the same length.

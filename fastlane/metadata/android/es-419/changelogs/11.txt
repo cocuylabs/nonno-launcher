@@ -1,0 +1,2 @@
+• Favoritos: hasta 8 personas que se llaman con un toque, desde un botón nuevo, Favoritos. Se pueden llamar aunque Teléfono esté oculto, y siempre suenan. El familiar las elige en Ajustes → Llamadas y muestra el botón en Botones del inicio.
+• Corregido: un número de la lista de silenciados podía coincidir con otros del mismo largo.

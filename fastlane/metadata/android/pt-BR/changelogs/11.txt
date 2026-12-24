@@ -1,0 +1,2 @@
+• Favoritos: até 8 pessoas para ligar com um toque, por um botão novo, Favoritos. Dá para ligar mesmo com Telefone oculto, e elas sempre tocam. O familiar escolhe em Ajustes → Ligações e mostra o botão em Botões do início.
+• Corrigido: um número da lista de silenciados podia coincidir com outros do mesmo tamanho.

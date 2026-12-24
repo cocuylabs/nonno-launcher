@@ -18,6 +18,7 @@ All of this is kept in Nonno's private storage on the phone, where other apps ca
 - **Recent incoming call numbers** with their time (at most 100; numbers older than one hour are dropped when the next call comes in): to notice the same number calling again and again, or many numbers that start the same way.
 - **Numbers you marked as "It is a delivery"**, for 24 hours, so their next call is not warned about.
 - **The family photo**, if the helper picks one: a copy stays in Nonno's private storage. Only if the helper turns it on, Nonno also sets it as the phone's lock-screen wallpaper (wallpaper permission, no dialog); turning that off or removing the photo puts back the phone's factory lock screen. The photo never leaves the phone.
+- **Favorites:** the names and numbers the helper picks for the Favorites screen (at most 8). Picking from contacts reads only the one chosen entry.
 - **Silenced, rejected and always-ring numbers** the helper chose, with an optional short note the helper writes for each one (why, or who it is; at most 80 characters), how many calls each one stopped and when the last one came, and a log of the last calls Nonno silenced or rejected (number, date, warning level, what was done; at most 100). You can remove entries.
 - **A reduced copy of the home photo** you pick. Turning the photo off deletes it.
 - **Which apps are installed and which ones the helper allowed**, so a new app can wait for approval.
