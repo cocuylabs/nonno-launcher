@@ -29,7 +29,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 002](../plans/002-contactos-favoritos.md), LISTO PARA PUBLICAR como 0.11.0:** favoritos.
 - **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0; JC decide si sale antes como 0.3.1.
 - **[Plan 006](../plans/006-esto-es-una-estafa.md), LISTO PARA PUBLICAR como 0.12.0:** «¿Esto es una estafa?» y la tarjeta de la semana.
-- Lo siguiente es el [007](../plans/007-compartir-un-mensaje.md) (compartir un mensaje).
+- **[Plan 007](../plans/007-compartir-un-mensaje.md), LISTO PARA PUBLICAR como 0.13.0:** compartir un mensaje con Nonno.
+- Lo siguiente es el [003](../plans/003-app-de-telefono.md) (app de teléfono). Antes hay dos preguntas para JC (ver el plan).
 
 ## Falta (abierto)
 

@@ -1002,3 +1002,10 @@ Decisiones de JC del 2026-12-24.
 - Las preguntas siempre están en Ayuda, sin PIN; el botón del inicio empieza oculto, como Favoritos (`HomeTiles.OPTIONAL`).
 - La tarjeta de la semana nace encendida (propuesta del Abierto) y es la banda de prioridad más baja.
 - 12 tarjetas, no 20 a 30: las más comunes en EE. UU., con fuente en `docs/ESTAFAS.md`.
+
+## 2026-12-24 — 0.13.0: compartir un mensaje con Nonno (plan 007)
+
+- Solo lo que la persona comparte, en memoria, sin permisos nuevos. Verde nunca es «seguro».
+- Rojo solo con un enlace que imita una marca o es una IP, con un pedido de código o clave, o con dos señales. Un mensaje que solo **trae** un código (el de verificación de siempre) no cuenta.
+- «Enviar a mi familiar» usa SMS, que siempre está; WhatsApp no siempre.
+- Apagar «Revisar mensajes compartidos» apaga el componente: Nonno desaparece del menú Compartir.

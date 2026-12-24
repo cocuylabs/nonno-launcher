@@ -759,3 +759,10 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `scam_result_none`: No vemos señales. Si dudas, pregúntale a tu familiar.
 - `scam_card_1` a `scam_card_12` (título y cuerpo): ver `docs/ESTAFAS.md`.
 - `weekly_card_switch`, `weekly_card_body`, `scam_check_body`.
+
+## Revisar un mensaje (0.13.0, plan 007)
+
+- `share_target_label`: Revisar con Nonno (lo que se ve en el menú Compartir)
+- `message_result_red` / `message_result_orange` / `message_result_none`
+- `message_reason_*`: las siete razones
+- `shared_messages_switch`, `shared_messages_body`, `checklist_share_title`, `checklist_share_body`
