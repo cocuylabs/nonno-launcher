@@ -79,6 +79,10 @@ import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 import xyz.cocuylabs.nonno.home.PhotoScreen
+import xyz.cocuylabs.nonno.medicine.MedicineAddScreen
+import xyz.cocuylabs.nonno.medicine.MedicinesScreen
+import xyz.cocuylabs.nonno.medicine.medicineNotice
+import xyz.cocuylabs.nonno.medicine.rememberMinute
 import xyz.cocuylabs.nonno.scam.ScamCardScreen
 import xyz.cocuylabs.nonno.scam.ScamCheckScreen
 import xyz.cocuylabs.nonno.setup.SetupScreen
@@ -156,6 +160,12 @@ data object FavoriteAddKey : NavKey
 
 @Serializable
 data object ScamCheckKey : NavKey
+
+@Serializable
+data object MedicinesKey : NavKey
+
+@Serializable
+data object MedicineAddKey : NavKey
 
 @Serializable
 data class ScamCardKey(
@@ -302,6 +312,9 @@ fun NonnoNavHost(container: AppContainer) {
                     val pending by container.accessWatch.notice.collectAsState()
                     val trusted by container.safetyStore.trusted.collectAsState()
                     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
+                    val medicines by container.medicines.medicines.collectAsState()
+                    val taken by container.medicines.taken.collectAsState()
+                    val minute = rememberMinute()
                     // A Trust tap in Options takes effect at once, without waiting for the next resume.
                     val notice = pending.filterNot { it.packageName in trusted }
                     Box(Modifier.fillMaxSize()) {
@@ -336,6 +349,7 @@ fun NonnoNavHost(container: AppContainer) {
                             onFavorites = { backStack.add(FavoritesKey) },
                             onScamCheck = { backStack.add(ScamCheckKey) },
                             onWeeklyCard = if (weeklyCard) ({ index -> backStack.add(ScamCardKey(index)) }) else null,
+                            extraNotices = listOfNotNull(medicineNotice(container.medicines, minute, medicines, taken)),
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
                             onClassicDrop = { id, drop ->
@@ -424,6 +438,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
                         onFavorites = { backStack.add(FavoritesEditKey) },
+                        onMedicines = { backStack.add(MedicinesKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -457,6 +472,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
                         onFavorites = { backStack.add(FavoritesEditKey) },
+                        onMedicines = { backStack.add(MedicinesKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -586,6 +602,23 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<MedicinesKey> {
+                    val medicines by container.medicines.medicines.collectAsState()
+                    MedicinesScreen(
+                        medicines = medicines,
+                        onAdd = { backStack.add(MedicineAddKey) },
+                        onRemove = container.medicines::remove,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<MedicineAddKey> {
+                    MedicineAddScreen(
+                        onSave = { name, minutes, days ->
+                            if (container.medicines.add(name, minutes, days)) backStack.removeLastOrNull()
+                        },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
                 }
                 entry<ScamCheckKey> {
                     ScamCheckScreen(
@@ -842,6 +875,7 @@ private fun OptionsRoute(
     onRemovePairing: () -> Unit,
     onNumbers: () -> Unit,
     onFavorites: () -> Unit,
+    onMedicines: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onSendDelivery: () -> Unit,
@@ -882,6 +916,7 @@ private fun OptionsRoute(
     val setupProgress by container.setupStore.progress.collectAsState()
     OptionsScreen(
         onFavorites = onFavorites,
+        onMedicines = onMedicines,
         setupSkipped = setupProgress.skipped.toList(),
         onSetupStep = {
             container.setupStore.update(setupProgress.again())

@@ -697,4 +697,23 @@
     <string name="read_aloud_off_note">No Listen button, and Nonno never speaks.</string>
     <string name="read_aloud_no_voice">This phone has no voice for this language yet.</string>
     <string name="read_aloud_voice_settings">Open voice settings</string>
+    <string name="remove_yes">Yes, remove</string>
+    <string name="remove_no">No</string>
+    <string name="medicine_channel_name">Medicine reminders</string>
+    <string name="medicine_due">Time for %1$s</string>
+    <string name="medicine_due_body">Open Nonno to mark it.</string>
+    <string name="medicine_taken">I took it</string>
+    <string name="medicine_every_day">Every day</string>
+    <string name="medicines_title">Medicines</string>
+    <string name="medicines_body">At each time, the home screen says «Time for…» with «I took it», and a notification shows. It goes away on its own after an hour.</string>
+    <string name="medicines_limit">Nonno reminds; it cannot know whether the medicine was taken. The list stays on this phone.</string>
+    <string name="medicines_empty">No reminders yet.</string>
+    <string name="medicines_add">Add a reminder</string>
+    <string name="medicines_remove">Remove %1$s</string>
+    <string name="medicines_remove_question">Remove the reminder for %1$s?</string>
+    <string name="medicines_name_hint">In their words, for example «the blood pressure pill».</string>
+    <string name="medicines_when">At what time</string>
+    <string name="medicines_days">Which days</string>
+    <string name="medicines_save">Save</string>
+    <string name="favorites_remove_question">Remove %1$s from Favorites?</string>
 </resources>

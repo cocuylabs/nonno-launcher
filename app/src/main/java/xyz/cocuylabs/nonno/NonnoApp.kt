@@ -1,6 +1,7 @@
 package xyz.cocuylabs.nonno
 
 import android.app.Application
+import xyz.cocuylabs.nonno.medicine.MedicineAlarms
 
 class NonnoApp : Application() {
     /** Manual dependency container. Small on purpose; move to Hilt only if it grows. */
@@ -13,6 +14,7 @@ class NonnoApp : Application() {
         container = AppContainer(this)
         container.appWatch.start()
         container.deliveryWindows.ensureScheduled()
+        MedicineAlarms.scheduleNext(this, container.medicines.medicines.value)
         container.trialStore.startIfNeeded()
         container.trialStore.markPurchasedWhilePaidUpfront(BuildConfig.PAID_UPFRONT)
     }

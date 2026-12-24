@@ -16,7 +16,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | --- | --- | --- |
 | 1 | `NO_SIGNAL` | Aviso: modo avión |
 | 2 | `SILENT` | Aviso: el teléfono en silencio |
-| 3 | `MEDICINE` | — (reservada por su plan) |
+| 3 | `MEDICINE` | Medicamentos |
 | 4 | `LOW_BATTERY` | Aviso: batería baja |
 | 5 | `DELIVERY` | Ventana «espero una entrega» |
 | 6 | `CHECK_IN` | — (reservada por su plan) |
@@ -58,6 +58,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |
 | Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Banda `NO_SIGNAL` | Encendido |
 | Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Banda `LOW_BATTERY` | Encendido |
+| Este teléfono | 5 | Medicamentos | Pantalla o lista | Banda `MEDICINE` | Sin recordatorios |
 | Este teléfono | 10 | Permisos | Pantalla o lista | — | — |
 | Este teléfono | 20 | Apps predeterminadas | Pantalla o lista | — | — |
 | Acerca de Nonno | 10 | Versión, términos y privacidad | Pantalla o lista | — | — |

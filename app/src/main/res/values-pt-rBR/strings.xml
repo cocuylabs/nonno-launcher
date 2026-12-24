@@ -701,4 +701,23 @@
     <string name="read_aloud_off_note">Sem botão Ouvir, e o Nonno nunca fala.</string>
     <string name="read_aloud_no_voice">Este telefone ainda não tem voz para este idioma.</string>
     <string name="read_aloud_voice_settings">Abrir os ajustes de voz</string>
+    <string name="remove_yes">Sim, tirar</string>
+    <string name="remove_no">Não</string>
+    <string name="medicine_channel_name">Lembretes de remédios</string>
+    <string name="medicine_due">Hora de %1$s</string>
+    <string name="medicine_due_body">Abra o Nonno para marcar.</string>
+    <string name="medicine_taken">Já tomei</string>
+    <string name="medicine_every_day">Todos os dias</string>
+    <string name="medicines_title">Remédios</string>
+    <string name="medicines_body">Em cada horário, o início diz «Hora de…» com «Já tomei», e aparece uma notificação. Some sozinho depois de uma hora.</string>
+    <string name="medicines_limit">O Nonno lembra; não tem como saber se foi tomado. A lista fica só neste telefone.</string>
+    <string name="medicines_empty">Ainda não há lembretes.</string>
+    <string name="medicines_add">Adicionar um lembrete</string>
+    <string name="medicines_remove">Tirar %1$s</string>
+    <string name="medicines_remove_question">Tirar o lembrete de %1$s?</string>
+    <string name="medicines_name_hint">Com as palavras da pessoa, por exemplo «o remédio da pressão».</string>
+    <string name="medicines_when">Em que horário</string>
+    <string name="medicines_days">Quais dias</string>
+    <string name="medicines_save">Salvar</string>
+    <string name="favorites_remove_question">Tirar %1$s dos Favoritos?</string>
 </resources>

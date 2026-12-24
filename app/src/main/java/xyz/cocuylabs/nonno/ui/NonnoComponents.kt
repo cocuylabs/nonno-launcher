@@ -25,7 +25,11 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -879,3 +883,23 @@ private fun SheetPanel(
 }
 
 private const val DISABLED_ALPHA = 0.45f
+
+/**
+ * Removing asks once more before it happens (rule 8). The first tap only opens the question; «Sí, quitar»
+ * removes and «No» closes it.
+ */
+@Composable
+internal fun ConfirmRemove(
+    label: String,
+    question: String,
+    onConfirm: () -> Unit,
+) {
+    var asking by rememberSaveable(label) { mutableStateOf(false) }
+    if (!asking) {
+        DangerAction(label) { asking = true }
+        return
+    }
+    DangerNote(question)
+    DangerAction(stringResource(R.string.remove_yes), onConfirm)
+    WideButton(stringResource(R.string.remove_no), { asking = false }, filled = false)
+}

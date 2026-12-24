@@ -157,6 +157,7 @@ internal fun OptionsScreen(
     onSendDelivery: () -> Unit,
     onNumbers: () -> Unit,
     onFavorites: () -> Unit,
+    onMedicines: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onAllowed: () -> Unit,
@@ -522,6 +523,14 @@ internal fun OptionsScreen(
                                     if ((it == 1) != state.silenceRisky) onToggleSilence()
                                 }
                                 DisclaimerNote(stringResource(R.string.notice_calls))
+                            }
+
+                            FeatureCatalog.MEDICINES -> {
+                                InfoNote(explanation = stringResource(R.string.medicines_body))
+                                ActionRow(
+                                    stringResource(R.string.medicines_title),
+                                    go(OptionsViewModel.SECTION_STATUS, onMedicines),
+                                )
                             }
 
                             FeatureCatalog.FAVORITES -> {

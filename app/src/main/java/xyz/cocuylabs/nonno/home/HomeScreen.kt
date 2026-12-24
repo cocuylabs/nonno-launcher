@@ -110,7 +110,7 @@ private val unbrokenWords =
     )
 
 @Composable
-fun HomeScreen(
+internal fun HomeScreen(
     state: HomeUiState,
     tiles: List<HomeTile>,
     appLabels: Map<String, String>,
@@ -142,10 +142,12 @@ fun HomeScreen(
     onOpenPhoto: () -> Unit = {},
     // Null while the helper keeps the card of the week off (plan 006).
     onWeeklyCard: ((Int) -> Unit)? = null,
+    // Notices other features bring to the band, such as a medicine due now; the band still shows one at a time.
+    extraNotices: List<BannerNotice> = emptyList(),
 ) {
     val reading by rememberPhoneReading()
     val card = onWeeklyCard?.let { weeklyCardNotice(thisWeeksCard(), it) }
-    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + listOfNotNull(card)
+    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + extraNotices + listOfNotNull(card)
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }

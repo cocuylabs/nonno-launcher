@@ -165,6 +165,16 @@
         </activity>
 
         <receiver
+            android:name=".medicine.MedicineAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".delivery.DeliveryAlarmReceiver"
             android:exported="false">
             <intent-filter>

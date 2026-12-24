@@ -22,7 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.ActionRow
-import xyz.cocuylabs.nonno.ui.DangerAction
+import xyz.cocuylabs.nonno.ui.ConfirmRemove
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
@@ -129,7 +129,10 @@ internal fun FavoritesEditScreen(
                     )
                 }
             }
-            DangerAction(stringResource(R.string.favorites_remove, favorite.name)) { onRemove(favorite.e164) }
+            ConfirmRemove(
+                stringResource(R.string.favorites_remove, favorite.name),
+                stringResource(R.string.favorites_remove_question, favorite.name),
+            ) { onRemove(favorite.e164) }
         }
         if (full) {
             Text(stringResource(R.string.favorites_full), style = NonnoType.body)

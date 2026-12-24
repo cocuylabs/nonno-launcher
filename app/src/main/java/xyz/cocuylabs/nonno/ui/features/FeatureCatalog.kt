@@ -140,6 +140,7 @@ internal object FeatureCatalog {
     const val WEEKLY_CARD = "weekly_card"
     const val SHARED_MESSAGES = "shared_messages"
     const val READ_ALOUD = "read_aloud"
+    const val MEDICINES = "medicines"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -565,6 +566,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.FREE,
                 docName = "Cambiar el PIN",
                 defaultNote = "Sin PIN de fábrica",
+            ),
+            Feature(
+                MEDICINES,
+                SettingsPage.STATUS,
+                5,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.medicines_body,
+                places = listOf(HomePlace.Banner(BannerSlot.MEDICINE)),
+                afterTrial = AfterTrial.MIXED,
+                docName = "Medicamentos",
+                defaultNote = "Sin recordatorios",
             ),
             Feature(
                 NOTICE_SILENT,
