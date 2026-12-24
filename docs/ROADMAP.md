@@ -45,9 +45,9 @@ Sin orden fijo. Cada una necesita su plan y pasar por `SCOPE.md` antes de empeza
 - Rotación de fotos de fondo.
 - Tolerancia al temblor y recordatorios de medicamentos.
 
-## Fase 2 (con servidor)
+## Nonno Pro (con servidor, sin decidir)
 
-Necesita enmendar `SCOPE.md` → Lo que no se hace. Asistencia remota en vivo, configurar a distancia, Device Owner.
+Lo que necesita un servidor no entra en Nonno (`SCOPE.md` → Lo que no se hace). Si algún día existe un Nonno Pro, estas son las ideas que esperan ahí: asistencia remota en vivo y configurar a distancia. Device Owner no necesita servidor, pero sigue fuera por las políticas de Play (`PLAN.md` §4).
 
 ## Lo que puede mover el orden
 

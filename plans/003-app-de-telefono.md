@@ -4,7 +4,7 @@
 
 ## Por qué
 
-Contestar una llamada en Android pide deslizar, y muchas personas mayores no lo logran: el teléfono suena y la llamada se pierde. La app Teléfono del sistema también está llena de pestañas, menús y botones chicos. JC (2026-12-15): «queremos hacer la app de teléfono de Nonno». Adelanta `ROLE_DIALER` desde la fase 2.
+Contestar una llamada en Android pide deslizar, y muchas personas mayores no lo logran: el teléfono suena y la llamada se pierde. La app Teléfono del sistema también está llena de pestañas, menús y botones chicos. JC (2026-12-15): «queremos hacer la app de teléfono de Nonno». Adelanta `ROLE_DIALER`, que el plan inicial dejaba para la fase 2 (`PLAN.md` §4). No necesita servidor.
 
 Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real: perder llamadas por no poder contestar) y la 1.
 

@@ -12,6 +12,8 @@ Las reglas que ninguna función puede romper están en [`CRITICAL.md`](CRITICAL.
 - **Lo elige, lo paga y lo configura el familiar**, en persona y una vez, con el PIN. La ficha de Play le habla a él.
 - **La promesa es el control, no un escudo:** «Tú decides qué entra. Nonno avisa.» Nonno no promete filtrar todo (`DECISIONS.md`, 2026-12-03, Posicionamiento; regla 11).
 
+**Nonno es un regalo para el mundo** (JC, 2026-12-24). Por eso tiene el código abierto, se cobra una sola vez y no tiene servidores. Una vez que la familia lo compra, funciona sin que nadie mantenga nada: no hay cuentas, ni un servidor que se caiga o que haya que pagar cada mes, ni datos que custodiar. Si Cocuy Labs desaparece, Nonno sigue funcionando y cualquiera puede compilarlo.
+
 ## Métrica principal
 
 **Instalaciones activas** en Play Console (dispositivos con Nonno instalado). Mide si las familias lo mantienen, no solo si lo compran. JC, 2026-12-24.
@@ -39,7 +41,7 @@ Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
 
 ## Distribución y precio
 
-- **Un solo producto, de pago, en Play:** base US$2,35 para un neto de unos US$2 (`PLAN.md` §11; `DECISIONS.md`, 2026-12-07). Sin compras dentro de la app, sin suscripción, sin anuncios.
+- **Un cobro y listo:** un solo producto, de pago, en Play: base US$2,35 para un neto de unos US$2 (`PLAN.md` §11; `DECISIONS.md`, 2026-12-07). Sin compras dentro de la app, sin suscripción, sin anuncios.
 - **`foss` tiene las mismas funciones** y se compila gratis. No hay candados de pago en el código (`BuildConfig.DISTRIBUTION` solo distingue la tienda).
 - Una versión gratis pide otra ficha con otro paquete: Play no deja pasar una app de gratis a pago.
 
@@ -47,11 +49,11 @@ Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
 
 No se construye, no se planifica ni se recomienda en una auditoría sin enmendar antes este archivo:
 
-- **Servidor o permiso de Internet.** La asistencia remota en vivo, el control a distancia y cualquier backend son la fase 2, y empiezan solo con una entrada propia de JC en `DECISIONS.md`.
+- **Servidor o permiso de Internet en Nonno.** Nonno nunca depende de un servidor. Lo que necesita uno (la asistencia remota en vivo, el control a distancia, cualquier backend) solo cabe en un posible **Nonno Pro**, aparte. Nonno Pro no existe todavía: su forma (una app aparte o un plan dentro de esta), su precio y su licencia se deciden en una entrada propia de JC en `DECISIONS.md`, y no pueden quitarle nada a Nonno.
 - **Analítica, telemetría o informes de fallos que salgan del teléfono** (regla 10).
 - **Rechazar o silenciar por defecto** (regla 5). Rechazar o silenciar es siempre una decisión del familiar, número por número o con su opt-in explícito.
 - **`AccessibilityService` y lectura de SMS** (políticas de Play). El registro de llamadas entra solo con la app de teléfono propia (plan 003), como app de teléfono predeterminada y con la declaración de Play.
-- **Bloqueo duro de instalaciones con Device Owner** (fase 2).
+- **Bloqueo duro de instalaciones con Device Owner** (políticas de Play; `PLAN.md` §4).
 - **«Limpiadores», «optimizar» u otras promesas falsas de memoria.** Nonno muestra el espacio real y abre Ajustes (regla 11).
 - **Cubrir números ocultos** con `CallScreeningService`: no le llegan. Solo la app de teléfono propia podría verlos.
 - **Atrapar el teléfono:** nada impide cambiar de launcher desde Ajustes (regla 3).
@@ -67,7 +69,7 @@ Una función nueva tiene que cumplir al menos una de estas, y su plan lo dice:
 Además:
 
 - **Dice qué regla de `CRITICAL.md` podría romper y cómo lo evita.**
-- **Se mantiene sola.** Nonno lo lleva una persona. Una función que dependa de una API de terceros o que pida atención continua lo dice en su plan.
+- **Se mantiene sola.** Nonno lo lleva una persona, y una vez publicado no debe pedir mantenimiento. Una función que necesite un servidor, una cuenta, un costo mensual o una API de terceros no entra en Nonno; si vale la pena, se anota para Nonno Pro.
 - **Una entrega por versión.** Cada entrega del roadmap sale en su propia versión y se prueba antes de seguir (`DECISIONS.md`, 2026-12-15).
 - **No se cobra aparte.** No hay funciones de pago dentro de la app.
 

@@ -845,3 +845,11 @@ Decisiones de JC del 2026-12-24, al armar la documentación de producto con la m
 - **Carpeta `plans/`** con un archivo por entrega: 001 rechazar números, 002 contactos favoritos, 003 app de teléfono.
 - **Rechazar números (plan 001):** al agregar un número, el familiar elige «Silenciar» (preseleccionado) o «Rechazar», número por número, con aviso del riesgo al rechazar. Cierra lo pendiente del 2026-12-03.
 - Docs nuevos: `SCOPE.md`, `STATUS.md`, `ROADMAP.md` (reemplaza `PLAN.md` §13), `VOICE.md`, `PUBLISHING.md` y `plans/`.
+
+## 2026-12-24 — Nonno es un regalo: sin servidores, un cobro y código abierto
+
+Decisión de JC del 2026-12-24: «Nonno es un regalo para el mundo, por eso evitamos mantener servers, un cobro y listo, por eso es open source. Se mantiene sin tener que mantener servers ni nada (a menos que pensemos en un Nonno Pro).»
+
+- Nonno nunca depende de un servidor, una cuenta ni un costo mensual. Una vez publicado, funciona sin mantenimiento.
+- Lo que necesite servidor (asistencia remota en vivo, configurar a distancia) deja de ser la «fase 2» de Nonno y pasa a un posible **Nonno Pro**, aparte, sin decidir. Su forma, su precio y su licencia se deciden en su propia entrada, y no le quitan nada a Nonno.
+- Reflejado en `SCOPE.md` (Qué es Nonno, Distribución, Lo que no se hace, Reglas) y `ROADMAP.md`.
