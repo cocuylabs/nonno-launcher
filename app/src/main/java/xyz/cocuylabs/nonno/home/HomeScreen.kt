@@ -36,6 +36,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -129,7 +130,10 @@ fun HomeScreen(
     onDiscardEmptyTail: () -> Unit = {},
     onClassicFit: (ClassicFit) -> Unit = {},
     classicEdit: ClassicEditActions? = null,
+    noticeToggles: PhoneNoticeToggles = PhoneNoticeToggles(),
 ) {
+    val reading by rememberPhoneReading()
+    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles))
     Box(modifier = modifier.fillMaxSize()) {
         HomeBackdrop(background)
         if (classic) {
@@ -154,6 +158,7 @@ fun HomeScreen(
                 onDiscardEmptyTail = onDiscardEmptyTail,
                 onFit = onClassicFit,
                 edit = classicEdit,
+                health = health,
             )
         } else {
             Column(
@@ -187,6 +192,7 @@ fun HomeScreen(
                     showHelpDoor = tiles.none { it is HomeTile.Help },
                     onPhoto = background != null,
                     onHelp = onHelp,
+                    health = health,
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
             }
@@ -462,6 +468,7 @@ private fun ClassicColumn(
     onDiscardEmptyTail: () -> Unit,
     onFit: (ClassicFit) -> Unit,
     edit: ClassicEditActions?,
+    health: List<BannerNotice>,
 ) {
     val context = LocalContext.current
     val pages =
@@ -512,6 +519,23 @@ private fun ClassicColumn(
         verticalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
         HomeClock(now = state.now, onPhoto = onPhoto, compact = true)
+        // In the Classic home the band sits under the clock (`INTEGRATION.md` §1).
+        val deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis()
+        val delivery =
+            if (deliveryOpen) {
+                deliveryCell(state, onDelivery)?.let {
+                    BannerNotice(
+                        BannerSlot.DELIVERY,
+                        it.label,
+                        stringResource(R.string.delivery_still_rings),
+                        R.drawable.ic_tile_delivery,
+                        onClick = it.onClick,
+                    )
+                }
+            } else {
+                null
+            }
+        topNotice(health + listOfNotNull(delivery))?.let { HomeBanner(it) }
         ClassicBoard(
             pages = shown,
             pinned = pinned,
@@ -673,6 +697,7 @@ private fun BasicHome(
     showHelpDoor: Boolean,
     onPhoto: Boolean,
     onHelp: () -> Unit,
+    health: List<BannerNotice>,
     modifier: Modifier = Modifier,
 ) {
     val byId = cells.associateBy { it.id }
@@ -696,9 +721,9 @@ private fun BasicHome(
     ) {
         val notices =
             placed.banner.mapNotNull { byId[it] }.map {
-                BannerNotice(BannerSlot.DELIVERY, it.label, ringing, R.drawable.ic_tile_delivery, it.onClick)
+                BannerNotice(BannerSlot.DELIVERY, it.label, ringing, R.drawable.ic_tile_delivery, onClick = it.onClick)
             }
-        val banner = topNotice(notices)
+        val banner = topNotice(health + notices)
         val grid = placed.grid.mapNotNull { present(it) }
         val quiet = placed.quiet.mapNotNull { present(it) }
         if (banner != null || grid.isNotEmpty()) {

@@ -1,0 +1,169 @@
+package xyz.cocuylabs.nonno.home
+
+import android.app.NotificationManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
+import android.os.BatteryManager
+import android.provider.Settings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import xyz.cocuylabs.nonno.ui.features.BannerSlot
+
+/**
+ * What the phone says about itself (plan 004). Each field is null when Android would not say: an unknown never
+ * becomes a warning (rules 6 and 11).
+ */
+internal data class PhoneReading(
+    val silent: Boolean? = null,
+    val doNotDisturb: Boolean? = null,
+    val airplane: Boolean? = null,
+    val batteryPercent: Int? = null,
+    val charging: Boolean? = null,
+)
+
+/** Which phone notices the helper keeps on. All start on: they warn of a problem (`INTEGRATION.md`). */
+data class PhoneNoticeToggles(
+    val silent: Boolean = true,
+    val airplane: Boolean = true,
+    val battery: Boolean = true,
+)
+
+/** A problem the home band can name, with its fixed priority. */
+internal enum class PhoneProblem(
+    val slot: BannerSlot,
+) {
+    AIRPLANE(BannerSlot.NO_SIGNAL),
+    SILENT(BannerSlot.SILENT),
+    DO_NOT_DISTURB(BannerSlot.SILENT),
+    LOW_BATTERY(BannerSlot.LOW_BATTERY),
+}
+
+internal object PhoneHealth {
+    /** Plan 004, Abierto: 15 % and not charging. */
+    const val LOW_BATTERY_PERCENT = 15
+
+    /** The problems the phone confirms, highest priority first. Do not disturb wins over plain silence. */
+    fun problems(
+        reading: PhoneReading,
+        toggles: PhoneNoticeToggles,
+    ): List<PhoneProblem> =
+        buildList {
+            if (toggles.airplane && reading.airplane == true) add(PhoneProblem.AIRPLANE)
+            if (toggles.silent) {
+                when {
+                    reading.doNotDisturb == true -> add(PhoneProblem.DO_NOT_DISTURB)
+                    reading.silent == true -> add(PhoneProblem.SILENT)
+                }
+            }
+            val battery = reading.batteryPercent
+            if (toggles.battery && battery != null && battery <= LOW_BATTERY_PERCENT && reading.charging == false) {
+                add(PhoneProblem.LOW_BATTERY)
+            }
+        }.sortedBy { it.slot.ordinal }
+}
+
+/** Reads each field on its own; one that fails stays null and never warns. */
+internal fun readPhone(context: Context): PhoneReading {
+    val audio = runCatching { context.getSystemService(AudioManager::class.java) }.getOrNull()
+    val silent =
+        runCatching {
+            audio?.let {
+                it.ringerMode != AudioManager.RINGER_MODE_NORMAL ||
+                    it.getStreamVolume(AudioManager.STREAM_RING) == 0
+            }
+        }.getOrNull()
+    val dnd =
+        runCatching {
+            context.getSystemService(NotificationManager::class.java)?.currentInterruptionFilter?.let {
+                it != NotificationManager.INTERRUPTION_FILTER_ALL &&
+                    it != NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+            }
+        }.getOrNull()
+    val airplane =
+        runCatching {
+            Settings.Global.getInt(
+                context.contentResolver,
+                Settings.Global.AIRPLANE_MODE_ON,
+                0,
+            ) != 0
+        }.getOrNull()
+    val battery =
+        runCatching {
+            ContextCompat.registerReceiver(
+                context,
+                null,
+                IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+        }.getOrNull()
+    val level = battery?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+    val scale = battery?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
+    val status = battery?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
+    return PhoneReading(
+        silent = silent,
+        doNotDisturb = dnd,
+        airplane = airplane,
+        batteryPercent = if (level >= 0 && scale > 0) level * PERCENT / scale else null,
+        charging =
+            when (status) {
+                -1 -> null
+                else -> status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
+            },
+    )
+}
+
+/** The phone's state, read again whenever the sound, Do not disturb, airplane mode or the battery changes. */
+@Composable
+internal fun rememberPhoneReading(): State<PhoneReading> {
+    val context = LocalContext.current
+    val state = remember { mutableStateOf(runCatching { readPhone(context) }.getOrDefault(PhoneReading())) }
+    DisposableEffect(context) {
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(
+                    receiverContext: Context,
+                    intent: Intent,
+                ) {
+                    state.value = runCatching { readPhone(context) }.getOrDefault(PhoneReading())
+                }
+            }
+        val filter =
+            IntentFilter().apply {
+                addAction(AudioManager.RINGER_MODE_CHANGED_ACTION)
+                // Not public, but Android sends it when the ringer volume moves; a ringer at zero is silent too.
+                addAction(VOLUME_CHANGED_ACTION)
+                addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
+                addAction(Intent.ACTION_AIRPLANE_MODE_CHANGED)
+                addAction(Intent.ACTION_BATTERY_CHANGED)
+                addAction(Intent.ACTION_POWER_CONNECTED)
+                addAction(Intent.ACTION_POWER_DISCONNECTED)
+            }
+        val registered =
+            runCatching {
+                ContextCompat.registerReceiver(
+                    context,
+                    receiver,
+                    filter,
+                    ContextCompat.RECEIVER_NOT_EXPORTED,
+                )
+            }.isSuccess
+        onDispose {
+            if (registered) {
+                val unregistered = runCatching { context.unregisterReceiver(receiver) }
+                if (unregistered.isFailure) state.value = PhoneReading()
+            }
+        }
+    }
+    return state
+}
+
+private const val PERCENT = 100
+private const val VOLUME_CHANGED_ACTION = "android.media.VOLUME_CHANGED_ACTION"
