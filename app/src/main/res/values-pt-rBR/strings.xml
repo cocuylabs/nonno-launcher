@@ -814,4 +814,39 @@
     <string name="changes_recent">Últimas mudanças recebidas</string>
     <string name="changes_preview">Seu familiar quer: voltar a aceitar o +1 650 555 0101</string>
     <string name="changes_preview_off">Os links de mudanças não fazem nada.</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_body">Guarde o início, os apps permitidos, os números, os favoritos, os lembretes, a palavra secreta e os ajustes num arquivo criptografado, onde você escolher. Num telefone novo, restaure com o código de 8.</string>
+    <string name="backup_not_included">Não entram: o PIN, o código de recuperação nem o pareamento. No telefone novo você escolhe um PIN e pareia de novo.</string>
+    <string name="backup_save">Salvar um backup</string>
+    <string name="backup_restore">Restaurar um backup</string>
+    <string name="backup_working">Um momento…</string>
+    <string name="backup_saved">Backup salvo. Anote este código: sem ele o arquivo não abre.</string>
+    <string name="backup_code_label">Código do backup</string>
+    <string name="backup_code_keep">Guarde separado do arquivo, como o código de recuperação.</string>
+    <string name="backup_save_failed">Não foi possível salvar o arquivo. Tente outro lugar.</string>
+    <string name="backup_ask_code">Digite o código de 8 do backup.</string>
+    <string name="backup_open">Abrir o backup</string>
+    <string name="backup_wrong_code">Esse código não abre este backup. Confira e tente de novo.</string>
+    <string name="backup_broken">Este arquivo não é um backup do Nonno, ou está danificado. Nada mudou.</string>
+    <string name="backup_newer">Este backup vem de um Nonno mais novo. Atualize o Nonno primeiro.</string>
+    <string name="backup_will_change">Restaurar substitui, neste telefone:</string>
+    <string name="backup_settings_line">o início, os números e os ajustes</string>
+    <string name="backup_restore_note">Depois o Nonno reinicia. O PIN continua o mesmo.</string>
+    <string name="backup_restore_now">Restaurar e reiniciar o Nonno</string>
+    <string name="backup_settings_body">Um arquivo criptografado com os ajustes do Nonno, salvo onde você escolher, para montar um telefone novo sem começar do zero.</string>
+    <plurals name="backup_favorites">
+        <item quantity="one">%d favorito</item>
+        <item quantity="many">%d favoritos</item>
+        <item quantity="other">%d favoritos</item>
+    </plurals>
+    <plurals name="backup_medicines">
+        <item quantity="one">%d lembrete de remédio</item>
+        <item quantity="many">%d lembretes de remédios</item>
+        <item quantity="other">%d lembretes de remédios</item>
+    </plurals>
+    <plurals name="backup_apps">
+        <item quantity="one">%d app permitido</item>
+        <item quantity="many">%d apps permitidos</item>
+        <item quantity="other">%d apps permitidos</item>
+    </plurals>
 </resources>

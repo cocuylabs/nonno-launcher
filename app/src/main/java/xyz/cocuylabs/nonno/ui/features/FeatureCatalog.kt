@@ -152,6 +152,7 @@ internal object FeatureCatalog {
     const val CHECK_IN = "check_in"
     const val WEEKLY_SUMMARY = "weekly_summary"
     const val RECEIVE_CHANGES = "receive_changes"
+    const val BACKUP = "backup"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -672,6 +673,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.FREE,
                 docName = "Cambiar el PIN",
                 defaultNote = "Sin PIN de fábrica",
+            ),
+            Feature(
+                BACKUP,
+                SettingsPage.STATUS,
+                90,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.backup_settings_body,
+                places = emptyList(),
+                afterTrial = AfterTrial.FREE,
+                docName = "Respaldo",
+                defaultNote = "Sin respaldo",
             ),
             Feature(
                 MEDICINES,

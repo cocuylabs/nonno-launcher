@@ -67,6 +67,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Este teléfono | 5 | Medicamentos | Pantalla o lista | Banda `MEDICINE` | Sin recordatorios |
 | Este teléfono | 10 | Permisos | Pantalla o lista | — | — |
 | Este teléfono | 20 | Apps predeterminadas | Pantalla o lista | — | — |
+| Este teléfono | 90 | Respaldo | Pantalla o lista | — | Sin respaldo |
 | Acerca de Nonno | 10 | Versión, términos y privacidad | Pantalla o lista | — | — |
 
 <!-- Fin de lo generado. -->

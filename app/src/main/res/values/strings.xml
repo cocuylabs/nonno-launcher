@@ -806,4 +806,36 @@
     <string name="changes_recent">Last changes received</string>
     <string name="changes_preview">Your helper wants to: let +1 650 555 0101 ring again</string>
     <string name="changes_preview_off">Change links do nothing.</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_body">Save the home screen, allowed apps, numbers, favorites, reminders, the secret word and settings in an encrypted file, where you choose. On a new phone, restore it with the 8-symbol code.</string>
+    <string name="backup_not_included">Not included: the PIN, the recovery code and the pairing. On the new phone you choose a PIN and pair again.</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_working">One moment…</string>
+    <string name="backup_saved">Backup saved. Write down this code: without it the file does not open.</string>
+    <string name="backup_code_label">Backup code</string>
+    <string name="backup_code_keep">Keep it apart from the file, like the recovery code.</string>
+    <string name="backup_save_failed">The file could not be saved. Try another place.</string>
+    <string name="backup_ask_code">Type the backup\'s 8-symbol code.</string>
+    <string name="backup_open">Open the backup</string>
+    <string name="backup_wrong_code">That code does not open this backup. Check it and try again.</string>
+    <string name="backup_broken">This file is not a Nonno backup, or it is damaged. Nothing changed.</string>
+    <string name="backup_newer">This backup comes from a newer Nonno. Update Nonno first.</string>
+    <string name="backup_will_change">Restoring replaces, on this phone:</string>
+    <string name="backup_settings_line">the home screen, numbers and settings</string>
+    <string name="backup_restore_note">Nonno starts again afterwards. The PIN stays the same.</string>
+    <string name="backup_restore_now">Restore and restart Nonno</string>
+    <string name="backup_settings_body">An encrypted file with Nonno\'s settings, saved where you choose, to set up a new phone without starting over.</string>
+    <plurals name="backup_favorites">
+        <item quantity="one">%d favorite</item>
+        <item quantity="other">%d favorites</item>
+    </plurals>
+    <plurals name="backup_medicines">
+        <item quantity="one">%d medicine reminder</item>
+        <item quantity="other">%d medicine reminders</item>
+    </plurals>
+    <plurals name="backup_apps">
+        <item quantity="one">%d allowed app</item>
+        <item quantity="other">%d allowed apps</item>
+    </plurals>
 </resources>

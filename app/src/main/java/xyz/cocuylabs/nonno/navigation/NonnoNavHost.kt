@@ -39,6 +39,7 @@ import xyz.cocuylabs.nonno.apps.FACEBOOK_PACKAGES
 import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
 import xyz.cocuylabs.nonno.apps.NewAppsScreen
 import xyz.cocuylabs.nonno.apps.StorageScreen
+import xyz.cocuylabs.nonno.backup.BackupScreen
 import xyz.cocuylabs.nonno.checkin.CheckInMessages
 import xyz.cocuylabs.nonno.checkin.CheckInRules
 import xyz.cocuylabs.nonno.checkin.checkInNotices
@@ -175,6 +176,9 @@ data object SecretWordKey : NavKey
 
 @Serializable
 data object ChangeSendKey : NavKey
+
+@Serializable
+data object BackupKey : NavKey
 
 @Serializable
 data object MedicineAddKey : NavKey
@@ -477,6 +481,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onFavorites = { backStack.add(FavoritesEditKey) },
                         onMedicines = { backStack.add(MedicinesKey) },
                         onSecretWord = { backStack.add(SecretWordKey) },
+                        onBackup = { backStack.add(BackupKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -513,6 +518,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onFavorites = { backStack.add(FavoritesEditKey) },
                         onMedicines = { backStack.add(MedicinesKey) },
                         onSecretWord = { backStack.add(SecretWordKey) },
+                        onBackup = { backStack.add(BackupKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -645,6 +651,9 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<BackupKey> {
+                    BackupScreen(onBack = { backStack.removeLastOrNull() })
                 }
                 entry<ChangeSendKey> {
                     ChangeSendScreen(pairing = container.pairingStore, onBack = { backStack.removeLastOrNull() })
@@ -934,6 +943,7 @@ private fun OptionsRoute(
     onFavorites: () -> Unit,
     onMedicines: () -> Unit,
     onSecretWord: () -> Unit,
+    onBackup: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onSendDelivery: () -> Unit,
@@ -982,6 +992,7 @@ private fun OptionsRoute(
         onFavorites = onFavorites,
         onMedicines = onMedicines,
         onSecretWord = onSecretWord,
+        onBackup = onBackup,
         setupSkipped = setupProgress.skipped.toList(),
         onSetupStep = {
             container.setupStore.update(setupProgress.again())

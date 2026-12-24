@@ -175,6 +175,7 @@ internal fun OptionsScreen(
     onFavorites: () -> Unit,
     onMedicines: () -> Unit,
     onSecretWord: () -> Unit,
+    onBackup: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onAllowed: () -> Unit,
@@ -570,6 +571,14 @@ internal fun OptionsScreen(
                                     if ((it == 1) != state.silenceRisky) onToggleSilence()
                                 }
                                 DisclaimerNote(stringResource(R.string.notice_calls))
+                            }
+
+                            FeatureCatalog.BACKUP -> {
+                                InfoNote(explanation = stringResource(R.string.backup_settings_body))
+                                ActionRow(
+                                    stringResource(R.string.backup_title),
+                                    go(OptionsViewModel.SECTION_STATUS, onBackup),
+                                )
                             }
 
                             FeatureCatalog.MEDICINES -> {
