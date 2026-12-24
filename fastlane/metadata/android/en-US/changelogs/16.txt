@@ -1,0 +1,2 @@
+• The clock says the part of the day: «Thursday afternoon». It can be turned off in Settings → Home.
+• Flashlight: a home button that turns the flashlight on and off, and turns it off by itself after 10 minutes. The helper shows it in Home buttons.
