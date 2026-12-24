@@ -1,8 +1,8 @@
 const NNh = window.NonnoLauncherDesignSystem_71753f;
-const { Clock, Tile, HelpDoor, Backdrop, Sheet, HomeIcon, Dock, Slot, PageDots, Button, Help } = NNh;
+const { Clock, Tile, HelpDoor, Backdrop, Sheet, HomeIcon, Dock, Slot, PageDots, Button, Help, Note } = NNh;
 
 function HomeBasic({ v, go, say, setV }) {
-  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp';
+  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp', silent = v === 'silent';
   const sys = (n) => () => say('Abre ' + n + ' del teléfono.');
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
@@ -12,7 +12,8 @@ function HomeBasic({ v, go, say, setV }) {
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
           {/* Like visibleColumns() in GridColumns.kt: two per row while the longest name fits, else one. */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))', gap: 12 }}>
-            {delivery && <Tile label="Entrega hasta las 14:30" status="El teléfono sigue sonando" tone="warning" glyph="delivery" size="wide" onClick={() => go('S-DELIVERY', 'open')} />}
+            {silent && <div style={{ gridColumn: '1 / -1' }}><Note band title="Tu teléfono está en silencio." action="Activar el sonido" onAction={() => say('Sube el volumen del timbre.')}>No vas a escuchar las llamadas.</Note></div>}
+            {!silent && delivery && <Tile label="Entrega hasta las 14:30" status="El teléfono sigue sonando" tone="warning" glyph="delivery" size="wide" onClick={() => go('S-DELIVERY', 'open')} />}
             <Tile label="Teléfono" glyph="phone" tone="action" onClick={sys('Teléfono')} />
             <Tile label="Mensajes" glyph="messages" onClick={sys('Mensajes')} />
             <Tile label="Cámara" glyph="camera" onClick={sys('Cámara')} />

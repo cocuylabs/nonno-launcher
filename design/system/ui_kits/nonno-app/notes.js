@@ -4,13 +4,14 @@ window.NONNO_NOTES = {
 'S-HOME-BASIC': {
   title: 'Inicio básico', who: 'Persona', shell: 'SH-HOME-BASIC',
   main: 'Abrir una app o una acción con un toque.',
-  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
+  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['delivery', 'Entrega abierta'], ['silent', 'En silencio'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
   pieces: [
     ['C-BACKDROP', 'queda', 'Crema, oscuro o foto local. Con foto, los botones ya son opacos: solo el reloj necesita pastilla.'],
     ['C-CLOCK', 'cambia', 'Tonal profundo (plan 019): hora 84/88 semibold con cifras tabulares, el día en el color principal (26), la fecha en secundario (22), centrado. Fijo arriba.'],
     ['C-TILE', 'cambia', 'Tonal profundo: los de cada día son un bloque de color (el color al 34 % sobre crema), borde de 2 en el color pleno, medallón de 48 y el nombre centrados, en la tinta del color. Radio 28, alto 132. Teléfono sigue en verde sólido y Necesito ayuda en rojo sólido. El color lo elige el familiar entre seis (barra izquierda → Color).'],
     ['Filas tranquilas', 'cambia', 'Sin relleno, borde neutro de 2, radio 20, alto 72, ícono en el color y chevron: Espero una entrega, Espacio del teléfono, Ayuda.'],
     ['C-TILE ancho', 'funde', 'Con la entrega abierta, su botón sube arriba de la grilla con el aspecto de la banda del inicio: tono ámbar, borde neutro y marca ámbar. Una sola banda a la vez.'],
+    ['Banda del inicio', 'nueva', 'Plan 004: en modo avión, en silencio o No molestar, y con poca batería, una sola banda a la vez arriba de la grilla (en el Clásico, bajo el reloj), con el botón que lo arregla. Gana la de mayor prioridad; la entrega abierta queda debajo de los problemas.'],
     ['C-HELPDOOR', 'cambia', 'Dibujado igual que una fila tranquila, para que no parezca un error.'],
     ['C-DIALOG', 'funde', 'Pasa a la pieza única de SH-OVERLAY (diálogo centrado, botón Aceptar).'],
   ],
