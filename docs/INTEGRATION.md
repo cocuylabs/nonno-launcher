@@ -7,7 +7,11 @@ Nonno es **un solo producto**, no una colección de funciones (JC, 2026-12-24: �
 - **El catálogo de funciones** (`ui/features/FeatureCatalog.kt`). Cada función configurable se declara una vez: página, posición, control, valor por defecto, lugar en el inicio y vista previa. Cada página de Ajustes recorre su lista del catálogo en ese orden, y `FeatureCatalogTest` falla si dos funciones chocan en una página, en un botón del inicio o en la banda, o si falta un texto en un idioma.
 - **El mapa del espacio**, [`FEATURES.md`](FEATURES.md). Lo genera esa prueba con cada función, su lugar y su valor por defecto, y falla si el archivo del repo no coincide.
 - **«Así se ve»** (`ui/FeatureToggle.kt`) junto a cada interruptor y cada grupo de opciones: una muestra viva hecha con los componentes reales de la función (`ui/features/FeaturePreviews.kt`). Un interruptor o una opción del catálogo sin vista previa no compila.
-- **La banda del inicio** (`ui/HomeBanner.kt`): una pieza, una sola a la vez, con la prioridad fija de `BannerSlot`.
+- **La banda del inicio** (`ui/HomeBanner.kt`): una pieza, una sola a la vez, con la prioridad fija de `BannerSlot`. Cada función le pasa su aviso al inicio por `extraNotices`; el inicio elige el de mayor prioridad.
+- **Los botones nuevos de Nonno empiezan ocultos** (`HomeTiles.OPTIONAL`): el inicio de quien actualiza no cambia hasta que el familiar los muestra en «Botones del inicio» (regla 13).
+- **Las piezas comunes filtran los toques repetidos** (`guarded()` en `ui/TapGuard.kt`, plan 012). Una pieza nueva de `ui/` que se toca envuelve su clic igual.
+- **Quitar algo de una lista pide confirmación** con `ConfirmRemove` (regla 8).
+- **Recordatorios a una hora** (medicamentos, «Estoy bien», la entrega): `clock/ReminderAlarm.kt`, dos alarmas inexactas sin el permiso de alarmas exactas.
 - **El guardia en CI:** capturas de referencia (Roborazzi, `CatalogScreenshotTest`, en `app/src/test/screenshots/`) en claro, oscuro, al 100 % y al 200 %, y `scripts/ui-guard.sh` contra tamaños, colores, toasts, diálogos y el `Button` de Material fuera de `ui/`.
 
 **Agregar una función:** declararla en el catálogo con su página, posición, control, lugares y vista previa; dibujar su caso en la página de Ajustes; correr las pruebas (reescriben `FEATURES.md`) y `./gradlew recordRoborazziPlayDebug`; revisar el diff del mapa y de las capturas.
@@ -22,10 +26,10 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 
 | Lugar | Qué va | Hoy |
 | --- | --- | --- |
-| **Botón** (grilla del Básico, ícono del Clásico) | Algo que la persona abre: Favoritos, Lupa, Linterna, «¿Esto es una estafa?» | Teléfono, Mensajes, Familia, SOS, Entrega, Espacio, Ayuda |
-| **Banda del inicio** (ancha, arriba de la grilla; en el Clásico, bajo el reloj) | Algo que la persona tiene que saber **ahora**. **Una sola a la vez** | La entrega abierta |
+| **Botón** (grilla del Básico, ícono del Clásico) | Algo que la persona abre | Teléfono, Mensajes, Familia, SOS, Entrega, Espacio, Ayuda; ocultos de inicio: Favoritos, «¿Esto es una estafa?», Linterna |
+| **Banda del inicio** (ancha, arriba de la grilla; en el Clásico, bajo el reloj) | Algo que la persona tiene que saber **ahora**. **Una sola a la vez** | Avisos del teléfono, medicamento, entrega abierta, «Estoy bien», tarjeta de la semana |
 | **Filas tranquilas** (bajo la grilla) | Botones de uso ocasional | Entrega cerrada, Espacio, Ayuda (`UxFlags.quietHomeRows`) |
-| **Reloj** | La hora, la fecha y el momento del día | Reloj y fecha |
+| **Reloj** | La hora, la fecha y el momento del día | Reloj, día con el momento del día («Jueves por la tarde») y fecha |
 
 **La banda del inicio nunca se apila.** Si hay más de una cosa, se muestra la de mayor prioridad, y el resto queda en «Para revisar» dentro de Ajustes. Prioridad, de mayor a menor:
 

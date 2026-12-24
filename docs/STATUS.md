@@ -1,20 +1,22 @@
 # Estado de Nonno
 
-_Actualizado el 2026-12-24 (America/Santiago), sobre `c186cee`._
+_Actualizado el 2026-12-24 (America/Santiago)._
 
 Este archivo existe para que una sesión que arranca en frío sepa qué está publicado, qué está en curso y qué falta, sin reconstruirlo desde el código ni desde la bitácora. **Reescribe los bloques cuando dejen de ser ciertos**; no agregues entradas con fecha abajo. La historia va en [`NEXT.md`](NEXT.md) (bitácora) y [`DECISIONS.md`](DECISIONS.md) (decisiones).
 
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `main` = `origin/main` = `c186cee`. CI verde. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
-- **Build (2026-12-24):** pruebas, lint y los APK de release de los dos sabores pasan sobre 0.4.0. 163 pruebas.
+- **Repo:** `origin/main` = `a2c6b90`; `main` local va bastante más adelante (0.4.0 a 0.21.0), sin subir: JC decide cuándo. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Build (2026-12-24):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.21.0. 253 pruebas, 84 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
 
 ## En la app hoy
 
-Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
+**En Play (0.3.0):** inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
+
+**En `main`, sin publicar (0.4.0 a 0.21.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día y la Linterna; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado. Los botones nuevos empiezan ocultos.
 
 ## En curso
 
@@ -40,7 +42,23 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 015](../plans/015-estoy-bien-y-resumen-semanal.md), LISTO PARA PUBLICAR como 0.19.0:** «Estoy bien» y resumen semanal.
 - **[Plan 016](../plans/016-cambios-firmados.md), LISTO PARA PUBLICAR como 0.20.0:** cambios firmados a distancia.
 - **[Plan 017](../plans/017-respaldo.md), LISTO PARA PUBLICAR como 0.21.0:** respaldo de la configuración.
-- **No queda ningún plan por hacer que no espere a JC.** Ver las preguntas abajo.
+- **No queda ningún plan por hacer que no espere a JC.** Ver «Preguntas para JC».
+
+## Preguntas para JC
+
+| # | Pregunta | Plan |
+| --- | --- | --- |
+| 1 | ¿Recientes (`READ_CALL_LOG`) sale en otra versión de la app de teléfono? ¿La llamada entrante puede mostrarse sobre la pantalla de bloqueo? | 003 (bloquea 003, 008 y parte del 009) |
+| 2 | ¿Se agrega la librería de pagos de Play, aunque pida Internet? Producto en Play Console, pasar a gratis y `PAID_UPFRONT` a `false` | 020 |
+| 3 | ¿Rechazar a un contacto guardado necesita que la persona lo confirme en su pantalla? | 001 |
+| 4 | ¿Entra «Sin datos ni Wi-Fi» (`ACCESS_NETWORK_STATE`)? | 004 |
+| 5 | Carrusel de fotos: ¿hasta 10 y «Cada día» por defecto? | 021 |
+| 6 | ¿Se aprueba CameraX para la lupa? | 011 |
+| 7 | ¿Se bajan los reportes de la FTC y qué apps se marcan «se usan en estafas»? | 013 |
+| 8 | ¿La corrección de `sameDigits` sale antes como 0.3.1? | 002 |
+| 9 | La tarjeta de la semana y el momento del día nacen encendidos también para quien actualiza (cambian el inicio): ¿bien? | 006, 011 |
+| 10 | ¿WhatsApp deja tocar un enlace `nonno://`? Si no, hace falta un enlace `https` (App Links en cocuylabs.xyz) | 016 y la entrega |
+| 11 | Revisar el kit y las propuestas de «Así se ve»; la redacción de `SCOPE.md` sobre lo que garantiza el código | 018 |
 
 ## Falta (abierto)
 
