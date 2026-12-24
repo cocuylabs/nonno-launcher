@@ -687,7 +687,7 @@
     <string name="shared_messages_body">The person can share a text or WhatsApp message with Nonno to see if it has signs of a scam. Nonno reads only what is shared, on the phone, and keeps nothing.</string>
     <string name="shared_messages_off">Nonno does not show up in Share.</string>
     <string name="checklist_share_title">Show them how to share a message with Nonno</string>
-    <string name="checklist_share_body">1. Keep a finger on the message. 2. Tap Share. 3. Choose «Check with Nonno».</string>
+    <string name="checklist_share_body">1. Keep a finger on the message. 2. Tap Share. 3. Choose “Check with Nonno”.</string>
     <string name="listen">Listen</string>
     <string name="read_aloud_title">Read aloud</string>
     <string name="read_aloud_body">Nonno reads its notices with the phone\'s own voice, without internet. Useful for someone who sees little.</string>
@@ -705,13 +705,13 @@
     <string name="medicine_taken">I took it</string>
     <string name="medicine_every_day">Every day</string>
     <string name="medicines_title">Medicines</string>
-    <string name="medicines_body">At each time, the home screen says «Time for…» with «I took it», and a notification shows. It goes away on its own after an hour.</string>
+    <string name="medicines_body">At each time, the home screen says “Time for…” with “I took it”, and a notification shows. It goes away on its own after an hour.</string>
     <string name="medicines_limit">Nonno reminds; it cannot know whether the medicine was taken. The list stays on this phone.</string>
     <string name="medicines_empty">No reminders yet.</string>
     <string name="medicines_add">Add a reminder</string>
     <string name="medicines_remove">Remove %1$s</string>
     <string name="medicines_remove_question">Remove the reminder for %1$s?</string>
-    <string name="medicines_name_hint">In their words, for example «the blood pressure pill».</string>
+    <string name="medicines_name_hint">In their words, for example “the blood pressure pill”.</string>
     <string name="medicines_when">At what time</string>
     <string name="medicines_days">Which days</string>
     <string name="medicines_save">Save</string>
@@ -721,7 +721,7 @@
     <string name="day_part_afternoon">%1$s afternoon</string>
     <string name="day_part_night">%1$s night</string>
     <string name="day_part_title">Say the part of the day</string>
-    <string name="day_part_body">Next to the weekday: «Thursday afternoon». It helps someone who loses track of the time.</string>
+    <string name="day_part_body">Next to the weekday: “Thursday afternoon”. It helps someone who loses track of the time.</string>
     <string name="tile_torch">Flashlight</string>
     <string name="tile_torch_on">Flashlight on</string>
     <string name="sample_weekday">Thursday</string>
@@ -735,4 +735,13 @@
     <string name="tap_guard_limit">Only inside Nonno. For the rest of the phone, see the protection list.</string>
     <string name="checklist_touch_title">Touch settings for the whole phone</string>
     <string name="checklist_touch_body">With a tremor, Android\'s accessibility settings can wait longer for a touch and ignore repeated touches, where the phone maker offers it.</string>
+    <string name="secret_word_title">Secret word</string>
+    <string name="secret_word_compare">If the caller says “%1$s”, they are family.</string>
+    <string name="secret_word_body">A word only the family knows. If someone calls saying they are family and in trouble, the person asks for the word. Whoever calls says it; the person never does.</string>
+    <string name="secret_word_tip">Choose it together, easy to remember and never posted online: not a pet\'s name or a birthday.</string>
+    <string name="secret_word_now">Now: “%1$s”.</string>
+    <string name="secret_word_remove">Remove the secret word</string>
+    <string name="secret_word_remove_question">Remove the secret word? Call warnings will stop mentioning it.</string>
+    <string name="secret_word_in_warning">If they say they are family, ask them for the secret word.</string>
+    <string name="secret_word_settings_body">A word only the family knows, so the person can check a call that claims to be family. Only on this phone.</string>
 </resources>

@@ -1,2 +1,2 @@
-• Medicine reminders: at each time the home screen says «Time for…» with «I took it», and a notification shows. The helper sets them in Settings → This phone → Medicines. They stay on the phone.
+• Medicine reminders: at each time the home screen says “Time for…” with “I took it”, and a notification shows. The helper sets them in Settings → This phone → Medicines. They stay on the phone.
 • Removing a favorite now asks first.
