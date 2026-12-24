@@ -51,6 +51,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Seguridad del teléfono | 20 | Apps de orígenes desconocidos | Pantalla o lista | — | El ajuste del teléfono |
 | Seguridad del teléfono | 40 | ¿Esto es una estafa? | Pantalla o lista | Botón `scam_check` | Siempre en Ayuda; el botón empieza oculto |
 | Seguridad del teléfono | 41 | Tarjeta de la semana en el inicio | Interruptor, con «Así se ve» | Banda `WEEKLY_CARD` | Encendido |
+| Seguridad del teléfono | 42 | Revisar mensajes compartidos | Interruptor, con «Así se ve» | — | Encendido |
 | Familia y PIN | 10 | Emparejamiento | Pantalla o lista | — | Sin familiar |
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |

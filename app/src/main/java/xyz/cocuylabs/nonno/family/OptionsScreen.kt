@@ -76,6 +76,7 @@ import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
+import xyz.cocuylabs.nonno.scam.SharedMessages
 import xyz.cocuylabs.nonno.setup.SetupStep
 import xyz.cocuylabs.nonno.setup.stepName
 import xyz.cocuylabs.nonno.ui.ActionRow
@@ -479,6 +480,15 @@ internal fun OptionsScreen(
 
                             FeatureCatalog.SCAM_CHECK -> {
                                 InfoNote(explanation = stringResource(R.string.scam_check_body))
+                            }
+
+                            FeatureCatalog.SHARED_MESSAGES -> {
+                                val context = LocalContext.current
+                                var on by remember { mutableStateOf(SharedMessages.isOn(context)) }
+                                FeatureToggle(feature, if (on) 1 else 0) {
+                                    SharedMessages.set(context, it == 1)
+                                    on = SharedMessages.isOn(context)
+                                }
                             }
 
                             FeatureCatalog.WEEKLY_CARD -> {

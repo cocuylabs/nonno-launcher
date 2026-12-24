@@ -28,8 +28,11 @@ import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
 import xyz.cocuylabs.nonno.home.PhoneProblem
 import xyz.cocuylabs.nonno.home.phoneNotices
+import xyz.cocuylabs.nonno.scam.MessageResult
+import xyz.cocuylabs.nonno.scam.MessageRiskScorer
 import xyz.cocuylabs.nonno.scam.weeklyCardNotice
 import xyz.cocuylabs.nonno.ui.HomeBanner
+import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.Note
 import xyz.cocuylabs.nonno.ui.NoteTone
 import xyz.cocuylabs.nonno.ui.theme.Cream
@@ -259,5 +262,16 @@ internal fun WeeklyCardPreview(on: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         if (on) HomeBanner(weeklyCardNotice(0, null))
         HomeTilesSample()
+    }
+}
+
+@Composable
+internal fun SharedMessagePreview(on: Boolean) {
+    if (on) {
+        MessageResult(
+            MessageRiskScorer.score("USPS: your package is on hold. Update your address: usps.com-track.info"),
+        )
+    } else {
+        InfoNote(explanation = stringResource(R.string.shared_messages_off))
     }
 }

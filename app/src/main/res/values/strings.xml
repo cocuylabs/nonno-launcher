@@ -667,4 +667,25 @@
     <string name="weekly_card_switch">Card of the week on the home screen</string>
     <string name="weekly_card_body">A common scam in two sentences, on the home band, when nothing else needs attention. It changes every Monday.</string>
     <string name="scam_check_body">Five questions to check a call or a message. Always in Help, without the PIN. You can also show it as a home button.</string>
+    <string name="share_target_label">Check with Nonno</string>
+    <string name="message_check_title">Check a message</string>
+    <string name="message_check_shared">The message you shared</string>
+    <string name="message_check_empty">No text arrived. Share the message again.</string>
+    <string name="message_result_red">This looks like a scam. Do not tap its links or answer it. It is fine to do nothing.</string>
+    <string name="message_result_orange">This message has signs of a scam. If you are not sure, ask your helper before answering.</string>
+    <string name="message_result_none">We see no signs. If you are not sure, ask your helper.</string>
+    <string name="message_reason_short_link">It has a shortened link: you cannot see where it goes.</string>
+    <string name="message_reason_lookalike_link">Its link imitates a known company.</string>
+    <string name="message_reason_number_link">Its link is a string of numbers, not a name.</string>
+    <string name="message_reason_urgency">It rushes you.</string>
+    <string name="message_reason_payment">It asks for gift cards, crypto or a wire transfer.</string>
+    <string name="message_reason_code">It asks for a code or a password.</string>
+    <string name="message_reason_prize">It says you won something.</string>
+    <string name="message_send_helper">Send to my helper</string>
+    <string name="message_send_body">Is this a scam?</string>
+    <string name="shared_messages_switch">Check shared messages</string>
+    <string name="shared_messages_body">The person can share a text or WhatsApp message with Nonno to see if it has signs of a scam. Nonno reads only what is shared, on the phone, and keeps nothing.</string>
+    <string name="shared_messages_off">Nonno does not show up in Share.</string>
+    <string name="checklist_share_title">Show them how to share a message with Nonno</string>
+    <string name="checklist_share_body">1. Keep a finger on the message. 2. Tap Share. 3. Choose «Check with Nonno».</string>
 </resources>

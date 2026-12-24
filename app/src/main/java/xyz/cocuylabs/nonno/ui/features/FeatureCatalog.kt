@@ -138,6 +138,7 @@ internal object FeatureCatalog {
     const val FAVORITES = "favorites"
     const val SCAM_CHECK = "scam_check"
     const val WEEKLY_CARD = "weekly_card"
+    const val SHARED_MESSAGES = "shared_messages"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -375,6 +376,18 @@ internal object FeatureCatalog {
                 places = listOf(HomePlace.Banner(BannerSlot.WEEKLY_CARD)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Tarjeta de la semana en el inicio",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                SHARED_MESSAGES,
+                SettingsPage.SAFETY,
+                42,
+                FeatureControl.Switch(defaultOn = true, preview = { SharedMessagePreview(it) }),
+                title = R.string.shared_messages_switch,
+                explanation = R.string.shared_messages_body,
+                places = emptyList(),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Revisar mensajes compartidos",
                 defaultNote = "Encendido",
             ),
             Feature(

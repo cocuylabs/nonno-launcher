@@ -671,4 +671,25 @@
     <string name="weekly_card_switch">Tarjeta de la semana en el inicio</string>
     <string name="weekly_card_body">Una estafa común en dos frases, en la banda del inicio, cuando nada más pide atención. Cambia cada lunes.</string>
     <string name="scam_check_body">Cinco preguntas para revisar una llamada o un mensaje. Siempre está en Ayuda, sin PIN. También se puede mostrar como botón del inicio.</string>
+    <string name="share_target_label">Revisar con Nonno</string>
+    <string name="message_check_title">Revisar un mensaje</string>
+    <string name="message_check_shared">El mensaje que compartiste</string>
+    <string name="message_check_empty">No llegó ningún texto. Comparte el mensaje otra vez.</string>
+    <string name="message_result_red">Esto parece una estafa. No toques sus enlaces ni le respondas. Está bien no hacer nada.</string>
+    <string name="message_result_orange">Este mensaje tiene señales de estafa. Si dudas, pregúntale a tu familiar antes de responder.</string>
+    <string name="message_result_none">No vemos señales. Si dudas, pregúntale a tu familiar.</string>
+    <string name="message_reason_short_link">Tiene un enlace acortado: no se ve adónde lleva.</string>
+    <string name="message_reason_lookalike_link">Su enlace imita a una empresa conocida.</string>
+    <string name="message_reason_number_link">Su enlace es una fila de números, no un nombre.</string>
+    <string name="message_reason_urgency">Te apura.</string>
+    <string name="message_reason_payment">Pide tarjetas de regalo, cripto o un giro.</string>
+    <string name="message_reason_code">Te pide un código o una clave.</string>
+    <string name="message_reason_prize">Dice que ganaste algo.</string>
+    <string name="message_send_helper">Enviar a mi familiar</string>
+    <string name="message_send_body">¿Esto es una estafa?</string>
+    <string name="shared_messages_switch">Revisar mensajes compartidos</string>
+    <string name="shared_messages_body">La persona puede compartir un mensaje de texto o de WhatsApp con Nonno para ver si tiene señales de estafa. Nonno lee solo lo que se le comparte, en el teléfono, y no guarda nada.</string>
+    <string name="shared_messages_off">Nonno no aparece en Compartir.</string>
+    <string name="checklist_share_title">Enséñale a compartir un mensaje con Nonno</string>
+    <string name="checklist_share_body">1. Mantener el dedo sobre el mensaje. 2. Tocar Compartir. 3. Elegir «Revisar con Nonno».</string>
 </resources>

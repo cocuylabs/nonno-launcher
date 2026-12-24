@@ -671,4 +671,25 @@
     <string name="weekly_card_switch">Cartão da semana no início</string>
     <string name="weekly_card_body">Um golpe comum em duas frases, na faixa do início, quando nada mais pede atenção. Muda toda segunda-feira.</string>
     <string name="scam_check_body">Cinco perguntas para conferir uma ligação ou mensagem. Sempre está em Ajuda, sem PIN. Também dá para mostrar como botão do início.</string>
+    <string name="share_target_label">Conferir com o Nonno</string>
+    <string name="message_check_title">Conferir uma mensagem</string>
+    <string name="message_check_shared">A mensagem que você compartilhou</string>
+    <string name="message_check_empty">Nenhum texto chegou. Compartilhe a mensagem de novo.</string>
+    <string name="message_result_red">Isso parece golpe. Não toque nos links nem responda. Tudo bem não fazer nada.</string>
+    <string name="message_result_orange">Esta mensagem tem sinais de golpe. Se tiver dúvida, pergunte ao seu familiar antes de responder.</string>
+    <string name="message_result_none">Não vemos sinais. Se tiver dúvida, pergunte ao seu familiar.</string>
+    <string name="message_reason_short_link">Tem um link encurtado: não dá para ver aonde leva.</string>
+    <string name="message_reason_lookalike_link">O link imita uma empresa conhecida.</string>
+    <string name="message_reason_number_link">O link é uma sequência de números, não um nome.</string>
+    <string name="message_reason_urgency">Está te apressando.</string>
+    <string name="message_reason_payment">Pede cartões-presente, cripto ou uma transferência.</string>
+    <string name="message_reason_code">Pede um código ou uma senha.</string>
+    <string name="message_reason_prize">Diz que você ganhou algo.</string>
+    <string name="message_send_helper">Enviar ao meu familiar</string>
+    <string name="message_send_body">Isso é golpe?</string>
+    <string name="shared_messages_switch">Conferir mensagens compartilhadas</string>
+    <string name="shared_messages_body">A pessoa pode compartilhar uma mensagem de texto ou de WhatsApp com o Nonno para ver se tem sinais de golpe. O Nonno lê só o que é compartilhado, no telefone, e não guarda nada.</string>
+    <string name="shared_messages_off">O Nonno não aparece em Compartilhar.</string>
+    <string name="checklist_share_title">Mostre como compartilhar uma mensagem com o Nonno</string>
+    <string name="checklist_share_body">1. Manter o dedo sobre a mensagem. 2. Tocar em Compartilhar. 3. Escolher «Conferir com o Nonno».</string>
 </resources>
