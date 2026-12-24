@@ -21,7 +21,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | 5 | `DELIVERY` | Ventana «espero una entrega» |
 | 6 | `CHECK_IN` | — (reservada por su plan) |
 | 7 | `TRIAL` | — (reservada por su plan) |
-| 8 | `WEEKLY_CARD` | — (reservada por su plan) |
+| 8 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
 
 ### Ajustes, por página
 
@@ -49,6 +49,8 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Apps | 30 | Apps de cuidado | Pantalla o lista | — | Play, Facebook, navegador, Archivos, Ajustes |
 | Seguridad del teléfono | 10 | Acceso especial y lista de protección | Pantalla o lista | — | — |
 | Seguridad del teléfono | 20 | Apps de orígenes desconocidos | Pantalla o lista | — | El ajuste del teléfono |
+| Seguridad del teléfono | 40 | ¿Esto es una estafa? | Pantalla o lista | Botón `scam_check` | Siempre en Ayuda; el botón empieza oculto |
+| Seguridad del teléfono | 41 | Tarjeta de la semana en el inicio | Interruptor, con «Así se ve» | Banda `WEEKLY_CARD` | Encendido |
 | Familia y PIN | 10 | Emparejamiento | Pantalla o lista | — | Sin familiar |
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |

@@ -37,6 +37,7 @@ internal fun PersonHelpScreen(
     pairing: PairingStore,
     onWrite: () -> Unit,
     onWhatNonnoDoes: () -> Unit,
+    onScamCheck: () -> Unit,
     onSettings: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -57,6 +58,7 @@ internal fun PersonHelpScreen(
         } else {
             Text(stringResource(R.string.family_unpaired), style = NonnoType.body.copy(fontWeight = FontWeight.Bold))
         }
+        WideButton(stringResource(R.string.tile_scam_check), onScamCheck, filled = false)
         ValueRow(
             label = stringResource(R.string.help_what),
             value = stringResource(R.string.help_what_value),

@@ -464,6 +464,7 @@ private fun tileLabel(
             HomeTiles.STORAGE -> R.string.tile_storage
             HomeTiles.HELP -> R.string.home_help_button
             HomeTiles.FAVORITES -> R.string.tile_favorites
+            HomeTiles.SCAM_CHECK -> R.string.tile_scam_check
             else -> null
         }
     if (builtin != null) return stringResource(builtin)

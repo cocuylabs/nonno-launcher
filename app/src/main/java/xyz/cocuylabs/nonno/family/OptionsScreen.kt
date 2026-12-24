@@ -142,6 +142,8 @@ internal fun OptionsScreen(
     onPhotoPlace: (PhotoPlace) -> Unit,
     photoOnLockScreen: Boolean,
     onPhotoOnLockScreen: (Boolean) -> Boolean,
+    weeklyCard: Boolean,
+    onWeeklyCard: (Boolean) -> Unit,
     onTextSize: (TextSize) -> Unit,
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
@@ -473,6 +475,14 @@ internal fun OptionsScreen(
                                         }
                                 }
                                 lockFailed?.let { DisclaimerNote(stringResource(it)) }
+                            }
+
+                            FeatureCatalog.SCAM_CHECK -> {
+                                InfoNote(explanation = stringResource(R.string.scam_check_body))
+                            }
+
+                            FeatureCatalog.WEEKLY_CARD -> {
+                                FeatureToggle(feature, if (weeklyCard) 1 else 0) { onWeeklyCard(it == 1) }
                             }
 
                             FeatureCatalog.SILENCE_RISKY -> {

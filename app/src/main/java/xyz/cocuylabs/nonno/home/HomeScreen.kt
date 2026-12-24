@@ -68,6 +68,8 @@ import xyz.cocuylabs.nonno.apps.HomeApp
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.scam.thisWeeksCard
+import xyz.cocuylabs.nonno.scam.weeklyCardNotice
 import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.Chevron
 import xyz.cocuylabs.nonno.ui.ChevronFacing
@@ -121,6 +123,7 @@ fun HomeScreen(
     onHelp: () -> Unit,
     onDialogDismissed: () -> Unit,
     onFavorites: () -> Unit,
+    onScamCheck: () -> Unit,
     modifier: Modifier = Modifier,
     background: Bitmap? = null,
     classic: Boolean = false,
@@ -137,9 +140,12 @@ fun HomeScreen(
     noticeToggles: PhoneNoticeToggles = PhoneNoticeToggles(),
     photoPlace: PhotoPlace = PhotoPlace.BACKGROUND,
     onOpenPhoto: () -> Unit = {},
+    // Null while the helper keeps the card of the week off (plan 006).
+    onWeeklyCard: ((Int) -> Unit)? = null,
 ) {
     val reading by rememberPhoneReading()
-    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles))
+    val card = onWeeklyCard?.let { weeklyCardNotice(thisWeeksCard(), it) }
+    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + listOfNotNull(card)
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
@@ -164,6 +170,7 @@ fun HomeScreen(
                 onExtraApp = onExtraApp,
                 onHelp = onHelp,
                 onFavorites = onFavorites,
+                onScamCheck = onScamCheck,
                 onDrop = onClassicDrop,
                 onAddPage = onAddPage,
                 onRemovePage = onRemovePage,
@@ -207,6 +214,7 @@ fun HomeScreen(
                             onExtraApp,
                             onHelp,
                             onFavorites,
+                            onScamCheck,
                         )
                     }
                 BasicHome(
@@ -495,6 +503,7 @@ private fun ClassicColumn(
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onFavorites: () -> Unit,
+    onScamCheck: () -> Unit,
     onDrop: (String, ClassicDrop) -> Unit,
     onAddPage: (Int) -> Unit,
     onRemovePage: (Int) -> Unit,
@@ -523,6 +532,7 @@ private fun ClassicColumn(
                     onExtraApp,
                     onHelp,
                     onFavorites,
+                    onScamCheck,
                 )
             }
         }
@@ -542,6 +552,7 @@ private fun ClassicColumn(
                 onExtraApp,
                 onHelp,
                 onFavorites,
+                onScamCheck,
             )
         }
     val shown = pages.ifEmpty { listOf(emptyList()) }
@@ -649,6 +660,7 @@ private fun gridCell(
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onFavorites: () -> Unit,
+    onScamCheck: () -> Unit,
 ): HomeCell? =
     when (tile) {
         HomeTile.Phone -> {
@@ -702,6 +714,16 @@ private fun gridCell(
                 stringResource(R.string.tile_storage),
                 onStorage,
                 TileMark.Drawn(R.drawable.ic_tile_storage),
+                TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.ScamCheck -> {
+            HomeCell(
+                HomeTiles.SCAM_CHECK,
+                stringResource(R.string.tile_scam_check),
+                onScamCheck,
+                TileMark.Drawn(R.drawable.ic_tile_scam_check),
                 TileTone.NORMAL,
             )
         }

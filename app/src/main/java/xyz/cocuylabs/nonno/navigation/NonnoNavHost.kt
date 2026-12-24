@@ -79,6 +79,8 @@ import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 import xyz.cocuylabs.nonno.home.PhotoScreen
+import xyz.cocuylabs.nonno.scam.ScamCardScreen
+import xyz.cocuylabs.nonno.scam.ScamCheckScreen
 import xyz.cocuylabs.nonno.setup.SetupScreen
 
 @Serializable
@@ -151,6 +153,14 @@ data object FavoritesEditKey : NavKey
 
 @Serializable
 data object FavoriteAddKey : NavKey
+
+@Serializable
+data object ScamCheckKey : NavKey
+
+@Serializable
+data class ScamCardKey(
+    val index: Int,
+) : NavKey
 
 @Serializable
 data class SendKey(
@@ -291,6 +301,7 @@ fun NonnoNavHost(container: AppContainer) {
                         }
                     val pending by container.accessWatch.notice.collectAsState()
                     val trusted by container.safetyStore.trusted.collectAsState()
+                    val weeklyCard by container.familySettings.weeklyCard.collectAsState()
                     // A Trust tap in Options takes effect at once, without waiting for the next resume.
                     val notice = pending.filterNot { it.packageName in trusted }
                     Box(Modifier.fillMaxSize()) {
@@ -323,6 +334,8 @@ fun NonnoNavHost(container: AppContainer) {
                             photoPlace = photoPlace,
                             onOpenPhoto = { backStack.add(PhotoKey) },
                             onFavorites = { backStack.add(FavoritesKey) },
+                            onScamCheck = { backStack.add(ScamCheckKey) },
+                            onWeeklyCard = if (weeklyCard) ({ index -> backStack.add(ScamCardKey(index)) }) else null,
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
                             onClassicDrop = { id, drop ->
@@ -566,12 +579,22 @@ fun NonnoNavHost(container: AppContainer) {
                         pairing = container.pairingStore,
                         onWrite = { backStack.add(FamilyKey) },
                         onWhatNonnoDoes = { backStack.add(WhatNonnoKey) },
+                        onScamCheck = { backStack.add(ScamCheckKey) },
                         onSettings = { backStack.add(PinKey) },
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<ScamCheckKey> {
+                    ScamCheckScreen(
+                        helperE164 = container.pairingStore.record()?.helperE164,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<ScamCardKey> { key ->
+                    ScamCardScreen(key.index, onBack = { backStack.removeLastOrNull() })
                 }
                 entry<FavoritesKey> {
                     val favorites by container.favorites.favorites.collectAsState()
@@ -842,6 +865,7 @@ private fun OptionsRoute(
     val background by container.homeBackground.photo.collectAsState()
     val photoPlace by container.familySettings.photoPlace.collectAsState()
     val photoOnLockScreen by container.familySettings.photoOnLockScreen.collectAsState()
+    val weeklyCard by container.familySettings.weeklyCard.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
     val pendingApps =
         watch.pending
@@ -939,6 +963,8 @@ private fun OptionsRoute(
         onPhotoPlace = container.familySettings::setPhotoPlace,
         photoOnLockScreen = photoOnLockScreen,
         onPhotoOnLockScreen = container.familyPhoto::setOnLockScreen,
+        weeklyCard = weeklyCard,
+        onWeeklyCard = container.familySettings::setWeeklyCard,
         onCareful = {
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
             onCareful(it)

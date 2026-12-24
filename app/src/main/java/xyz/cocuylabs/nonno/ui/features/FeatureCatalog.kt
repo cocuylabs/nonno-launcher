@@ -136,6 +136,8 @@ internal object FeatureCatalog {
     const val SILENCE_RISKY = "silence_risky"
     const val SILENCED_NUMBERS = "silenced_numbers"
     const val FAVORITES = "favorites"
+    const val SCAM_CHECK = "scam_check"
+    const val WEEKLY_CARD = "weekly_card"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -350,6 +352,30 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Silenciar llamadas con señales de riesgo",
                 defaultNote = "Apagado",
+            ),
+            Feature(
+                SCAM_CHECK,
+                SettingsPage.SAFETY,
+                40,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.scam_check_body,
+                places = listOf(HomePlace.Tile(HomeTiles.SCAM_CHECK)),
+                afterTrial = AfterTrial.FREE,
+                docName = "¿Esto es una estafa?",
+                defaultNote = "Siempre en Ayuda; el botón empieza oculto",
+            ),
+            Feature(
+                WEEKLY_CARD,
+                SettingsPage.SAFETY,
+                41,
+                FeatureControl.Switch(defaultOn = true, preview = { WeeklyCardPreview(it) }),
+                title = R.string.weekly_card_switch,
+                explanation = R.string.weekly_card_body,
+                places = listOf(HomePlace.Banner(BannerSlot.WEEKLY_CARD)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Tarjeta de la semana en el inicio",
+                defaultNote = "Encendido",
             ),
             Feature(
                 FAVORITES,
