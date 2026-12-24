@@ -1,0 +1,2 @@
+• Ignorar toques repetidos: com tremor, o Nonno pode ignorar um segundo toque muito rápido (meio segundo ou um segundo). Desligado até o familiar ligar em Ajustes → Início. Nunca com TalkBack.
+• Novo item na lista de proteção: ajustes de toque.
