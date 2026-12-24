@@ -2,12 +2,15 @@
 
 Nonno es **un solo producto**, no una colección de funciones (JC, 2026-12-24: «todas deben ir con una buena UI para que se sienta bien integrado, no un mess; esto es crítico y es el producto»). Y es **lo que vendemos** (JC, 2026-12-24): que cada función se vea parte del mismo diseño, que respete su espacio y el de las demás, y que encenderla sea un toque con un ejemplo visual de lo que hace. Este archivo es el contrato que cumple cada función antes de salir. Es la regla 15 de [`CRITICAL.md`](CRITICAL.md).
 
-**Lo garantiza el código, no la memoria** (plan 018, la base de integración, que va antes que todo):
+**Lo garantiza el código, no la memoria:**
 
-- **El catálogo de funciones** (`FeatureCatalog`). Cada función configurable se declara una vez: página, posición, control, valor por defecto, lugar en el inicio y vista previa. Las filas de Ajustes salen de ahí, y una prueba falla si dos funciones chocan.
+- **El catálogo de funciones** (`ui/features/FeatureCatalog.kt`). Cada función configurable se declara una vez: página, posición, control, valor por defecto, lugar en el inicio y vista previa. Cada página de Ajustes recorre su lista del catálogo en ese orden, y `FeatureCatalogTest` falla si dos funciones chocan en una página, en un botón del inicio o en la banda, o si falta un texto en un idioma.
 - **El mapa del espacio**, [`FEATURES.md`](FEATURES.md). Lo genera esa prueba con cada función, su lugar y su valor por defecto, y falla si el archivo del repo no coincide.
-- **«Así se ve»** junto a cada interruptor: una miniatura del teléfono hecha con los componentes reales de la función. Una función sin vista previa no compila.
-- **El guardia en CI:** capturas de referencia (Roborazzi) en claro, oscuro y al 200 %, y `scripts/ui-guard.sh` contra tamaños, colores, toasts y diálogos fuera de `ui/`.
+- **«Así se ve»** (`ui/FeatureToggle.kt`) junto a cada interruptor y cada grupo de opciones: una muestra viva hecha con los componentes reales de la función (`ui/features/FeaturePreviews.kt`). Un interruptor o una opción del catálogo sin vista previa no compila.
+- **La banda del inicio** (`ui/HomeBanner.kt`): una pieza, una sola a la vez, con la prioridad fija de `BannerSlot`.
+- **El guardia en CI:** capturas de referencia (Roborazzi, `CatalogScreenshotTest`, en `app/src/test/screenshots/`) en claro, oscuro, al 100 % y al 200 %, y `scripts/ui-guard.sh` contra tamaños, colores, toasts, diálogos y el `Button` de Material fuera de `ui/`.
+
+**Agregar una función:** declararla en el catálogo con su página, posición, control, lugares y vista previa; dibujar su caso en la página de Ajustes; correr las pruebas (reescriben `FEATURES.md`) y `./gradlew recordRoborazziPlayDebug`; revisar el diff del mapa y de las capturas.
 
 Las pantallas, los componentes y los tokens que se nombran aquí existen hoy en `ui/NonnoScreen.kt`, `ui/NonnoComponents.kt` y `ui/theme/Tokens.kt`. La referencia visual es el kit de `design/system/` (su `readme.md` tiene los fundamentos de contenido y visuales).
 

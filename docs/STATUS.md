@@ -18,8 +18,10 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 
 ## En curso
 
-- **[Plan 019](../plans/019-design-system-tonal.md), LISTO PARA PUBLICAR como 0.4.0** (`versionCode` 4): Tonal profundo con seis colores y la fila «Color». Pruebas, lint y los release de los dos sabores pasan (163 pruebas). Falta lo de JC: el AAB, Play Console y la prueba con sus papás (lista en el plan, «Resultado»).
-- Lo siguiente es el [018](../plans/018-base-de-integracion.md) (base de integración), después el [020](../plans/020-prueba-gratis.md) y el [001](../plans/001-rechazar-numeros.md).
+- **[Plan 019](../plans/019-design-system-tonal.md), LISTO PARA PUBLICAR como 0.4.0:** Tonal profundo con seis colores y la fila «Color».
+- **[Plan 018](../plans/018-base-de-integracion.md), LISTO PARA PUBLICAR como 0.5.0:** el catálogo de funciones, «Así se ve», la banda del inicio, las capturas de referencia y el guardia en CI.
+- Las dos esperan lo de JC (AAB, Play Console, revisión del kit y prueba con sus papás); la lista está en cada plan, «Resultado».
+- Lo siguiente es el [020](../plans/020-prueba-gratis.md) (prueba gratis) y el [001](../plans/001-rechazar-numeros.md) (rechazar números).
 
 ## Falta (abierto)
 

@@ -951,3 +951,11 @@ Decisiones de JC del 2026-12-24.
 - **El verde de acción se oscurece** de `#0A6B3F` a `#09623A` (JC: «oscurécelos»). La crema sobre él pasa de 6,4:1 a 7,3:1, así que todo texto de Nonno pasa 7:1. El rojo ya pasaba (7,3:1).
 - **0.4.0 (`versionCode` 4) queda lista para publicar.** Pasó las 15 reglas y la lista de `INTEGRATION.md` §4; el resultado está en el plan 019. Sin permisos nuevos, sin cambio en los datos que se tocan (el color se guarda en las preferencias privadas), así que `PRIVACY.md` no cambia.
 - **Riesgos que quedan:** TalkBack en la fila «Color» sin probar, y la prueba en los teléfonos de los papás pendiente, como en 0.2.0 y 0.3.0.
+
+## 2026-12-24 — 0.5.0: la base de integración (plan 018)
+
+- **El catálogo de funciones manda.** Cada función configurable se declara en `ui/features/FeatureCatalog.kt`; las páginas de Ajustes salen de ahí, y `docs/FEATURES.md` lo escribe `FeatureCatalogTest`. Una función nueva no tiene otra forma de entrar a Ajustes.
+- **«Así se ve»** está siempre a la vista y usa el tamaño de letra de la persona: eran las dos propuestas del Abierto del plan, tomadas por defecto porque JC pidió no parar. JC las confirma al revisar.
+- **La banda del inicio es una pieza** (`HomeBanner`), con la prioridad fija de `BannerSlot`: los planes 004, 010, 015, 020 y 006 ya tienen su lugar reservado y no pueden chocar.
+- **Las capturas corren en Robolectric con el SDK 34**, porque el 36 pide Java 21 y el proyecto compila con 17. Subir el JDK queda para cuando haga falta.
+- Roborazzi 1.81.0 y Robolectric 4.18.1, solo en las pruebas (aprobadas en el plan).

@@ -1,6 +1,6 @@
 # Plan 018 — Base de integración
 
-**Estado: POR HACER.** Va después del plan 019 (el design system Tonal) y antes del 001 (JC, 2026-12-24): todo lo que viene después nace sobre esta base, y sus capturas de referencia ya tienen el aspecto Tonal. Sale en su propia versión.
+**Estado: LISTO PARA PUBLICAR** como 0.5.0 (`versionCode` 5), 2026-12-24. El diseño de «Así se ve» (C-FEATURE en el kit) espera la revisión de JC; ver «Resultado». Va después del plan 019 (el design system Tonal) y antes del 001 (JC, 2026-12-24): todo lo que viene después nace sobre esta base, y sus capturas de referencia ya tienen el aspecto Tonal. Sale en su propia versión.
 
 ## Por qué
 
@@ -95,6 +95,48 @@ internal data class Feature(
 - Actualizar sobre 0.3.0: todos los ajustes conservan su valor.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC no hay nada nuevo que probar. JC recorre Ajustes y confirma que cada «Así se ve» se entiende sin leer el texto.
+
+## Resultado (0.5.0, 2026-12-24)
+
+**Hecho:**
+- `ui/features/FeatureCatalog.kt`: `SettingsPage` (las 7), `BannerSlot` (la prioridad fija de la banda, con los lugares que reservan los planes 004, 010, 015, 020 y 006), `HomePlace`, `FeatureControl` (`Switch` y `Choice` traen su vista previa obligatoria; `Screen` para listas y pantallas) y las 24 funciones que existen.
+- Cada página de Ajustes recorre su lista del catálogo. Los interruptores y las opciones (modo del inicio, bloqueo del Clásico, tamaño del texto, tema, color, silenciar con riesgo, ventana de entrega) se dibujan con `FeatureToggle` y «Así se ve»; las listas y pantallas conservan su contenido, en el orden del catálogo. Ningún valor guardado cambia (mismas llaves).
+- `ui/features/FeaturePreviews.kt`: las vistas previas con las piezas reales (`HomeTilesSample`, `HomeQuietRowSample`, `ClassicIconsSample`, `Note`), con datos fijos de ejemplo.
+- `ui/HomeBanner.kt` con `BannerNotice` y `topNotice`: la entrega abierta del Básico pasa a usarlo. El «botón ancho» deja de existir.
+- `FeatureCatalogTest`: ids únicos, ningún par página y posición repetido, ningún `BannerSlot` dos veces, un botón del inicio por función, cada texto en los tres idiomas, y `docs/FEATURES.md` generado entre marcas.
+- `CatalogScreenshotTest` (Roborazzi 1.81.0 y Robolectric 4.18.1, aprobadas en D2): 32 capturas de referencia en `app/src/test/screenshots/`. Robolectric corre con el SDK 34, porque el 36 pide Java 21 y el proyecto usa 17.
+- `scripts/ui-guard.sh` y los 8 tamaños sueltos fuera de `ui/` pasados a tokens (`Measure.quietMark`, `previewCell`, `handleBar`, `handleGap`, `labelInset`, `row`, `key`).
+- CI: el guardia y `verifyRoborazziPlayDebug verifyRoborazziFossDebug`.
+- Kit: C-FEATURE (`components/forms/FeatureToggle.jsx`), en la tarjeta de formularios; `scripts/build-design-bundle.mjs` suma componentes nuevos.
+
+**Abierto, resuelto con la propuesta del plan (JC confirma al final):** «Así se ve» siempre a la vista; la miniatura usa el tamaño de letra de la persona.
+
+**No hecho todavía:** las capturas de las pantallas completas de la persona (Ayuda, SOS, PIN, Familia). Las del catálogo y las piezas del inicio sí están. Las pantallas completas necesitan sus ViewModels con datos de ejemplo; van con el plan que toque cada pantalla.
+
+**Comprobado:** spotlessCheck, el guardia, las pruebas de `play` y `foss` (incluidas la del catálogo y las capturas), lint de los dos y los release de los dos. En emulador: Inicio y apariencia con «Así se ve» bajo cada control, y Encendido y Apagado comparando sin cambiar el ajuste.
+
+**Las 15 reglas:**
+1. No cambia ningún valor por defecto.
+2. Sin pantallas nuevas; Volver no cambia.
+3. No toca el rol de inicio.
+4. Teléfono y Ayuda siguen igual.
+5. No toca el filtro de llamadas: el interruptor de silenciar llama a la misma función que antes.
+6. Las vistas previas usan datos fijos y no leen el estado del teléfono.
+7. No toca el PIN.
+8. Todo se deshace igual que antes.
+9. Todo sigue detrás del PIN.
+10. Sin permisos nuevos; las dependencias nuevas son solo de prueba y no van en el APK de release.
+11. Las notas de la versión dicen solo lo que cambia.
+12. «Así se ve» es un solo elemento para TalkBack que lee el ejemplo en palabras; al 200 % ocupa todo el ancho (capturas al 200 %). Falta probarlo con TalkBack en un teléfono.
+13. Mismas llaves y valores guardados.
+14. Textos nuevos en los tres idiomas (`feature_preview`); la prueba del catálogo lo comprueba.
+15. Es esta regla, ahora en código.
+
+**`INTEGRATION.md` §4:** se cumple para las siete funciones con «Así se ve»; las capturas están en el repo. JC revisa C-FEATURE en el kit y las capturas.
+
+**Le toca a JC:**
+1. Revisar C-FEATURE en el design system y las capturas de `app/src/test/screenshots/` (sobre todo `feature_*_light_100.png`).
+2. Si aprueba: el AAB de 0.5.0 (`bundlePlayRelease`), Play Console y las notas de `changelogs/5.txt`. Con los papás no hay nada nuevo que probar.
 
 ## Abierto
 
