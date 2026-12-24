@@ -40,6 +40,7 @@ internal enum class ChecklistItem {
     HELPER_NUMBER,
     LOCATION_SHARING,
     TAP_TO_ANSWER,
+    EMERGENCY_INFO,
     ;
 
     companion object {
@@ -86,6 +87,14 @@ internal fun ProtectionChecklistScreen(
                         WideButton(
                             stringResource(R.string.checklist_open_unknown),
                             onClick = { context.tryOpen(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)) },
+                            filled = false,
+                        )
+                    }
+
+                    ChecklistItem.EMERGENCY_INFO -> {
+                        WideButton(
+                            stringResource(R.string.checklist_emergency_open),
+                            onClick = { context.openEmergencyInfo() },
                             filled = false,
                         )
                     }
@@ -148,6 +157,7 @@ private fun itemTitle(item: ChecklistItem): Int =
         ChecklistItem.HELPER_NUMBER -> R.string.checklist_number_title
         ChecklistItem.LOCATION_SHARING -> R.string.checklist_maps_title
         ChecklistItem.TAP_TO_ANSWER -> R.string.checklist_answer_title
+        ChecklistItem.EMERGENCY_INFO -> R.string.checklist_emergency_title
     }
 
 private fun itemBody(item: ChecklistItem): Int =
@@ -160,11 +170,26 @@ private fun itemBody(item: ChecklistItem): Int =
         ChecklistItem.HELPER_NUMBER -> R.string.checklist_number_body
         ChecklistItem.LOCATION_SHARING -> R.string.checklist_maps_body
         ChecklistItem.TAP_TO_ANSWER -> R.string.checklist_answer_body
+        ChecklistItem.EMERGENCY_INFO -> R.string.checklist_emergency_body
     }
 
 private fun Context.openMessages() {
     tryOpen(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MESSAGING))
 }
+
+/**
+ * Android's emergency information (plan 005): contacts and medical details paramedics see on the locked phone.
+ * Not every maker has the screen; then Android settings open and the written steps say where it is.
+ */
+private fun Context.openEmergencyInfo() {
+    val opened =
+        runCatching {
+            startActivity(Intent(EMERGENCY_ASSISTANCE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }.isSuccess
+    if (!opened) tryOpen(Intent(Settings.ACTION_SETTINGS))
+}
+
+private const val EMERGENCY_ASSISTANCE = "android.telephony.action.EMERGENCY_ASSISTANCE"
 
 private fun Context.tryOpen(intent: Intent) {
     try {

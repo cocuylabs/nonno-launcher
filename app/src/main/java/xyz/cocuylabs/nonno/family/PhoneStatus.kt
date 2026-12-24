@@ -150,7 +150,7 @@ internal fun phoneStatusMessage(
     return PhoneStatusMessage.build(status, words, context.resources.configuration.locales[0])
 }
 
-private fun nonnoIsHome(context: Context): Boolean {
+internal fun nonnoIsHome(context: Context): Boolean {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         val roles = context.getSystemService(RoleManager::class.java) ?: return false
         return roles.isRoleAvailable(RoleManager.ROLE_HOME) && roles.isRoleHeld(RoleManager.ROLE_HOME)

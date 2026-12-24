@@ -21,6 +21,7 @@ import xyz.cocuylabs.nonno.help.SharedPrefsPinAttemptStore
 import xyz.cocuylabs.nonno.help.SharedPrefsPinRecordStore
 import xyz.cocuylabs.nonno.home.FamilyPhoto
 import xyz.cocuylabs.nonno.home.HomeBackground
+import xyz.cocuylabs.nonno.setup.SetupStore
 import xyz.cocuylabs.nonno.trial.TrialStore
 
 class AppContainer(
@@ -46,6 +47,7 @@ class AppContainer(
     internal val accessWatch: AccessWatch = AccessWatch(appContext, safetyStore)
     internal val trialStore: TrialStore = TrialStore(appContext)
     internal val familyPhoto: FamilyPhoto = FamilyPhoto(appContext, homeBackground, familySettings)
+    val setupStore: SetupStore = SetupStore(appContext)
 
     init {
         familySettings.settlePhotoPlace(hadPhotoBefore = homeBackground.photo.value != null)

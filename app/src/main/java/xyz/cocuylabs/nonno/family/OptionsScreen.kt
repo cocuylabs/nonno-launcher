@@ -76,6 +76,8 @@ import xyz.cocuylabs.nonno.home.FixedLayout
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
+import xyz.cocuylabs.nonno.setup.SetupStep
+import xyz.cocuylabs.nonno.setup.stepName
 import xyz.cocuylabs.nonno.ui.ActionRow
 import xyz.cocuylabs.nonno.ui.ChipState
 import xyz.cocuylabs.nonno.ui.ChoiceCard
@@ -133,6 +135,9 @@ internal fun OptionsScreen(
     onTheme: (ThemeChoice) -> Unit,
     onPalette: (NonnoPalette) -> Unit,
     onPhoneNotices: (PhoneNoticeToggles) -> Unit,
+    setupSkipped: List<SetupStep>,
+    onSetupStep: () -> Unit,
+    onSetupAgain: () -> Unit,
     photoPlace: PhotoPlace,
     onPhotoPlace: (PhotoPlace) -> Unit,
     photoOnLockScreen: Boolean,
@@ -220,7 +225,9 @@ internal fun OptionsScreen(
             ScreenTitle(stringResource(pageTitle(page)))
 
             val untrustedAccess = SpecialAccess.untrusted(accessApps, trustedApps)
-            if (page == null && (pendingApps.isNotEmpty() || !contactsOn || untrustedAccess.isNotEmpty())) {
+            if (page == null &&
+                (pendingApps.isNotEmpty() || !contactsOn || untrustedAccess.isNotEmpty() || setupSkipped.isNotEmpty())
+            ) {
                 Column(
                     modifier =
                         Modifier
@@ -245,6 +252,13 @@ internal fun OptionsScreen(
                             label = stringResource(R.string.options_review_access, app.label),
                             value = stringResource(R.string.options_review_access_value),
                             onClick = { onOpenPage(OptionsViewModel.SECTION_SAFETY) },
+                        )
+                    }
+                    setupSkipped.forEach { step ->
+                        ValueRow(
+                            label = stepName(step),
+                            value = stringResource(R.string.setup_review_line),
+                            onClick = onSetupStep,
                         )
                     }
                     if (!contactsOn) {
@@ -725,6 +739,7 @@ internal fun OptionsScreen(
                             }
 
                             FeatureCatalog.ABOUT -> {
+                                ActionRow(stringResource(R.string.setup_again), onSetupAgain)
                                 Text(
                                     stringResource(
                                         R.string.help_version,
@@ -1476,7 +1491,7 @@ private fun Context.openSafely(intent: Intent) {
     }
 }
 
-private fun openCallRole(
+internal fun openCallRole(
     context: Context,
     launcher: androidx.activity.result.ActivityResultLauncher<Intent>,
 ) {
@@ -1489,7 +1504,7 @@ private fun openCallRole(
     launcher.launch(roles.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
 }
 
-private fun openHomeRole(
+internal fun openHomeRole(
     context: Context,
     launcher: androidx.activity.result.ActivityResultLauncher<Intent>,
 ) {

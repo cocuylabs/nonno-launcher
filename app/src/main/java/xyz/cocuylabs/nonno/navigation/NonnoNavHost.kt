@@ -76,6 +76,7 @@ import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 import xyz.cocuylabs.nonno.home.PhotoScreen
+import xyz.cocuylabs.nonno.setup.SetupScreen
 
 @Serializable
 data object HomeKey : NavKey
@@ -135,6 +136,9 @@ data object SosKey : NavKey
 
 @Serializable
 data object PhotoKey : NavKey
+
+@Serializable
+data object SetupKey : NavKey
 
 @Serializable
 data class SendKey(
@@ -346,7 +350,31 @@ fun NonnoNavHost(container: AppContainer) {
                         onDone = {
                             backStack.removeLastOrNull()
                             backStack.add(OptionsKey)
+                            // Plan 005: the first unlock goes on to the setup; later ones stay in Settings.
+                            if (!container.setupStore.started()) {
+                                container.setupStore.markStarted()
+                                backStack.add(SetupKey)
+                            }
                         },
+                    )
+                }
+                entry<SetupKey> {
+                    val progress by container.setupStore.progress.collectAsState()
+                    val homeMode by container.familySettings.homeMode.collectAsState()
+                    val paired = container.pairingStore.record() != null
+                    SetupScreen(
+                        progress = progress,
+                        paired = paired,
+                        homeMode = homeMode,
+                        onHomeMode = container.familySettings::setHomeMode,
+                        onDone = { container.setupStore.update(progress.did(it)) },
+                        onSkip = { container.setupStore.update(progress.skip(it)) },
+                        onPair = { backStack.add(PairHomeKey) },
+                        onHomeTiles = { backStack.add(HomeTilesKey) },
+                        onAllowedApps = { backStack.add(AllowedAppsKey) },
+                        onChecklist = { backStack.add(ChecklistKey) },
+                        onFinish = { backStack.removeLastOrNull() },
+                        onBack = { backStack.removeLastOrNull() },
                     )
                 }
                 entry<ChangePinKey> {
@@ -383,6 +411,7 @@ fun NonnoNavHost(container: AppContainer) {
                             }
                         },
                         onChecklist = { backStack.add(ChecklistKey) },
+                        onSetup = { backStack.add(SetupKey) },
                         onOpenPage = { page -> backStack.add(OptionsPageKey(page)) },
                         onChangePin = { backStack.add(ChangePinKey) },
                         onBack = { backStack.removeLastOrNull() },
@@ -414,6 +443,7 @@ fun NonnoNavHost(container: AppContainer) {
                             }
                         },
                         onChecklist = { backStack.add(ChecklistKey) },
+                        onSetup = { backStack.add(SetupKey) },
                         onOpenPage = { page -> backStack.add(OptionsPageKey(page)) },
                         onChangePin = { backStack.add(ChangePinKey) },
                         onBack = { backStack.removeLastOrNull() },
@@ -752,6 +782,7 @@ private fun OptionsRoute(
     onCareful: (CarefulApp) -> Unit,
     onUnknownSource: (String) -> Unit,
     onChecklist: () -> Unit,
+    onSetup: () -> Unit,
     onBack: () -> Unit,
 ) {
     val sources =
@@ -778,7 +809,17 @@ private fun OptionsRoute(
     val classicFit by container.familySettings.classicFit.collectAsState()
     val trusted by container.safetyStore.trusted.collectAsState()
     val accessApps = remember(state.generation) { container.accessWatch.all() }
+    val setupProgress by container.setupStore.progress.collectAsState()
     OptionsScreen(
+        setupSkipped = setupProgress.skipped.toList(),
+        onSetupStep = {
+            container.setupStore.update(setupProgress.again())
+            onSetup()
+        },
+        onSetupAgain = {
+            container.setupStore.update(setupProgress.again())
+            onSetup()
+        },
         state = state,
         accessApps = accessApps,
         trustedApps = trusted,
