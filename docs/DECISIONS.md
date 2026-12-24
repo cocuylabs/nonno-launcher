@@ -921,3 +921,11 @@ Decisiones de JC del 2026-12-24.
   - Reemplaza «de pago en Play, sin compras dentro de la app» (`DECISIONS.md`, 2026-12-03 y 2026-12-07; `SCOPE.md`).
   - Pasar a gratis es irreversible.
   - Riesgo abierto: la librería de pagos de Play podría agregar el permiso de Internet. Se comprueba antes de seguir (plan 020, paso 2).
+
+## 2026-12-24 — El ajuste «Color» y el inicio centrado
+
+Decisiones de JC del 2026-12-24, al pasar el kit a Tonal profundo (plan 019, paso 1).
+
+- **El ajuste se llama «Color»**, con la ayuda «Por ejemplo, los botones del inicio.» Era lo único abierto del plan 019. «Color principal» era más largo, y «Color de los botones» no era exacto: también cambian el interruptor, lo elegido y el botón principal.
+- **El reloj y los botones de cada día van centrados.** JC, al ver el kit: «está feo que no vayan centradas las cosas». El medallón y el nombre van al centro del botón, y el reloj al centro de la pantalla. Corrige «nombre a la izquierda» de la dirección Tonal profundo (D1). Las filas tranquilas (Espacio, Ayuda) y la banda del inicio siguen como filas: el ícono y el nombre a la izquierda, con el chevron.
+- **Medido, para que JC decida:** Teléfono (crema sobre el verde `#0A6B3F`) da 6,4:1. Pasa AAA como texto grande, pero no el 7:1 que pide D4 para los seis colores. El verde es fijo (D3), así que no se cambió.

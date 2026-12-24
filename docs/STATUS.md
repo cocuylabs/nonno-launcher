@@ -18,7 +18,7 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 
 ## En curso
 
-Nada en código. Lo siguiente es el [plan 019](../plans/019-design-system-tonal.md) (design system Tonal y color configurable; el kit primero, revisado por JC), después el [018](../plans/018-base-de-integracion.md) (base de integración), el [020](../plans/020-prueba-gratis.md) (prueba gratis de 7 días) y el [001](../plans/001-rechazar-numeros.md) (rechazar números). La exploración del diseño está en el lienzo «Nonno · Pasada al design system».
+El [plan 019](../plans/019-design-system-tonal.md) (Tonal profundo y color configurable). **Paso 1 hecho:** el kit de `design/system/` y el design system publicado «Nonno Launcher Design System» están en Tonal profundo con los seis colores. **Espera la revisión de JC** antes de tocar el código de UI (`INTEGRATION.md` §3). Después el [018](../plans/018-base-de-integracion.md) (base de integración), el [020](../plans/020-prueba-gratis.md) (prueba gratis de 7 días) y el [001](../plans/001-rechazar-numeros.md) (rechazar números). La exploración del diseño está en el lienzo «Nonno · Pasada al design system».
 
 ## Falta (abierto)
 

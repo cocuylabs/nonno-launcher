@@ -1,6 +1,6 @@
 # Plan 019 — Design system Tonal profundo y color principal configurable
 
-**Estado: POR HACER (siguiente).** Va **primero**, antes del plan 018 (JC, 2026-12-24): así las capturas de referencia del 018 nacen con el aspecto nuevo. Sale en su propia versión.
+**Estado: EN CURSO** (desde el 2026-12-24; paso 1, el kit, publicado y esperando la revisión de JC). Va **primero**, antes del plan 018 (JC, 2026-12-24): así las capturas de referencia del 018 nacen con el aspecto nuevo. Sale en su propia versión.
 
 ## Por qué
 
@@ -23,6 +23,8 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 | D3 | **Quedan fijos el verde de Teléfono, el rojo de Necesito ayuda y el ámbar del aviso**, sólidos y con el texto en crema, porque su color dice algo. Ningún color principal es verde, rojo ni amarillo | JC, 2026-12-24 |
 | D4 | **Una lista medida, no un selector libre:** todo texto pasa 7:1 sobre su fondo, en claro y en oscuro, y todo borde pasa 3:1 | JC, 2026-12-24 |
 | D5 | Va antes del plan 018 | JC, 2026-12-24 |
+| D6 | **El ajuste se llama «Color»**, con la ayuda «Por ejemplo, los botones del inicio.» (era el Abierto) | JC, 2026-12-24 |
+| D7 | **El reloj y los botones de cada día van centrados** (el medallón arriba y el nombre debajo, al centro). Corrige «nombre a la izquierda» de D1. Las filas tranquilas y la banda siguen como filas, alineadas a la izquierda con su chevron | JC, 2026-12-24, al revisar el kit |
 
 ## Los colores (medidos con WCAG 2.2)
 
@@ -44,10 +46,10 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 ## Cómo se ve Tonal profundo (del lienzo)
 
 - **Botones del inicio (Básico):**
-  - **De cada día:** fondo en el tono, borde de 2 dp en el color pleno, medallón de 48 en el color con el ícono en crema, nombre en la tinta, 24 negrita alineado a la izquierda. Radio 28, alto mínimo 132.
+  - **De cada día:** fondo en el tono, borde de 2 dp en el color pleno, medallón de 48 en el color con el ícono en crema, nombre en la tinta, 24 negrita. El medallón y el nombre van centrados (D7). Radio 28, alto mínimo 132.
   - **Teléfono:** relleno sólido de acción.
   - **Necesito ayuda:** relleno sólido de peligro.
-- **Reloj:** 84/88 SemiBold, con cifras tabulares y un poco menos de espacio entre letras. El día va en el color, 26 SemiBold. La fecha va en secundario, 22.
+- **Reloj:** centrado (D7), 84/88 SemiBold, con cifras tabulares y un poco menos de espacio entre letras. El día va en el color, 26 SemiBold. La fecha va en secundario, 22.
 - **Filas tranquilas** (Espacio, Ayuda): sin relleno, borde neutro de 2 dp, radio 20, alto 72, ícono en el color y chevron.
 - **Ajustes:** el fondo de la página en el contenedor crema (`#F3ECDC`), las tarjetas en crema y radio 24. El interruptor con la pista en el color y la palabra del estado debajo.
 - **Banda del inicio** (aviso): tono ámbar (`#FFF4D6`), borde neutro, marca «!» ámbar y el botón en el color.
@@ -89,6 +91,15 @@ Pasa `SCOPE.md` por la regla 1 (el familiar elige cómo se ve el teléfono de su
 - Lista de `docs/INTEGRATION.md` §4.
 - Con los papás de JC: ¿reconocen los botones igual de rápido que antes?
 
+## Medido al pasar el kit (2026-12-24)
+
+- Los seis colores cumplen la tabla de arriba: el nombre sobre el tono da de 7,1 a 7,4:1, crema sobre el tono oscuro de 8,0 a 8,5:1 y crema sobre el pleno de 8,7 a 10,9:1.
+- **Tono suave** (nuevo, para lo elegido, la nota info y «En orden»): el color al 10 % sobre crema y al 16 % sobre noche. La tinta sobre él da 11:1 o más y la crema en oscuro 11,7:1 o más.
+  - Petróleo `#E7EBE7` / `#23374B`; Marino `#E9E9E7` / `#28364D`; Índigo `#EBE9EB` / `#2A344D`; Ciruela `#EFE7E6` / `#31334A`; Cacao `#F0E9E0` / `#323540`; Grafito `#EBE9E4` / `#2C3749`.
+  - En oscuro, «Elegido» va en crema: el color oscuro sobre el tono suave queda bajo 7:1 en Índigo y Marino.
+- **Teléfono** (crema sobre `#0A6B3F`) da **6,4:1**. Es un color fijo (D3): pasa AAA como texto grande (24 negrita), no 7:1. Queda anotado; JC decide si se oscurece el verde.
+- **El borde neutro `#878C99`** da 3,3:1 sobre crema pero **2,9:1 sobre el contenedor** `#F3ECDC`. Por eso en Ajustes las tarjetas no llevan borde, y la banda y las filas tranquilas van sobre crema.
+
 ## Abierto
 
-- **El nombre del ajuste:** «Color» o «Color principal». Propuesta: «Color», con el ejemplo «Por ejemplo, los botones del inicio».
+Nada. El nombre del ajuste quedó en «Color» (D6).
