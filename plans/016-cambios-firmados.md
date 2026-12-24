@@ -1,6 +1,6 @@
 # Plan 016 — Cambios firmados a distancia
 
-**Estado: POR HACER.** Va después del 015 (`docs/ROADMAP.md`). Es la idea 19 del 2026-12-24 (el «paquete de cambios firmado» de v1.1, `DECISIONS.md`, 2026-12-03).
+**Estado: LISTO PARA PUBLICAR** como 0.20.0 (`versionCode` 20), 2026-12-24. Falta lo de JC (ver «Resultado»). Va después del 015 (`docs/ROADMAP.md`). Es la idea 19 del 2026-12-24 (el «paquete de cambios firmado» de v1.1, `DECISIONS.md`, 2026-12-03).
 
 ## Por qué
 
@@ -52,6 +52,28 @@ Pasa `SCOPE.md` por la regla 1 (JC lo pide para sus papás) y la 2.
 - Dos emuladores emparejados: mandar cada tipo de cambio, repetir un enlace, un enlace vencido, uno alterado.
 - Lista de `INTEGRATION.md` §4.
 - JC desde Chile con sus papás en EE. UU.
+
+## Resultado (0.20.0, 2026-12-24)
+
+**Hecho:**
+- `remote/ChangeLinks.kt`, puro y probado (`ChangeLinksTest`): `nonno://change` con tipo, valor, nombre, contador, vencimiento y firma HMAC-SHA256 con el secreto del emparejamiento. Cada campo va codificado antes de firmar, así ningún valor puede correr a los demás. Se rechaza: otro secreto, cualquier campo alterado, un enlace ya usado o más viejo que el último aceptado, uno vencido (dura una semana), uno «del futuro», y datos rotos (un número que no es E.164, un paquete mal escrito, un favorito sin nombre).
+- **El contador es la hora en que el familiar armó el enlace:** el teléfono de la persona guarda el último aceptado y no acepta uno igual o anterior. No hace falta guardar nada en el teléfono del familiar.
+- `ChangeLinkActivity`: «Tu familiar quiere: Agregar a Ana María (+1 650 555 0101) a Favoritos» con «Aceptar» y «No» (D3). Nada cambia antes de Aceptar. Aplica con las mismas llamadas que usan sus pantallas de Ajustes (paso 4).
+- Primera lista (D4): volver a aceptar, silenciar o rechazar un número, agregar o quitar un favorito, permitir una app nueva. Ocultar una app no entró.
+- Teléfono del familiar: Ajustes → Llamadas → «Mandar un cambio» (junto a «Mandar el enlace de entrega»).
+- Teléfono de la persona: Ajustes → Familia → «Recibir cambios de tu familiar» (encendido) con los últimos 10 cambios aceptados.
+
+**Comprobado en emulador** (con un secreto de prueba y el enlace firmado desde un script con el mismo HMAC): aceptar un favorito lo guarda; abrir el mismo enlace otra vez, o uno alterado, dice que no cambió nada.
+
+**No hecho:** ocultar una app; el diseño en el kit; la prueba con dos teléfonos emparejados.
+
+**Riesgo a comprobar en teléfono real:** WhatsApp no convierte `nonno://` en un enlace que se toca (pasa lo mismo con el enlace de la entrega). Si no se puede tocar, hará falta un enlace `https` que abra Nonno (App Links con una página en cocuylabs.xyz).
+
+**Las 15 reglas:** 1 (una frase por cambio, con el número o la app a la vista); 6 (datos rotos se rechazan en la puerta); 8 (solo cambios que se deshacen en Ajustes); 9 (sin el secreto la firma no vale; la persona acepta cada uno); 10 (el enlace solo viaja si el familiar lo manda); 14 (tres idiomas).
+
+**Le toca a JC:**
+1. Probar con dos teléfonos emparejados, por WhatsApp: ¿el enlace se puede tocar?
+2. El AAB de 0.20.0 y `changelogs/20.txt`.
 
 ## Abierto
 

@@ -1043,3 +1043,10 @@ Decisiones de JC del 2026-12-24.
 - La persona siempre toca Enviar; el resumen lleva solo conteos.
 - El resumen comparte la banda del aviso diario y sale a la misma hora (o a las 10).
 - Las opciones del catálogo pueden llevar un texto con valor (`FeatureOption.text`), para mostrar horas en el formato del teléfono.
+
+## 2026-12-24 — 0.20.0: cambios firmados a distancia (plan 016)
+
+- El contador contra repeticiones es la hora en que se armó el enlace; el teléfono de la persona guarda el último aceptado.
+- El enlace dura una semana. Los campos se codifican antes de firmar.
+- Primera lista: números (aceptar, silenciar, rechazar), favoritos (agregar, quitar) y permitir una app. Ocultar una app queda para después.
+- Pendiente de comprobar: si WhatsApp deja tocar un enlace `nonno://` (también afecta al de la entrega).

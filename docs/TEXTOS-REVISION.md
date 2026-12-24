@@ -801,3 +801,9 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `checkin_message`: Estoy bien. (Nonno)
 - `summary_question`, `summary_message` y los plurales `summary_unknown` / `_warned` / `_quieted` / `_apps`
 - `checkin_title`, `checkin_body`, `summary_title`, `summary_body`, `summary_off`
+
+## Cambios firmados (0.20.0, plan 016)
+
+- `change_from_helper`: Tu familiar quiere:
+- `change_accept_number` / `_silence_number` / `_reject_number` / `_add_favorite` / `_remove_favorite` / `_allow_app`
+- `change_bad`, `change_off`, `change_done`, `change_send_body`, `change_share_body`, `changes_title`, `changes_body`
