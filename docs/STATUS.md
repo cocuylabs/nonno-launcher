@@ -24,7 +24,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 020](../plans/020-prueba-gratis.md), puente 0.6.0 LISTO PARA PUBLICAR;** el resto bloqueado en el paso 2 (¿la compra funciona sin permiso de Internet?), espera a JC.
 - **[Plan 001](../plans/001-rechazar-numeros.md), LISTO PARA PUBLICAR como 0.7.0:** silenciar o rechazar número por número, con nota. Falta la prueba en teléfonos reales y una pregunta de JC.
 - **[Plan 004](../plans/004-estado-del-telefono.md), LISTO PARA PUBLICAR como 0.8.0:** el estado del teléfono en la banda del inicio.
-- Lo siguiente es el [021](../plans/021-foto-de-la-familia.md) (la foto de la familia).
+- **[Plan 021](../plans/021-foto-de-la-familia.md): 0.9.0 LISTO PARA PUBLICAR** (las tres maneras, la foto en grande, la pantalla de bloqueo); falta el carrusel.
+- Lo siguiente es el [005](../plans/005-asistente-de-configuracion.md) (asistente de la primera configuración).
 
 ## Falta (abierto)
 

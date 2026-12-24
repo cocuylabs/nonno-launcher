@@ -979,3 +979,9 @@ Decisiones de JC del 2026-12-24.
 - **«Sin señal» es solo el modo avión:** no se mide la señal (regla 11). **Batería: 15 %, sin cargar.** Las dos, propuestas del plan tomadas por defecto.
 - **«Sin datos ni Wi-Fi» espera a JC:** pide el permiso `ACCESS_NETWORK_STATE`.
 - **Nonno no cambia el modo avión ni No molestar:** abre sus ajustes. Solo vuelve a poner el timbre, si Android lo deja.
+
+## 2026-12-24 — 0.9.0: la foto de la familia (plan 021, sin el carrusel)
+
+- **Tres maneras y la foto en grande**, como decidió JC. **Con la foto en su marco, «Necesito ayuda» siempre queda entre los 4 botones** (regla 1): una decisión tomada al hacerlo, para que el marco nunca esconda la ayuda.
+- **La pantalla de bloqueo usa `SET_WALLPAPER`**, nombrado en el plan. Apagarla o quitar la foto vuelve al fondo de fábrica, porque Nonno no puede leer el fondo anterior sin un permiso delicado. `PRIVACY.md` lo dice.
+- **El carrusel espera** las preguntas del Abierto (máximo de fotos, frecuencia por defecto).

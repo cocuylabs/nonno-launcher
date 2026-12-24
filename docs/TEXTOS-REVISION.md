@@ -730,3 +730,11 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `notice_battery_title` / `_status`: Queda poca batería. / Conecta el cargador.
 - `notices_body`: Salen en el inicio, uno a la vez, con el botón que los arregla.
 - `notice_airplane_limit`: Nonno ve el modo avión. No mide la señal.
+
+## La foto de la familia (0.9.0, plan 021)
+
+- `photo_place_title` / `_body`: Dónde va la foto / Detrás de todo, arriba en su marco, o en un círculo junto al reloj. En el marco o junto al reloj, un toque la muestra en grande.
+- `photo_place_background` / `_frame` / `_clock`: De fondo / Arriba, en su marco / Junto al reloj
+- `photo_place_frame_limit`: Con la foto arriba, el inicio muestra los primeros 4 botones. Los eliges en Botones del inicio. El Clásico la pone junto al reloj.
+- `photo_lock_title` / `_body`: Ponerla también en la pantalla de bloqueo / Cambia el fondo de la pantalla de bloqueo del teléfono, no solo el de Nonno. Al apagarlo vuelve al fondo de fábrica del teléfono.
+- `photo_open`: Ver la foto en grande

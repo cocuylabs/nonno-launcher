@@ -15,7 +15,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | EN CURSO (puente 0.6.0 listo; bloqueado en el paso 2, espera a JC) |
 | 4 | [001](001-rechazar-numeros.md) | Rechazar números: silenciar o rechazar, número por número, con una nota | Llamadas | LISTO PARA PUBLICAR (0.7.0) |
 | 5 | [004](004-estado-del-telefono.md) | El estado del teléfono en el inicio: silencio, señal, batería | Accesibilidad | LISTO PARA PUBLICAR (0.8.0) |
-| 6 | [021](021-foto-de-la-familia.md) | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | Accesibilidad | POR HACER |
+| 6 | [021](021-foto-de-la-familia.md) | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | Accesibilidad | EN CURSO (0.9.0 listo: maneras, foto en grande, bloqueo; falta el carrusel) |
 | 7 | [005](005-asistente-de-configuracion.md) | Asistente de la primera configuración e información de emergencia | Familiar | POR HACER |
 | 8 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | POR HACER |
 | 9 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | POR HACER |

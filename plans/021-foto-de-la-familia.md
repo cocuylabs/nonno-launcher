@@ -1,6 +1,6 @@
 # Plan 021 — La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo
 
-**Estado: POR HACER.** Propuesta de orden: después del 004, porque es corto y la persona lo nota de inmediato (`docs/ROADMAP.md`). Necesita el plan 019, que deja la foto de fondo en Tonal profundo. Sale en su propia versión.
+**Estado: EN CURSO.** Las tres maneras, la foto en grande y la pantalla de bloqueo están LISTAS PARA PUBLICAR como 0.9.0 (`versionCode` 9), 2026-12-24. Falta el carrusel (D6): ver «Estado del trabajo».
 
 ## Por qué
 
@@ -78,6 +78,21 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
 - Actualizar sobre la versión anterior con una foto de fondo: queda en F1.
 - Lista de `docs/INTEGRATION.md` §4.
 - Con los papás de JC: la foto de la nieta, en las tres maneras.
+
+## Estado del trabajo (2026-12-24)
+
+**Hecho (0.9.0):**
+- `PhotoPlace` (fondo, marco, junto al reloj), guardado en `FamilySettings` (`photo_place`). La primera vez se decide solo: quien ya tenía foto de fondo queda en F1 y el resto en F3 (D3, regla 13; `PhotoPlaceTest`).
+- F3: un círculo de 120 con borde de 3 dp en el color, a la izquierda del reloj, en el Básico y en el Clásico. F2: la foto arriba en su marco (radio 28, borde en el color) con el reloj en su placa adentro; la grilla deja los primeros 4 botones, y **«Necesito ayuda» siempre queda entre ellos** (regla 1; si estaba más abajo, toma el cuarto lugar). El Clásico pone F2 junto al reloj.
+- La foto en grande (`PhotoScreen`, ruta `PhotoKey`): un toque en F2 o F3, Volver fijo arriba; para TalkBack la foto es un botón «Ver la foto en grande».
+- La pantalla de bloqueo (D2): `SET_WALLPAPER` (permiso normal, sin diálogo), `FamilyPhoto` y `LockScreenPhoto`. Elegir otra foto la cambia también ahí; quitar la foto, o apagar la opción, vuelve al fondo de fábrica del teléfono, y la fila lo dice. Si el teléfono no deja, la fila lo explica y nada cambia (regla 6).
+- Ajustes → Inicio y apariencia: «Dónde va la foto» (opciones, junto al reloj por defecto) y «Ponerla también en la pantalla de bloqueo» (apagado), en el catálogo con «Así se ve».
+- Probado en emulador: F3, F2 (con «Necesito ayuda» adentro) y la foto en grande con Volver.
+
+**Pendiente:**
+- **El carrusel (D6)**: varias fotos, «Cambiar la foto» y «Anterior»/«Siguiente» en la vista grande. Espera las dos preguntas del Abierto (máximo de fotos y frecuencia por defecto) y su diseño en el kit.
+- La pantalla de bloqueo no se probó en el emulador (cambia el fondo real del teléfono): probarla en un teléfono de verdad.
+- El paso del asistente (plan 005).
 
 ## Abierto
 
