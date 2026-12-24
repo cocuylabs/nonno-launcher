@@ -1,0 +1,2 @@
+• Is this a scam?: five yes-or-no questions to check a call or a message. Always in Help, and as a home button if the helper shows it.
+• Scam of the week: a common scam in two sentences on the home band, when nothing else needs attention. It changes every Monday and can be turned off in Settings → Safety.
