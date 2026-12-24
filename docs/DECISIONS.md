@@ -959,3 +959,9 @@ Decisiones de JC del 2026-12-24.
 - **La banda del inicio es una pieza** (`HomeBanner`), con la prioridad fija de `BannerSlot`: los planes 004, 010, 015, 020 y 006 ya tienen su lugar reservado y no pueden chocar.
 - **Las capturas corren en Robolectric con el SDK 34**, porque el 36 pide Java 21 y el proyecto compila con 17. Subir el JDK queda para cuando haga falta.
 - Roborazzi 1.81.0 y Robolectric 4.18.1, solo en las pruebas (aprobadas en el plan).
+
+## 2026-12-24 — 0.6.0: la versión puente de la prueba gratis (plan 020)
+
+- **0.6.0 marca como comprado a quien ya pagó** (plan 020, paso 1). Mientras Nonno se vende por adelantado (`PAID_UPFRONT`), cada instalación queda como comprada. Nada cambia en el teléfono.
+- **La librería de pagos no entra todavía.** Podría traer el permiso de Internet (regla 10, `SCOPE.md`); se prueba primero en un teléfono real (paso 2). Hasta entonces, el plan 020 queda bloqueado después del puente.
+- **Ante la duda, comprado** (`TrialRules`): sin fecha de inicio, con el reloj antes del inicio o con un valor corrupto, nada se bloquea.

@@ -1,6 +1,6 @@
 # Plan 020 — Prueba gratis de 7 días y compra única
 
-**Estado: POR HACER.** Propuesta de orden: después del 018 y antes del 001 (`docs/ROADMAP.md`). JC puede adelantarlo. Sale en su propia versión, y antes necesita una versión de pago puente (paso 1).
+**Estado: EN CURSO** (desde el 2026-12-24). El paso 1 (versión puente 0.6.0) está LISTO PARA PUBLICAR, y los pasos 4 y 5 están hechos. **Bloqueado en el paso 2:** espera a JC (ver «Estado del trabajo»). Propuesta de orden: después del 018 y antes del 001 (`docs/ROADMAP.md`). JC puede adelantarlo. Sale en su propia versión, y antes necesita una versión de pago puente (paso 1).
 
 ## Por qué
 
@@ -42,6 +42,20 @@ Hoy Nonno es de pago en Play (US$2,39 en EE. UU.). Una familia tiene que comprar
 8. **Pasar la ficha a gratis** en Play Console **(JC)**. Es irreversible: una app gratis no vuelve a ser de pago sin otra ficha. Actualizar la ficha («Prueba gratis de 7 días»), el aviso de compras dentro de la app, «Seguridad de los datos», `PRIVACY.md`, `TERMS.md` y las páginas de cocuylabs.xyz.
 9. **Quien ya compró:** queda como comprado por el paso 1. A quien reinstale, se le da un código de promoción de Play Console.
 10. **Docs:** `SCOPE.md` (Distribución y precio), `CLAUDE.md` (sabores), `docs/FEATURES.md`, `docs/INTEGRATION.md` (prioridad de la banda), `store-listing/`, entrada en `DECISIONS.md`.
+
+## Estado del trabajo (2026-12-24)
+
+**Hecho:**
+- **Paso 1, versión puente 0.6.0** (`versionCode` 6): `TrialStore` guarda la fecha de la primera apertura y, mientras `BuildConfig.PAID_UPFRONT` es `true` (hoy, en los dos sabores), marca el teléfono como comprado. Quien instale cualquier versión de pago desde 0.6.0 queda comprado para siempre. No cambia nada visible.
+- **Paso 4:** `TrialRules`, pura y probada (`TrialRulesTest`): días que quedan, cuándo se bloquea cambiar ajustes, la frecuencia de la banda (diaria desde 3 días antes hasta 2 semanas después, después semanal), el reloj atrasado o adelantado. Ante la duda, comprado: sin fecha, con el reloj antes del inicio o con un valor corrupto, nada se bloquea.
+- **Paso 5:** cada función del catálogo declara `AfterTrial` (`LOCKED`, `MIXED` o `FREE`), y `FeatureCatalogTest` comprueba que nada que deshace algo (volver a aceptar un número, quitar una app, desemparejar, quitar la foto, cambiar el PIN) queda bloqueado. `docs/FEATURES.md` lo muestra.
+- `BannerSlot.TRIAL` ya tiene su lugar (7), por encima de la tarjeta de la semana.
+
+**Bloqueado, espera a JC:**
+- **Paso 2:** la librería de pagos de Play podría agregar `INTERNET` y `ACCESS_NETWORK_STATE`. Para saber si la compra funciona quitándolos hay que probar en un teléfono real con una compra de prueba. Toca la regla 10 y `SCOPE.md`, así que no se agregó la librería.
+- **Pasos 3 y 8:** el producto único en Play Console y pasar la ficha a gratis, que es irreversible. Son de JC.
+- **Pasos 6 y 7** (la banda, el estado en Ajustes y Acerca de, el bloqueo en pantalla, los recordatorios en el teléfono del familiar) esperan a que se resuelva el paso 2: sin compra posible, no hay que mostrar «Comprar Nonno».
+- Para pasar a gratis: `PAID_UPFRONT` a `false` en `play`, solo en la versión que sale junto con la ficha gratis.
 
 ## Reglas en riesgo
 
