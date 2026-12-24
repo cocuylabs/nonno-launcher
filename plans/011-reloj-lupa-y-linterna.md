@@ -1,6 +1,6 @@
 # Plan 011 — Reloj con el momento del día, lupa y linterna
 
-**Estado: POR HACER.** Va después del 010 (`docs/ROADMAP.md`). Junta las ideas 14 (reloj) y 15 (lupa y linterna) del 2026-12-24.
+**Estado: EN CURSO** (2026-12-24). El momento del día y la linterna están LISTOS PARA PUBLICAR como 0.16.0 (`versionCode` 16); la lupa espera a que JC apruebe CameraX. Va después del 010 (`docs/ROADMAP.md`). Junta las ideas 14 (reloj) y 15 (lupa y linterna) del 2026-12-24.
 
 ## Por qué
 
@@ -51,6 +51,25 @@ Pasa `SCOPE.md` por la regla 1.
 - Pruebas, lint y los release de los dos sabores.
 - En emulador y en un teléfono real (el emulador no tiene flash).
 - Lista de `INTEGRATION.md` §4.
+
+## Resultado parcial (0.16.0, 2026-12-24)
+
+**Hecho:**
+- `clock/DayPart.kt`, puro y probado: madrugada (0–6), mañana (6–12), tarde (12–19), noche (19–24).
+- **El momento del día va junto al día de la semana, no en una línea aparte:** «Jueves por la tarde». Dice lo mismo y no le quita alto al inicio (decidido al hacerlo; JC confirma). Nace encendido en los dos inicios (propuesta del Abierto), con interruptor y «Así se ve» en Ajustes → Inicio y apariencia.
+- Linterna: `home/Torch.kt` con `CameraManager.setTorchMode`, sin permiso de cámara. Botón del inicio que **empieza oculto** (`HomeTiles.OPTIONAL`, D2); dice «Linterna encendida» cuando lo está, sigue a la linterna del panel rápido y se apaga sola a los 10 minutos. Sin flash, el botón no se dibuja.
+
+**No hecho:** la lupa (paso 3): necesita CameraX, una dependencia nueva que JC no aprobó. El diseño en el kit.
+
+**Comprobado en emulador:** «Thursday afternoon» en el reloj. La linterna no se puede probar en el emulador (no tiene flash): falta en un teléfono real.
+
+**Las 15 reglas:** 6 (sin flash no hay botón; el cambio de la linterna que falla no cambia el texto); 12 (botones con texto, sin gestos); 13 (los botones nuevos empiezan ocultos; el momento del día sí cambia el reloj al actualizar, ver pregunta); 14 (tres idiomas); 15 (D2).
+
+**Le toca a JC:**
+1. Aprobar o no CameraX para la lupa.
+2. Confirmar «Jueves por la tarde» en la misma línea y que nace encendido para quien actualiza.
+3. Probar la linterna en un teléfono real.
+4. El AAB de 0.16.0 y `changelogs/16.txt`.
 
 ## Abierto
 

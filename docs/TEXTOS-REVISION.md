@@ -778,3 +778,8 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `medicine_taken`: Ya la tomé
 - `medicines_body`, `medicines_limit` (Nonno recuerda; no puede saber si se tomó), `medicines_name_hint`
 - `remove_yes` / `remove_no`: Sí, quitar / No
+
+## Momento del día y linterna (0.16.0, plan 011)
+
+- `day_part_early` / `_morning` / `_afternoon` / `_night`: {día} de madrugada / por la mañana / por la tarde / por la noche
+- `day_part_title`, `day_part_body`, `tile_torch`, `tile_torch_on`

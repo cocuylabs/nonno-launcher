@@ -1020,3 +1020,9 @@ Decisiones de JC del 2026-12-24.
 - Dos alarmas inexactas por recordatorio (ventana de 10 minutos y otra en reposo), sin `SCHEDULE_EXACT_ALARM`: la de reposo sola puede llegar una hora tarde.
 - La banda dura una hora; después se va sola. Horas comunes como interruptores, sin selector de reloj.
 - Quitar algo de una lista pide confirmación con `ConfirmRemove`; Favoritos también.
+
+## 2026-12-24 — 0.16.0: el momento del día y la linterna (parte del plan 011)
+
+- «Jueves por la tarde» en la línea del día, no en una línea aparte; nace encendido.
+- La linterna es un botón opcional que empieza oculto y se apaga sola a los 10 minutos.
+- La lupa espera: CameraX no está aprobada.
