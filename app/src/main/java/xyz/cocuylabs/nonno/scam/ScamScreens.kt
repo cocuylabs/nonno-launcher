@@ -22,6 +22,7 @@ import xyz.cocuylabs.nonno.family.MessageIntents
 import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.InfoNote
+import xyz.cocuylabs.nonno.ui.ListenButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -81,6 +82,17 @@ internal fun ScamCheckScreen(
                 ScamCheck.Result.SIGNS -> DisclaimerNote(stringResource(R.string.scam_result_signs))
                 ScamCheck.Result.NO_SIGNS_SEEN -> InfoNote(explanation = stringResource(R.string.scam_result_none))
             }
+            ListenButton(
+                stringResource(
+                    if (ScamCheck.result(answers) ==
+                        ScamCheck.Result.SIGNS
+                    ) {
+                        R.string.scam_result_signs
+                    } else {
+                        R.string.scam_result_none
+                    },
+                ),
+            )
             if (helperE164 != null) CallHelperButton(helperE164)
         }
     }
@@ -113,6 +125,7 @@ internal fun ScamCardScreen(
         )
         ScreenHeader(stringResource(title))
         Text(stringResource(body), style = NonnoType.body)
+        ListenButton(stringResource(title) + ". " + stringResource(body))
     }
 }
 

@@ -25,6 +25,7 @@ import xyz.cocuylabs.nonno.family.PhoneRole
 import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.InfoNote
+import xyz.cocuylabs.nonno.ui.ListenButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.OptionGroup
 import xyz.cocuylabs.nonno.ui.ScreenHeader
@@ -131,6 +132,15 @@ internal fun MessageResult(risk: MessageRisk) {
             risk.reasons.forEach { Text("• " + stringResource(reasonText(it)), style = NonnoType.body) }
         }
     }
+    val summary =
+        when (risk.level) {
+            RiskLevel.RED -> R.string.message_result_red
+            RiskLevel.ORANGE, RiskLevel.YELLOW -> R.string.message_result_orange
+            RiskLevel.GREEN -> R.string.message_result_none
+        }
+    ListenButton(
+        (listOf(stringResource(summary)) + risk.reasons.map { stringResource(reasonText(it)) }).joinToString(" "),
+    )
 }
 
 private fun reasonText(reason: MessageReason): Int =

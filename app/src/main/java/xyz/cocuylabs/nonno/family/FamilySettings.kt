@@ -13,6 +13,7 @@ import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
+import xyz.cocuylabs.nonno.ui.ReadAloud
 import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
 import xyz.cocuylabs.nonno.ui.theme.TextSize
 
@@ -51,6 +52,7 @@ class FamilySettings(
     private val _photoPlace = MutableStateFlow(PhotoPlace.CLOCK)
     private val _photoOnLockScreen = MutableStateFlow(prefs.getBoolean(KEY_PHOTO_LOCK, false))
     private val _weeklyCard = MutableStateFlow(prefs.getBoolean(KEY_WEEKLY_CARD, true))
+    private val _readAloud = MutableStateFlow(ReadAloud.fromName(prefs.getString(KEY_READ_ALOUD, null)))
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
@@ -82,6 +84,7 @@ class FamilySettings(
     /** Plan 021: the same photo on the phone's lock screen. Off until the helper turns it on. */
     val photoOnLockScreen: StateFlow<Boolean> = _photoOnLockScreen.asStateFlow()
     val weeklyCard: StateFlow<Boolean> = _weeklyCard.asStateFlow()
+    val readAloud: StateFlow<ReadAloud> = _readAloud.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
@@ -104,6 +107,11 @@ class FamilySettings(
     fun setPhotoOnLockScreen(on: Boolean) {
         prefs.edit { putBoolean(KEY_PHOTO_LOCK, on) }
         _photoOnLockScreen.value = on
+    }
+
+    fun setReadAloud(mode: ReadAloud) {
+        prefs.edit { putString(KEY_READ_ALOUD, mode.name) }
+        _readAloud.value = mode
     }
 
     fun setWeeklyCard(on: Boolean) {
@@ -403,5 +411,6 @@ class FamilySettings(
         private const val KEY_PHOTO_PLACE = "photo_place"
         private const val KEY_PHOTO_LOCK = "photo_lock_screen"
         private const val KEY_WEEKLY_CARD = "weekly_card"
+        private const val KEY_READ_ALOUD = "read_aloud"
     }
 }

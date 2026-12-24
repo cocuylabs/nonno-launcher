@@ -33,8 +33,11 @@ import xyz.cocuylabs.nonno.scam.MessageRiskScorer
 import xyz.cocuylabs.nonno.scam.weeklyCardNotice
 import xyz.cocuylabs.nonno.ui.HomeBanner
 import xyz.cocuylabs.nonno.ui.InfoNote
+import xyz.cocuylabs.nonno.ui.ListenButton
+import xyz.cocuylabs.nonno.ui.LocalReadAloud
 import xyz.cocuylabs.nonno.ui.Note
 import xyz.cocuylabs.nonno.ui.NoteTone
+import xyz.cocuylabs.nonno.ui.ReadAloud
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.LocalSystemFontScale
@@ -273,5 +276,16 @@ internal fun SharedMessagePreview(on: Boolean) {
         )
     } else {
         InfoNote(explanation = stringResource(R.string.shared_messages_off))
+    }
+}
+
+@Composable
+internal fun ReadAloudPreview(choice: Int) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalReadAloud provides ReadAloud.entries[choice]) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+            MessageResult(MessageRiskScorer.score("Mira este video bit.ly/abc"))
+            if (choice == 0) InfoNote(explanation = stringResource(R.string.read_aloud_off_note))
+            ListenButton(stringResource(R.string.message_result_orange))
+        }
     }
 }

@@ -688,4 +688,13 @@
     <string name="shared_messages_off">Nonno does not show up in Share.</string>
     <string name="checklist_share_title">Show them how to share a message with Nonno</string>
     <string name="checklist_share_body">1. Keep a finger on the message. 2. Tap Share. 3. Choose «Check with Nonno».</string>
+    <string name="listen">Listen</string>
+    <string name="read_aloud_title">Read aloud</string>
+    <string name="read_aloud_body">Nonno reads its notices with the phone\'s own voice, without internet. Useful for someone who sees little.</string>
+    <string name="read_aloud_off">No</string>
+    <string name="read_aloud_button">Only with the Listen button</string>
+    <string name="read_aloud_auto">Read notices on their own</string>
+    <string name="read_aloud_off_note">No Listen button, and Nonno never speaks.</string>
+    <string name="read_aloud_no_voice">This phone has no voice for this language yet.</string>
+    <string name="read_aloud_voice_settings">Open voice settings</string>
 </resources>

@@ -41,6 +41,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,12 +93,15 @@ import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.LocalNoteDetails
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
+import xyz.cocuylabs.nonno.ui.NonnoVoice
 import xyz.cocuylabs.nonno.ui.OptionGroup
 import xyz.cocuylabs.nonno.ui.OptionsSection
+import xyz.cocuylabs.nonno.ui.ReadAloud
 import xyz.cocuylabs.nonno.ui.ScreenGround
 import xyz.cocuylabs.nonno.ui.StatusChip
 import xyz.cocuylabs.nonno.ui.SwitchRow
 import xyz.cocuylabs.nonno.ui.ValueRow
+import xyz.cocuylabs.nonno.ui.VoiceState
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.dashedBorder
 import xyz.cocuylabs.nonno.ui.features.FeatureCatalog
@@ -144,6 +149,8 @@ internal fun OptionsScreen(
     photoOnLockScreen: Boolean,
     onPhotoOnLockScreen: (Boolean) -> Boolean,
     weeklyCard: Boolean,
+    readAloud: ReadAloud,
+    onReadAloud: (ReadAloud) -> Unit,
     onWeeklyCard: (Boolean) -> Unit,
     onTextSize: (TextSize) -> Unit,
     onDeliveryStart: (DeliveryStart) -> Unit,
@@ -458,6 +465,21 @@ internal fun OptionsScreen(
                                     example = stringResource(R.string.example_photo),
                                 )
                                 HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                            }
+
+                            FeatureCatalog.READ_ALOUD -> {
+                                val context = LocalContext.current
+                                val voice by NonnoVoice.state.collectAsState()
+                                FeatureToggle(feature, readAloud.ordinal) { onReadAloud(ReadAloud.entries[it]) }
+                                if (readAloud != ReadAloud.OFF) {
+                                    LaunchedEffect(Unit) { NonnoVoice.prepare(context) }
+                                    if (voice == VoiceState.NO_VOICE) {
+                                        DisclaimerNote(stringResource(R.string.read_aloud_no_voice))
+                                        ActionRow(stringResource(R.string.read_aloud_voice_settings)) {
+                                            context.tryOpen(NonnoVoice.settingsIntent())
+                                        }
+                                    }
+                                }
                             }
 
                             FeatureCatalog.PHOTO_PLACE -> {

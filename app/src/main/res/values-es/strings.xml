@@ -692,4 +692,13 @@
     <string name="shared_messages_off">Nonno no aparece en Compartir.</string>
     <string name="checklist_share_title">Enséñale a compartir un mensaje con Nonno</string>
     <string name="checklist_share_body">1. Mantener el dedo sobre el mensaje. 2. Tocar Compartir. 3. Elegir «Revisar con Nonno».</string>
+    <string name="listen">Escuchar</string>
+    <string name="read_aloud_title">Leer en voz alta</string>
+    <string name="read_aloud_body">Nonno lee sus avisos con la voz del teléfono, sin internet. Sirve para quien ve poco.</string>
+    <string name="read_aloud_off">No</string>
+    <string name="read_aloud_button">Solo con el botón Escuchar</string>
+    <string name="read_aloud_auto">Leer los avisos solos</string>
+    <string name="read_aloud_off_note">Sin botón Escuchar, y Nonno nunca habla.</string>
+    <string name="read_aloud_no_voice">Este teléfono todavía no tiene voz para este idioma.</string>
+    <string name="read_aloud_voice_settings">Abrir los ajustes de voz</string>
 </resources>

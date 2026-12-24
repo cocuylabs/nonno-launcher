@@ -194,7 +194,7 @@ private fun Context.openEmergencyInfo() {
 
 private const val EMERGENCY_ASSISTANCE = "android.telephony.action.EMERGENCY_ASSISTANCE"
 
-private fun Context.tryOpen(intent: Intent) {
+internal fun Context.tryOpen(intent: Intent) {
     try {
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: ActivityNotFoundException) {

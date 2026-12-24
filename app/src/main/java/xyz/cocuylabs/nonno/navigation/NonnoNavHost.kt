@@ -865,6 +865,7 @@ private fun OptionsRoute(
     val background by container.homeBackground.photo.collectAsState()
     val photoPlace by container.familySettings.photoPlace.collectAsState()
     val photoOnLockScreen by container.familySettings.photoOnLockScreen.collectAsState()
+    val readAloud by container.familySettings.readAloud.collectAsState()
     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
     val pendingApps =
@@ -965,6 +966,8 @@ private fun OptionsRoute(
         onPhotoOnLockScreen = container.familyPhoto::setOnLockScreen,
         weeklyCard = weeklyCard,
         onWeeklyCard = container.familySettings::setWeeklyCard,
+        readAloud = readAloud,
+        onReadAloud = container.familySettings::setReadAloud,
         onCareful = {
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
             onCareful(it)

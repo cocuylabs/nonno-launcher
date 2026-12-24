@@ -139,6 +139,7 @@ internal object FeatureCatalog {
     const val SCAM_CHECK = "scam_check"
     const val WEEKLY_CARD = "weekly_card"
     const val SHARED_MESSAGES = "shared_messages"
+    const val READ_ALOUD = "read_aloud"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -309,6 +310,26 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.MIXED,
                 docName = "Foto de la familia",
                 defaultNote = "Sin foto",
+            ),
+            Feature(
+                READ_ALOUD,
+                SettingsPage.HOME,
+                96,
+                FeatureControl.Choice(
+                    listOf(
+                        FeatureOption(R.string.read_aloud_off),
+                        FeatureOption(R.string.read_aloud_button),
+                        FeatureOption(R.string.read_aloud_auto),
+                    ),
+                    defaultIndex = 0,
+                    preview = { ReadAloudPreview(it) },
+                ),
+                title = R.string.read_aloud_title,
+                explanation = R.string.read_aloud_body,
+                places = emptyList(),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Leer en voz alta",
+                defaultNote = "No",
             ),
             Feature(
                 PHOTO_PLACE,
