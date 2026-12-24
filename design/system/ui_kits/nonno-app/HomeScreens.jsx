@@ -8,9 +8,9 @@ function HomeBasic({ v, go, say, setV }) {
     <div style={{ position: 'absolute', inset: 0 }}>
       <Backdrop placeholder={photo} />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 0', gap: 12 }}>
-        <Clock onPhoto={photo} time="10:42" weekday="Jueves" date="4 de diciembre" />
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 24, paddingBottom: 16 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 8 }}>
+        <Clock onPhoto={photo} time="10:42" weekday="Jueves" date="24 de diciembre" />
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 12 }}>
             {delivery && <Tile label="Entrega hasta las 14:30" status="El teléfono sigue sonando" tone="warning" glyph="delivery" size="wide" onClick={() => go('S-DELIVERY', 'open')} />}
             <Tile label="Teléfono" glyph="phone" tone="action" onClick={sys('Teléfono')} />
             <Tile label="Mensajes" glyph="messages" onClick={sys('Mensajes')} />
@@ -21,7 +21,7 @@ function HomeBasic({ v, go, say, setV }) {
             <Tile label="WhatsApp" onClick={sys('WhatsApp')} />
             <Tile label="Play Store" glyph="store" onClick={() => go('S-EDU', 'play')} />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {!delivery && <Tile label="Espero una entrega" tone="quiet" glyph="delivery" size="row" onClick={() => go('S-DELIVERY')} />}
             <Tile label="Espacio del teléfono" tone="quiet" glyph="storage" size="row" onClick={() => go('S-STORAGE')} />
             {nohelp ? <HelpDoor onClick={() => go('S-PIN', 'enter')} /> : <Tile label="Ayuda" tone="quiet" glyph="help" size="row" onClick={() => go('S-PIN', 'enter')} />}
@@ -59,7 +59,7 @@ function HomeClassic({ v, go, say, setV, forceSheet }) {
     <div style={{ position: 'absolute', inset: 0 }}>
       <Backdrop placeholder={photo} />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 12px', gap: 8 }}>
-        <Clock onPhoto={photo} size="medium" time="10:42" weekday="Jueves" date="4 de diciembre" />
+        <Clock onPhoto={photo} size="medium" time="10:42" weekday="Jueves" date="24 de diciembre" />
         <div onPointerDown={down} onPointerUp={up} onPointerLeave={() => clearTimeout(hold.current)}
           style={{ flex: 1, minHeight: 0, overflowY: drag ? 'hidden' : 'auto', borderRadius: 24, border: '2px ' + (drag ? 'dashed var(--nn-fill-primary)' : 'solid transparent'), padding: 6, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gridAutoRows: 'min-content', gap: '12px 4px', alignContent: 'start', touchAction: 'pan-y' }}>
           {pages[p].length === 0

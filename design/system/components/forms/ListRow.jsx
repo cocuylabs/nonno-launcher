@@ -1,6 +1,6 @@
 import React from 'react';
 const T = (r) => ({ fontFamily: 'var(--nn-font)', fontSize: `var(--nn-${r}-size)`, lineHeight: `var(--nn-${r}-line)`, fontWeight: `var(--nn-${r}-weight)` });
-/** C-ROW. Name, detail, state in words, and a switch or Subir/Bajar/Ocultar/Mostrar buttons. */
+/** C-ROW. Name, detail, state in words, and a switch or Subir/Bajar/Ocultar/Mostrar buttons. Tonal profundo: the buttons are pills with a full-color border. */
 export function ListRow({ title, detail, status, mark, trailing, actions, divider = true }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 0', borderBottom: divider ? '2px solid var(--nn-container)' : 0 }}>
@@ -17,7 +17,7 @@ export function ListRow({ title, detail, status, mark, trailing, actions, divide
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {actions.map((a) => (
             <button key={a.label} type="button" onClick={a.onClick} disabled={a.disabled}
-              style={{ ...T('help'), fontWeight: 700, minHeight: 'var(--nn-touch)', padding: '8px 16px', borderRadius: 'var(--nn-radius-pill)', border: '2px solid ' + (a.danger ? 'var(--nn-text-danger)' : 'var(--nn-outline)'), background: 'transparent', color: a.danger ? 'var(--nn-text-danger)' : 'var(--nn-fg)', cursor: a.disabled ? 'default' : 'pointer', opacity: a.disabled ? 0.4 : 1, whiteSpace: 'nowrap' }}>{a.label}</button>
+              style={{ ...T('help'), fontWeight: 700, minHeight: 'var(--nn-touch)', padding: '8px 16px', borderRadius: 'var(--nn-radius-pill)', border: '2px solid ' + (a.danger ? 'var(--nn-text-danger)' : 'var(--nn-tone-edge)'), background: 'transparent', color: a.danger ? 'var(--nn-text-danger)' : 'var(--nn-on-tone-soft)', cursor: a.disabled ? 'default' : 'pointer', opacity: a.disabled ? 0.4 : 1, whiteSpace: 'nowrap' }}>{a.label}</button>
           ))}
         </div>
       )}

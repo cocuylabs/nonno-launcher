@@ -76,23 +76,30 @@ function HelpScreen({ v, back, go, say }) {
   );
 }
 
-function OptionsScreen({ v, setV, back, go, say }) {
+function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
   const [mode, setMode] = React.useState('basic');
   const [lock, setLock] = React.useState(true);
   const [size, setSize] = React.useState('normal');
   const [theme, setTheme] = React.useState('system');
+  const PALS = [['petroleo', 'Petróleo'], ['marino', 'Marino'], ['indigo', 'Índigo'], ['ciruela', 'Ciruela'], ['cacao', 'Cacao'], ['grafito', 'Grafito']];
+  const swatch = (k) => (
+    <span data-palette={k} aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: 6, borderRadius: 16, background: 'var(--nn-tone)', border: '2px solid var(--nn-tone-edge)' }}>
+      <span style={{ width: 24, height: 24, borderRadius: 999, background: 'var(--nn-medal)' }} />
+      <span style={{ width: 28, height: 6, borderRadius: 3, background: 'var(--nn-on-tone)' }} />
+    </span>
+  );
   const [silence, setSilence] = React.useState(false);
   const [dlv, setDlv] = React.useState('home');
   const tog = (k) => () => setV(v === k ? 'closed' : k);
   return (
-    <F.Screen onBack={back} gap={12}>
+    <F.Screen onBack={back} gap={12} ground="page">
       <F.ScreenHeader>Opciones</F.ScreenHeader>
-      <div style={{ background: 'var(--nn-note-warn-bg)', borderRadius: 24, padding: '8px 16px' }}>
+      <div style={{ background: 'var(--nn-note-warn-bg)', border: '2px solid var(--nn-edge)', borderRadius: 24, padding: '8px 16px' }}>
         <F.Help tone="default"><b>Para revisar</b></F.Help>
         <F.ValueRow title="TikTok espera" value="No está en el inicio" onClick={() => go('S-NEWAPP', 'card')} />
         <F.ValueRow title="Falta Contactos" value="Sin él no se silencia a nadie" onClick={() => setV('status')} />
       </div>
-      <F.Section title="Inicio y apariencia" summary="Básico · texto normal" open={v === 'home'} onToggle={tog('home')}>
+      <F.Section title="Inicio y apariencia" summary={'Básico · texto normal · ' + (PALS.find(([k]) => k === palette) || PALS[0])[1]} open={v === 'home'} onToggle={tog('home')}>
         <F.Choice value={mode} onChange={setMode} options={[{ value: 'basic', label: 'Básico', hint: 'Botones grandes' }, { value: 'classic', label: 'Clásico', hint: 'Íconos y páginas' }]} />
         <F.ValueRow title="Botones del inicio" value="9 botones · Ayuda visible" onClick={() => go('S-TILES')} />
         <F.SwitchRow title="Bloquear íconos del clásico" help="Encendido, los íconos se quedan donde están." checked={lock} onChange={setLock} />
@@ -100,6 +107,9 @@ function OptionsScreen({ v, setV, back, go, say }) {
         <F.Choice value={size} onChange={setSize} options={[{ value: 'normal', label: 'Normal' }, { value: 'l', label: 'Grande' }, { value: 'xl', label: 'Más grande' }, { value: 'xxl', label: 'El más grande' }]} />
         <Label>Tema</Label>
         <F.Choice value={theme} onChange={setTheme} options={[{ value: 'system', label: 'Del teléfono' }, { value: 'light', label: 'Claro' }, { value: 'dark', label: 'Oscuro' }]} />
+        <Label>Color</Label>
+        <F.Help>Por ejemplo, los botones del inicio. Teléfono sigue verde y Necesito ayuda sigue roja.</F.Help>
+        <F.Choice name="Color" value={palette} onChange={setPalette} options={PALS.map(([k, l]) => ({ value: k, label: l, drawing: swatch(k) }))} />
         <F.ValueRow title="Foto del inicio" value="Sin foto. Se queda en este teléfono." onClick={() => say('Abre el selector de fotos.')} />
       </F.Section>
       <F.Section title="Apps" summary="1 app nueva esperando" needsLook open={v === 'apps'} onToggle={tog('apps')}>

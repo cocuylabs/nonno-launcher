@@ -1,7 +1,9 @@
 /**
- * C-TILE — basic home button. Proposal: three weights instead of one —
- * half (two per row, the everyday apps), wide (full row: an urgent or in-progress state),
- * row (72 high, outlined: less urgent things like Espacio del teléfono).
+ * C-TILE — basic home button in Tonal profundo. Three weights:
+ * half (two per row, min 132, radius 28: the everyday apps as a color block with a 48 medallion and the name, centered),
+ * wide (full row: an in-progress state such as the open delivery, drawn like the home band),
+ * row (72 high, radius 20, neutral border, no fill: quiet things like Espacio del teléfono; the mark goes in the main color with a chevron).
+ * primary = the tone of the family's main color; action (Teléfono) and danger (Necesito ayuda) stay solid with a cream medallion.
  * @startingPoint section="Inicio" subtitle="Botón del inicio básico en sus tres pesos" viewport="700x460"
  */
 export interface TileProps {

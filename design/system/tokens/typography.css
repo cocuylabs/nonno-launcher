@@ -1,4 +1,4 @@
-/* Six roles from ui/theme/Type.kt (NonnoType) plus the clock date and icon name.
+/* Six roles from ui/theme/Type.kt (NonnoType) plus the clock (Tonal profundo: 84/88 semibold, the weekday in the main color) and icon name.
    --nn-text-scale is Nonno's own text size (1, 1.25, 1.5, 1.75) on top of the system's. Nothing body-level goes below 20.
    Set it on the phone container: <div data-nn style="--nn-text-scale:1.5">. */
 :root{
@@ -8,8 +8,9 @@
 /* Size tokens are re-declared on any scale container so changing --nn-text-scale there recalculates them
    (a calc() on :root alone resolves once and descendants inherit the fixed value). */
 :root,[data-nn],.nn-root,[data-text-scale]{
---nn-clock-size:calc(72px*var(--nn-text-scale));--nn-clock-line:calc(80px*var(--nn-text-scale));--nn-clock-weight:700;
---nn-date-size:calc(28px*var(--nn-text-scale));--nn-date-line:calc(36px*var(--nn-text-scale));--nn-date-weight:600;
+--nn-clock-size:calc(84px*var(--nn-text-scale));--nn-clock-line:calc(88px*var(--nn-text-scale));--nn-clock-weight:600;--nn-clock-tracking:-.03em;
+--nn-weekday-size:calc(26px*var(--nn-text-scale));--nn-weekday-line:calc(34px*var(--nn-text-scale));--nn-weekday-weight:600;
+--nn-date-size:calc(22px*var(--nn-text-scale));--nn-date-line:calc(30px*var(--nn-text-scale));--nn-date-weight:400;
 --nn-title-size:calc(32px*var(--nn-text-scale));--nn-title-line:calc(40px*var(--nn-text-scale));--nn-title-weight:700;
 --nn-label-size:calc(26px*var(--nn-text-scale));--nn-label-line:calc(34px*var(--nn-text-scale));--nn-label-weight:600;
 --nn-button-size:calc(24px*var(--nn-text-scale));--nn-button-line:calc(30px*var(--nn-text-scale));--nn-button-weight:700;

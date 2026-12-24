@@ -10,5 +10,7 @@ export interface ScreenProps {
   footer?: React.ReactNode;
   children?: React.ReactNode;
   gap?: number;
+  /** bg = cream or night (person screens). page = the settings page: cream container behind cream cards (night in dark). */
+  ground?: 'bg' | 'page';
 }
 export declare function Screen(props: ScreenProps): JSX.Element;

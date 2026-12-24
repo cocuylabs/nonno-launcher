@@ -1,10 +1,12 @@
 const { useState, useEffect } = React;
 const kitTag = { queda: ['Se queda', '#E7E2D6', '#14213D'], cambia: ['Cambia', '#E7F3F8', '#0B4F6C'], funde: ['Se funde', '#FFF4D6', '#5A4300'], nueva: ['Nueva', '#DDF1E6', '#0A6B3F'] };
 
-function KitPhone({ theme, scale, children, onHome, onBack, toast }) {
+const KIT_PALETTES = [['petroleo', 'Petróleo', '#0B4F6C'], ['marino', 'Marino', '#1F3A6B'], ['indigo', 'Índigo', '#3B3B8F'], ['ciruela', 'Ciruela', '#5E2A5C'], ['cacao', 'Cacao', '#6A3B22'], ['grafito', 'Grafito', '#33404F']];
+
+function KitPhone({ theme, palette, scale, children, onHome, onBack, toast }) {
   return (
     <div style={{ width: 384, flex: 'none', background: '#0B1220', borderRadius: 44, padding: 12, boxShadow: '0 24px 60px rgba(20,33,61,.28)' }}>
-      <div data-theme={theme} data-nn style={{ '--nn-text-scale': scale, width: 360, height: 800, borderRadius: 32, overflow: 'hidden', display: 'flex', flexDirection: 'column', background: 'var(--nn-bg)', position: 'relative' }}>
+      <div data-theme={theme} data-palette={palette} data-nn style={{ '--nn-text-scale': scale, width: 360, height: 800, borderRadius: 32, overflow: 'hidden', display: 'flex', flexDirection: 'column', background: 'var(--nn-bg)', position: 'relative' }}>
         <div style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px', font: '600 14px/1 var(--nn-font)', color: 'var(--nn-fg)', background: 'var(--nn-bg)' }}>
           <span>10:42</span><span style={{ opacity: .7 }}>4G · 82 %</span>
         </div>
@@ -63,16 +65,17 @@ function KitApp() {
   const saved = (() => { try { return JSON.parse(localStorage.getItem('nonno-kit-v2') || '{}'); } catch (e) { return {}; } })();
   const [stack, setStack] = useState(saved.stack || [['S-HOME-BASIC', 'normal']]);
   const [theme, setTheme] = useState(saved.theme || 'light');
+  const [palette, setPalette] = useState(saved.palette || 'petroleo');
   const [scale, setScale] = useState(1);
   const [notes, setNotes] = useState(!!saved.notes);
   const [toast, setToast] = useState(null);
   const [app, setApp] = useState({ paired: true });
-  useEffect(() => { localStorage.setItem('nonno-kit-v2', JSON.stringify({ stack, theme, notes })); }, [stack, theme, notes]);
+  useEffect(() => { localStorage.setItem('nonno-kit-v2', JSON.stringify({ stack, theme, palette, notes })); }, [stack, theme, palette, notes]);
   const [id, v] = stack[stack.length - 1];
   const first = (s) => window.NONNO_NOTES[s].variants[0][0];
   const say = (t) => { setToast(t); clearTimeout(window.__kt); window.__kt = setTimeout(() => setToast(null), 2200); };
   const nav = {
-    v, app, setApp, say,
+    v, app, setApp, say, palette, setPalette,
     setV: (nv) => setStack((s) => [...s.slice(0, -1), [id, nv]]),
     go: (s, nv) => setStack((st) => [...st, [s, nv || first(s)]]),
     replace: (s, nv) => setStack((st) => [...st.slice(0, -1), [s, nv || first(s)]]),
@@ -103,9 +106,16 @@ function KitApp() {
         <div style={{ display: 'flex', gap: 4 }}>{[['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => <button key={k} onClick={() => setTheme(k)} style={kitSeg(theme === k)}>{l}</button>)}</div>
         <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>{[1, 1.25, 1.5, 1.75].map((k) => <button key={k} onClick={() => setScale(k)} style={kitSeg(scale === k)}>{k === 1 ? '1×' : k + '×'}</button>)}</div>
         <div style={{ fontSize: 12, color: '#43506B', marginTop: 4 }}>Tamaño de texto de Nonno</div>
+        <div style={{ font: '700 11px/16px var(--nn-font)', letterSpacing: '.08em', textTransform: 'uppercase', color: '#43506B', margin: '10px 0 4px' }}>Color</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>{KIT_PALETTES.map(([k, l, hex]) => (
+          <button key={k} onClick={() => setPalette(k)} aria-pressed={palette === k} style={{ ...kitSeg(palette === k), display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'flex-start' }}>
+            <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 999, background: hex, border: '2px solid #FFFCF5', boxShadow: '0 0 0 1px #14213D', flex: 'none' }} />{l}
+          </button>
+        ))}</div>
+        <div style={{ fontSize: 12, color: '#43506B', marginTop: 4 }}>Lo elige el familiar en Opciones → Inicio y apariencia → Color.</div>
       </nav>
       <div style={{ position: 'sticky', top: 28, flex: 'none' }}>
-        <KitPhone theme={theme} scale={scale} toast={toast} onHome={nav.home} onBack={() => (isHome ? say('Atrás no sale de Nonno.') : nav.back())}>
+        <KitPhone theme={theme} palette={palette} scale={scale} toast={toast} onHome={nav.home} onBack={() => (isHome ? say('Atrás no sale de Nonno.') : nav.back())}>
           {Comp ? <Comp key={id} {...nav} /> : null}
         </KitPhone>
       </div>

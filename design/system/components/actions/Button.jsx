@@ -5,12 +5,12 @@ function usePress() {
   const [p, setP] = React.useState(false);
   return [p, { onPointerDown: () => setP(true), onPointerUp: () => setP(false), onPointerLeave: () => setP(false), onPointerCancel: () => setP(false) }];
 }
-/** C-BUTTON-PRIMARY / -SECONDARY / -DANGER. Full width, min 56, radius 24, label 24 bold on one line. */
+/** C-BUTTON-PRIMARY / -SECONDARY / -DANGER in Tonal profundo. Full width, min 56, radius 24, label 24 bold on one line. Primary is solid in the main color; secondary is cream with a full-color border and the name in the color's ink. */
 export function Button({ variant = 'primary', children, onClick, disabled = false, glyph, sublabel, width = 'full', type = 'button' }) {
   const [pressed, press] = usePress();
   const v = {
     primary: { background: 'var(--nn-fill-primary)', color: 'var(--nn-on-primary)', border: '2px solid transparent' },
-    secondary: { background: 'transparent', color: 'var(--nn-fg)', border: '2px solid var(--nn-outline)' },
+    secondary: { background: 'transparent', color: 'var(--nn-on-tone-soft)', border: '2px solid var(--nn-tone-edge)' },
     danger: { background: 'var(--nn-fill-danger)', color: 'var(--nn-on-danger)', border: '2px solid transparent' },
     action: { background: 'var(--nn-fill-action)', color: 'var(--nn-on-action)', border: '2px solid transparent' },
   }[variant];

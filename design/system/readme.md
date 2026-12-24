@@ -35,14 +35,17 @@ Nonno avisa y nunca rechaza una llamada · silenciar nace apagado · un número 
 - **Slogan**: «Nonno dice que no.» No cambia.
 
 ## VISUAL FOUNDATIONS
-- **Color**: crema `#FFFCF5` de fondo y navy `#14213D` de texto. Primario `#0B4F6C` para acciones y botones del inicio; acción `#0A6B3F` (propuesta: solo Teléfono, el gesto de marcar); peligro `#A61B1B` para Necesito ayuda, Quitar, Desemparejar; aviso `#FFD166` para la marca «!» y la entrega abierta. Tintes de nota: info `#E7F3F8`, aviso `#FFF4D6`, peligro `#FBEAEA`. Oscuro `#0F1B2E` con acentos aclarados (`#8CCBE6`, `#7FD9A8`, `#FFB4AB`). Todos los pares texto/fondo son AA o más.
-- **Tipo**: Atkinson Hyperlegible Next, variable. Seis roles: reloj 72/80 negrita, título 32/40 negrita, fila 26/34 semi, botón 24/30 negrita, cuerpo 22/32, ayuda 20/30. Nombre de ícono 20/26. Códigos 48 negrita con cifras tabulares. Escala propia 1 · 1,25 · 1,5 · 1,75 (`--nn-text-scale`).
+- **Dirección: Tonal profundo** (plan 019, JC, 2026-12-24). Los botones de cada día son un bloque de color de verdad, con el nombre en una tinta oscura del mismo color y el borde en el color pleno. Lo premium está en el medallón, el reloj fino, las filas con borde y Ajustes en tarjetas. Lo accesible no cambia.
+- **Color principal, configurable**: el familiar elige uno de seis en Ajustes → Inicio y apariencia → **Color** («Por ejemplo, los botones del inicio»). Petróleo `#0B4F6C` por defecto, Marino `#1F3A6B`, Índigo `#3B3B8F`, Ciruela `#5E2A5C`, Cacao `#6A3B22`, Grafito `#33404F`. Se pone con `data-palette="…"` en cualquier antepasado; sin él, Petróleo. Cada uno trae su pleno, su tono (34 % sobre crema; 30 % sobre noche en oscuro), su tinta (35 % del color con navy) y su tono suave (10 %; 16 % en oscuro). Los valores están en `tokens/colors.css` y en la tarjeta «Seis colores». Es una lista medida, no un selector libre: todo texto pasa 7:1 sobre su fondo y todo borde 3:1, en claro y en oscuro.
+- **Lo fijo**: crema `#FFFCF5` de fondo y navy `#14213D` de texto; secundario `#43506B`. Acción `#0A6B3F` solo para Teléfono (el gesto de marcar); peligro `#A61B1B` para Necesito ayuda, Quitar, Desemparejar; aviso `#FFD166` para la marca «!». Su color dice algo, por eso ningún color principal es verde, rojo ni amarillo. Tintes: aviso y banda `#FFF4D6`, peligro `#FBEAEA`; la nota info va en el tono suave del color. Borde neutro `#878C99` (3,3:1 sobre crema) y `#9AA6C0` en oscuro. Oscuro `#0F1B2E` con acentos aclarados (`#7FD9A8`, `#FFB4AB` y el oscuro de cada color). El texto de Teléfono (crema sobre `#0A6B3F`) da 6,4:1: pasa AAA como texto grande (24 negrita), no 7:1.
+- **Roles que leen los componentes**: `--nn-tone` / `--nn-on-tone` / `--nn-tone-edge` (el botón de cada día), `--nn-medal` / `--nn-on-medal` (el medallón), `--nn-accent` (el día del reloj, los íconos de las filas tranquilas, los chevrons de Ajustes), `--nn-tone-soft` / `--nn-on-tone-soft` (lo elegido, la nota info, «En orden»), `--nn-edge` (borde neutro), `--nn-page` / `--nn-card` (página y tarjeta de Ajustes). Nunca un color suelto.
+- **Tipo**: Atkinson Hyperlegible Next, variable. Seis roles: reloj 84/88 semibold con cifras tabulares y −0,03em (el día 26 semibold en el color, la fecha 22 en secundario), título 32/40 negrita, fila 26/34 semi, botón 24/30 negrita, cuerpo 22/32, ayuda 20/30. Nombre de ícono 20/26. Códigos 48 negrita con cifras tabulares. Escala propia 1 · 1,25 · 1,5 · 1,75 (`--nn-text-scale`).
 - **Espaciado**: 4 · 8 · 12 · 16 · 24 · 32 · 48. Margen de pantalla 24, del inicio 16, piezas separadas 16.
-- **Radios**: tarjeta y botón 24, campo y nota 12, ícono 16, etiqueta sobre foto 8, Volver en píldora. Trazo 2; elegido 4.
-- **Fondos**: crema liso o una foto local recortada a pantalla completa. Sin degradados decorativos, sin texturas, sin ilustraciones en pantallas de uso. Única variación: el grupo abierto de Opciones baja de crema a `#F3EBDD` en un paso mínimo (plano en oscuro).
-- **Sobre foto**: el reloj va en una pastilla crema; los botones básicos son opacos; los nombres del clásico van sobre una etiqueta crema de radio 8. Nunca blur ni transparencia sobre texto.
-- **Tarjetas**: sin sombra y sin borde de color lateral. Las notas son bloques tintados de radio 12. Las elevadas (diálogo, hoja, notificación) usan sombra de 4 dp en claro y cambian de tono sin sombra en oscuro.
-- **Bordes**: 2 dp en `--nn-outline` para secundarios, Volver, campos y choice. Discontinuo solo para lugares vacíos y zonas de arrastre, y para el «papel» del código de recuperación.
+- **Radios**: botón del inicio 28 (alto mínimo 132), tarjeta y botón 24, fila tranquila 20 (alto 72), campo y nota 12, ícono 16, etiqueta sobre foto 8, Volver y chips en píldora. Medallón redondo de 48. Trazo 2; elegido 4.
+- **Fondos**: crema liso o una foto local recortada a pantalla completa. Sin degradados, sin texturas, sin ilustraciones en pantallas de uso. Ajustes va en el contenedor crema `#F3ECDC` con las tarjetas en crema (en oscuro, noche y tarjetas `#1B2B45`).
+- **Sobre foto**: el reloj va en una placa crema; los botones básicos son opacos (el tono es un color sólido, y las filas tranquilas llevan el fondo crema detrás del borde); los nombres del clásico van sobre una etiqueta crema de radio 8. Nunca blur ni transparencia sobre texto.
+- **Tarjetas**: sin sombra y sin borde de color lateral. Las de Ajustes son crema de radio 24 sobre el contenedor. Las notas son bloques tintados de radio 12; el aviso y la banda llevan borde neutro. Las elevadas (diálogo, hoja, notificación) usan sombra de 4 dp en claro y cambian de tono sin sombra en oscuro.
+- **Bordes**: 2 dp. El botón de cada día y el botón secundario en el color pleno; las filas tranquilas, la banda y lo no elegido en el borde neutro; Volver y los campos en `--nn-outline`. Discontinuo solo para lugares vacíos y zonas de arrastre, y para el «papel» del código de recuperación.
 - **Pulsado**: capa navy al 14–16 % encima del relleno (equivale al ripple). Sin escala, sin rebote. Sin hover (es táctil).
 - **Movimiento**: mínimo. 120–220 ms, `cubic-bezier(.2,0,0,1)`, solo para cambiar de estado (interruptor, ancho del punto de página, ícono levantado). Respeta reducir movimiento.
 - **Foco**: anillo de 3 px en primario.
@@ -75,14 +78,16 @@ Namespace del bundle: `window.NonnoLauncherDesignSystem_71753f`.
 - SH-HOME-BASIC y SH-HOME-CLASSIC no son componentes: son la composición del UI kit.
 
 ### Cambios propuestos a piezas (resumen)
-Tile en tres pesos (media, ancha, fila tranquila) · Note con frase-título y tamaño grande · Dock visible en reposo · PinMask en cajas de 56 · Code como «papel» discontinuo · SwitchRow con la palabra del estado · BackButton con chevron · Button con sublínea opcional. Detalle por pantalla en el UI kit.
+Tonal profundo (plan 019): Tile en tono con el medallón y el nombre centrados · Clock fino con el día en el color · Note con la banda del inicio y su botón · Section como tarjeta · Choice, Chip y SwitchRow en el color · Button secundario en el color.
+
+Antes: Tile en tres pesos (media, ancha, fila tranquila) · Note con frase-título y tamaño grande · Dock visible en reposo · PinMask en cajas de 56 · Code como «papel» discontinuo · SwitchRow con la palabra del estado · BackButton con chevron · Button con sublínea opcional. Detalle por pantalla en el UI kit.
 
 ## UI kit
-`ui_kits/nonno-app/index.html` — teléfono navegable con las 19 superficies S-, cada una con sus estados, la lista de piezas (se queda / cambia / se funde / nueva), las reglas rojas y las ideas que tocan una regla, marcadas aparte. Claro/oscuro y escala de texto en la barra izquierda.
+`ui_kits/nonno-app/index.html` — teléfono navegable con las 19 superficies S-, cada una con sus estados, la lista de piezas (se queda / cambia / se funde / nueva), las reglas rojas y las ideas que tocan una regla, marcadas aparte. Claro/oscuro, escala de texto y los seis colores en la barra izquierda; la fila «Color» de Opciones también cambia el color.
 
 ## Índice
 - `styles.css` — punto de entrada (solo `@import`).
-- `tokens/` — `fonts.css`, `colors.css` (claro + `[data-theme="dark"]`), `typography.css`, `spacing.css`, `base.css`.
+- `tokens/` — `fonts.css`, `colors.css` (los seis `[data-palette]`, claro y `[data-theme="dark"]`), `typography.css`, `spacing.css`, `base.css`.
 - `assets/fonts/` — Atkinson Hyperlegible Next (TTF variable) + OFL.
 - `assets/brand/` — `nonno-icon.svg`, `nonno-icon-mono.svg`, `nonno-wordmark-navy.svg`, `nonno-wordmark-n-escudo.jpg` (boceto viejo), `nonno-personaje-boceto.jpg`.
 - `assets/icons/` — marcas de `res/drawable`.

@@ -10,8 +10,8 @@ export interface AppMarkProps {
   size?: number;
   /** Classic marks are circles. */
   round?: boolean;
-  /** Colored mark (classic drawn marks). Omit for the cream plate. */
-  tone?: 'primary' | 'action' | 'danger' | 'warning' | 'quiet';
+  /** Colored mark. medal = the Tonal profundo medallion (main color, cream mark); on-action / on-danger = cream medallion on Teléfono and Necesito ayuda. Omit for the cream plate. */
+  tone?: 'primary' | 'action' | 'danger' | 'warning' | 'quiet' | 'medal' | 'on-action' | 'on-danger';
   /** 2 dp container ring so a cream plate still reads on a cream or container ground. */
   outlined?: boolean;
 }
