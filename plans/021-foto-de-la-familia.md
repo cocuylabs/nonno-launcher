@@ -16,6 +16,8 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
 | D2 | **Poner la misma foto en la pantalla de bloqueo del teléfono**, como opción | JC, 2026-12-24 |
 | D3 | Por defecto, **F3 (junto al reloj)**: es la única que no cambia la grilla ni le quita botones a nadie | Propuesta del plan |
 | D4 | La foto no sale del teléfono, como hoy (regla 10) | `DECISIONS.md`, 2026-12-03 |
+| D5 | **En el marco (F2) y junto al reloj (F3), la foto se agranda:** un toque la abre en grande, en su propia pantalla, con Volver | JC, 2026-12-24 |
+| D6 | **Puede ser un carrusel de fotos elegidas por el familiar**, en las tres maneras. Absorbe la «rotación de fotos de fondo» que estaba en `ROADMAP.md` → Después | JC, 2026-12-24 |
 
 ## Cómo se integra
 
@@ -24,8 +26,15 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
   - **F2, en su marco:** la foto arriba, con borde de 2 dp en el color y radio 28, y el reloj en una placa crema dentro del marco. En el Básico caben 4 botones grandes y las filas tranquilas; el resto queda en «Botones del inicio», donde el familiar elige cuáles se ven.
   - **F3, junto al reloj:** un círculo de 120 con borde de 3 dp en el color, a la izquierda del reloj. La grilla no cambia.
 - **El Clásico:** F1 y F3. F2 no aplica, porque el Clásico tiene sus propias pantallas.
+- **La foto en grande** (F2 y F3; D5): un toque sobre la foto abre una pantalla con la foto a pantalla completa y Volver fijo arriba (regla 2). Para TalkBack, la foto es un botón: «Ver la foto en grande». Con F1 no hay toque, porque la foto está detrás de los botones.
+- **El carrusel** (D6):
+  - **En el inicio:** la foto cambia sola cada tanto, sin animación de deslizar (un cambio directo, o un fundido corto si el teléfono no pide reducir el movimiento). Nunca cambia mientras la persona la está mirando en grande.
+  - **En grande:** botones «Anterior» y «Siguiente», con «Foto 2 de 5» en texto. Sin gestos obligatorios: deslizar puede funcionar, pero los botones siempre están (regla 12).
+  - **Con una sola foto:** no hay botones ni contador.
 - **Ajustes → Inicio y apariencia → «Foto de la familia»:**
-  - elegir la foto (como hoy) y la manera con `ChoiceCards` («De fondo», «Arriba, en su marco», «Junto al reloj»), con su «Así se ve» (plan 018);
+  - elegir las fotos: una, como hoy, o varias para el carrusel, en una lista con «Agregar», «Subir», «Bajar» y «Quitar» (sin arrastre obligatorio);
+  - la manera con `ChoiceCards` («De fondo», «Arriba, en su marco», «Junto al reloj»), con su «Así se ve» (plan 018);
+  - con más de una foto, «Cambiar la foto» con `ChoiceCards` (por ejemplo «Cada hora», «Cada día», «Al encender la pantalla»);
   - **«Ponerla también en la pantalla de bloqueo»**, con un aviso: «Cambia el fondo de la pantalla de bloqueo del teléfono, no solo el de Nonno»;
   - **«Quitar la foto»**.
 - **Asistente (plan 005):** un paso opcional para elegir la foto.
@@ -40,10 +49,15 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
 1. **La manera, guardada:** `FamilySettings` suma `KEY_PHOTO_PLACE` (fondo, marco o reloj). Un valor ausente o corrupto da F3; quien ya tiene una foto de fondo hoy queda en F1, para que su inicio no cambie (regla 13).
 2. **F2 y F3 en el Básico; F3 en el Clásico.** Con F2, el Básico muestra los primeros 4 botones del orden del familiar y una nota en «Botones del inicio»: «Con la foto arriba se ven 4 botones».
 3. **Pantalla de bloqueo:** `WallpaperManager.setBitmap(…, FLAG_LOCK)` con el permiso `SET_WALLPAPER` (normal, sin diálogo; va en `DECISIONS.md` y en `PRIVACY.md`). Nonno no puede leer el fondo anterior sin un permiso delicado, así que **«Quitarla de la pantalla de bloqueo» vuelve al fondo de fábrica del teléfono**, y la confirmación lo dice (regla 8). Si el fabricante no lo permite, la fila lo explica y no hace nada (regla 6).
-4. **Una foto que falla** (borrada, corrupta o demasiado grande) deja el inicio sin foto y con todo funcionando, como hoy (regla 6).
-5. **Diseño en el kit** antes del código (`INTEGRATION.md` §3): las tres maneras en claro y oscuro, al 200 %.
-6. **Textos** en en, es y pt-BR, con la [voz](../docs/VOICE.md).
-7. **Pruebas:** la manera por defecto y la migración (con o sin foto de fondo previa).
+4. **Una foto que falla** (borrada, corrupta o demasiado grande) deja el inicio sin foto y con todo funcionando, como hoy (regla 6). En el carrusel, una foto que falla se salta y las demás siguen.
+5. **La foto en grande:** una pantalla nueva sobre `NonnoScreen`, con su ruta en `NonnoNavHost`.
+6. **El carrusel:**
+   - **Las fotos:** `HomeBackground` pasa de una foto a una lista ordenada, copiadas a la carpeta privada de Nonno como hoy, con un máximo (ver Abierto). La foto de hoy pasa a ser la primera de la lista (regla 13).
+   - **Cuándo cambia:** una función pura y probada decide qué foto toca según la frecuencia elegida y la hora. Sin alarmas nuevas: se calcula al mostrar el inicio.
+   - **En la pantalla de bloqueo:** se pone la foto que esté a la vista al activarla. Cambiarla sola en la pantalla de bloqueo queda fuera de esta versión.
+7. **Diseño en el kit** antes del código (`INTEGRATION.md` §3): las tres maneras, la foto en grande y el carrusel, en claro y oscuro, al 200 %.
+8. **Textos** en en, es y pt-BR, con la [voz](../docs/VOICE.md).
+9. **Pruebas:** la manera por defecto, la migración (con o sin foto de fondo previa) y qué foto del carrusel toca según la frecuencia y la hora.
 
 ## Reglas en riesgo
 
@@ -53,16 +67,20 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
 | 6 | Una foto rota deja el inicio en blanco | Paso 4 |
 | 12 | El texto sobre la foto no se lee | El reloj siempre en su placa; con F2 y F3 los botones van sobre crema |
 | 13 | Quien actualiza ve su inicio cambiado | Quien tiene foto de fondo queda en F1 |
+| 12 | Pasar fotos solo deslizando | «Anterior» y «Siguiente» siempre visibles en la foto en grande; nada cambia por un gesto oculto |
+| 2 | La foto en grande sin salida | Volver fijo arriba |
 | 15 | Una cuarta manera de mostrar la foto que no es ninguna de las tres | Las tres, declaradas en el catálogo, con su «Así se ve» |
 
 ## Verificación
 
 - Pruebas, lint y los release de los dos sabores.
-- En emulador: las tres maneras en Básico y Clásico, en claro y oscuro, al 200 %; poner y quitar la pantalla de bloqueo; borrar la foto del teléfono.
+- En emulador: las tres maneras en Básico y Clásico, en claro y oscuro, al 200 %; la foto en grande desde F2 y F3, con TalkBack; un carrusel de 5 fotos con cada frecuencia y con una foto borrada; poner y quitar la pantalla de bloqueo; borrar la foto del teléfono.
 - Actualizar sobre la versión anterior con una foto de fondo: queda en F1.
 - Lista de `docs/INTEGRATION.md` §4.
 - Con los papás de JC: la foto de la nieta, en las tres maneras.
 
 ## Abierto
 
+- Cuántas fotos caben en el carrusel. Propuesta: hasta 10, para cuidar el espacio del teléfono.
+- Cada cuánto cambia la foto por defecto. Propuesta: «Cada día», para que la abuela no se encuentre con otra foto cada vez que mira.
 - Si F2 se puede elegir cuando el familiar tiene más de 4 botones a la vista. Propuesta: sí, con la nota de que se ven 4 y la lista para elegirlos.

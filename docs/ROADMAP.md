@@ -56,7 +56,6 @@ No es una etapa: se repite en cada versión.
 
 ## Después (sin plan todavía)
 
-- Rotación de fotos de fondo.
 - Avisar de números ocultos en la pantalla de llamada, con la app de teléfono (plan 003, Abierto).
 - Leer mensajes en capturas de pantalla (plan 007, Abierto).
 

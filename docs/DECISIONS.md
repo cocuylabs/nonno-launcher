@@ -936,3 +936,12 @@ Decisiones de JC del 2026-12-24, al pasar el kit a Tonal profundo (plan 019, pas
   - El inicio pasa a una columna cuando un nombre no cabe.
   - Las filas bajan el control debajo del título.
   - Un botón puede ir en dos líneas entre palabras. Cambia la regla del brief «etiquetas de botón en una línea», porque gana la regla 12. Una palabra nunca se parte.
+
+## 2026-12-24 — La foto en grande y el carrusel de fotos (plan 021)
+
+Decisiones de JC del 2026-12-24.
+
+- **En el marco (F2) y junto al reloj (F3), un toque abre la foto en grande**, en su propia pantalla, con Volver fijo arriba. Con la foto de fondo (F1) no hay toque, porque la foto está detrás de los botones.
+- **La foto puede ser un carrusel de fotos que elige el familiar**, en las tres maneras. En la vista grande hay botones «Anterior» y «Siguiente», con el número de la foto en texto; deslizar no es obligatorio (regla 12).
+  - Absorbe la «rotación de fotos de fondo» que estaba en `ROADMAP.md` → Después.
+  - Siguen abiertos el máximo de fotos (propuesta: 10) y la frecuencia por defecto (propuesta: «Cada día»).

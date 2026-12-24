@@ -53,7 +53,8 @@ El familiar los agrega, ordena y oculta en «Botones del inicio». Ninguno apare
 | Inicio y apariencia | Tamaño del texto | Existe | Opciones | — |
 | Inicio y apariencia | Tema | Existe | Sistema, Claro u Oscuro | Sistema |
 | Inicio y apariencia | Color | 019 | Petróleo, Marino, Índigo, Ciruela, Cacao o Grafito | Petróleo |
-| Inicio y apariencia | Foto de la familia | Existe; 021 suma las maneras | Elegir o quitar la foto; de fondo, en su marco o junto al reloj | Sin foto; con foto, junto al reloj (quien ya tiene foto de fondo, de fondo) |
+| Inicio y apariencia | Foto de la familia | Existe; 021 suma las maneras | Elegir, ordenar o quitar las fotos (una o un carrusel); de fondo, en su marco o junto al reloj; en el marco y junto al reloj, un toque la abre en grande con Volver, y con más de una, «Anterior» y «Siguiente» | Sin foto; con foto, junto al reloj (quien ya tiene foto de fondo, de fondo) |
+| Inicio y apariencia | Cambiar la foto (con más de una) | 021 | Cada hora, cada día o al encender la pantalla | Cada día (propuesta) |
 | Inicio y apariencia | Ponerla también en la pantalla de bloqueo | 021 | Interruptor | Apagado |
 | Inicio y apariencia | Decir el momento del día | 011 | Interruptor | Encendido en el Básico (propuesta) |
 | Inicio y apariencia | Leer en voz alta | 009 | No, con «Escuchar» o solo | No |
