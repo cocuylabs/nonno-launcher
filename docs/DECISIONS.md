@@ -965,3 +965,10 @@ Decisiones de JC del 2026-12-24.
 - **0.6.0 marca como comprado a quien ya pagó** (plan 020, paso 1). Mientras Nonno se vende por adelantado (`PAID_UPFRONT`), cada instalación queda como comprada. Nada cambia en el teléfono.
 - **La librería de pagos no entra todavía.** Podría traer el permiso de Internet (regla 10, `SCOPE.md`); se prueba primero en un teléfono real (paso 2). Hasta entonces, el plan 020 queda bloqueado después del puente.
 - **Ante la duda, comprado** (`TrialRules`): sin fecha de inicio, con el reloj antes del inicio o con un valor corrupto, nada se bloquea.
+
+## 2026-12-24 — 0.7.0: rechazar números (plan 001)
+
+- **Nonno puede rechazar una llamada, solo si el familiar agregó ese número a mano y eligió «Rechazar».** Silenciar viene elegido. Emergencias y el familiar emparejado siempre suenan; el opt-in de riesgo solo silencia. Reemplaza «A call is never rejected» en `PRIVACY.md`, en la ficha y en los textos de Ayuda, que pasan a «nunca rechaza si tu familiar no lo pidió».
+- **Un número de la lista aplica aunque sea un contacto y aunque falte el permiso de contactos** (D4 del plan, JC, 2026-12-15). El permiso se sigue pidiendo para avisar al familiar que el número está en la agenda.
+- **Sin notificación al rechazar, y la nota con 80 caracteres como máximo:** las propuestas del Abierto, tomadas por defecto.
+- **Pendiente de JC:** si rechazar un contacto necesita además la confirmación de la persona en su pantalla.

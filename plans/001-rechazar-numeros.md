@@ -1,6 +1,6 @@
 # Plan 001 — Rechazar números
 
-**Estado: POR HACER.** Va segundo, después del plan 018 (la base de integración), y nace sobre su catálogo, con su «Así se ve» (`docs/ROADMAP.md`). Sale en su propia versión.
+**Estado: LISTO PARA PUBLICAR** como 0.7.0 (`versionCode` 7), 2026-12-24. Falta lo de JC (ver «Resultado»), incluida una pregunta pendiente. Va segundo, después del plan 018 (la base de integración), y nace sobre su catálogo, con su «Así se ve» (`docs/ROADMAP.md`). Sale en su propia versión.
 
 ## Por qué
 
@@ -61,6 +61,46 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real a la persona: el número
 - En emulador (llamada entrante simulada): un número rechazado no suena y queda en el registro del sistema; uno silenciado no suena y queda en perdidas; uno de emergencia y el del familiar suenan aunque estén en la lista; «Volver a aceptar» hace que vuelva a sonar.
 - Actualizar sobre 0.3.0 con números silenciados guardados: siguen ahí, como «Silenciado».
 - **En un teléfono real (JC):** una llamada rechazada de verdad, con Google Phone y con Samsung Phone.
+
+## Resultado (0.7.0, 2026-12-24)
+
+**Hecho:**
+- `NumberBan` suma `action` (`SILENCE` o `REJECT`), `note` (una línea, 80 caracteres como máximo) y `lastCallMillis`. Se guarda en 7 campos; un registro de 0.3.0 (4 campos) se lee como silenciado sin nota, y uno corrupto se descarta.
+- `quietCall()` decide `RING`, `QUIET_BAN`, `REJECT_BAN` o `QUIET_RISKY`. Un número de la lista aplica aunque sea un contacto (D4) y aunque no haya permiso de contactos; siempre suenan una emergencia, el familiar emparejado (nuevo), la lista «Siempre suenan», un número oculto y cualquier error. El opt-in de riesgo solo silencia.
+- `screeningAnswer()` (pura y probada): solo `REJECT_BAN` pone `setDisallowCall` y `setRejectCall`, sin aviso de perdida y con rastro en el registro del sistema. El comentario del servicio dice la regla nueva. Si la decisión falla, el servicio lo anota (sin números) y suena.
+- Pantallas: confirmar con «Silenciar» (elegido) o «Rechazar», el aviso de riesgo al rechazar, el aviso «Está en tu agenda como…», la duración, la nota y el resumen; emergencia y familiar sin botón de guardar. La lista con «Silenciado» o «Rechazado» en palabras, la nota, cuántas detuvo, la última llamada y «Volver a aceptar». El registro marca «Rechazada».
+- Textos en los tres idiomas; «nunca rechaza» pasa a «nunca rechaza si tu familiar no lo pidió» en Ayuda, en «Qué no hace», en la ficha y en `VOICE.md`. `PRIVACY.md` dice que se guarda la nota.
+- Kit: S-SILENCE con los estados nuevos (incluido «Es el familiar»).
+- Pruebas: `RejectNumbersTest` (decisión, respuesta del servicio, registros viejos y nuevos, nota con tab y salto de línea, registro corrupto, conteo y última llamada, registro) y las de silenciar actualizadas a D4. 189 pruebas.
+
+**Comprobado en emulador** (llamadas simuladas): el número rechazado no suena y queda en el registro del sistema como bloqueado; el silenciado queda como perdida; un desconocido suena; los dos suman su conteo y su última llamada; la lista en Ajustes los muestra bien.
+
+**Abierto, resuelto con la propuesta:** sin notificación al rechazar (queda en el registro de Ajustes); nota de 80 caracteres.
+
+**Pregunta pendiente para JC** (pedida antes de empezar el 001): ¿rechazar un contacto de la agenda necesita además que la persona lo confirme en su propia pantalla? Hoy, como dice D4, lo decide el familiar con el PIN y la pantalla le avisa que está en la agenda.
+
+**Las 15 reglas:**
+1. Silenciar viene elegido; rechazar muestra el riesgo; nada se rechaza solo.
+2. Las pantallas nuevas tienen Volver; emergencia y familiar no tienen un callejón: solo Volver.
+3. No toca el inicio.
+4. Emergencias y el familiar emparejado siempre suenan (prueba).
+5. Nunca por defecto: solo un número agregado a mano; cualquier error suena (prueba y `runCatching`).
+6. Un registro corrupto se descarta (prueba).
+7. No toca el PIN.
+8. «Volver a aceptar» a un toque, con conteo y última llamada a la vista.
+9. Todo detrás del PIN.
+10. La nota se guarda solo en el teléfono; `PRIVACY.md` actualizado; el registro del servicio no lleva números.
+11. Los textos ya no dicen «nunca rechaza» sin más.
+12. Estados en palabras («Silenciado», «Rechazado»); falta TalkBack en un teléfono.
+13. Los baneos de 0.3.0 se leen como silenciados (prueba).
+14. Tres idiomas; lint pasa.
+15. Mismas piezas (`ChoiceCards`, `DisclaimerNote`, `StatusChip`, `WideButton`).
+
+**Le toca a JC:**
+1. Responder la pregunta pendiente de arriba.
+2. **En un teléfono real:** una llamada rechazada de verdad con Google Phone y con Samsung Phone.
+3. Actualizar la política de privacidad en cocuylabs.xyz (los tres idiomas) con el cambio de `PRIVACY.md`, y «Seguridad de los datos» en Play Console si hace falta.
+4. El AAB de 0.7.0, Play Console, las notas de `changelogs/7.txt` y la ficha actualizada en `store-listing/`.
 
 ## Abierto
 

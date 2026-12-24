@@ -22,7 +22,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 018](../plans/018-base-de-integracion.md), LISTO PARA PUBLICAR como 0.5.0:** el catálogo de funciones, «Así se ve», la banda del inicio, las capturas de referencia y el guardia en CI.
 - Las dos esperan lo de JC (AAB, Play Console, revisión del kit y prueba con sus papás); la lista está en cada plan, «Resultado».
 - **[Plan 020](../plans/020-prueba-gratis.md), puente 0.6.0 LISTO PARA PUBLICAR;** el resto bloqueado en el paso 2 (¿la compra funciona sin permiso de Internet?), espera a JC.
-- Lo siguiente es el [001](../plans/001-rechazar-numeros.md) (rechazar números).
+- **[Plan 001](../plans/001-rechazar-numeros.md), LISTO PARA PUBLICAR como 0.7.0:** silenciar o rechazar número por número, con nota. Falta la prueba en teléfonos reales y una pregunta de JC.
+- Lo siguiente es el [004](../plans/004-estado-del-telefono.md) (el estado del teléfono en el inicio).
 
 ## Falta (abierto)
 
