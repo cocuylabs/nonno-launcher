@@ -1,7 +1,7 @@
 package xyz.cocuylabs.nonno.home
 
-/** Where a basic-home button sits. Wide is the open delivery banner. Row is a quiet line. */
-internal enum class TileWeight { HALF, WIDE, ROW }
+/** Where a basic-home button sits: in the grid, or as a quiet line. The open delivery goes to the home band. */
+internal enum class TileWeight { HALF, ROW }
 
 internal data class BasicHomeLayout(
     val banner: List<String>,
@@ -10,7 +10,7 @@ internal data class BasicHomeLayout(
 )
 
 /**
- * Open delivery leaves the grid and becomes the wide banner. Quiet rows, when
+ * Open delivery leaves the grid and goes to the home band (`HomeBanner`). Quiet rows, when
  * the flag is on, hold delivery (if it is closed), storage, and Help, in the
  * helper's order. Everything else stays in the free grid.
  */
