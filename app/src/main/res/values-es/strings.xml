@@ -617,4 +617,17 @@
     <string name="checklist_emergency_title">Información de emergencia</string>
     <string name="checklist_emergency_body">Los paramédicos ven los contactos de emergencia y los datos médicos con el teléfono bloqueado. Se llenan en Ajustes de Android, en Seguridad y emergencia.</string>
     <string name="checklist_emergency_open">Abrir la información de emergencia</string>
+    <string name="tile_favorites">Favoritos</string>
+    <string name="favorites_title">Favoritos</string>
+    <string name="favorites_call">Llamar a %1$s</string>
+    <string name="favorites_empty">Tu familiar todavía no eligió favoritos.</string>
+    <string name="favorites_edit_title">Favoritos</string>
+    <string name="favorites_edit_body">Hasta 8 personas que se llaman con un toque, desde el botón Favoritos. Se pueden llamar aunque Teléfono esté oculto, y siempre suenan.</string>
+    <string name="favorites_add_contact">Agregar desde la agenda</string>
+    <string name="favorites_add_number">Escribir un número</string>
+    <string name="favorites_up">Subir</string>
+    <string name="favorites_down">Bajar</string>
+    <string name="favorites_remove">Quitar a %1$s</string>
+    <string name="favorites_full">La lista está llena: quita uno para agregar otro.</string>
+    <string name="favorites_button_hint">Muestra el botón Favoritos en Botones del inicio.</string>
 </resources>

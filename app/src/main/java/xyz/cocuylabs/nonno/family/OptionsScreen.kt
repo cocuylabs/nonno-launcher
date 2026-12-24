@@ -146,6 +146,7 @@ internal fun OptionsScreen(
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
     onNumbers: () -> Unit,
+    onFavorites: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onAllowed: () -> Unit,
@@ -479,6 +480,14 @@ internal fun OptionsScreen(
                                     if ((it == 1) != state.silenceRisky) onToggleSilence()
                                 }
                                 DisclaimerNote(stringResource(R.string.notice_calls))
+                            }
+
+                            FeatureCatalog.FAVORITES -> {
+                                InfoNote(explanation = stringResource(R.string.favorites_edit_body))
+                                ActionRow(
+                                    stringResource(R.string.favorites_edit_title),
+                                    go(OptionsViewModel.SECTION_CALLS, onFavorites),
+                                )
                             }
 
                             FeatureCatalog.SILENCED_NUMBERS -> {

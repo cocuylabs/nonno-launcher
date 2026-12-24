@@ -10,6 +10,7 @@ import xyz.cocuylabs.nonno.family.BanPrefs
 import xyz.cocuylabs.nonno.family.CallQuiet
 import xyz.cocuylabs.nonno.family.ContactBook
 import xyz.cocuylabs.nonno.family.ContactMatch
+import xyz.cocuylabs.nonno.family.FavoritesStore
 import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.family.HomeRegion
 import xyz.cocuylabs.nonno.family.ScreeningAnswer
@@ -119,11 +120,13 @@ class NonnoCallScreeningService : CallScreeningService() {
                 .container.pairingStore
                 .record()
                 ?.helperE164
+        // Plan 002: the helper's favorites always ring, like the always-ring list.
+        val alwaysRing = prefs.whitelist() + runCatching { FavoritesStore(this).numbers() }.getOrDefault(emptySet())
         val preview =
             quietCall(
                 risky = prefs.silenceRisky(),
                 bans = prefs.bans(),
-                whitelist = prefs.whitelist(),
+                whitelist = alwaysRing,
                 contactsKnown = true,
                 inContacts = false,
                 emergency = emergency,
@@ -140,7 +143,7 @@ class NonnoCallScreeningService : CallScreeningService() {
             quietCall(
                 risky = prefs.silenceRisky(),
                 bans = prefs.bans(),
-                whitelist = prefs.whitelist(),
+                whitelist = alwaysRing,
                 contactsKnown = match != ContactMatch.Unknown,
                 inContacts = match is ContactMatch.Named,
                 emergency = emergency,

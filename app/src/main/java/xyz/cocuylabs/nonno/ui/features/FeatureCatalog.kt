@@ -135,6 +135,7 @@ internal object FeatureCatalog {
     const val PHOTO_LOCK = "photo_lock_screen"
     const val SILENCE_RISKY = "silence_risky"
     const val SILENCED_NUMBERS = "silenced_numbers"
+    const val FAVORITES = "favorites"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -349,6 +350,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Silenciar llamadas con señales de riesgo",
                 defaultNote = "Apagado",
+            ),
+            Feature(
+                FAVORITES,
+                SettingsPage.CALLS,
+                15,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.favorites_edit_body,
+                places = listOf(HomePlace.Tile(HomeTiles.FAVORITES)),
+                afterTrial = AfterTrial.MIXED,
+                docName = "Favoritos",
+                defaultNote = "Vacía; el botón empieza oculto",
             ),
             Feature(
                 SILENCED_NUMBERS,

@@ -613,4 +613,17 @@
     <string name="checklist_emergency_title">Emergency information</string>
     <string name="checklist_emergency_body">Paramedics can see emergency contacts and medical details on the locked phone. You fill them in Android settings, under Safety and emergency.</string>
     <string name="checklist_emergency_open">Open emergency information</string>
+    <string name="tile_favorites">Favorites</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_call">Call %1$s</string>
+    <string name="favorites_empty">Your helper has not chosen favorites yet.</string>
+    <string name="favorites_edit_title">Favorites</string>
+    <string name="favorites_edit_body">Up to 8 people the person can call with one tap, from the Favorites button. They can be called even if Phone is hidden, and they always ring.</string>
+    <string name="favorites_add_contact">Add from contacts</string>
+    <string name="favorites_add_number">Type a number</string>
+    <string name="favorites_up">Move up</string>
+    <string name="favorites_down">Move down</string>
+    <string name="favorites_remove">Remove %1$s</string>
+    <string name="favorites_full">The list is full: remove one to add another.</string>
+    <string name="favorites_button_hint">Show the Favorites button in Home buttons.</string>
 </resources>

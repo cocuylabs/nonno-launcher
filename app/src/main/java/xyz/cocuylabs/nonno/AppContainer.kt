@@ -11,6 +11,7 @@ import xyz.cocuylabs.nonno.clock.SystemClockSource
 import xyz.cocuylabs.nonno.delivery.DeliveryWindowStore
 import xyz.cocuylabs.nonno.family.AccessWatch
 import xyz.cocuylabs.nonno.family.FamilySettings
+import xyz.cocuylabs.nonno.family.FavoritesStore
 import xyz.cocuylabs.nonno.family.PairingStore
 import xyz.cocuylabs.nonno.family.SafetyStore
 import xyz.cocuylabs.nonno.family.SharedPrefsPairingStore
@@ -48,6 +49,7 @@ class AppContainer(
     internal val trialStore: TrialStore = TrialStore(appContext)
     internal val familyPhoto: FamilyPhoto = FamilyPhoto(appContext, homeBackground, familySettings)
     val setupStore: SetupStore = SetupStore(appContext)
+    val favorites: FavoritesStore = FavoritesStore(appContext)
 
     init {
         familySettings.settlePhotoPlace(hadPhotoBefore = homeBackground.photo.value != null)

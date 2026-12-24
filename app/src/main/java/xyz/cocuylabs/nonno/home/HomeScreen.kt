@@ -120,6 +120,7 @@ fun HomeScreen(
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
     onDialogDismissed: () -> Unit,
+    onFavorites: () -> Unit,
     modifier: Modifier = Modifier,
     background: Bitmap? = null,
     classic: Boolean = false,
@@ -162,6 +163,7 @@ fun HomeScreen(
                 onDelivery = onDelivery,
                 onExtraApp = onExtraApp,
                 onHelp = onHelp,
+                onFavorites = onFavorites,
                 onDrop = onClassicDrop,
                 onAddPage = onAddPage,
                 onRemovePage = onRemovePage,
@@ -204,6 +206,7 @@ fun HomeScreen(
                             onDelivery,
                             onExtraApp,
                             onHelp,
+                            onFavorites,
                         )
                     }
                 BasicHome(
@@ -491,6 +494,7 @@ private fun ClassicColumn(
     onDelivery: () -> Unit,
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
+    onFavorites: () -> Unit,
     onDrop: (String, ClassicDrop) -> Unit,
     onAddPage: (Int) -> Unit,
     onRemovePage: (Int) -> Unit,
@@ -518,6 +522,7 @@ private fun ClassicColumn(
                     onDelivery,
                     onExtraApp,
                     onHelp,
+                    onFavorites,
                 )
             }
         }
@@ -536,6 +541,7 @@ private fun ClassicColumn(
                 onDelivery,
                 onExtraApp,
                 onHelp,
+                onFavorites,
             )
         }
     val shown = pages.ifEmpty { listOf(emptyList()) }
@@ -642,6 +648,7 @@ private fun gridCell(
     onDelivery: () -> Unit,
     onExtraApp: (String) -> Unit,
     onHelp: () -> Unit,
+    onFavorites: () -> Unit,
 ): HomeCell? =
     when (tile) {
         HomeTile.Phone -> {
@@ -695,6 +702,16 @@ private fun gridCell(
                 stringResource(R.string.tile_storage),
                 onStorage,
                 TileMark.Drawn(R.drawable.ic_tile_storage),
+                TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.Favorites -> {
+            HomeCell(
+                HomeTiles.FAVORITES,
+                stringResource(R.string.tile_favorites),
+                onFavorites,
+                TileMark.Drawn(R.drawable.ic_tile_favorites),
                 TileTone.NORMAL,
             )
         }

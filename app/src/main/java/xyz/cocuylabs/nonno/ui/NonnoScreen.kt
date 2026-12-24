@@ -169,15 +169,28 @@ fun WideButton(
     filled: Boolean = true,
     danger: Boolean = false,
     enabled: Boolean = true,
+    // The action green: only for placing a call, like the Phone button.
+    action: Boolean = false,
 ) {
     val colors =
-        if (danger) {
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError,
-            )
-        } else {
-            ButtonDefaults.buttonColors()
+        when {
+            danger -> {
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                )
+            }
+
+            action -> {
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary,
+                )
+            }
+
+            else -> {
+                ButtonDefaults.buttonColors()
+            }
         }
     val buttonModifier = modifier.fillMaxWidth().heightIn(min = MinTouchTarget)
     if (filled) {

@@ -47,6 +47,9 @@ import xyz.cocuylabs.nonno.family.AccessNoticeScreen
 import xyz.cocuylabs.nonno.family.AlwaysRingScreen
 import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.family.FamilyHomeScreen
+import xyz.cocuylabs.nonno.family.Favorite
+import xyz.cocuylabs.nonno.family.FavoritesEditScreen
+import xyz.cocuylabs.nonno.family.FavoritesScreen
 import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.family.HomeMode
 import xyz.cocuylabs.nonno.family.HomeRegion
@@ -139,6 +142,15 @@ data object PhotoKey : NavKey
 
 @Serializable
 data object SetupKey : NavKey
+
+@Serializable
+data object FavoritesKey : NavKey
+
+@Serializable
+data object FavoritesEditKey : NavKey
+
+@Serializable
+data object FavoriteAddKey : NavKey
 
 @Serializable
 data class SendKey(
@@ -310,6 +322,7 @@ fun NonnoNavHost(container: AppContainer) {
                             noticeToggles = phoneNotices,
                             photoPlace = photoPlace,
                             onOpenPhoto = { backStack.add(PhotoKey) },
+                            onFavorites = { backStack.add(FavoritesKey) },
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
                             onClassicDrop = { id, drop ->
@@ -397,6 +410,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onCheckCode = { backStack.add(PairCheckKey) },
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
+                        onFavorites = { backStack.add(FavoritesEditKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -429,6 +443,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onCheckCode = { backStack.add(PairCheckKey) },
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
+                        onFavorites = { backStack.add(FavoritesEditKey) },
                         onAlwaysRing = { backStack.add(AlwaysRingKey) },
                         onQuieted = { backStack.add(QuietLogKey) },
                         onSendDelivery = { backStack.add(DeliverySendKey) },
@@ -557,6 +572,35 @@ fun NonnoNavHost(container: AppContainer) {
                 }
                 entry<WhatNonnoKey> {
                     WhatNonnoDoesScreen(onBack = { backStack.removeLastOrNull() })
+                }
+                entry<FavoritesKey> {
+                    val favorites by container.favorites.favorites.collectAsState()
+                    FavoritesScreen(
+                        favorites = favorites,
+                        helperE164 = container.pairingStore.record()?.helperE164,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<FavoritesEditKey> {
+                    val favorites by container.favorites.favorites.collectAsState()
+                    FavoritesEditScreen(
+                        favorites = favorites,
+                        onAdd = container.favorites::add,
+                        onTypeNumber = { backStack.add(FavoriteAddKey) },
+                        onMove = container.favorites::move,
+                        onRemove = container.favorites::remove,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<FavoriteAddKey> {
+                    SilenceAddScreen(
+                        title = stringResource(R.string.favorites_add_number),
+                        onBack = { backStack.removeLastOrNull() },
+                        onSave = { number ->
+                            container.favorites.add(Favorite(number, HelperNumbers.display(number)))
+                            backStack.removeLastOrNull()
+                        },
+                    )
                 }
                 entry<PhotoKey> {
                     val photo by container.homeBackground.photo.collectAsState()
@@ -774,6 +818,7 @@ private fun OptionsRoute(
     onCheckCode: () -> Unit,
     onRemovePairing: () -> Unit,
     onNumbers: () -> Unit,
+    onFavorites: () -> Unit,
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onSendDelivery: () -> Unit,
@@ -811,6 +856,7 @@ private fun OptionsRoute(
     val accessApps = remember(state.generation) { container.accessWatch.all() }
     val setupProgress by container.setupStore.progress.collectAsState()
     OptionsScreen(
+        onFavorites = onFavorites,
         setupSkipped = setupProgress.skipped.toList(),
         onSetupStep = {
             container.setupStore.update(setupProgress.again())

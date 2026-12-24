@@ -114,6 +114,8 @@ sealed interface HomeTile {
 
     data object Help : HomeTile
 
+    data object Favorites : HomeTile
+
     data class App(
         val packageName: String,
     ) : HomeTile
@@ -134,11 +136,15 @@ object HomeTiles {
     const val DELIVERY = "delivery"
     const val STORAGE = "storage"
     const val HELP = "help"
+    const val FAVORITES = "favorites"
     const val MAX_PAGES = 5
     const val MAX_PINNED = 8
 
     val DEFAULT: List<String> =
         listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY, SOS, DELIVERY, STORAGE, HELP)
+
+    /** Nonno's own buttons that start hidden: the helper shows them in «Botones del inicio» (plan 002, D4). */
+    val OPTIONAL: List<String> = listOf(FAVORITES)
 
     private const val APP_PREFIX = "app:"
 
@@ -154,9 +160,9 @@ object HomeTiles {
         pinLimit: Int = FixedLayout.LINE_4.capacity,
     ): StoredHomeTiles {
         val extras = extraPackages.map(::appId).toSet()
-        val known = DEFAULT.toSet() + extras
-        val hidden = stored.hidden.filter { it in known }.toSet()
+        val known = DEFAULT.toSet() + OPTIONAL + extras
         val source = stored.order.ifEmpty { DEFAULT }
+        val hidden = stored.hidden.filter { it in known }.toSet() + OPTIONAL.filter { it !in source }
         val kept =
             source
                 .filter { it in known && it !in hidden }
@@ -385,6 +391,10 @@ object HomeTiles {
 
             HELP -> {
                 HomeTile.Help
+            }
+
+            FAVORITES -> {
+                HomeTile.Favorites
             }
 
             else -> {

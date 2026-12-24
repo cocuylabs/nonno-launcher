@@ -9,7 +9,7 @@ class HomeTilesTest {
     fun anUntouchedLayoutUsesTheDefaultOrder() {
         val layout = HomeTiles.reconcile(StoredHomeTiles(), emptySet())
         assertEquals(HomeTiles.DEFAULT, layout.order)
-        assertEquals(emptySet(), layout.hidden)
+        assertEquals(setOf(HomeTiles.FAVORITES), layout.hidden, "Favorites starts hidden")
     }
 
     @Test
@@ -70,7 +70,7 @@ class HomeTilesTest {
                 setOf("com.google.android.calendar"),
             )
         assertEquals(HomeTiles.DEFAULT, hidden.order)
-        assertEquals(setOf(calendar), hidden.hidden)
+        assertEquals(setOf(calendar, HomeTiles.FAVORITES), hidden.hidden)
     }
 
     @Test
@@ -79,7 +79,7 @@ class HomeTilesTest {
         val stored = StoredHomeTiles(order = HomeTiles.DEFAULT + calendar, hidden = setOf(calendar))
         val cleared = HomeTiles.reconcile(stored, emptySet())
         assertEquals(HomeTiles.DEFAULT, cleared.order)
-        assertEquals(emptySet(), cleared.hidden)
+        assertEquals(setOf(HomeTiles.FAVORITES), cleared.hidden)
     }
 
     @Test
