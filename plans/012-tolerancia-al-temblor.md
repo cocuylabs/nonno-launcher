@@ -1,6 +1,6 @@
 # Plan 012 — Tolerancia al temblor
 
-**Estado: POR HACER.** Va después del 011 (`docs/ROADMAP.md`). Es la idea 16 del 2026-12-24 (estaba en v1.1).
+**Estado: LISTO PARA PUBLICAR** como 0.17.0 (`versionCode` 17), 2026-12-24. Falta lo de JC (ver «Resultado»). Va después del 011 (`docs/ROADMAP.md`). Es la idea 16 del 2026-12-24 (estaba en v1.1).
 
 ## Por qué
 
@@ -44,3 +44,22 @@ Pasa `SCOPE.md` por la regla 1 y la 2.
 - En emulador: dos toques seguidos en un botón del inicio abren una sola vez; con TalkBack, todo responde normal.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC, si alguno tiene temblor.
+
+## Resultado (0.17.0, 2026-12-24)
+
+**Hecho:**
+- `ui/TapGuard.kt`: `TapGuard.counts`, pura y probada (`TapGuardTest`): el primer toque siempre cuenta, solo se ignora uno que llega antes de la ventana, con TalkBack todo cuenta, y un reloj que vuelve atrás no traba los botones. **Un solo reloj para todo Nonno:** un toque de temblor que cae en el botón siguiente también es repetido.
+- El filtro va en las piezas comunes: `WideButton`, Volver, `ActionRow`, `ChoiceCards`, `SwitchRow`, la banda del inicio, los botones del inicio y Ayuda. Las pantallas no cambian.
+- Ajustes → Inicio y apariencia: «Ignorar toques repetidos» con «No», «Medio segundo» y «Un segundo», apagado (D2), con «Así se ve» y el límite («Solo dentro de Nonno»). La ventana se pone en el tema y queda en 0 con TalkBack.
+- Lista de protección: «Ajustes de toque para todo el teléfono», que abre la accesibilidad de Android.
+
+**No hecho:** el diseño en el kit.
+
+**Comprobado en emulador:** en «¿Esto es una estafa?», dos toques seguidos en «No» avanzan dos preguntas sin filtro y una con «Un segundo».
+
+**Las 15 reglas:** 4 (el primer toque siempre cuenta, también en «Necesito ayuda»); 6 (un valor roto es «No»); 9 (detrás del PIN); 12 (sin gestos nuevos; con TalkBack no se aplica); 14 (tres idiomas); 15 (en las piezas comunes, cubre todo Nonno).
+
+**Le toca a JC:**
+1. Si alguno de tus papás tiene temblor, probarlo con «Medio segundo».
+2. El AAB de 0.17.0 y `changelogs/17.txt`.
+

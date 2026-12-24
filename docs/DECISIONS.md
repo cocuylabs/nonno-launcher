@@ -1026,3 +1026,8 @@ Decisiones de JC del 2026-12-24.
 - «Jueves por la tarde» en la línea del día, no en una línea aparte; nace encendido.
 - La linterna es un botón opcional que empieza oculto y se apaga sola a los 10 minutos.
 - La lupa espera: CameraX no está aprobada.
+
+## 2026-12-24 — 0.17.0: tolerancia al temblor (plan 012)
+
+- Un solo reloj de toques para todo Nonno, no uno por botón: el toque repetido de un temblor suele caer en el botón de al lado.
+- El filtro vive en las piezas comunes de `ui/` y en los botones del inicio; con TalkBack la ventana es 0.

@@ -25,7 +25,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 13 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | EN CURSO (0.14.0 listo: leer los avisos; quién llama espera al 003) |
 | 14 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | LISTO PARA PUBLICAR (0.15.0) |
 | 15 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | EN CURSO (0.16.0 listo: reloj y linterna; la lupa espera CameraX) |
-| 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | POR HACER |
+| 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | LISTO PARA PUBLICAR (0.17.0) |
 | 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | POR HACER |
 | 18 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | POR HACER |
 | 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | POR HACER |

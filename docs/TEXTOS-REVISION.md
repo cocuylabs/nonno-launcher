@@ -783,3 +783,8 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 
 - `day_part_early` / `_morning` / `_afternoon` / `_night`: {día} de madrugada / por la mañana / por la tarde / por la noche
 - `day_part_title`, `day_part_body`, `tile_torch`, `tile_torch_on`
+
+## Ignorar toques repetidos (0.17.0, plan 012)
+
+- `tap_guard_title`, `tap_guard_body`, `tap_guard_off` / `_half` / `_one`, `tap_guard_limit`, `tap_guard_preview_on` / `_off`
+- `checklist_touch_title`, `checklist_touch_body`

@@ -34,7 +34,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 009](../plans/009-leer-en-voz-alta.md), EN CURSO:** leer los avisos, LISTO PARA PUBLICAR como 0.14.0; decir quién llama espera al 003.
 - **[Plan 010](../plans/010-recordatorios-de-medicamentos.md), LISTO PARA PUBLICAR como 0.15.0:** recordatorios de medicamentos.
 - **[Plan 011](../plans/011-reloj-lupa-y-linterna.md), EN CURSO:** el momento del día y la linterna, LISTOS PARA PUBLICAR como 0.16.0; la lupa espera CameraX.
-- Lo siguiente es el [012](../plans/012-tolerancia-al-temblor.md) (tolerancia al temblor).
+- **[Plan 012](../plans/012-tolerancia-al-temblor.md), LISTO PARA PUBLICAR como 0.17.0:** ignorar toques repetidos.
+- Lo siguiente es el [013](../plans/013-listas-dentro-de-la-app.md) (listas dentro de la app).
 
 ## Falta (abierto)
 
