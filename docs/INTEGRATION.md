@@ -27,15 +27,18 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 | **Filas tranquilas** (bajo la grilla) | Botones de uso ocasional | Entrega cerrada, Espacio, Ayuda (`UxFlags.quietHomeRows`) |
 | **Reloj** | La hora, la fecha y el momento del día | Reloj y fecha |
 
-**La banda del inicio nunca se apila.** Si hay más de una cosa, se muestra la de mayor prioridad, y el resto queda en «Para revisar» dentro de Ajustes. Prioridad propuesta, de mayor a menor:
+**La banda del inicio nunca se apila.** Si hay más de una cosa, se muestra la de mayor prioridad, y el resto queda en «Para revisar» dentro de Ajustes. Prioridad, de mayor a menor:
 
 1. Sin señal o modo avión (plan 004)
 2. El teléfono en silencio (plan 004)
 3. Un medicamento que toca ahora (plan 010)
 4. Batería baja (plan 004)
-5. Entrega abierta (hoy)
-6. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
-7. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+5. Entrega abierta (existe)
+6. «¿Le avisas a tu familia que estás bien?» (plan 015)
+7. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
+8. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+
+El orden vive en `BannerSlot` (`ui/features/FeatureCatalog.kt`) y lo dibuja `HomeBanner`; `FeatureCatalogTest` falla si dos funciones piden el mismo lugar.
 
 Un problema que la persona puede arreglar lleva el botón que lo arregla («Activar el sonido»). Uno que no, dice a quién llamar.
 

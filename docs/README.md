@@ -17,7 +17,7 @@ Esta carpeta es la fuente de verdad del producto para quien itere en el repo (Cu
 | --- | --- |
 | [`DECISIONS.md`](DECISIONS.md) | Decisiones ya tomadas y su razón, por fecha. No las cambies por tu cuenta. |
 | [`PLAN.md`](PLAN.md) | Plan inicial completo: nombre, competidores, funciones, llamadas, arquitectura, políticas de Play, precios, contexto de EE. UU., legal, riesgos y fuentes. Su roadmap (§13) es historia: el vigente es `ROADMAP.md`. |
-| [`FEATURES.md`](FEATURES.md) | El mapa del espacio: cada función, su lugar en el inicio y en Ajustes, y su valor por defecto. Desde el plan 018 lo genera una prueba. |
+| [`FEATURES.md`](FEATURES.md) | El mapa del espacio: cada función, su lugar en el inicio y en Ajustes, y su valor por defecto. Lo que existe lo genera `FeatureCatalogTest`; lo que proponen los planes va escrito a mano debajo. |
 | [`INTEGRATION.md`](INTEGRATION.md) | Cómo entra una función: su lugar en el inicio, su fila en Ajustes, las mismas piezas, diseño antes del código y la lista antes de salir (regla 15). |
 | [`VOICE.md`](VOICE.md) | Cómo hablan los textos. Léelo antes de tocar `strings.xml`, la ficha o los changelogs. |
 | [`UX-RECOMPOSITION.md`](UX-RECOMPOSITION.md) | Cada pantalla y su rediseño. |

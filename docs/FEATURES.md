@@ -60,7 +60,7 @@ Escrito a mano. Cuando un plan sale, su función entra al catálogo y deja esta 
 
 ### La banda del inicio
 
-Una sola a la vez. Gana la de número menor.
+Una sola a la vez. Gana la de número menor; el número es el de `BannerSlot` (la entrega, que ya existe, es la 5).
 
 | Prioridad | Aviso | Plan | Valor por defecto |
 | --- | --- | --- | --- |
@@ -68,11 +68,9 @@ Una sola a la vez. Gana la de número menor.
 | 2 | El teléfono en silencio | 004 | Encendido |
 | 3 | Un medicamento que toca ahora | 010 | Sin recordatorios hasta que el familiar agregue uno |
 | 4 | Batería baja | 004 | Encendido |
-| 5 | «¿Le avisas a tu familia que estás bien?» | 015 | Apagado |
-| 6 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
-| 7 | Tarjeta de la semana | 006 | Encendido (propuesta) |
-
-La entrega y «estoy bien» comparten la prioridad 5: no coinciden, porque «estoy bien» se va solo a las 2 horas (plan 015). Si el catálogo los encuentra juntos, el plan 018 los separa.
+| 6 | «¿Le avisas a tu familia que estás bien?» | 015 | Apagado |
+| 7 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
+| 8 | Tarjeta de la semana | 006 | Encendido (propuesta) |
 
 ### Botones del inicio
 
