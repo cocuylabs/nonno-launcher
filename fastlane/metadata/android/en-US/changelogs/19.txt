@@ -1,0 +1,2 @@
+• Daily “I am fine”: at the chosen time, the home screen asks the person to let you know they are fine, with the message ready. They tap Send.
+• Weekly summary: on Monday, last week's counts of unknown and risky calls and new apps. Counts only, never a number. Both off until the helper turns them on.

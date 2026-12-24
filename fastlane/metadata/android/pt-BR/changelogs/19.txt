@@ -1,0 +1,2 @@
+• Aviso diário «estou bem»: no horário escolhido, o início pergunta à pessoa se avisa que está bem, com a mensagem pronta. Ela toca em Enviar.
+• Resumo semanal: na segunda, as contagens da semana passada de ligações desconhecidas e arriscadas e apps novos. Só contagens. Os dois desligados no início.

@@ -1,0 +1,2 @@
+• Aviso diario «estoy bien»: a la hora elegida, el inicio le pregunta a la persona si te avisa que está bien, con el mensaje listo. Ella toca Enviar.
+• Resumen semanal: el lunes, los conteos de la semana pasada de llamadas desconocidas y riesgosas y apps nuevas. Solo conteos. Los dos apagados de inicio.
