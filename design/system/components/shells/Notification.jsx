@@ -3,7 +3,7 @@ import { Glyph } from '../core/Glyph.jsx';
 const T = (r) => ({ fontFamily: 'var(--nn-font)', fontSize: `var(--nn-${r}-size)`, lineHeight: `var(--nn-${r}-line)`, fontWeight: `var(--nn-${r}-weight)` });
 /** SH-NOTIF. A system notification, not a Nonno screen. Two text actions at most. */
 export function Notification({ title, text, level, actions = [], time = 'ahora', onClick }) {
-  const lv = { verde: ['#DDF1E6', '#0A6B3F', 'Esperada'], amarillo: ['#FFF4D6', '#14213D', 'Aviso'], naranja: ['#FFE3CC', '#7A3300', 'Alerta'], rojo: ['#FBEAEA', '#A61B1B', 'Riesgo'] }[level];
+  const lv = { verde: ['#DDF1E6', '#09623A', 'Esperada'], amarillo: ['#FFF4D6', '#14213D', 'Aviso'], naranja: ['#FFE3CC', '#7A3300', 'Alerta'], rojo: ['#FBEAEA', '#A61B1B', 'Riesgo'] }[level];
   return (
     <div onClick={onClick} style={{ background: 'var(--nn-raised)', color: 'var(--nn-on-raised)', borderRadius: 24, padding: 16, boxShadow: 'var(--nn-elevation-raised)', display: 'flex', flexDirection: 'column', gap: 8, cursor: onClick ? 'pointer' : 'default' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--nn-font)', fontSize: 16, lineHeight: '20px', color: 'var(--nn-fg-secondary)' }}>

@@ -1,5 +1,5 @@
 const { useState, useEffect } = React;
-const kitTag = { queda: ['Se queda', '#E7E2D6', '#14213D'], cambia: ['Cambia', '#E7F3F8', '#0B4F6C'], funde: ['Se funde', '#FFF4D6', '#5A4300'], nueva: ['Nueva', '#DDF1E6', '#0A6B3F'] };
+const kitTag = { queda: ['Se queda', '#E7E2D6', '#14213D'], cambia: ['Cambia', '#E7F3F8', '#0B4F6C'], funde: ['Se funde', '#FFF4D6', '#5A4300'], nueva: ['Nueva', '#DDF1E6', '#09623A'] };
 
 const KIT_PALETTES = [['petroleo', 'Petróleo', '#0B4F6C'], ['marino', 'Marino', '#1F3A6B'], ['indigo', 'Índigo', '#3B3B8F'], ['ciruela', 'Ciruela', '#5E2A5C'], ['cacao', 'Cacao', '#6A3B22'], ['grafito', 'Grafito', '#33404F']];
 
