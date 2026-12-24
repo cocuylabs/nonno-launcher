@@ -743,3 +743,11 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 
 - `setup_*`: los títulos y frases de cada paso («Nonno como inicio», «Avisos de llamadas», «Emparejar al familiar», «Cómo se ve el inicio», «Apps en el inicio», «Protección del teléfono»), «Paso N de M», «Siguiente», «Saltar este paso», «Listo», «Ir a Ajustes», «Volver a configurar paso a paso», «Saltado en la configuración paso a paso».
 - `checklist_emergency_title` / `_body` / `_open`: Información de emergencia / Los paramédicos ven los contactos de emergencia y los datos médicos con el teléfono bloqueado. Se llenan en Ajustes de Android, en Seguridad y emergencia. / Abrir la información de emergencia
+
+## Favoritos (0.11.0, plan 002)
+
+- `favorites_title`, `tile_favorites`: Favoritos
+- `favorites_call`: Llamar a {nombre}
+- `favorites_empty`: Tu familiar todavía no eligió favoritos.
+- `favorites_edit_body`: Hasta 8 personas que se llaman con un toque, desde el botón Favoritos. Se pueden llamar aunque Teléfono esté oculto, y siempre suenan.
+- `favorites_add_contact` / `favorites_add_number`: Agregar desde la agenda / Escribir un número

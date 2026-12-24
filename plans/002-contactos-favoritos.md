@@ -1,6 +1,6 @@
 # Plan 002 — Contactos favoritos
 
-**Estado: POR HACER.** Va cuarto, después del plan 005 (`docs/ROADMAP.md`). Sale en su propia versión.
+**Estado: LISTO PARA PUBLICAR** como 0.11.0 (`versionCode` 11), 2026-12-24. Falta lo de JC (ver «Resultado»). Va cuarto, después del plan 005 (`docs/ROADMAP.md`). Sale en su propia versión.
 
 ## Por qué
 
@@ -49,6 +49,26 @@ Pasa `SCOPE.md` por la regla 1 (un familiar lo pide por su nombre) y la 3 (la ap
 - Pruebas, lint y los release de los dos sabores.
 - En emulador: con Teléfono oculto, llamar a un favorito funciona; con `CALL_PHONE` negado, abre el marcador con el número; al 200 % de fuente, con TalkBack y en modo oscuro la pantalla se lee entera.
 - Actualizar sobre la versión anterior: el inicio queda igual.
+
+## Resultado (0.11.0, 2026-12-24)
+
+**Hecho:**
+- `family/Favorites.kt`: `Favorite`, `FavoriteList` (pura y probada: orden, sin duplicados, hasta 8, nombre de una línea, lectura que descarta lo roto) y `FavoritesStore`. El nombre se guarda al elegirlo.
+- Botón «Favoritos» (`HomeTile.Favorites`, marca de estrella) que **empieza oculto**: el familiar lo muestra en «Botones del inicio» (D4; propuesta del Abierto).
+- La pantalla de la persona: el nombre grande y «Llamar a {nombre}» en el verde de llamar; funciona con Teléfono oculto (D3); sin `CALL_PHONE` abre el marcador. Vacía, lo dice y ofrece «Llamar a mi familiar».
+- La pantalla del familiar (Ajustes → Llamadas → Favoritos): agregar desde la agenda (el selector del sistema, sin leer toda la agenda), escribir un número, Subir, Bajar y Quitar.
+- **Un favorito siempre suena** (propuesta del Abierto): el servicio lo suma a «Siempre suenan».
+- Sin foto del contacto (propuesta del Abierto).
+- **Corrección grave encontrada al hacerlo:** `sameDigits` daba «iguales» a dos números distintos del mismo largo. Con la llamada en formato internacional, un número de la lista coincidía con cualquier otro. Venía desde 0.2.0 (silenciar) y ahora importaba más (rechazar). Corregido, con prueba, en un commit aparte.
+
+**No hecho:** el diseño en el kit (la pantalla usa piezas existentes); la prueba en emulador de llamar a un favorito con Teléfono oculto.
+
+**Las 15 reglas:** 2 (vacía con texto y Volver); 4 (solo los números que eligió el familiar); 5 (un favorito siempre suena); 6 (lectura que descarta lo roto); 9 (elegir y ordenar detrás del PIN); 10 (nombres y números solo en el teléfono; `PRIVACY.md`); 12 (Subir y Bajar, sin arrastre); 13 (el inicio no cambia al actualizar); 14 (tres idiomas).
+
+**Le toca a JC:**
+1. **Decidir si la corrección de `sameDigits` sale antes, como 0.3.1**, porque afecta a 0.3.0 en producción.
+2. Llamar a un favorito con el botón Teléfono oculto, en sus teléfonos.
+3. El AAB de 0.11.0 y las notas de `changelogs/11.txt`.
 
 ## Abierto
 

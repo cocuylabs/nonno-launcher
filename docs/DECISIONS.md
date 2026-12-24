@@ -990,3 +990,8 @@ Decisiones de JC del 2026-12-24.
 
 - **El asistente arranca desde Ayuda, después de elegir el PIN por primera vez**, nunca al tocar el inicio (la propuesta del Abierto). Cada paso abre lo que ya está en Ajustes y se puede saltar; lo saltado queda en «Para revisar».
 - **La información de emergencia de Android entra a la lista de protección.**
+
+## 2026-12-24 — 0.11.0: contactos favoritos (plan 002) y una corrección grave
+
+- **Favoritos:** hasta 8, el botón empieza oculto, siempre suenan, sin foto. Son las propuestas del Abierto, tomadas por defecto.
+- **`sameDigits` daba «iguales» a dos números distintos del mismo largo.** Un número de la lista silenciaba cualquier llamada que llegara en el mismo formato. Venía desde 0.2.0. Corregido con prueba. JC decide si sale antes como 0.3.1.

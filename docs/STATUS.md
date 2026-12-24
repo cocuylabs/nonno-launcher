@@ -26,7 +26,9 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 004](../plans/004-estado-del-telefono.md), LISTO PARA PUBLICAR como 0.8.0:** el estado del teléfono en la banda del inicio.
 - **[Plan 021](../plans/021-foto-de-la-familia.md): 0.9.0 LISTO PARA PUBLICAR** (las tres maneras, la foto en grande, la pantalla de bloqueo); falta el carrusel.
 - **[Plan 005](../plans/005-asistente-de-configuracion.md), LISTO PARA PUBLICAR como 0.10.0:** el asistente paso a paso y la información de emergencia.
-- Lo siguiente es el [002](../plans/002-contactos-favoritos.md) (contactos favoritos).
+- **[Plan 002](../plans/002-contactos-favoritos.md), LISTO PARA PUBLICAR como 0.11.0:** favoritos.
+- **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0; JC decide si sale antes como 0.3.1.
+- Lo siguiente es el [006](../plans/006-esto-es-una-estafa.md) («¿Esto es una estafa?»).
 
 ## Falta (abierto)
 
