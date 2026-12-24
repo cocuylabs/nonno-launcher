@@ -1,0 +1,2 @@
+• Lembretes de remédios: em cada horário o início diz «Hora de…» com «Já tomei», e aparece uma notificação. O familiar define em Ajustes → Este telefone → Remédios. Ficam no telefone.
+• Tirar um favorito agora pergunta antes.

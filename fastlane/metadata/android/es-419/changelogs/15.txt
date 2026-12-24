@@ -1,0 +1,2 @@
+• Recordatorios de medicamentos: a cada hora el inicio dice «Es hora de…» con «Ya la tomé», y sale una notificación. El familiar los pone en Ajustes → Este teléfono → Medicamentos. Quedan en el teléfono.
+• Quitar un favorito ahora pregunta antes.
