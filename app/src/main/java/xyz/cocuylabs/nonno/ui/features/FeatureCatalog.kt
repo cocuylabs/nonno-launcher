@@ -321,7 +321,7 @@ internal object FeatureCatalog {
                 explanation = R.string.options_numbers_body,
                 example = R.string.example_numbers,
                 afterTrial = AfterTrial.MIXED,
-                docName = "Números silenciados",
+                docName = "Números silenciados y rechazados",
                 defaultNote = "Vacía",
             ),
             Feature(
@@ -345,7 +345,7 @@ internal object FeatureCatalog {
                 explanation = R.string.ban_log_open,
                 example = R.string.example_log,
                 afterTrial = AfterTrial.FREE,
-                docName = "Llamadas silenciadas",
+                docName = "Llamadas silenciadas y rechazadas",
                 defaultNote = "—",
             ),
             Feature(

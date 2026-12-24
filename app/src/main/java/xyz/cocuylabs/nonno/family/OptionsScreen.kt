@@ -873,15 +873,35 @@ internal fun SilenceListScreen(
         Text(stringResource(R.string.options_numbers_body), style = NonnoType.help)
         bans.forEach { ban ->
             Text(HelperNumbers.display(ban.e164), style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
+            StatusChip(
+                ChipState.NEUTRAL,
+                label =
+                    stringResource(
+                        if (ban.action ==
+                            BanAction.REJECT
+                        ) {
+                            R.string.ban_state_rejected
+                        } else {
+                            R.string.ban_state_silenced
+                        },
+                    ),
+            )
+            if (ban.note.isNotEmpty()) Text(ban.note, style = NonnoType.body)
             Text(
-                listOf(
+                listOfNotNull(
                     banSince(ban.bannedAtMillis),
                     banUntil(ban, now),
                     stringResource(R.string.ban_count, ban.silencedCount),
+                    ban.lastCallMillis.takeIf { it > 0L }?.let {
+                        stringResource(
+                            R.string.ban_last_call,
+                            formatDay(it),
+                        )
+                    },
                 ).joinToString(" · "),
                 style = NonnoType.help,
             )
-            WideButton(stringResource(R.string.ban_remove), { onRemove(ban.e164) }, filled = false)
+            WideButton(stringResource(R.string.ban_accept_again), { onRemove(ban.e164) }, filled = false)
         }
         WideButton(stringResource(R.string.options_numbers_add), onAdd)
     }
@@ -936,8 +956,9 @@ internal fun SilenceAddScreen(
 internal fun SilenceConfirmScreen(
     e164: String,
     onAllowList: Boolean,
+    helperE164: String?,
     onBack: () -> Unit,
-    onSave: (BanSpan) -> Unit,
+    onSave: (BanSpan, BanAction, String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -962,21 +983,19 @@ internal fun SilenceConfirmScreen(
             ContactBook.lookup(context, e164)
         }
     var span by remember { mutableStateOf(BanSpan.MONTH) }
+    var action by remember { mutableStateOf(BanAction.SILENCE) }
+    var note by remember { mutableStateOf("") }
+    val helper = helperE164 != null && HelperNumbers.sameDigits(helperE164, e164)
     val numberStyle = NonnoType.title.copy(fontFeatureSettings = "tnum")
     when {
-        emergency -> {
+        emergency || helper -> {
             NonnoScreen(modifier, onBack = onBack) {
                 ScreenTitle(stringResource(R.string.ban_confirm_title))
                 Text(HelperNumbers.display(e164), style = numberStyle)
-                Text(stringResource(R.string.ban_emergency), style = NonnoType.body)
-            }
-        }
-
-        match is ContactMatch.Named -> {
-            NonnoScreen(modifier, onBack = onBack) {
-                ScreenTitle(stringResource(R.string.ban_confirm_title))
-                Text(HelperNumbers.display(e164), style = numberStyle)
-                Text(stringResource(R.string.ban_contact, match.name), style = NonnoType.body)
+                Text(
+                    stringResource(if (helper) R.string.ban_helper else R.string.ban_emergency),
+                    style = NonnoType.body,
+                )
             }
         }
 
@@ -999,25 +1018,40 @@ internal fun SilenceConfirmScreen(
         }
 
         else -> {
+            val reject = action == BanAction.REJECT
+            val day = formatDay(BanList.untilMillis(System.currentTimeMillis(), span))
             val until =
-                if (span == BanSpan.FOREVER) {
-                    stringResource(R.string.ban_summary_forever)
-                } else {
-                    stringResource(
-                        R.string.ban_summary,
-                        formatDay(BanList.untilMillis(System.currentTimeMillis(), span)),
-                    )
+                when {
+                    reject && span == BanSpan.FOREVER -> stringResource(R.string.ban_summary_reject_forever)
+                    reject -> stringResource(R.string.ban_summary_reject, day)
+                    span == BanSpan.FOREVER -> stringResource(R.string.ban_summary_forever)
+                    else -> stringResource(R.string.ban_summary, day)
                 }
             NonnoForm(
                 modifier = modifier,
                 onBack = onBack,
-                bottom = { WideButton(stringResource(R.string.ban_save), { onSave(span) }) },
+                bottom = { WideButton(stringResource(R.string.ban_save), { onSave(span, action, note) }) },
             ) {
                 ScreenTitle(stringResource(R.string.ban_confirm_title))
                 Text(HelperNumbers.display(e164), style = numberStyle)
+                if (match is ContactMatch.Named) {
+                    DisclaimerNote(stringResource(R.string.ban_in_contacts, match.name))
+                }
                 if (onAllowList) {
                     Text(stringResource(R.string.ban_leaves_allow), style = NonnoType.body)
                 }
+                ChoiceCards(
+                    listOf(
+                        ChoiceCard(
+                            stringResource(R.string.ban_action_silence),
+                            !reject,
+                            { action = BanAction.SILENCE },
+                        ),
+                        ChoiceCard(stringResource(R.string.ban_action_reject), reject, { action = BanAction.REJECT }),
+                    ),
+                    columns = 2,
+                )
+                if (reject) DisclaimerNote(stringResource(R.string.ban_reject_risk))
                 ChoiceCards(
                     listOf(
                         ChoiceCard(
@@ -1041,6 +1075,13 @@ internal fun SilenceConfirmScreen(
                             { span = BanSpan.FOREVER },
                         ),
                     ),
+                )
+                OutlinedTextField(
+                    value = note,
+                    onValueChange = { note = it.take(BanList.NOTE_MAX) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
+                    textStyle = MaterialTheme.typography.bodyLarge,
+                    label = { Text(stringResource(R.string.ban_note_label), style = NonnoType.help) },
                 )
                 Text(until, style = NonnoType.body.copy(fontWeight = FontWeight.Bold))
                 Text(
@@ -1088,6 +1129,11 @@ internal fun QuietLogScreen(
         calls.forEach { call ->
             Text(HelperNumbers.display(call.e164), style = NonnoType.label.copy(fontFeatureSettings = "tnum"))
             Text(formatDay(call.atMillis), style = NonnoType.help)
+            if (call.action ==
+                BanAction.REJECT
+            ) {
+                StatusChip(ChipState.NEUTRAL, label = stringResource(R.string.log_rejected))
+            }
             levelLabel(call.level)?.let { label ->
                 StatusChip(ChipState.NEUTRAL, label = stringResource(label))
             }

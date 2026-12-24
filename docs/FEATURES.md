@@ -37,9 +37,9 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Inicio y apariencia | 80 | Color | Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito, con «Así se ve» | — | Petróleo |
 | Inicio y apariencia | 90 | Foto de la familia | Pantalla o lista | — | Sin foto |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
-| Llamadas | 20 | Números silenciados | Pantalla o lista | — | Vacía |
+| Llamadas | 20 | Números silenciados y rechazados | Pantalla o lista | — | Vacía |
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |
-| Llamadas | 40 | Llamadas silenciadas | Pantalla o lista | — | — |
+| Llamadas | 40 | Llamadas silenciadas y rechazadas | Pantalla o lista | — | — |
 | Llamadas | 50 | Ventana «espero una entrega» | Cualquiera la abre, Pedir el PIN, Apagada, con «Así se ve» | Fila tranquila `delivery`, Banda `DELIVERY` | Desde el inicio |
 | Apps | 10 | Apps nuevas | Pantalla o lista | — | Fuera del inicio hasta que el familiar la permite |
 | Apps | 20 | Apps permitidas | Pantalla o lista | — | Las de fábrica |

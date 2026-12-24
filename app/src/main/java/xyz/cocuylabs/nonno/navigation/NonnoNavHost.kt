@@ -459,9 +459,10 @@ fun NonnoNavHost(container: AppContainer) {
                     SilenceConfirmScreen(
                         e164 = key.e164,
                         onAllowList = state.alwaysRing.any { HelperNumbers.sameDigits(it, key.e164) },
+                        helperE164 = state.record?.helperE164,
                         onBack = { backStack.removeLastOrNull() },
-                        onSave = { span ->
-                            viewModel.addBan(key.e164, span)
+                        onSave = { span, action, note ->
+                            viewModel.addBan(key.e164, span, action, note)
                             backStack.removeLastOrNull()
                             backStack.removeLastOrNull()
                         },
