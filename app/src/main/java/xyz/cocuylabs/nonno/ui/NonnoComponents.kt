@@ -817,7 +817,7 @@ internal fun NonnoSheet(
                     interactionSource = source,
                     indication = null,
                     enabled = closeOnScrim,
-                    onClick = onClose,
+                    onClick = guarded(onClose),
                 ),
         )
         SheetPanel(

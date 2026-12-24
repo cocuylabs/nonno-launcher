@@ -72,8 +72,6 @@ import xyz.cocuylabs.nonno.clock.LocalDayPart
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
-import xyz.cocuylabs.nonno.scam.thisWeeksCard
-import xyz.cocuylabs.nonno.scam.weeklyCardNotice
 import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.Chevron
 import xyz.cocuylabs.nonno.ui.ChevronFacing
@@ -145,15 +143,12 @@ internal fun HomeScreen(
     noticeToggles: PhoneNoticeToggles = PhoneNoticeToggles(),
     photoPlace: PhotoPlace = PhotoPlace.BACKGROUND,
     onOpenPhoto: () -> Unit = {},
-    // Null while the helper keeps the card of the week off (plan 006).
-    onWeeklyCard: ((Int) -> Unit)? = null,
     // Notices other features bring to the band, such as a medicine due now; the band still shows one at a time.
     extraNotices: List<BannerNotice> = emptyList(),
     dayPart: Boolean = true,
 ) {
     val reading by rememberPhoneReading()
-    val card = onWeeklyCard?.let { weeklyCardNotice(thisWeeksCard(), it) }
-    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + extraNotices + listOfNotNull(card)
+    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + extraNotices
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
@@ -1258,7 +1253,7 @@ private fun PhotoFrame(
                 .height(Measure.photoFrame)
                 .clip(shape)
                 .border(Stroke, LocalNonnoSurfaces.current.toneEdge, shape)
-                .clickable(onClickLabel = label, role = Role.Button, onClick = onOpen)
+                .clickable(onClickLabel = label, role = Role.Button, onClick = guarded(onOpen))
                 .semantics { contentDescription = label },
     ) {
         Image(image, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
@@ -1283,7 +1278,7 @@ private fun PhotoCircle(
                 .size(Measure.photoCircle)
                 .clip(CircleShape)
                 .border(StrokePhoto, LocalNonnoSurfaces.current.toneEdge, CircleShape)
-                .clickable(onClickLabel = label, role = Role.Button, onClick = onOpen),
+                .clickable(onClickLabel = label, role = Role.Button, onClick = guarded(onOpen)),
     )
 }
 

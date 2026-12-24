@@ -92,6 +92,8 @@ import xyz.cocuylabs.nonno.medicine.rememberMinute
 import xyz.cocuylabs.nonno.remote.ChangeSendScreen
 import xyz.cocuylabs.nonno.scam.ScamCardScreen
 import xyz.cocuylabs.nonno.scam.ScamCheckScreen
+import xyz.cocuylabs.nonno.scam.thisWeeksCard
+import xyz.cocuylabs.nonno.scam.weeklyCardNotice
 import xyz.cocuylabs.nonno.setup.SetupScreen
 
 @Serializable
@@ -367,10 +369,18 @@ fun NonnoNavHost(container: AppContainer) {
                             onOpenPhoto = { backStack.add(PhotoKey) },
                             onFavorites = { backStack.add(FavoritesKey) },
                             onScamCheck = { backStack.add(ScamCheckKey) },
-                            onWeeklyCard = if (weeklyCard) ({ index -> backStack.add(ScamCardKey(index)) }) else null,
                             dayPart = dayPart,
                             extraNotices =
-                                listOfNotNull(medicineNotice(container.medicines, minute, medicines, taken)) +
+                                listOfNotNull(
+                                    medicineNotice(container.medicines, minute, medicines, taken),
+                                    if (weeklyCard) {
+                                        weeklyCardNotice(
+                                            thisWeeksCard(),
+                                        ) { index -> backStack.add(ScamCardKey(index)) }
+                                    } else {
+                                        null
+                                    },
+                                ) +
                                     checkInNotices(
                                         checkIn,
                                         paired = container.pairingStore.record()?.helperE164 != null,

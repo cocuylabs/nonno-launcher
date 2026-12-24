@@ -1,7 +1,6 @@
 package xyz.cocuylabs.nonno.medicine
 
 import android.Manifest
-import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -16,15 +15,11 @@ import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.MainActivity
 import xyz.cocuylabs.nonno.NonnoApp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.clock.ReminderAlarm
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
-/**
- * Two inexact alarms at the next reminder, without the exact-alarm permission (plan 010 step 2): a 10-minute
- * window, and one allowed while idle for Doze. The idle one alone may come up to an hour late, after the band
- * is gone (seen on Android 14). Whichever comes first notifies; the other finds the dose already notified.
- * A reboot or a change of time or zone sets them again.
- */
+/** The next reminder, with [ReminderAlarm]. Both alarms notify once (`MedicineStore.markNotified`). Set again on boot and time change. */
 internal object MedicineAlarms {
     const val ACTION_DUE = "xyz.cocuylabs.nonno.MEDICINE_DUE"
 
@@ -32,14 +27,11 @@ internal object MedicineAlarms {
         context: Context,
         medicines: List<Medicine>,
     ) {
-        val alarm = context.getSystemService(AlarmManager::class.java) ?: return
         val windowed = pending(context, REQUEST_WINDOW)
         val idle = pending(context, REQUEST_IDLE)
-        alarm.cancel(windowed)
-        alarm.cancel(idle)
+        ReminderAlarm.cancel(context, windowed, idle)
         val next = MedicineSchedule.next(medicines, ZonedDateTime.now())?.toInstant()?.toEpochMilli() ?: return
-        alarm.setWindow(AlarmManager.RTC_WAKEUP, next, WINDOW_MILLIS, windowed)
-        alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, idle)
+        ReminderAlarm.set(context, next, windowed, idle)
     }
 
     private fun pending(
@@ -55,7 +47,6 @@ internal object MedicineAlarms {
 
     private const val REQUEST_WINDOW = 21
     private const val REQUEST_IDLE = 22
-    private val WINDOW_MILLIS = TimeUnit.MINUTES.toMillis(10)
 }
 
 class MedicineAlarmReceiver : BroadcastReceiver() {

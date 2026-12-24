@@ -1,6 +1,5 @@
 package xyz.cocuylabs.nonno.delivery
 
-import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -8,6 +7,7 @@ import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import xyz.cocuylabs.nonno.clock.ReminderAlarm
 
 /** Local end time of the delivery window. Nothing here leaves the phone. */
 class DeliveryWindowStore(
@@ -73,28 +73,35 @@ internal object DeliveryAlarms {
         context: Context,
         untilMillis: Long,
     ) {
-        val alarm = context.getSystemService(AlarmManager::class.java) ?: return
         val now = System.currentTimeMillis()
         val warnAt = untilMillis - DeliveryLinks.WARN_BEFORE_MILLIS
-        if (warnAt > now) {
-            alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, warnAt, pending(context, ACTION_WARN))
+        // Two alarms each (ReminderAlarm): the warning dedupes with markWarned, and ending twice is harmless.
+        if (warnAt >
+            now
+        ) {
+            ReminderAlarm.set(context, warnAt, pending(context, ACTION_WARN, 11), pending(context, ACTION_WARN, 13))
         }
-        alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, untilMillis, pending(context, ACTION_END))
+        ReminderAlarm.set(context, untilMillis, pending(context, ACTION_END, 12), pending(context, ACTION_END, 14))
     }
 
     fun cancel(context: Context) {
-        val alarm = context.getSystemService(AlarmManager::class.java) ?: return
-        alarm.cancel(pending(context, ACTION_WARN))
-        alarm.cancel(pending(context, ACTION_END))
+        ReminderAlarm.cancel(
+            context,
+            pending(context, ACTION_WARN, 11),
+            pending(context, ACTION_WARN, 13),
+            pending(context, ACTION_END, 12),
+            pending(context, ACTION_END, 14),
+        )
     }
 
     private fun pending(
         context: Context,
         action: String,
+        request: Int,
     ): PendingIntent =
         PendingIntent.getBroadcast(
             context,
-            if (action == ACTION_WARN) 11 else 12,
+            request,
             Intent(context, DeliveryAlarmReceiver::class.java).setAction(action),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

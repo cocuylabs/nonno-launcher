@@ -1,7 +1,6 @@
 package xyz.cocuylabs.nonno.checkin
 
 import android.Manifest
-import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -16,16 +15,16 @@ import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.MainActivity
 import xyz.cocuylabs.nonno.NonnoApp
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.clock.ReminderAlarm
 import java.time.DayOfWeek
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
-/** The daily reminder hour, with the same two inexact alarms as the medicine reminders (plan 010). */
+/** The daily reminder hour, with [ReminderAlarm]. */
 internal object CheckInAlarms {
     const val ACTION_DUE = "xyz.cocuylabs.nonno.CHECK_IN_DUE"
     private const val REQUEST_WINDOW = 31
     private const val REQUEST_IDLE = 32
-    private val WINDOW_MILLIS = TimeUnit.MINUTES.toMillis(10)
 
     fun hourFor(state: CheckInState): Int =
         when {
@@ -38,14 +37,11 @@ internal object CheckInAlarms {
         context: Context,
         state: CheckInState,
     ) {
-        val alarm = context.getSystemService(AlarmManager::class.java) ?: return
         val windowed = pending(context, REQUEST_WINDOW)
         val idle = pending(context, REQUEST_IDLE)
-        alarm.cancel(windowed)
-        alarm.cancel(idle)
+        ReminderAlarm.cancel(context, windowed, idle)
         val next = CheckInRules.nextAt(ZonedDateTime.now(), hourFor(state))?.toInstant()?.toEpochMilli() ?: return
-        alarm.setWindow(AlarmManager.RTC_WAKEUP, next, WINDOW_MILLIS, windowed)
-        alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, idle)
+        ReminderAlarm.set(context, next, windowed, idle)
     }
 
     private fun pending(
