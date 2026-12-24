@@ -41,6 +41,8 @@ internal class BanPrefs(
         e164: String,
         span: BanSpan,
         now: Long,
+        action: BanAction = BanAction.SILENCE,
+        note: String = "",
     ) {
         val ban =
             NumberBan(
@@ -48,6 +50,8 @@ internal class BanPrefs(
                 bannedAtMillis = now,
                 untilMillis = BanList.untilMillis(now, span),
                 silencedCount = 0,
+                action = action,
+                note = BanList.cleanNote(note),
             )
         saveBans(BanList.without(bans(), e164) + ban)
         saveAllow(whitelist().filterNot { HelperNumbers.sameDigits(it, e164) }.toSet())
@@ -66,16 +70,16 @@ internal class BanPrefs(
         saveAllow(whitelist().filterNot { HelperNumbers.sameDigits(it, e164) }.toSet())
     }
 
-    /** Called only after a ban actually quieted the call. */
-    fun recordBanSilence(
+    /** Called only after a number on the list actually silenced or rejected the call. */
+    fun recordBanCall(
         digits: String,
         level: String,
         now: Long,
     ) {
-        val (next, matched) = BanList.noteSilence(bans(), digits, now)
-        val e164 = matched ?: return
+        val (next, matched) = BanList.noteCall(bans(), digits, now)
+        val ban = matched ?: return
         saveBans(next)
-        val call = SilencedCall(e164, now, level)
+        val call = SilencedCall(ban.e164, now, level, ban.action)
         val lines = BanList.prependLog(log(), call).map(BanList::encodeLog)
         prefs.edit { putString(KEY_LOG, lines.joinToString("\n")) }
     }

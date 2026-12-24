@@ -12,16 +12,18 @@ import xyz.cocuylabs.nonno.family.ContactBook
 import xyz.cocuylabs.nonno.family.ContactMatch
 import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.family.HomeRegion
+import xyz.cocuylabs.nonno.family.ScreeningAnswer
 import xyz.cocuylabs.nonno.family.quietCall
+import xyz.cocuylabs.nonno.family.screeningAnswer
 import java.time.LocalTime
 
 /**
- * Classifies a visible incoming call, always lets it through, then shows a warning.
+ * Classifies a visible incoming call, answers, then shows a warning.
  *
- * PRODUCT RULE: never [CallResponse.Builder.setRejectCall].
- * [CallResponse.Builder.setSilenceCall] is used only for a number the helper quieted,
- * or for orange and red after the helper opts in. A saved contact, an emergency number,
- * a whitelist number, or a call we cannot check against contacts always rings.
+ * PRODUCT RULE: never reject by default. [CallResponse.Builder.setRejectCall] is used only for a number the
+ * helper put on the list by hand and chose to reject (plan 001). [CallResponse.Builder.setSilenceCall] is used
+ * for a number the helper chose to silence, or for orange and red after the helper opts in. An emergency number,
+ * the paired helper and the always-ring list always ring; any error rings (rule 5).
  * Hidden numbers are not delivered to this service, so they are not scored.
  */
 class NonnoCallScreeningService : CallScreeningService() {
@@ -71,12 +73,14 @@ class NonnoCallScreeningService : CallScreeningService() {
                         System.currentTimeMillis(),
                         emergencyRegion,
                     )
-                }.getOrDefault(ring)
+                }.onFailure { Log.i(TAG, "decision failed, the call rings: ${it.javaClass.simpleName}") }
+                    .getOrDefault(ring)
             }
-        respondToCall(callDetails, response(choice.quiet != CallQuiet.RING))
-        if (choice.quiet == CallQuiet.QUIET_BAN && scored != null) {
+        respondToCall(callDetails, response(screeningAnswer(choice.quiet)))
+        val onList = choice.quiet == CallQuiet.QUIET_BAN || choice.quiet == CallQuiet.REJECT_BAN
+        if (onList && scored != null) {
             val levelName = scored.level.name
-            val saved = runCatching { BanPrefs(this).recordBanSilence(digits, levelName, System.currentTimeMillis()) }
+            val saved = runCatching { BanPrefs(this).recordBanCall(digits, levelName, System.currentTimeMillis()) }
             if (saved.isFailure) Log.i(TAG, "quiet log was not saved")
         }
         val shown = risk ?: return
@@ -110,6 +114,11 @@ class NonnoCallScreeningService : CallScreeningService() {
         emergencyRegion: String,
     ): QuietChoice {
         val emergency = HelperNumbers.isEmergency(digits, emergencyRegion)
+        val helper =
+            (application as NonnoApp)
+                .container.pairingStore
+                .record()
+                ?.helperE164
         val preview =
             quietCall(
                 risky = prefs.silenceRisky(),
@@ -118,11 +127,14 @@ class NonnoCallScreeningService : CallScreeningService() {
                 contactsKnown = true,
                 inContacts = false,
                 emergency = emergency,
+                helperDigits = helper,
                 level = level,
                 digits = digits,
                 now = now,
             )
         if (preview == CallQuiet.RING) return QuietChoice(CallQuiet.RING)
+        // A number on the list does not depend on contacts (plan 001, D4); only the risky opt-in reads them.
+        if (preview != CallQuiet.QUIET_RISKY) return QuietChoice(preview)
         val match = ContactBook.lookup(this, digits)
         val quiet =
             quietCall(
@@ -132,6 +144,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                 contactsKnown = match != ContactMatch.Unknown,
                 inContacts = match is ContactMatch.Named,
                 emergency = emergency,
+                helperDigits = helper,
                 level = level,
                 digits = digits,
                 now = now,
@@ -153,15 +166,15 @@ class NonnoCallScreeningService : CallScreeningService() {
     private companion object {
         const val TAG = "NonnoCallScreening"
 
-        fun response(silence: Boolean): CallResponse {
+        fun response(answer: ScreeningAnswer): CallResponse {
             val builder =
                 CallResponse
                     .Builder()
-                    .setDisallowCall(false)
-                    .setRejectCall(false)
+                    .setDisallowCall(answer.disallow)
+                    .setRejectCall(answer.reject)
                     .setSkipCallLog(false)
-                    .setSkipNotification(false)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setSilenceCall(silence)
+                    .setSkipNotification(answer.skipNotification)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setSilenceCall(answer.silence)
             return builder.build()
         }
     }

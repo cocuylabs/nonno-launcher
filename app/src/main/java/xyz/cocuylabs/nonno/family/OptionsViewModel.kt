@@ -100,8 +100,10 @@ internal class OptionsViewModel(
     fun addBan(
         e164: String,
         span: BanSpan,
+        action: BanAction,
+        note: String,
     ) {
-        settings.addBan(e164, span)
+        settings.addBan(e164, span, action, note)
         refresh()
     }
 

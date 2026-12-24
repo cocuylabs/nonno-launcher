@@ -119,9 +119,11 @@ class FamilySettings(
     fun addBan(
         e164: String,
         span: BanSpan,
+        action: BanAction = BanAction.SILENCE,
+        note: String = "",
         now: Long = System.currentTimeMillis(),
     ) {
-        banPrefs.addBan(e164, span, now)
+        banPrefs.addBan(e164, span, now, action, note)
         reloadBans()
     }
 

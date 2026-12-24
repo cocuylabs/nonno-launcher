@@ -140,13 +140,15 @@ class CallPolicyTest {
     private val now = 1_700_000_000_000L
 
     @Test
-    fun anActiveBanQuietsAndAContactNeverDoes() {
+    fun anActiveBanQuietsEvenASavedContactTheHelperAdded() {
         val bans = listOf(ban("+16502530000"))
         assertEquals(CallQuiet.QUIET_BAN, quiet(bans = bans, level = RiskLevel.YELLOW, digits = "6502530000"))
+        // Plan 001, D4: the helper saw the contact's name when adding it.
         assertEquals(
-            CallQuiet.RING,
+            CallQuiet.QUIET_BAN,
             quiet(bans = bans, level = RiskLevel.RED, digits = "6502530000", inContacts = true),
         )
+        assertEquals(CallQuiet.RING, quiet(risky = true, level = RiskLevel.RED, inContacts = true), "risky opt-in")
         assertEquals(CallQuiet.RING, quiet(bans = bans, level = RiskLevel.RED, digits = ""))
     }
 
@@ -161,7 +163,7 @@ class CallPolicyTest {
     @Test
     fun safeguardsRing() {
         val bans = listOf(ban("+16502530000"))
-        assertEquals(CallQuiet.RING, quiet(bans = bans, contactsKnown = false))
+        assertEquals(CallQuiet.QUIET_BAN, quiet(bans = bans, contactsKnown = false), "the list does not need contacts")
         assertEquals(CallQuiet.RING, quiet(risky = true, level = RiskLevel.RED, contactsKnown = false))
         assertEquals(CallQuiet.RING, quiet(bans = bans, whitelist = setOf("+16502530000")))
         assertEquals(CallQuiet.RING, quiet(bans = bans, emergency = true, digits = "911"))
@@ -180,8 +182,8 @@ class CallPolicyTest {
         val migrated = BanList.migrate(setOf("+16502530000", "not-a-number"))
         assertEquals(listOf(NumberBan("+16502530000", 0L, 0L, 0)), migrated)
 
-        val (next, matched) = BanList.noteSilence(listOf(stored, ban("+19995550100")), "6502530000", now)
-        assertEquals("+16502530000", matched)
+        val (next, matched) = BanList.noteCall(listOf(stored, ban("+19995550100")), "6502530000", now)
+        assertEquals("+16502530000", matched?.e164)
         assertEquals(3, next.first { it.e164 == "+16502530000" }.silencedCount)
         assertEquals(0, next.first { it.e164 == "+19995550100" }.silencedCount)
 
@@ -213,5 +215,5 @@ class CallPolicyTest {
         emergency: Boolean = false,
         level: RiskLevel = RiskLevel.YELLOW,
         digits: String = "6502530000",
-    ) = quietCall(risky, bans, whitelist, contactsKnown, inContacts, emergency, level, digits, now)
+    ) = quietCall(risky, bans, whitelist, contactsKnown, inContacts, emergency, null, level, digits, now)
 }
