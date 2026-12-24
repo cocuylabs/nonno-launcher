@@ -794,3 +794,10 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `secret_word_in_warning`: Si dice que es de tu familia, pídele la palabra secreta.
 - `secret_word_compare`: Si quien llama dice «{palabra}», es de tu familia.
 - `secret_word_body`, `secret_word_tip`, `secret_word_settings_body`, `secret_word_remove_question`
+
+## «Estoy bien» y resumen semanal (0.19.0, plan 015)
+
+- `checkin_question`: ¿Le avisas a tu familiar que estás bien?
+- `checkin_message`: Estoy bien. (Nonno)
+- `summary_question`, `summary_message` y los plurales `summary_unknown` / `_warned` / `_quieted` / `_apps`
+- `checkin_title`, `checkin_body`, `summary_title`, `summary_body`, `summary_off`

@@ -1,6 +1,6 @@
 # Plan 015 — «Estoy bien» y el resumen semanal
 
-**Estado: POR HACER.** Va después del 014 (`docs/ROADMAP.md`). Es la idea 20 del 2026-12-24 (las dos estaban en v1.1).
+**Estado: LISTO PARA PUBLICAR** como 0.19.0 (`versionCode` 19), 2026-12-24. Falta lo de JC (ver «Resultado»). Va después del 014 (`docs/ROADMAP.md`). Es la idea 20 del 2026-12-24 (las dos estaban en v1.1).
 
 ## Por qué
 
@@ -52,3 +52,24 @@ Pasa `SCOPE.md` por la regla 1.
 - En emulador: el aviso a la hora elegida, el mensaje en WhatsApp y en Mensajes, el resumen con conteos.
 - Lista de `INTEGRATION.md` §4.
 - Con los papás de JC: una semana con «estoy bien» encendido.
+
+## Resultado (0.19.0, 2026-12-24)
+
+**Hecho:**
+- `checkin/CheckInRules.kt`, puro y probado (`CheckInRulesTest`): conteos por semana ISO (la semana nueva empieza de cero y guarda la anterior), la semana pasada para el resumen, la banda diaria (dos horas desde la hora elegida, hasta que se envía), el resumen solo el lunes, la próxima alarma, y conteos rotos que se descartan.
+- `CheckInStore`: la hora (o apagado), el resumen, lo enviado hoy y esta semana, y los conteos. **Solo conteos, nunca un número** (D3): el filtro de llamadas suma llamadas de números no guardados, con señales de estafa (naranja o rojo) y silenciadas o rechazadas, después de que el teléfono ya suena; la cuarentena suma apps nuevas.
+- Recordatorio con las dos alarmas inexactas del plan 010; se reprograma al arrancar, al reiniciar y al cambiar la hora. Notificación que se va sola a las 2 horas.
+- La banda del inicio (prioridad de «Estoy bien»): «¿Le avisas a tu familiar que estás bien?» + «Avisar a mi familiar», que abre la pantalla de enviar con «Estoy bien. (Nonno)»; la persona toca Enviar (D2). El lunes, después, «¿Le mandas a tu familiar el resumen de la semana?» con los conteos. Solo con un familiar emparejado.
+- Ajustes → Familia: «Aviso diario "estoy bien"» (No, 9, 12, 18 o 20, en el formato de hora del teléfono) y «Resumen semanal», los dos apagados (D4), con «Así se ve». Las opciones del catálogo aceptan ahora un texto con valor (`FeatureOption.text`).
+- `PRIVACY.md`: qué lleva cada mensaje.
+
+**Decidido al hacerlo:** el resumen comparte la banda del aviso diario (una sola prioridad en el catálogo) y sale a la hora del aviso, o a las 10 si el aviso está apagado. El familiar no tiene nombre guardado en Nonno, así que el botón dice «Avisar a mi familiar», no «Avisar a Ana».
+
+**No hecho:** el diseño en el kit.
+
+**Las 15 reglas:** 6 (conteos rotos = cero; hora rota = apagado); 9 (detrás del PIN); 10 (D2 y D3; nada sale sin que la persona toque Enviar); 13 (se reprograma al arrancar); 14 (tres idiomas, con plurales); 15 (apagados; la banda se va sola a las 2 horas).
+
+**Le toca a JC:**
+1. Una semana con «estoy bien» encendido en el teléfono de tus papás.
+2. El AAB de 0.19.0 y `changelogs/19.txt`; la página de privacidad en cocuylabs.xyz.
+

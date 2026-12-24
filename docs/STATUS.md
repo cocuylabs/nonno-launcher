@@ -37,7 +37,8 @@ Inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásic
 - **[Plan 012](../plans/012-tolerancia-al-temblor.md), LISTO PARA PUBLICAR como 0.17.0:** ignorar toques repetidos.
 - **[Plan 013](../plans/013-listas-dentro-de-la-app.md), BLOQUEADO:** espera la fuente de datos (ver el plan).
 - **[Plan 014](../plans/014-palabra-secreta.md), LISTO PARA PUBLICAR como 0.18.0:** palabra secreta.
-- Lo siguiente es el [015](../plans/015-estoy-bien-y-resumen-semanal.md) («Estoy bien» y resumen semanal).
+- **[Plan 015](../plans/015-estoy-bien-y-resumen-semanal.md), LISTO PARA PUBLICAR como 0.19.0:** «Estoy bien» y resumen semanal.
+- Lo siguiente es el [016](../plans/016-cambios-firmados.md) (cambios firmados).
 
 ## Falta (abierto)
 

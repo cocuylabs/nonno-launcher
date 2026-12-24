@@ -28,6 +28,6 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | LISTO PARA PUBLICAR (0.17.0) |
 | 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | BLOQUEADO (espera la fuente de datos) |
 | 18 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | LISTO PARA PUBLICAR (0.18.0) |
-| 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | POR HACER |
+| 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | LISTO PARA PUBLICAR (0.19.0) |
 | 20 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | POR HACER |
 | 21 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | POR HACER |

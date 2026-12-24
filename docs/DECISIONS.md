@@ -1037,3 +1037,9 @@ Decisiones de JC del 2026-12-24.
 - **El 013 no se empezó:** las dos listas necesitan datos de afuera (descargar los reportes de la FTC, y marcar apps como «se usan en estafas»). Sin ellas no hay nada útil que publicar.
 - **La palabra secreta no va en el aviso de llamada**, solo el recordatorio de pedirla: el aviso se ve con el teléfono bloqueado. En Familia se ve sin PIN.
 - El inglés usa comillas inglesas, no «».
+
+## 2026-12-24 — 0.19.0: «Estoy bien» y resumen semanal (plan 015)
+
+- La persona siempre toca Enviar; el resumen lleva solo conteos.
+- El resumen comparte la banda del aviso diario y sale a la misma hora (o a las 10).
+- Las opciones del catálogo pueden llevar un texto con valor (`FeatureOption.text`), para mostrar horas en el formato del teléfono.
