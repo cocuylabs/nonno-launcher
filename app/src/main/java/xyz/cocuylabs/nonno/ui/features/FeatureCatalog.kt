@@ -141,6 +141,7 @@ internal object FeatureCatalog {
     const val SHARED_MESSAGES = "shared_messages"
     const val READ_ALOUD = "read_aloud"
     const val MEDICINES = "medicines"
+    const val DAY_PART = "day_part"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -311,6 +312,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.MIXED,
                 docName = "Foto de la familia",
                 defaultNote = "Sin foto",
+            ),
+            Feature(
+                DAY_PART,
+                SettingsPage.HOME,
+                95,
+                FeatureControl.Switch(defaultOn = true, preview = { DayPartPreview(it) }),
+                title = R.string.day_part_title,
+                explanation = R.string.day_part_body,
+                places = listOf(HomePlace.Clock),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Decir el momento del día",
+                defaultNote = "Encendido",
             ),
             Feature(
                 READ_ALOUD,

@@ -150,6 +150,8 @@ internal fun OptionsScreen(
     onPhotoOnLockScreen: (Boolean) -> Boolean,
     weeklyCard: Boolean,
     readAloud: ReadAloud,
+    dayPart: Boolean,
+    onDayPart: (Boolean) -> Unit,
     onReadAloud: (ReadAloud) -> Unit,
     onWeeklyCard: (Boolean) -> Unit,
     onTextSize: (TextSize) -> Unit,
@@ -466,6 +468,10 @@ internal fun OptionsScreen(
                                     example = stringResource(R.string.example_photo),
                                 )
                                 HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                            }
+
+                            FeatureCatalog.DAY_PART -> {
+                                FeatureToggle(feature, if (dayPart) 1 else 0) { onDayPart(it == 1) }
                             }
 
                             FeatureCatalog.READ_ALOUD -> {

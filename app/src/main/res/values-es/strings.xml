@@ -720,4 +720,13 @@
     <string name="medicines_days">Qué días</string>
     <string name="medicines_save">Guardar</string>
     <string name="favorites_remove_question">¿Quitar a %1$s de Favoritos?</string>
+    <string name="day_part_early">%1$s de madrugada</string>
+    <string name="day_part_morning">%1$s por la mañana</string>
+    <string name="day_part_afternoon">%1$s por la tarde</string>
+    <string name="day_part_night">%1$s por la noche</string>
+    <string name="day_part_title">Decir el momento del día</string>
+    <string name="day_part_body">Junto al día: «Jueves por la tarde». Ayuda a quien pierde la noción de la hora.</string>
+    <string name="tile_torch">Linterna</string>
+    <string name="tile_torch_on">Linterna encendida</string>
+    <string name="sample_weekday">Jueves</string>
 </resources>

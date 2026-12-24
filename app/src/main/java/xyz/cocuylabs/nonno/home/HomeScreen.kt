@@ -36,6 +36,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -65,6 +67,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.HomeApp
+import xyz.cocuylabs.nonno.clock.DayPart
+import xyz.cocuylabs.nonno.clock.LocalDayPart
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
@@ -144,6 +148,7 @@ internal fun HomeScreen(
     onWeeklyCard: ((Int) -> Unit)? = null,
     // Notices other features bring to the band, such as a medicine due now; the band still shows one at a time.
     extraNotices: List<BannerNotice> = emptyList(),
+    dayPart: Boolean = true,
 ) {
     val reading by rememberPhoneReading()
     val card = onWeeklyCard?.let { weeklyCardNotice(thisWeeksCard(), it) }
@@ -151,100 +156,102 @@ internal fun HomeScreen(
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
-    Box(modifier = modifier.fillMaxSize()) {
-        HomeBackdrop(behind)
-        if (classic) {
-            ClassicColumn(
-                state = state,
-                layout = classicLayout,
-                appLabels = appLabels,
-                locked = classicDragLocked,
-                fixedLayout = fixedLayout,
-                pageColumns = pageLayout,
-                onPhoto = behind != null,
-                photo = photo,
-                onOpenPhoto = onOpenPhoto,
-                onAppTile = onAppTile,
-                onFamilyTile = onFamilyTile,
-                onSos = onSos,
-                onStorage = onStorage,
-                onDelivery = onDelivery,
-                onExtraApp = onExtraApp,
-                onHelp = onHelp,
-                onFavorites = onFavorites,
-                onScamCheck = onScamCheck,
-                onDrop = onClassicDrop,
-                onAddPage = onAddPage,
-                onRemovePage = onRemovePage,
-                onDiscardEmptyTail = onDiscardEmptyTail,
-                onFit = onClassicFit,
-                edit = classicEdit,
-                health = health,
-            )
-        } else {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .safeDrawingPadding()
-                        .padding(horizontal = Space.md, vertical = Space.sm),
-                verticalArrangement = Arrangement.spacedBy(Space.md),
-            ) {
-                if (place == PhotoPlace.FRAME && photo != null) {
-                    PhotoFrame(photo, onOpenPhoto) { HomeClock(now = state.now, onPhoto = true, compact = true) }
-                } else {
-                    HomeClock(
-                        now = state.now,
-                        onPhoto = behind != null,
-                        compact = false,
-                        photo = photo,
-                        onOpenPhoto = onOpenPhoto,
-                    )
-                }
-                val cells =
-                    tiles.mapNotNull { tile ->
-                        gridCell(
-                            tile,
-                            state,
-                            appLabels,
-                            context = LocalContext.current,
-                            onAppTile,
-                            onFamilyTile,
-                            onSos,
-                            onStorage,
-                            onDelivery,
-                            onExtraApp,
-                            onHelp,
-                            onFavorites,
-                            onScamCheck,
+    CompositionLocalProvider(LocalDayPart provides dayPart) {
+        Box(modifier = modifier.fillMaxSize()) {
+            HomeBackdrop(behind)
+            if (classic) {
+                ClassicColumn(
+                    state = state,
+                    layout = classicLayout,
+                    appLabels = appLabels,
+                    locked = classicDragLocked,
+                    fixedLayout = fixedLayout,
+                    pageColumns = pageLayout,
+                    onPhoto = behind != null,
+                    photo = photo,
+                    onOpenPhoto = onOpenPhoto,
+                    onAppTile = onAppTile,
+                    onFamilyTile = onFamilyTile,
+                    onSos = onSos,
+                    onStorage = onStorage,
+                    onDelivery = onDelivery,
+                    onExtraApp = onExtraApp,
+                    onHelp = onHelp,
+                    onFavorites = onFavorites,
+                    onScamCheck = onScamCheck,
+                    onDrop = onClassicDrop,
+                    onAddPage = onAddPage,
+                    onRemovePage = onRemovePage,
+                    onDiscardEmptyTail = onDiscardEmptyTail,
+                    onFit = onClassicFit,
+                    edit = classicEdit,
+                    health = health,
+                )
+            } else {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .safeDrawingPadding()
+                            .padding(horizontal = Space.md, vertical = Space.sm),
+                    verticalArrangement = Arrangement.spacedBy(Space.md),
+                ) {
+                    if (place == PhotoPlace.FRAME && photo != null) {
+                        PhotoFrame(photo, onOpenPhoto) { HomeClock(now = state.now, onPhoto = true, compact = true) }
+                    } else {
+                        HomeClock(
+                            now = state.now,
+                            onPhoto = behind != null,
+                            compact = false,
+                            photo = photo,
+                            onOpenPhoto = onOpenPhoto,
                         )
                     }
-                BasicHome(
-                    cells = if (place == PhotoPlace.FRAME && photo != null) cells.framed() else cells,
-                    deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis(),
-                    showHelpDoor = tiles.none { it is HomeTile.Help },
-                    onPhoto = behind != null,
-                    onHelp = onHelp,
-                    health = health,
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                )
+                    val cells =
+                        tiles.mapNotNull { tile ->
+                            gridCell(
+                                tile,
+                                state,
+                                appLabels,
+                                context = LocalContext.current,
+                                onAppTile,
+                                onFamilyTile,
+                                onSos,
+                                onStorage,
+                                onDelivery,
+                                onExtraApp,
+                                onHelp,
+                                onFavorites,
+                                onScamCheck,
+                            )
+                        }
+                    BasicHome(
+                        cells = if (place == PhotoPlace.FRAME && photo != null) cells.framed() else cells,
+                        deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis(),
+                        showHelpDoor = tiles.none { it is HomeTile.Help },
+                        onPhoto = behind != null,
+                        onHelp = onHelp,
+                        health = health,
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                    )
+                }
             }
         }
-    }
 
-    state.dialog?.let { dialog ->
-        val (titleRes, messageRes) =
-            when (dialog) {
-                HomeDialog.MISSING_APP -> R.string.dialog_missing_app_title to R.string.dialog_missing_app_message
+        state.dialog?.let { dialog ->
+            val (titleRes, messageRes) =
+                when (dialog) {
+                    HomeDialog.MISSING_APP -> R.string.dialog_missing_app_title to R.string.dialog_missing_app_message
+                }
+            NonnoSheet(
+                title = stringResource(titleRes),
+                onClose = onDialogDismissed,
+                closeLabel = stringResource(R.string.dialog_close),
+                kind = SheetKind.DIALOG,
+                closeOnScrim = false,
+            ) {
+                Text(stringResource(messageRes), style = NonnoType.body)
             }
-        NonnoSheet(
-            title = stringResource(titleRes),
-            onClose = onDialogDismissed,
-            closeLabel = stringResource(R.string.dialog_close),
-            kind = SheetKind.DIALOG,
-            closeOnScrim = false,
-        ) {
-            Text(stringResource(messageRes), style = NonnoType.body)
         }
     }
 }
@@ -329,8 +336,9 @@ private fun ClockHeader(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
+        val weekday = weekdayFormatter.format(shown).replaceFirstChar { it.titlecase(locale) }
         Text(
-            text = weekdayFormatter.format(shown).replaceFirstChar { it.titlecase(locale) },
+            text = if (LocalDayPart.current) stringResource(DayPart.of(shown.hour).withWeekday, weekday) else weekday,
             style = NonnoType.label.copy(hyphens = Hyphens.None),
             color = LocalNonnoSurfaces.current.accent,
             textAlign = TextAlign.Center,
@@ -726,6 +734,19 @@ private fun gridCell(
                 stringResource(R.string.tile_scam_check),
                 onScamCheck,
                 TileMark.Drawn(R.drawable.ic_tile_scam_check),
+                TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.Torch -> {
+            val context = LocalContext.current
+            if (!remember { Torch.available(context) }) return null
+            val on by Torch.on.collectAsState()
+            HomeCell(
+                HomeTiles.TORCH,
+                stringResource(if (on) R.string.tile_torch_on else R.string.tile_torch),
+                { Torch.toggle(context) },
+                TileMark.Drawn(R.drawable.ic_tile_torch),
                 TileTone.NORMAL,
             )
         }

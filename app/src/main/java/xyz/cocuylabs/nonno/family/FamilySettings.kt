@@ -52,6 +52,7 @@ class FamilySettings(
     private val _photoPlace = MutableStateFlow(PhotoPlace.CLOCK)
     private val _photoOnLockScreen = MutableStateFlow(prefs.getBoolean(KEY_PHOTO_LOCK, false))
     private val _weeklyCard = MutableStateFlow(prefs.getBoolean(KEY_WEEKLY_CARD, true))
+    private val _dayPart = MutableStateFlow(prefs.getBoolean(KEY_DAY_PART, true))
     private val _readAloud = MutableStateFlow(ReadAloud.fromName(prefs.getString(KEY_READ_ALOUD, null)))
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
@@ -85,6 +86,7 @@ class FamilySettings(
     val photoOnLockScreen: StateFlow<Boolean> = _photoOnLockScreen.asStateFlow()
     val weeklyCard: StateFlow<Boolean> = _weeklyCard.asStateFlow()
     val readAloud: StateFlow<ReadAloud> = _readAloud.asStateFlow()
+    val dayPart: StateFlow<Boolean> = _dayPart.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
@@ -107,6 +109,11 @@ class FamilySettings(
     fun setPhotoOnLockScreen(on: Boolean) {
         prefs.edit { putBoolean(KEY_PHOTO_LOCK, on) }
         _photoOnLockScreen.value = on
+    }
+
+    fun setDayPart(on: Boolean) {
+        prefs.edit { putBoolean(KEY_DAY_PART, on) }
+        _dayPart.value = on
     }
 
     fun setReadAloud(mode: ReadAloud) {
@@ -412,5 +419,6 @@ class FamilySettings(
         private const val KEY_PHOTO_LOCK = "photo_lock_screen"
         private const val KEY_WEEKLY_CARD = "weekly_card"
         private const val KEY_READ_ALOUD = "read_aloud"
+        private const val KEY_DAY_PART = "day_part"
     }
 }

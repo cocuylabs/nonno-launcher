@@ -716,4 +716,13 @@
     <string name="medicines_days">Which days</string>
     <string name="medicines_save">Save</string>
     <string name="favorites_remove_question">Remove %1$s from Favorites?</string>
+    <string name="day_part_early">%1$s, early morning</string>
+    <string name="day_part_morning">%1$s morning</string>
+    <string name="day_part_afternoon">%1$s afternoon</string>
+    <string name="day_part_night">%1$s night</string>
+    <string name="day_part_title">Say the part of the day</string>
+    <string name="day_part_body">Next to the weekday: «Thursday afternoon». It helps someone who loses track of the time.</string>
+    <string name="tile_torch">Flashlight</string>
+    <string name="tile_torch_on">Flashlight on</string>
+    <string name="sample_weekday">Thursday</string>
 </resources>

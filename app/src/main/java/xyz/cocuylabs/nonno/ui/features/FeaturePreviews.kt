@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.clock.DayPart
 import xyz.cocuylabs.nonno.home.ClassicIconsSample
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
@@ -288,4 +289,14 @@ internal fun ReadAloudPreview(choice: Int) {
             ListenButton(stringResource(R.string.message_result_orange))
         }
     }
+}
+
+@Composable
+internal fun DayPartPreview(on: Boolean) {
+    val weekday = stringResource(R.string.sample_weekday)
+    Text(
+        if (on) stringResource(DayPart.AFTERNOON.withWeekday, weekday) else weekday,
+        style = NonnoType.label,
+        color = LocalNonnoSurfaces.current.accent,
+    )
 }

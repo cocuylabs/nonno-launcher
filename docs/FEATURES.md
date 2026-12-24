@@ -38,6 +38,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Inicio y apariencia | 90 | Foto de la familia | Pantalla o lista | — | Sin foto |
 | Inicio y apariencia | 92 | Dónde va la foto | De fondo, Arriba, en su marco, Junto al reloj, con «Así se ve» | Reloj | Junto al reloj (quien ya tenía foto de fondo, de fondo) |
 | Inicio y apariencia | 94 | Ponerla también en la pantalla de bloqueo | Interruptor, con «Así se ve» | — | Apagado |
+| Inicio y apariencia | 95 | Decir el momento del día | Interruptor, con «Así se ve» | Reloj | Encendido |
 | Inicio y apariencia | 96 | Leer en voz alta | No, Solo con el botón Escuchar, Leer los avisos solos, con «Así se ve» | — | No |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
 | Llamadas | 15 | Favoritos | Pantalla o lista | Botón `favorites` | Vacía; el botón empieza oculto |

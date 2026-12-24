@@ -315,6 +315,7 @@ fun NonnoNavHost(container: AppContainer) {
                     val medicines by container.medicines.medicines.collectAsState()
                     val taken by container.medicines.taken.collectAsState()
                     val minute = rememberMinute()
+                    val dayPart by container.familySettings.dayPart.collectAsState()
                     // A Trust tap in Options takes effect at once, without waiting for the next resume.
                     val notice = pending.filterNot { it.packageName in trusted }
                     Box(Modifier.fillMaxSize()) {
@@ -349,6 +350,7 @@ fun NonnoNavHost(container: AppContainer) {
                             onFavorites = { backStack.add(FavoritesKey) },
                             onScamCheck = { backStack.add(ScamCheckKey) },
                             onWeeklyCard = if (weeklyCard) ({ index -> backStack.add(ScamCardKey(index)) }) else null,
+                            dayPart = dayPart,
                             extraNotices = listOfNotNull(medicineNotice(container.medicines, minute, medicines, taken)),
                             fixedLayout = fixedLayout,
                             pageLayout = pageLayout.count,
@@ -900,6 +902,7 @@ private fun OptionsRoute(
     val photoPlace by container.familySettings.photoPlace.collectAsState()
     val photoOnLockScreen by container.familySettings.photoOnLockScreen.collectAsState()
     val readAloud by container.familySettings.readAloud.collectAsState()
+    val dayPart by container.familySettings.dayPart.collectAsState()
     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
     val pendingApps =
@@ -1002,6 +1005,8 @@ private fun OptionsRoute(
         weeklyCard = weeklyCard,
         onWeeklyCard = container.familySettings::setWeeklyCard,
         readAloud = readAloud,
+        dayPart = dayPart,
+        onDayPart = container.familySettings::setDayPart,
         onReadAloud = container.familySettings::setReadAloud,
         onCareful = {
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
