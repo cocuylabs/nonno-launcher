@@ -142,6 +142,7 @@ internal object FeatureCatalog {
     const val READ_ALOUD = "read_aloud"
     const val MEDICINES = "medicines"
     const val DAY_PART = "day_part"
+    const val TAP_GUARD = "tap_guard"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -312,6 +313,27 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.MIXED,
                 docName = "Foto de la familia",
                 defaultNote = "Sin foto",
+            ),
+            Feature(
+                TAP_GUARD,
+                SettingsPage.HOME,
+                97,
+                FeatureControl.Choice(
+                    listOf(
+                        FeatureOption(R.string.tap_guard_off),
+                        FeatureOption(R.string.tap_guard_half),
+                        FeatureOption(R.string.tap_guard_one),
+                    ),
+                    defaultIndex = 0,
+                    preview = { TapGuardPreview(it) },
+                ),
+                title = R.string.tap_guard_title,
+                explanation = R.string.tap_guard_body,
+                limit = R.string.tap_guard_limit,
+                places = emptyList(),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Ignorar toques repetidos",
+                defaultNote = "No",
             ),
             Feature(
                 DAY_PART,

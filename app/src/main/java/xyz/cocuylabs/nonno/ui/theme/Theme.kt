@@ -10,12 +10,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import xyz.cocuylabs.nonno.family.FamilySettings
 import xyz.cocuylabs.nonno.family.ThemeChoice
 import xyz.cocuylabs.nonno.ui.LocalReadAloud
+import xyz.cocuylabs.nonno.ui.LocalTapWindow
+import xyz.cocuylabs.nonno.ui.NonnoVoice
 
 /** The phone's own font scale, before Nonno's text size is applied. Previews of a text size need it. */
 internal val LocalSystemFontScale = staticCompositionLocalOf { 1f }
@@ -97,6 +100,10 @@ internal fun NonnoThemeFrom(
     val textSize by settings.textSize.collectAsState()
     val palette by settings.palette.collectAsState()
     val readAloud by settings.readAloud.collectAsState()
+    val tapGuard by settings.tapGuard.collectAsState()
+    val context = LocalContext.current
+    // With TalkBack a double tap activates; the filter would eat it (plan 012, rule 12).
+    val tapWindow = if (NonnoVoice.talkBackOn(context)) 0L else tapGuard.windowMillis
     val dark =
         when (choice) {
             ThemeChoice.SYSTEM -> isSystemInDarkTheme()
@@ -107,6 +114,7 @@ internal fun NonnoThemeFrom(
     CompositionLocalProvider(
         LocalSystemFontScale provides density.fontScale,
         LocalReadAloud provides readAloud,
+        LocalTapWindow provides tapWindow,
         LocalDensity provides
             Density(
                 density = density.density,

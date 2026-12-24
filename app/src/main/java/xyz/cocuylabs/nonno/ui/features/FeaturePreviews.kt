@@ -300,3 +300,22 @@ internal fun DayPartPreview(on: Boolean) {
         color = LocalNonnoSurfaces.current.accent,
     )
 }
+
+@Composable
+internal fun TapGuardPreview(choice: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        InfoNote(
+            explanation =
+                stringResource(
+                    if (choice ==
+                        0
+                    ) {
+                        R.string.tap_guard_preview_off
+                    } else {
+                        R.string.tap_guard_preview_on
+                    },
+                ),
+        )
+        HomeTilesSample()
+    }
+}

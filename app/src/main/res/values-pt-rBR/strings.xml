@@ -729,4 +729,14 @@
     <string name="tile_torch">Lanterna</string>
     <string name="tile_torch_on">Lanterna acesa</string>
     <string name="sample_weekday">Quinta-feira</string>
+    <string name="tap_guard_title">Ignorar toques repetidos</string>
+    <string name="tap_guard_body">Com tremor, um toque vira dois: abre um app e depois outro. O Nonno pode ignorar um segundo toque que chega muito rápido. Com TalkBack, nunca faz isso.</string>
+    <string name="tap_guard_off">Não</string>
+    <string name="tap_guard_half">Meio segundo</string>
+    <string name="tap_guard_one">Um segundo</string>
+    <string name="tap_guard_preview_on">Dois toques rápidos num botão abrem uma vez só.</string>
+    <string name="tap_guard_preview_off">Cada toque conta.</string>
+    <string name="tap_guard_limit">Só dentro do Nonno. Para o resto do telefone, veja a lista de proteção.</string>
+    <string name="checklist_touch_title">Ajustes de toque para o telefone todo</string>
+    <string name="checklist_touch_body">Com tremor, os ajustes de acessibilidade do Android podem esperar mais um toque e ignorar os repetidos, onde o fabricante oferecer.</string>
 </resources>

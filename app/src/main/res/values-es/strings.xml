@@ -729,4 +729,14 @@
     <string name="tile_torch">Linterna</string>
     <string name="tile_torch_on">Linterna encendida</string>
     <string name="sample_weekday">Jueves</string>
+    <string name="tap_guard_title">Ignorar toques repetidos</string>
+    <string name="tap_guard_body">Con temblor, un toque se vuelve dos: se abre una app y después otra. Nonno puede ignorar un segundo toque que llega muy seguido. Con TalkBack nunca lo hace.</string>
+    <string name="tap_guard_off">No</string>
+    <string name="tap_guard_half">Medio segundo</string>
+    <string name="tap_guard_one">Un segundo</string>
+    <string name="tap_guard_preview_on">Dos toques seguidos en un botón lo abren una sola vez.</string>
+    <string name="tap_guard_preview_off">Cada toque cuenta.</string>
+    <string name="tap_guard_limit">Solo dentro de Nonno. Para el resto del teléfono, mira la lista de protección.</string>
+    <string name="checklist_touch_title">Ajustes de toque para todo el teléfono</string>
+    <string name="checklist_touch_body">Con temblor, los ajustes de accesibilidad de Android pueden esperar más un toque e ignorar los repetidos, donde el fabricante lo ofrezca.</string>
 </resources>

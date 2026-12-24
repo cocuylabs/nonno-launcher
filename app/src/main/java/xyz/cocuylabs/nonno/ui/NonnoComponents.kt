@@ -131,7 +131,7 @@ internal fun OptionsSection(
                         } else {
                             Modifier
                         },
-                    ).clickable(onClick = onClick, role = Role.Button)
+                    ).clickable(onClick = guarded(onClick), role = Role.Button)
                     .semantics { stateDescription = stateText }
                     .padding(horizontal = Space.md, vertical = Space.xs),
             verticalAlignment = Alignment.CenterVertically,
@@ -198,7 +198,7 @@ internal fun SwitchRow(
                     value = checked,
                     enabled = enabled,
                     role = Role.Switch,
-                    onValueChange = onCheckedChange,
+                    onValueChange = guardedToggle(onCheckedChange),
                 ).semantics { stateDescription = stateWord },
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -284,7 +284,7 @@ private fun ChoiceCardView(
                     selected = choice.selected,
                     enabled = choice.enabled,
                     role = Role.RadioButton,
-                    onClick = choice.onClick,
+                    onClick = guarded(choice.onClick),
                 ).padding(Space.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Space.xs),
@@ -327,7 +327,7 @@ internal fun ValueRow(
                 .heightIn(min = MinTouchTarget)
                 .then(
                     if (onClick != null) {
-                        Modifier.clickable(onClick = onClick, role = Role.Button)
+                        Modifier.clickable(onClick = guarded(onClick), role = Role.Button)
                     } else {
                         Modifier
                     },

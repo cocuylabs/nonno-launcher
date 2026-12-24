@@ -81,6 +81,7 @@ import xyz.cocuylabs.nonno.ui.HomeBanner
 import xyz.cocuylabs.nonno.ui.NonnoSheet
 import xyz.cocuylabs.nonno.ui.SheetKind
 import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.guarded
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.Measure
@@ -635,7 +636,7 @@ private fun HelpDoor(
                 .clip(shape)
                 .background(fill)
                 .border(Stroke, LocalNonnoSurfaces.current.edge, shape)
-                .clickable(onClick = onHelp, role = Role.Button)
+                .clickable(onClick = guarded(onHelp), role = Role.Button)
                 .padding(horizontal = Space.md, vertical = Space.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Space.md),
@@ -932,7 +933,7 @@ internal fun ClassicCell(
                 .heightIn(min = MinTouchTarget)
                 .then(
                     if (clicks) {
-                        Modifier.clickable(onClick = cell.onClick, role = Role.Button)
+                        Modifier.clickable(onClick = guarded(cell.onClick), role = Role.Button)
                     } else {
                         Modifier
                     },
@@ -1041,7 +1042,7 @@ private fun Tile(
     val compact = cell.weight == TileWeight.ROW
     val shape = RoundedCornerShape(if (compact) Radius.row else Radius.tile)
     Button(
-        onClick = cell.onClick,
+        onClick = guarded(cell.onClick),
         modifier = modifier.heightIn(min = if (compact) Measure.row else Measure.tileMin),
         shape = shape,
         colors = ButtonDefaults.buttonColors(containerColor = look.fill, contentColor = look.content),

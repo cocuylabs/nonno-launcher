@@ -100,6 +100,7 @@ import xyz.cocuylabs.nonno.ui.ReadAloud
 import xyz.cocuylabs.nonno.ui.ScreenGround
 import xyz.cocuylabs.nonno.ui.StatusChip
 import xyz.cocuylabs.nonno.ui.SwitchRow
+import xyz.cocuylabs.nonno.ui.TapGuard
 import xyz.cocuylabs.nonno.ui.ValueRow
 import xyz.cocuylabs.nonno.ui.VoiceState
 import xyz.cocuylabs.nonno.ui.WideButton
@@ -151,6 +152,8 @@ internal fun OptionsScreen(
     weeklyCard: Boolean,
     readAloud: ReadAloud,
     dayPart: Boolean,
+    tapGuard: TapGuard,
+    onTapGuard: (TapGuard) -> Unit,
     onDayPart: (Boolean) -> Unit,
     onReadAloud: (ReadAloud) -> Unit,
     onWeeklyCard: (Boolean) -> Unit,
@@ -468,6 +471,10 @@ internal fun OptionsScreen(
                                     example = stringResource(R.string.example_photo),
                                 )
                                 HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                            }
+
+                            FeatureCatalog.TAP_GUARD -> {
+                                FeatureToggle(feature, tapGuard.ordinal) { onTapGuard(TapGuard.entries[it]) }
                             }
 
                             FeatureCatalog.DAY_PART -> {

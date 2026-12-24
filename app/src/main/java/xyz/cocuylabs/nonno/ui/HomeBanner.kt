@@ -62,7 +62,7 @@ internal fun HomeBanner(
     val onClick = notice.onClick
     if (onClick != null) {
         Button(
-            onClick = onClick,
+            onClick = guarded(onClick),
             modifier = modifier.fillMaxWidth().heightIn(min = Measure.row),
             shape = shape,
             colors = ButtonDefaults.buttonColors(containerColor = surfaces.warning, contentColor = surfaces.onWarning),

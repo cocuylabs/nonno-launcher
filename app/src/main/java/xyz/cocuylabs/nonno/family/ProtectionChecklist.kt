@@ -42,6 +42,7 @@ internal enum class ChecklistItem {
     TAP_TO_ANSWER,
     EMERGENCY_INFO,
     SHARE_MESSAGE,
+    TOUCH_SETTINGS,
     ;
 
     companion object {
@@ -100,7 +101,7 @@ internal fun ProtectionChecklistScreen(
                         )
                     }
 
-                    ChecklistItem.TAP_TO_ANSWER -> {
+                    ChecklistItem.TAP_TO_ANSWER, ChecklistItem.TOUCH_SETTINGS -> {
                         WideButton(
                             stringResource(R.string.checklist_open_accessibility),
                             onClick = { context.tryOpen(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
@@ -160,6 +161,7 @@ private fun itemTitle(item: ChecklistItem): Int =
         ChecklistItem.TAP_TO_ANSWER -> R.string.checklist_answer_title
         ChecklistItem.EMERGENCY_INFO -> R.string.checklist_emergency_title
         ChecklistItem.SHARE_MESSAGE -> R.string.checklist_share_title
+        ChecklistItem.TOUCH_SETTINGS -> R.string.checklist_touch_title
     }
 
 private fun itemBody(item: ChecklistItem): Int =
@@ -174,6 +176,7 @@ private fun itemBody(item: ChecklistItem): Int =
         ChecklistItem.TAP_TO_ANSWER -> R.string.checklist_answer_body
         ChecklistItem.EMERGENCY_INFO -> R.string.checklist_emergency_body
         ChecklistItem.SHARE_MESSAGE -> R.string.checklist_share_body
+        ChecklistItem.TOUCH_SETTINGS -> R.string.checklist_touch_body
     }
 
 private fun Context.openMessages() {

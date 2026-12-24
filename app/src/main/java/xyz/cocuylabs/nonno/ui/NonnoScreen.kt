@@ -114,7 +114,7 @@ fun BackButton(
     modifier: Modifier = Modifier,
 ) {
     OutlinedButton(
-        onClick = onBack,
+        onClick = guarded(onBack),
         modifier = modifier.padding(bottom = Space.md).heightIn(min = MinTouchTarget),
         shape = RoundedCornerShape(percent = 50),
         border = outlineBorder(),
@@ -195,7 +195,7 @@ fun WideButton(
     val buttonModifier = modifier.fillMaxWidth().heightIn(min = MinTouchTarget)
     if (filled) {
         Button(
-            onClick = onClick,
+            onClick = guarded(onClick),
             modifier = buttonModifier,
             enabled = enabled,
             shape = RoundedCornerShape(Radius.card),
@@ -206,7 +206,7 @@ fun WideButton(
         }
     } else {
         OutlinedButton(
-            onClick = onClick,
+            onClick = guarded(onClick),
             modifier = buttonModifier,
             enabled = enabled,
             shape = RoundedCornerShape(Radius.card),

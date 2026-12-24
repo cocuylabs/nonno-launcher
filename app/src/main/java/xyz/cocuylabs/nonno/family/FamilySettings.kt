@@ -14,6 +14,7 @@ import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
 import xyz.cocuylabs.nonno.ui.ReadAloud
+import xyz.cocuylabs.nonno.ui.TapGuard
 import xyz.cocuylabs.nonno.ui.theme.NonnoPalette
 import xyz.cocuylabs.nonno.ui.theme.TextSize
 
@@ -52,6 +53,7 @@ class FamilySettings(
     private val _photoPlace = MutableStateFlow(PhotoPlace.CLOCK)
     private val _photoOnLockScreen = MutableStateFlow(prefs.getBoolean(KEY_PHOTO_LOCK, false))
     private val _weeklyCard = MutableStateFlow(prefs.getBoolean(KEY_WEEKLY_CARD, true))
+    private val _tapGuard = MutableStateFlow(TapGuard.fromName(prefs.getString(KEY_TAP_GUARD, null)))
     private val _dayPart = MutableStateFlow(prefs.getBoolean(KEY_DAY_PART, true))
     private val _readAloud = MutableStateFlow(ReadAloud.fromName(prefs.getString(KEY_READ_ALOUD, null)))
 
@@ -87,6 +89,7 @@ class FamilySettings(
     val weeklyCard: StateFlow<Boolean> = _weeklyCard.asStateFlow()
     val readAloud: StateFlow<ReadAloud> = _readAloud.asStateFlow()
     val dayPart: StateFlow<Boolean> = _dayPart.asStateFlow()
+    val tapGuard: StateFlow<TapGuard> = _tapGuard.asStateFlow()
 
     fun setTheme(choice: ThemeChoice) {
         prefs.edit { putString(KEY_THEME, choice.name) }
@@ -109,6 +112,11 @@ class FamilySettings(
     fun setPhotoOnLockScreen(on: Boolean) {
         prefs.edit { putBoolean(KEY_PHOTO_LOCK, on) }
         _photoOnLockScreen.value = on
+    }
+
+    fun setTapGuard(guard: TapGuard) {
+        prefs.edit { putString(KEY_TAP_GUARD, guard.name) }
+        _tapGuard.value = guard
     }
 
     fun setDayPart(on: Boolean) {
@@ -420,5 +428,6 @@ class FamilySettings(
         private const val KEY_WEEKLY_CARD = "weekly_card"
         private const val KEY_READ_ALOUD = "read_aloud"
         private const val KEY_DAY_PART = "day_part"
+        private const val KEY_TAP_GUARD = "tap_guard"
     }
 }

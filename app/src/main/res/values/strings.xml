@@ -725,4 +725,14 @@
     <string name="tile_torch">Flashlight</string>
     <string name="tile_torch_on">Flashlight on</string>
     <string name="sample_weekday">Thursday</string>
+    <string name="tap_guard_title">Ignore repeated taps</string>
+    <string name="tap_guard_body">With a tremor, one tap can become two: an app opens and then another. Nonno can ignore a second tap that comes too soon. With TalkBack it never does.</string>
+    <string name="tap_guard_off">No</string>
+    <string name="tap_guard_half">Half a second</string>
+    <string name="tap_guard_one">One second</string>
+    <string name="tap_guard_preview_on">Two quick taps on a button open it once.</string>
+    <string name="tap_guard_preview_off">Every tap counts.</string>
+    <string name="tap_guard_limit">Only inside Nonno. For the rest of the phone, see the protection list.</string>
+    <string name="checklist_touch_title">Touch settings for the whole phone</string>
+    <string name="checklist_touch_body">With a tremor, Android\'s accessibility settings can wait longer for a touch and ignore repeated touches, where the phone maker offers it.</string>
 </resources>
