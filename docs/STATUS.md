@@ -1,14 +1,14 @@
 # Estado de Nonno
 
-_Actualizado el 2026-12-24 (America/Santiago)._
+_Actualizado el 2026-12-25 (America/Santiago)._
 
 Este archivo existe para que una sesión que arranca en frío sepa qué está publicado, qué está en curso y qué falta, sin reconstruirlo desde el código ni desde la bitácora. **Reescribe los bloques cuando dejen de ser ciertos**; no agregues entradas con fecha abajo. La historia va en [`NEXT.md`](NEXT.md) (bitácora) y [`DECISIONS.md`](DECISIONS.md) (decisiones).
 
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `origin/main` = `a2c6b90`; `main` local va bastante más adelante (0.4.0 a 0.22.0), sin subir: JC decide cuándo. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
-- **Build (2026-12-24):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.22.0. 253 pruebas, 84 capturas de referencia.
+- **Repo:** `main` = `origin/main`, con 0.4.0 a 0.22.0 en código (ninguna publicada en Play). Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Build (2026-12-25):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.22.0. 255 pruebas, 96 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
 
