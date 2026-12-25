@@ -21,7 +21,7 @@ Pasa `SCOPE.md` por la regla 1 (el familiar decide por lo que lee) y destraba la
 
 1. **Mapa de rutas** en los tres idiomas: `/nonno` (principal), la guía, `/nonno/privacy-policy` y `/nonno/terms` (ya existen, no cambian de dirección), y las que se sumen (contacto, seguridad). Navegación común entre todas.
 2. **Página principal:** qué es Nonno en una frase, para quién es, el núcleo, las herramientas, «Lo que Nonno no hace» (honestidad, regla 11), el precio, el enlace a Play y a F-Droid o el código, y la marca (`design/brand/`, usada tal cual).
-3. **Guía de uso:** una sección por tema, con capturas reales. Las capturas salen de la app en el idioma de cada página.
+3. **Guía de uso** en `/nonno/guide` (R1): dos capítulos, el teléfono de la persona y el del familiar (R3), una sección por tema. Las capturas salen de un script en el emulador, por idioma y con datos de ejemplo (R2).
 4. **Legal:** mover a la sección los textos de `PRIVACY.md` y `TERMS.md`, que siguen siendo la fuente; sumar contacto y `SECURITY.md` si hace falta.
 5. **Desde la app:** Ayuda y Acerca de Nonno ya abren los términos; sumar «Cómo se usa» (la guía) con el navegador del teléfono. Abrir el navegador no es un permiso de Internet de Nonno.
 6. **Ficha de Play** (plan 022): el texto y la página principal dicen lo mismo, y la ficha enlaza a la guía.
@@ -41,9 +41,11 @@ Pasa `SCOPE.md` por la regla 1 (el familiar decide por lo que lee) y destraba la
 - Cada paso de la guía se sigue en un teléfono real sin ayuda.
 - La ficha de Play, la página principal y la app dicen lo mismo.
 
-## Abierto
+## Respuestas de JC (2026-12-25)
 
-- La ruta exacta de la guía (`/nonno/guide`, `/nonno/como-usar` por idioma, u otra).
-- De dónde salen las capturas: de un teléfono real o de las capturas de referencia del repo.
-- Si la guía cubre también el teléfono del familiar (modo familiar, mandar cambios y enlaces de entrega).
-- Si aquí viven también los App Links (`assetlinks.json`), si la prueba de WhatsApp del plan 016 los pide.
+| # | Decisión |
+| --- | --- |
+| R1 | **La guía va en `/nonno/guide`**, igual en los tres idiomas (`/es/nonno/guide`, `/pt/nonno/guide`), con la misma forma que las rutas de hoy |
+| R2 | **Las capturas salen del emulador, generadas por idioma** con un script y datos de ejemplo (en, es y pt-BR), y se vuelven a sacar con cada versión. Nunca con datos reales de nadie |
+| R3 | **La guía cubre los dos teléfonos, cada uno en su capítulo:** «En el teléfono de tu papá o mamá» y «En tu teléfono» (modo familiar, enlace de entrega, cambios firmados, «Estoy bien») |
+| R4 | **Si la prueba de WhatsApp pide App Links, viven en esta sección:** `/nonno/open/…` como página de respaldo, que explica que el enlace se abre con Nonno en el teléfono emparejado y enlaza a la guía, y `/.well-known/assetlinks.json` en la raíz del sitio. Solo se hace si la prueba lo pide |
