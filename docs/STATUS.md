@@ -50,6 +50,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 1. **0.3.1:** solo la corrección de `sameDigits`, en una rama desde 0.3.0.
 2. **Ajustes chicos sobre 0.22.0:** el momento del día apagado por defecto; «Así se ve» plegado; el aviso del contacto guardado al rechazar (001); el aviso «sin internet» (004); la ficha de Play reescrita.
 3. **Planes:** 011 (la lupa, con CameraX), 021 (el carrusel), 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
+4. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
 
 **Sigue abierto, de JC:** quedarse de pago upfront o seguir con la prueba gratis (020), que se itera después en una sesión BMAD (party mode); probar un enlace `nonno://` en WhatsApp real (016 y la entrega), en la ronda de pruebas en teléfonos reales.
 

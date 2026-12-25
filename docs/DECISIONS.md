@@ -1081,3 +1081,7 @@ Decisiones de JC del 2026-12-24.
 - **«Así se ve»:** plegado, se abre con «Ver cómo se ve».
 - **`SCOPE.md`:** Claude lo edita (Núcleo y herramientas; registro de llamadas en versión aparte; números ocultos).
 - **Ficha de Play:** se reescribe con el núcleo arriba y las herramientas en una lista.
+
+## 2026-12-25 — Nonno tiene su propia sección en cocuylabs.xyz (plan 023)
+
+- **JC:** una página principal del producto, una ruta aparte con la guía completa de uso, y términos, privacidad y lo demás en la misma sección, en los tres idiomas. Se hace en el repo del sitio (`cocuy-labs`). Las rutas de hoy (`/nonno/privacy-policy`, `/nonno/terms`) no cambian de dirección.

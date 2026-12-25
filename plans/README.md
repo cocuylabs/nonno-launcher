@@ -32,3 +32,4 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 20 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | LISTO PARA PUBLICAR (0.20.0) |
 | 21 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | LISTO PARA PUBLICAR (0.21.0) |
 | 22 | [022](022-herramientas.md) | Herramientas: lo puntual sale del núcleo (entrega, espacio, tarjeta) | Todas | LISTO PARA PUBLICAR (0.22.0) |
+| 23 | [023](023-web-del-producto.md) | La sección de Nonno en cocuylabs.xyz: página principal, guía de uso, términos y privacidad | Distribución | POR HACER |
