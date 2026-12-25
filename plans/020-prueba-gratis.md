@@ -83,4 +83,4 @@ Hoy Nonno es de pago en Play (US$2,39 en EE. UU.). Una familia tiene que comprar
 
 ## Respuestas de JC (2026-12-25)
 
-- **Paso 2 sin decidir:** JC evalúa quedarse de pago upfront y cerrar el plan con la versión puente. No se agrega la librería de pagos hasta que decida.
+- **Paso 2 sin decidir:** JC evalúa quedarse de pago upfront y cerrar el plan con la versión puente. **La decisión se itera después en una sesión BMAD (party mode)** (JC, 2026-12-25). No se agrega la librería de pagos hasta entonces.

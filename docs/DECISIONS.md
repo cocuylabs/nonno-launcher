@@ -1070,14 +1070,14 @@ Decisiones de JC del 2026-12-24.
 ## 2026-12-25 — Respuestas de JC a las preguntas abiertas
 
 - **App de teléfono (003):** Recientes en una versión aparte; la pantalla de llamada (solo ella) sobre la pantalla de bloqueo; la activa el familiar, apagada; emergencias probadas con pruebas y en el emulador sin red; una frase para los números ocultos.
-- **Prueba gratis (020):** JC evalúa quedarse de pago upfront. Nada de la librería de pagos hasta que decida.
+- **Prueba gratis (020):** JC evalúa quedarse de pago upfront; se itera después en una sesión BMAD (party mode). Nada de la librería de pagos hasta entonces.
 - **Rechazar a un contacto (001):** sin confirmación de la persona; la pantalla del familiar dice que es un contacto guardado.
 - **Sin internet (004):** entra, con la prioridad más baja de los avisos del teléfono; el texto se revisa (foco EE. UU., sin nombrar WhatsApp).
 - **Carrusel (021):** hasta 10 fotos, cada día, y tocar la foto abre el carrusel.
 - **Lupa (011):** CameraX aprobada. **Momento del día:** apagado por defecto.
 - **Listas (013):** bajar los reportes de la FTC; apps solo con fuente pública y texto suave.
 - **0.3.1:** la corrección de `sameDigits` sale sola, antes.
-- **Enlaces `nonno://`:** JC los prueba en WhatsApp; si no se tocan, App Links.
+- **Enlaces `nonno://`:** JC los prueba en WhatsApp en la ronda de pruebas en teléfonos reales; si no se tocan, App Links.
 - **«Así se ve»:** plegado, se abre con «Ver cómo se ve».
 - **`SCOPE.md`:** Claude lo edita (Núcleo y herramientas; registro de llamadas en versión aparte; números ocultos).
 - **Ficha de Play:** se reescribe con el núcleo arriba y las herramientas en una lista.
