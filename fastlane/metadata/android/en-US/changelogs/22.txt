@@ -1,0 +1,3 @@
+• New Tools page in Settings: every tool for a specific need (delivery, phone space, I need help, favorites, flashlight, medicines and more) is turned on there, with “Show on the home screen”.
+• On a new install, Delivery and Phone space start hidden. Your home screen stays as it is.
+• The scam of the week now starts off.

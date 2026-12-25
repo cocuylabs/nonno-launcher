@@ -1,0 +1,3 @@
+• Nova página Ferramentas em Ajustes: cada ferramenta para algo pontual (entrega, espaço, Preciso de ajuda, favoritos, lanterna, remédios e mais) se liga ali, com «Mostrar no início».
+• Numa instalação nova, Entrega e Espaço começam ocultos. Seu início fica igual.
+• O golpe da semana agora começa desligado.

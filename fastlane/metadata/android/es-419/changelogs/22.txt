@@ -1,0 +1,3 @@
+• Nueva página Herramientas en Ajustes: cada herramienta para algo puntual (entrega, espacio, Necesito ayuda, favoritos, linterna, medicamentos y más) se enciende ahí, con «Mostrar en el inicio».
+• En una instalación nueva, Entrega y Espacio empiezan ocultos. Tu inicio queda igual.
+• La estafa de la semana ahora empieza apagada.
