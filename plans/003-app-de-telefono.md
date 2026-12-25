@@ -1,6 +1,6 @@
 # Plan 003 — App de teléfono de Nonno
 
-**Estado: BLOQUEADO, espera a JC** (2026-12-24). Antes de empezar hacen falta dos respuestas (JC pidió preguntarlas antes del 003): si Recientes (`READ_CALL_LOG`, toca «Lo que no se hace» de `SCOPE.md`) sale en otra versión, y si la llamada entrante puede mostrarse sobre la pantalla de bloqueo (`showWhenLocked`, `turnScreenOn`, `USE_FULL_SCREEN_INTENT`). Sin lo segundo no se puede contestar con el teléfono bloqueado (regla 3), así que no se empezó a medias. Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
+**Estado: POR HACER** (desbloqueado el 2026-12-25; ver «Respuestas de JC»). Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
 
 ## Por qué
 
@@ -59,3 +59,11 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real: perder llamadas por no 
 - **Cómo probar una emergencia sin marcarla.** Proponer un método (número de prueba del operador, modo de prueba del sistema) y confirmarlo con JC.
 - **Si el rol se pide al instalar o lo activa el familiar.** Propuesta: lo activa el familiar en Ajustes, apagado por defecto, porque cambiar la app de teléfono es un cambio grande.
 - **Números ocultos.** Como app de teléfono, Nonno sí ve las llamadas de número oculto y podría avisar en la pantalla de llamada (`PLAN.md` §4, fase 2). Fuera de esta primera versión salvo que JC lo pida.
+
+## Respuestas de JC (2026-12-25)
+
+- **Recientes (`READ_CALL_LOG`) va en una versión aparte, después.** La primera versión trae contestar y colgar sin deslizar, la pantalla en llamada, el teclado y Favoritos.
+- **La pantalla de llamada puede mostrarse sobre la pantalla de bloqueo** (`showWhenLocked`, `turnScreenOn`, `USE_FULL_SCREEN_INTENT`), y solo ella.
+- **La activa el familiar, apagada de fábrica,** desde Ajustes → Llamadas, detrás del PIN; «Volver al teléfono del sistema» siempre a mano.
+- **Emergencias:** se prueban con pruebas unitarias (un número de emergencia salta el PIN y el botón Teléfono oculto) y marcando 911 en el emulador, que no tiene red. En teléfonos reales no se marca; se comprueba que el marcador de emergencia de la pantalla de bloqueo sigue siendo el del sistema.
+- **Números ocultos:** en la primera versión, una frase en la pantalla de llamada («Número oculto: si pide dinero o claves, cuelga»). No cambia si suena.

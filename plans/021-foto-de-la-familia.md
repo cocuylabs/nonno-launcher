@@ -99,3 +99,7 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
 - Cuántas fotos caben en el carrusel. Propuesta: hasta 10, para cuidar el espacio del teléfono.
 - Cada cuánto cambia la foto por defecto. Propuesta: «Cada día», para que la abuela no se encuentre con otra foto cada vez que mira.
 - Si F2 se puede elegir cuando el familiar tiene más de 4 botones a la vista. Propuesta: sí, con la nota de que se ven 4 y la lista para elegirlos.
+
+## Respuestas de JC (2026-12-25)
+
+- **Carrusel:** hasta 10 fotos, cambia cada día de fábrica, y tocar la foto abre el carrusel.

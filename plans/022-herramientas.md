@@ -56,3 +56,7 @@ Pasa `SCOPE.md` por la regla 1 y la experiencia (una sola manera de encender cad
 2. La ficha de Play todavía presenta la ventana de entrega como función principal (`store-listing/`): decidir si se baja.
 3. El AAB de 0.22.0 y `changelogs/22.txt`.
 
+## Respuestas de JC (2026-12-25)
+
+- **La ficha de Play se reescribe** con el núcleo arriba y las herramientas en una lista («Herramientas que el familiar enciende»), en los tres idiomas.
+- **`SCOPE.md`** suma «Núcleo y herramientas»; lo editó Claude con el okay de JC.

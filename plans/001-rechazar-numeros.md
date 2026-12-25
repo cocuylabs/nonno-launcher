@@ -106,3 +106,7 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real a la persona: el número
 
 - Si un número rechazado debe dejar una notificación discreta para el familiar o la persona («Nonno rechazó una llamada»). Propuesta: no; queda en el registro de Ajustes.
 - El largo máximo de la nota. Propuesta: 80 caracteres.
+
+## Respuestas de JC (2026-12-25)
+
+- **Rechazar a un contacto guardado no necesita que la persona lo confirme.** Antes de confirmar, la pantalla del familiar dice «Este número está en sus contactos como {nombre}». Falta hacerlo.

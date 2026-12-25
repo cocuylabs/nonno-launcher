@@ -1,6 +1,6 @@
 # Plan 013 — Listas que viajan con la app: números de estafa y apps de cuidado
 
-**Estado: BLOQUEADO, espera a JC** (2026-12-24). Las dos listas necesitan datos de afuera: bajar los reportes de la FTC (descargar archivos pide el permiso de JC, y el Abierto pide confirmar la fuente) y decidir qué apps se marcan «se usan en estafas» (cada id verificado en Play, una afirmación delicada por la regla 11). Sin las listas, la infraestructura sola no le da nada a la persona, así que no se publicó a medias. Va después del 012 (`docs/ROADMAP.md`). Junta las ideas 3 (números de estafa) y 10 (más apps de cuidado) del 2026-12-24.
+**Estado: POR HACER** (desbloqueado el 2026-12-25; ver «Respuestas de JC»).
 
 ## Por qué
 
@@ -54,3 +54,8 @@ Pasa `SCOPE.md` por la regla 2.
 ## Abierto
 
 - **La fuente de números.** Si la de la FTC no sirve por licencia o por calidad, esta mitad del plan espera.
+
+## Respuestas de JC (2026-12-25)
+
+- **Números:** se bajan los reportes públicos de la FTC (Do Not Call) desde ftc.gov; JC dio el okay para descargarlos. Se revisa la licencia y la calidad antes de armar la lista.
+- **Apps:** solo ids con fuente pública (FTC, Google, fabricantes de antivirus), cada uno con su fuente y fecha en `docs/`. El aviso dice «Apps como esta se usan en estafas», nunca «esta app es una estafa» (regla 11).

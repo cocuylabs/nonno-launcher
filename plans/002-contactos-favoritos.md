@@ -76,3 +76,7 @@ Pasa `SCOPE.md` por la regla 1 (un familiar lo pide por su nombre) y la 3 (la ap
 - **Foto del contacto.** Propuesta: no en esta versión (pide leer la foto de la agenda y complica el diseño); solo el nombre grande.
 - **Si un favorito siempre suena** (pasa a «Siempre suena» y nunca se silencia ni se rechaza). Propuesta: sí, de forma automática, porque lo eligió el familiar.
 - **Si el botón Favoritos aparece solo** en el inicio al actualizar o lo agrega el familiar. Propuesta: lo agrega el familiar (el inicio no cambia sin que él lo decida).
+
+## Respuestas de JC (2026-12-25)
+
+- **La corrección de `sameDigits` sale antes, como 0.3.1:** una rama desde 0.3.0 con ese commit y nada más. Claude la arma; el AAB y Play son de JC.

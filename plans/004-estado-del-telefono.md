@@ -90,3 +90,8 @@ Pasa `SCOPE.md` por la regla 2 (una llamada perdida es un riesgo real) y la 1.
 
 - El umbral de batería (propuesta: 15 %).
 - Si «sin datos ni Wi-Fi» (WhatsApp no funciona) entra como cuarto aviso. Pide `ACCESS_NETWORK_STATE`, un permiso normal que no da acceso a Internet. Propuesta: sí, con la prioridad más baja de los cuatro.
+
+## Respuestas de JC (2026-12-25)
+
+- **Entra el aviso «sin internet»** (`ACCESS_NETWORK_STATE`), con la prioridad más baja de los avisos del teléfono, encendido y con su interruptor. El modo avión le gana: sin modo avión y sin datos ni Wi-Fi, sale este.
+- **Texto propuesto, para revisar** (JC lo encontró «muy para mamá latina» con WhatsApp; el foco es EE. UU.): «No hay internet ahora. Las llamadas y los mensajes de texto siguen funcionando.» + «Ver el Wi-Fi», que abre el panel de internet de Android. Va a `TEXTOS-REVISION.md`.

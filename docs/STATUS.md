@@ -32,34 +32,26 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0; JC decide si sale antes como 0.3.1.
 - **[Plan 006](../plans/006-esto-es-una-estafa.md), LISTO PARA PUBLICAR como 0.12.0:** «¿Esto es una estafa?» y la tarjeta de la semana.
 - **[Plan 007](../plans/007-compartir-un-mensaje.md), LISTO PARA PUBLICAR como 0.13.0:** compartir un mensaje con Nonno.
-- **[Plan 003](../plans/003-app-de-telefono.md) y [008](../plans/008-despues-de-la-llamada.md), BLOQUEADOS:** esperan dos respuestas de JC (Recientes y la pantalla de bloqueo).
+- **[Plan 003](../plans/003-app-de-telefono.md) y [008](../plans/008-despues-de-la-llamada.md), POR HACER:** JC respondió las preguntas el 2026-12-25.
 - **[Plan 009](../plans/009-leer-en-voz-alta.md), EN CURSO:** leer los avisos, LISTO PARA PUBLICAR como 0.14.0; decir quién llama espera al 003.
 - **[Plan 010](../plans/010-recordatorios-de-medicamentos.md), LISTO PARA PUBLICAR como 0.15.0:** recordatorios de medicamentos.
 - **[Plan 011](../plans/011-reloj-lupa-y-linterna.md), EN CURSO:** el momento del día y la linterna, LISTOS PARA PUBLICAR como 0.16.0; la lupa espera CameraX.
 - **[Plan 012](../plans/012-tolerancia-al-temblor.md), LISTO PARA PUBLICAR como 0.17.0:** ignorar toques repetidos.
-- **[Plan 013](../plans/013-listas-dentro-de-la-app.md), BLOQUEADO:** espera la fuente de datos (ver el plan).
+- **[Plan 013](../plans/013-listas-dentro-de-la-app.md), POR HACER:** JC aprobó bajar los datos de la FTC.
 - **[Plan 014](../plans/014-palabra-secreta.md), LISTO PARA PUBLICAR como 0.18.0:** palabra secreta.
 - **[Plan 015](../plans/015-estoy-bien-y-resumen-semanal.md), LISTO PARA PUBLICAR como 0.19.0:** «Estoy bien» y resumen semanal.
 - **[Plan 016](../plans/016-cambios-firmados.md), LISTO PARA PUBLICAR como 0.20.0:** cambios firmados a distancia.
 - **[Plan 017](../plans/017-respaldo.md), LISTO PARA PUBLICAR como 0.21.0:** respaldo de la configuración.
 - **[Plan 022](../plans/022-herramientas.md), LISTO PARA PUBLICAR como 0.22.0:** página Herramientas; entrega y espacio salen del inicio de fábrica (quien actualiza los conserva); la tarjeta de la semana nace apagada.
-- **No queda ningún plan por hacer que no espere a JC.** Ver «Preguntas para JC».
+- Ver «Lo que sigue».
 
-## Preguntas para JC
+## Lo que sigue (respuestas de JC del 2026-12-25)
 
-| # | Pregunta | Plan |
-| --- | --- | --- |
-| 1 | ¿Recientes (`READ_CALL_LOG`) sale en otra versión de la app de teléfono? ¿La llamada entrante puede mostrarse sobre la pantalla de bloqueo? | 003 (bloquea 003, 008 y parte del 009) |
-| 2 | ¿Se agrega la librería de pagos de Play, aunque pida Internet? Producto en Play Console, pasar a gratis y `PAID_UPFRONT` a `false` | 020 |
-| 3 | ¿Rechazar a un contacto guardado necesita que la persona lo confirme en su pantalla? | 001 |
-| 4 | ¿Entra «Sin datos ni Wi-Fi» (`ACCESS_NETWORK_STATE`)? | 004 |
-| 5 | Carrusel de fotos: ¿hasta 10 y «Cada día» por defecto? | 021 |
-| 6 | ¿Se aprueba CameraX para la lupa? | 011 |
-| 7 | ¿Se bajan los reportes de la FTC y qué apps se marcan «se usan en estafas»? | 013 |
-| 8 | ¿La corrección de `sameDigits` sale antes como 0.3.1? | 002 |
-| 9 | El momento del día nace encendido también para quien actualiza (cambia el reloj): ¿bien? La tarjeta de la semana ya nace apagada (plan 022) | 011 |
-| 10 | ¿WhatsApp deja tocar un enlace `nonno://`? Si no, hace falta un enlace `https` (App Links en cocuylabs.xyz) | 016 y la entrega |
-| 11 | Revisar el kit y las propuestas de «Así se ve»; la redacción de `SCOPE.md` sobre lo que garantiza el código | 018 |
+1. **0.3.1:** solo la corrección de `sameDigits`, en una rama desde 0.3.0.
+2. **Ajustes chicos sobre 0.22.0:** el momento del día apagado por defecto; «Así se ve» plegado; el aviso del contacto guardado al rechazar (001); el aviso «sin internet» (004); la ficha de Play reescrita.
+3. **Planes:** 011 (la lupa, con CameraX), 021 (el carrusel), 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
+
+**Sigue abierto, de JC:** quedarse de pago upfront o seguir con la prueba gratis (020); probar un enlace `nonno://` en WhatsApp real (016 y la entrega).
 
 ## Falta (abierto)
 

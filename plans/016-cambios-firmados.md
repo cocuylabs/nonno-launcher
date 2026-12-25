@@ -78,3 +78,7 @@ Pasa `SCOPE.md` por la regla 1 (JC lo pide para sus papás) y la 2.
 ## Abierto
 
 - Si cambiar un ajuste (por ejemplo, el modo del inicio) entra en la primera lista. Propuesta: no; primero los cambios de la lista D4.
+
+## Respuestas de JC (2026-12-25)
+
+- **Enlaces en WhatsApp:** JC prueba primero un enlace `nonno://` en WhatsApp real. Si no se puede tocar, se pasa a App Links (`https://cocuylabs.xyz/n/…`, con `assetlinks.json` en el sitio), también para el enlace de la entrega.

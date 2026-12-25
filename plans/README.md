@@ -12,7 +12,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | --- | --- | --- | --- | --- |
 | 1 | [019](019-design-system-tonal.md) | Design system Tonal profundo y color principal configurable (seis colores, Petróleo por defecto) | Accesibilidad | LISTO PARA PUBLICAR (0.4.0) |
 | 2 | [018](018-base-de-integracion.md) | Base de integración: catálogo de funciones, «Así se ve», mapa del espacio y guardia en CI | Todas | LISTO PARA PUBLICAR (0.5.0) |
-| 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | EN CURSO (puente 0.6.0 listo; bloqueado en el paso 2, espera a JC) |
+| 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | EN CURSO (puente 0.6.0 listo; JC evalúa quedarse de pago) |
 | 4 | [001](001-rechazar-numeros.md) | Rechazar números: silenciar o rechazar, número por número, con una nota | Llamadas | LISTO PARA PUBLICAR (0.7.0) |
 | 5 | [004](004-estado-del-telefono.md) | El estado del teléfono en el inicio: silencio, señal, batería | Accesibilidad | LISTO PARA PUBLICAR (0.8.0) |
 | 6 | [021](021-foto-de-la-familia.md) | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | Accesibilidad | EN CURSO (0.9.0 listo: maneras, foto en grande, bloqueo; falta el carrusel) |
@@ -20,13 +20,13 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 8 | [002](002-contactos-favoritos.md) | Contactos favoritos en su propia pantalla | Llamadas | LISTO PARA PUBLICAR (0.11.0) |
 | 9 | [006](006-esto-es-una-estafa.md) | «¿Esto es una estafa?» y la tarjeta de la semana | Apps y estafas | LISTO PARA PUBLICAR (0.12.0) |
 | 10 | [007](007-compartir-un-mensaje.md) | Compartir un mensaje con Nonno | Apps y estafas | LISTO PARA PUBLICAR (0.13.0) |
-| 11 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | BLOQUEADO (espera dos respuestas de JC) |
-| 12 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | BLOQUEADO (espera el 003) |
+| 11 | [003](003-app-de-telefono.md) | App de teléfono de Nonno (`ROLE_DIALER`) | Llamadas | POR HACER (desbloqueado) |
+| 12 | [008](008-despues-de-la-llamada.md) | Después de la llamada y la pausa del banco (necesita 003) | Llamadas | POR HACER (después del 003) |
 | 13 | [009](009-leer-en-voz-alta.md) | Leer en voz alta y decir quién llama | Accesibilidad | EN CURSO (0.14.0 listo: leer los avisos; quién llama espera al 003) |
 | 14 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | LISTO PARA PUBLICAR (0.15.0) |
 | 15 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | EN CURSO (0.16.0 listo: reloj y linterna; la lupa espera CameraX) |
 | 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | LISTO PARA PUBLICAR (0.17.0) |
-| 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | BLOQUEADO (espera la fuente de datos) |
+| 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | POR HACER (desbloqueado) |
 | 18 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | LISTO PARA PUBLICAR (0.18.0) |
 | 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | LISTO PARA PUBLICAR (0.19.0) |
 | 20 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | LISTO PARA PUBLICAR (0.20.0) |

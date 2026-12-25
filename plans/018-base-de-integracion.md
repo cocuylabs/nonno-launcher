@@ -142,3 +142,7 @@ internal data class Feature(
 
 - Si «Así se ve» está siempre a la vista o se pliega cuando la función ya está encendida. Propuesta: siempre a la vista; las páginas tienen pocas filas.
 - Si la miniatura usa el tamaño de letra de la persona o uno fijo. Propuesta: el de la persona, porque muestra lo que ella va a ver.
+
+## Respuestas de JC (2026-12-25)
+
+- **«Así se ve» se pliega:** cada fila muestra título, frase y control, y la muestra se abre con «Ver cómo se ve». Sigue con la letra de la persona.

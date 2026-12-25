@@ -80,3 +80,7 @@ Hoy Nonno es de pago en Play (US$2,39 en EE. UU.). Una familia tiene que comprar
 
 - Si la tarjeta de la semana y la banda de la prueba pueden coincidir. Propuesta: no; la de la prueba gana y la tarjeta espera.
 - El texto exacto de la banda en los tres idiomas, con la voz de Nonno (`docs/VOICE.md`).
+
+## Respuestas de JC (2026-12-25)
+
+- **Paso 2 sin decidir:** JC evalúa quedarse de pago upfront y cerrar el plan con la versión puente. No se agrega la librería de pagos hasta que decida.

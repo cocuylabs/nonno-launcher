@@ -819,3 +819,7 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `tools_show_on_home`: Mostrar en el inicio; `tools_off_home`
 - `sos_button_title` / `_body`, `storage_button_title` / `_body`, `torch_button_title` / `_body`
 - `silence_delivery_hint`: ¿Esperas una entrega? Abre la ventana de entrega para que esa llamada no se silencie.
+
+## Sin internet (propuesto, plan 004)
+
+- Aviso: «No hay internet ahora. Las llamadas y los mensajes de texto siguen funcionando.» + «Ver el Wi-Fi». JC pidió revisarlo (sin nombrar WhatsApp; foco EE. UU.). En inglés: “No internet right now. Calls and text messages still work.” + “Check Wi-Fi”.

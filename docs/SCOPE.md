@@ -47,6 +47,10 @@ Toda función se ubica en una sola. Si no cabe en ninguna, no se construye.
 3. **Accesibilidad:** el inicio Básico y el Clásico, el tamaño del texto, el tema, TalkBack, la foto de fondo, el estado del teléfono en el inicio, leer en voz alta, los medicamentos, el reloj, la lupa y la linterna, la tolerancia al temblor.
 4. **Familiar:** el emparejamiento, Ayuda sin PIN, «Necesito ayuda», el SOS, los mensajes y el estado del teléfono, el asistente de configuración, «estoy bien», los cambios firmados, el respaldo.
 
+## Núcleo y herramientas
+
+JC, 2026-12-25 (plan 022). **El núcleo protege siempre y nace encendido:** el inicio, el aviso de llamadas, los números que el familiar silencia o rechaza, la cuarentena de apps, Ayuda, el familiar emparejado, el PIN y los avisos del teléfono. **Lo que resuelve un dolor puntual es una herramienta:** vive en Ajustes → Herramientas, nace apagada o con su botón oculto, y no entra al inicio de fábrica sin una entrada en `DECISIONS.md`. La ventana «espero una entrega» y el espacio real del teléfono son herramientas, no el centro de Nonno. «Necesito ayuda» es una herramienta que nace en el inicio y el familiar puede quitar.
+
 ## Distribución y precio
 
 - **Prueba gratis de 7 días y un cobro y listo** (JC, 2026-12-24; plan 020): Nonno es gratis en Play, y al terminar la prueba se compra una sola vez dentro de la app (base US$2,35, un neto de unos US$2). Sin suscripción ni anuncios.
@@ -61,10 +65,10 @@ No se construye, no se planifica ni se recomienda en una auditoría sin enmendar
 - **Servidor o permiso de Internet en Nonno.** Nonno nunca depende de un servidor. Lo que necesita uno (la asistencia remota en vivo, el control a distancia, cualquier backend) solo cabría en un posible **Nonno Pro**, aparte. Nonno Pro es una idea tentativa, no un plan, y no se trabaja en ella mientras Nonno no esté pulido (Lo primero): su forma (una app aparte o un plan dentro de esta), su precio y su licencia se deciden en una entrada propia de JC en `DECISIONS.md`, y no pueden quitarle nada a Nonno.
 - **Analítica, telemetría o informes de fallos que salgan del teléfono** (regla 10).
 - **Rechazar o silenciar por defecto** (regla 5). Rechazar o silenciar es siempre una decisión del familiar, número por número o con su opt-in explícito.
-- **`AccessibilityService` y lectura de SMS** (políticas de Play). El registro de llamadas entra solo con la app de teléfono propia (plan 003), como app de teléfono predeterminada y con la declaración de Play.
+- **`AccessibilityService` y lectura de SMS** (políticas de Play). El registro de llamadas entra solo con la app de teléfono propia (plan 003), como app de teléfono predeterminada, con la declaración de Play y en una versión aparte, después de la primera de la app de teléfono (JC, 2026-12-25).
 - **Bloqueo duro de instalaciones con Device Owner** (políticas de Play; `PLAN.md` §4).
 - **«Limpiadores», «optimizar» u otras promesas falsas de memoria.** Nonno muestra el espacio real y abre Ajustes (regla 11).
-- **Cubrir números ocultos** con `CallScreeningService`: no le llegan. Solo la app de teléfono propia podría verlos.
+- **Cubrir números ocultos** con `CallScreeningService`: no le llegan. La app de teléfono propia (plan 003) los ve y muestra una frase en la pantalla de llamada; no los puntúa ni los silencia.
 - **Atrapar el teléfono:** nada impide cambiar de launcher desde Ajustes (regla 3).
 
 ## Reglas para el trabajo nuevo
