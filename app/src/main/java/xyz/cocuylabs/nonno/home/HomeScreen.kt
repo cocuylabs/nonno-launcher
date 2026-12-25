@@ -1190,6 +1190,51 @@ internal fun HomeTilesSample(modifier: Modifier = Modifier) {
     }
 }
 
+/** One of Nonno's own buttons with fixed sample data, for the Tools rows' «Así se ve». */
+@Composable
+internal fun ToolTileSample(
+    id: String,
+    modifier: Modifier = Modifier,
+) {
+    when (id) {
+        HomeTiles.STORAGE -> {
+            HomeQuietRowSample(R.string.tile_storage, R.drawable.ic_tile_storage, modifier)
+        }
+
+        HomeTiles.DELIVERY -> {
+            HomeQuietRowSample(R.string.delivery_home, R.drawable.ic_tile_delivery, modifier)
+        }
+
+        else -> {
+            val (label, mark, tone) =
+                when (id) {
+                    HomeTiles.SOS -> {
+                        Triple(R.string.tile_sos, R.drawable.ic_tile_sos, TileTone.DANGER)
+                    }
+
+                    HomeTiles.TORCH -> {
+                        Triple(R.string.tile_torch, R.drawable.ic_tile_torch, TileTone.NORMAL)
+                    }
+
+                    HomeTiles.FAVORITES -> {
+                        Triple(
+                            R.string.tile_favorites,
+                            R.drawable.ic_tile_favorites,
+                            TileTone.NORMAL,
+                        )
+                    }
+
+                    else -> {
+                        Triple(R.string.tile_scam_check, R.drawable.ic_tile_scam_check, TileTone.NORMAL)
+                    }
+                }
+            Row(modifier.fillMaxWidth()) { Tile(sampleCell(id, label, mark, tone), Modifier.fillMaxWidth(HALF)) }
+        }
+    }
+}
+
+private const val HALF = 0.5f
+
 /** A real quiet row with fixed sample data, for «Así se ve». */
 @Composable
 internal fun HomeQuietRowSample(

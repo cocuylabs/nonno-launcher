@@ -324,4 +324,24 @@ class HomeTilesTest {
             HomeTiles.resolveDrop(20f, 100f, 0, HomeTiles.MESSAGES, listOf(pinnedIcon), zone),
         )
     }
+
+    @Test
+    fun aNewInstallStartsWithoutDeliveryAndStorage() {
+        val layout = HomeTiles.reconcile(HomeTiles.keepAfterUpdate(StoredHomeTiles(), updated = false), emptySet())
+        assertEquals(false, HomeTiles.DELIVERY in layout.order)
+        assertEquals(false, HomeTiles.STORAGE in layout.order)
+        assertEquals(true, HomeTiles.SOS in layout.order, "Necesito ayuda stays on the factory home")
+    }
+
+    @Test
+    fun anUpdateKeepsDeliveryAndStorageWhereTheyWere() {
+        val untouched = HomeTiles.reconcile(HomeTiles.keepAfterUpdate(StoredHomeTiles(), updated = true), emptySet())
+        assertEquals(true, HomeTiles.DELIVERY in untouched.order)
+        assertEquals(true, HomeTiles.STORAGE in untouched.order)
+        val hid =
+            StoredHomeTiles(order = listOf(HomeTiles.PHONE, HomeTiles.STORAGE), hidden = setOf(HomeTiles.DELIVERY))
+        val kept = HomeTiles.reconcile(HomeTiles.keepAfterUpdate(hid, updated = true), emptySet())
+        assertEquals(false, HomeTiles.DELIVERY in kept.order, "what the helper hid stays hidden")
+        assertEquals(true, HomeTiles.STORAGE in kept.order)
+    }
 }

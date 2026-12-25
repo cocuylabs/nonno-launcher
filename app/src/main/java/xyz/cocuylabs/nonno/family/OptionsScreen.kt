@@ -77,9 +77,11 @@ import xyz.cocuylabs.nonno.checkin.CheckInRules
 import xyz.cocuylabs.nonno.checkin.CheckInState
 import xyz.cocuylabs.nonno.home.ClassicFit
 import xyz.cocuylabs.nonno.home.FixedLayout
+import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
+import xyz.cocuylabs.nonno.home.StoredHomeTiles
 import xyz.cocuylabs.nonno.remote.ReceivedChange
 import xyz.cocuylabs.nonno.remote.changeText
 import xyz.cocuylabs.nonno.scam.SharedMessages
@@ -168,6 +170,8 @@ internal fun OptionsScreen(
     onDeliveryStart: (DeliveryStart) -> Unit,
     onSendDelivery: () -> Unit,
     onSendChange: () -> Unit,
+    homeTiles: StoredHomeTiles,
+    onShowTile: (String, Boolean) -> Unit,
     receiveChanges: Boolean,
     onReceiveChanges: (Boolean) -> Unit,
     receivedChanges: List<ReceivedChange>,
@@ -344,6 +348,12 @@ internal fun OptionsScreen(
                         onOpenPage = onOpenPage,
                     )
                     HubRow(
+                        OptionsViewModel.SECTION_TOOLS,
+                        stringResource(R.string.options_sum_tools),
+                        needsLook = false,
+                        onOpenPage = onOpenPage,
+                    )
+                    HubRow(
                         OptionsViewModel.SECTION_FAMILY,
                         stringResource(
                             if (state.record == null) {
@@ -487,6 +497,12 @@ internal fun OptionsScreen(
                             }
 
                             FeatureCatalog.RECEIVE_CHANGES -> {
+                                if (state.record?.role == PhoneRole.HELPER) {
+                                    ActionRow(
+                                        stringResource(R.string.change_send_title),
+                                        go(OptionsViewModel.SECTION_TOOLS, onSendChange),
+                                    )
+                                }
                                 FeatureToggle(feature, if (receiveChanges) 1 else 0) { onReceiveChanges(it == 1) }
                                 if (receivedChanges.isNotEmpty()) {
                                     Text(stringResource(R.string.changes_recent), style = NonnoType.label)
@@ -550,6 +566,7 @@ internal fun OptionsScreen(
                             }
 
                             FeatureCatalog.SCAM_CHECK -> {
+                                ShowOnHome(HomeTiles.SCAM_CHECK, homeTiles, onShowTile)
                                 InfoNote(explanation = stringResource(R.string.scam_check_body))
                             }
 
@@ -571,13 +588,16 @@ internal fun OptionsScreen(
                                     if ((it == 1) != state.silenceRisky) onToggleSilence()
                                 }
                                 DisclaimerNote(stringResource(R.string.notice_calls))
+                                if (state.silenceRisky && state.deliveryStart != DeliveryStart.OFF) {
+                                    Text(stringResource(R.string.silence_delivery_hint), style = NonnoType.help)
+                                }
                             }
 
                             FeatureCatalog.BACKUP -> {
                                 InfoNote(explanation = stringResource(R.string.backup_settings_body))
                                 ActionRow(
                                     stringResource(R.string.backup_title),
-                                    go(OptionsViewModel.SECTION_STATUS, onBackup),
+                                    go(OptionsViewModel.SECTION_TOOLS, onBackup),
                                 )
                             }
 
@@ -585,7 +605,7 @@ internal fun OptionsScreen(
                                 InfoNote(explanation = stringResource(R.string.medicines_body))
                                 ActionRow(
                                     stringResource(R.string.medicines_title),
-                                    go(OptionsViewModel.SECTION_STATUS, onMedicines),
+                                    go(OptionsViewModel.SECTION_TOOLS, onMedicines),
                                 )
                             }
 
@@ -593,15 +613,27 @@ internal fun OptionsScreen(
                                 InfoNote(explanation = stringResource(R.string.secret_word_settings_body))
                                 ActionRow(
                                     stringResource(R.string.secret_word_title),
-                                    go(OptionsViewModel.SECTION_CALLS, onSecretWord),
+                                    go(OptionsViewModel.SECTION_TOOLS, onSecretWord),
                                 )
                             }
 
+                            FeatureCatalog.SOS_BUTTON, FeatureCatalog.STORAGE_BUTTON, FeatureCatalog.TORCH_BUTTON -> {
+                                val tile =
+                                    when (feature.id) {
+                                        FeatureCatalog.SOS_BUTTON -> HomeTiles.SOS
+                                        FeatureCatalog.STORAGE_BUTTON -> HomeTiles.STORAGE
+                                        else -> HomeTiles.TORCH
+                                    }
+                                val shown = HomeTiles.isShown(homeTiles, tile)
+                                FeatureToggle(feature, if (shown) 1 else 0) { onShowTile(tile, it == 1) }
+                            }
+
                             FeatureCatalog.FAVORITES -> {
+                                ShowOnHome(HomeTiles.FAVORITES, homeTiles, onShowTile)
                                 InfoNote(explanation = stringResource(R.string.favorites_edit_body))
                                 ActionRow(
                                     stringResource(R.string.favorites_edit_title),
-                                    go(OptionsViewModel.SECTION_CALLS, onFavorites),
+                                    go(OptionsViewModel.SECTION_TOOLS, onFavorites),
                                 )
                             }
 
@@ -639,6 +671,7 @@ internal fun OptionsScreen(
                             }
 
                             FeatureCatalog.DELIVERY_START -> {
+                                ShowOnHome(HomeTiles.DELIVERY, homeTiles, onShowTile)
                                 FeatureToggle(
                                     feature,
                                     state.deliveryStart.ordinal,
@@ -646,11 +679,7 @@ internal fun OptionsScreen(
                                 if (state.record?.role == PhoneRole.HELPER) {
                                     ActionRow(
                                         stringResource(R.string.delivery_send),
-                                        go(OptionsViewModel.SECTION_CALLS, onSendDelivery),
-                                    )
-                                    ActionRow(
-                                        stringResource(R.string.change_send_title),
-                                        go(OptionsViewModel.SECTION_CALLS, onSendChange),
+                                        go(OptionsViewModel.SECTION_TOOLS, onSendDelivery),
                                     )
                                 }
                             }
@@ -938,6 +967,7 @@ private fun pageTitle(page: String?): Int =
         OptionsViewModel.SECTION_CALLS -> R.string.options_section_calls
         OptionsViewModel.SECTION_APPS -> R.string.options_group_apps
         OptionsViewModel.SECTION_SAFETY -> R.string.options_group_safety
+        OptionsViewModel.SECTION_TOOLS -> R.string.options_group_tools
         OptionsViewModel.SECTION_FAMILY -> R.string.options_group_family
         OptionsViewModel.SECTION_STATUS -> R.string.options_group_status
         OptionsViewModel.SECTION_ABOUT -> R.string.options_group_about
@@ -1646,4 +1676,18 @@ internal fun openHomeRole(
     } else {
         context.openSafely(Intent(Settings.ACTION_HOME_SETTINGS))
     }
+}
+
+/** «Mostrar en el inicio» for a tool with a home button: the same show and hide as «Botones del inicio». */
+@Composable
+private fun ShowOnHome(
+    tileId: String,
+    homeTiles: StoredHomeTiles,
+    onShowTile: (String, Boolean) -> Unit,
+) {
+    SwitchRow(
+        title = stringResource(R.string.tools_show_on_home),
+        checked = HomeTiles.isShown(homeTiles, tileId),
+        onCheckedChange = { onShowTile(tileId, it) },
+    )
 }

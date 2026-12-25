@@ -29,6 +29,7 @@ import xyz.cocuylabs.nonno.home.ClassicIconsSample
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
 import xyz.cocuylabs.nonno.home.PhoneProblem
+import xyz.cocuylabs.nonno.home.ToolTileSample
 import xyz.cocuylabs.nonno.home.phoneNotices
 import xyz.cocuylabs.nonno.scam.MessageResult
 import xyz.cocuylabs.nonno.scam.MessageRiskScorer
@@ -353,4 +354,12 @@ internal fun SummaryPreview(on: Boolean) {
 @Composable
 internal fun ChangesPreview(on: Boolean) {
     InfoNote(explanation = stringResource(if (on) R.string.changes_preview else R.string.changes_preview_off))
+}
+
+@Composable
+internal fun ToolTilePreview(
+    tileId: String,
+    on: Boolean,
+) {
+    if (on) ToolTileSample(tileId) else InfoNote(explanation = stringResource(R.string.tools_off_home))
 }

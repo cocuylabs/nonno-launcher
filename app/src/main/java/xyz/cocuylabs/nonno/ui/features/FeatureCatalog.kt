@@ -10,7 +10,7 @@ import xyz.cocuylabs.nonno.family.OptionsViewModel
 import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.PhoneProblem
 
-/** The seven settings pages (`INTEGRATION.md` §1). A new page needs its own entry in `DECISIONS.md`. */
+/** The eight settings pages (`INTEGRATION.md` §1). A new page needs its own entry in `DECISIONS.md`. */
 internal enum class SettingsPage(
     val section: String,
     @param:StringRes val title: Int,
@@ -19,6 +19,7 @@ internal enum class SettingsPage(
     CALLS(OptionsViewModel.SECTION_CALLS, R.string.options_section_calls),
     APPS(OptionsViewModel.SECTION_APPS, R.string.options_group_apps),
     SAFETY(OptionsViewModel.SECTION_SAFETY, R.string.options_group_safety),
+    TOOLS(OptionsViewModel.SECTION_TOOLS, R.string.options_group_tools),
     FAMILY(OptionsViewModel.SECTION_FAMILY, R.string.options_group_family),
     STATUS(OptionsViewModel.SECTION_STATUS, R.string.options_group_status),
     ABOUT(OptionsViewModel.SECTION_ABOUT, R.string.options_group_about),
@@ -66,6 +67,9 @@ internal data class FeatureOption(
     @param:StringRes val label: Int,
     // For a label that needs a value, such as a time in the phone's format.
     val text: (@Composable () -> String)? = null,
+    // How docs/FEATURES.md names it when [text] fills in a value.
+    val docLabel: String? = null,
+    // Last, so a trailing lambda draws the option's sample.
     val drawing: (@Composable () -> Unit)? = null,
 )
 
@@ -153,6 +157,9 @@ internal object FeatureCatalog {
     const val WEEKLY_SUMMARY = "weekly_summary"
     const val RECEIVE_CHANGES = "receive_changes"
     const val BACKUP = "backup"
+    const val SOS_BUTTON = "sos_button"
+    const val STORAGE_BUTTON = "storage_button"
+    const val TORCH_BUTTON = "torch_button"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -245,8 +252,6 @@ internal object FeatureCatalog {
                         HomePlace.Tile(HomeTiles.CAMERA),
                         HomePlace.Tile(HomeTiles.PHOTOS),
                         HomePlace.Tile(HomeTiles.FAMILY),
-                        HomePlace.Tile(HomeTiles.SOS),
-                        HomePlace.QuietRow(HomeTiles.STORAGE),
                         HomePlace.QuietRow(HomeTiles.HELP),
                     ),
                 afterTrial = AfterTrial.MIXED,
@@ -423,8 +428,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 SCAM_CHECK,
-                SettingsPage.SAFETY,
-                40,
+                SettingsPage.TOOLS,
+                50,
                 FeatureControl.Screen,
                 title = null,
                 explanation = R.string.scam_check_body,
@@ -435,15 +440,15 @@ internal object FeatureCatalog {
             ),
             Feature(
                 WEEKLY_CARD,
-                SettingsPage.SAFETY,
-                41,
-                FeatureControl.Switch(defaultOn = true, preview = { WeeklyCardPreview(it) }),
+                SettingsPage.TOOLS,
+                110,
+                FeatureControl.Switch(defaultOn = false, preview = { WeeklyCardPreview(it) }),
                 title = R.string.weekly_card_switch,
                 explanation = R.string.weekly_card_body,
                 places = listOf(HomePlace.Banner(BannerSlot.WEEKLY_CARD)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Tarjeta de la semana en el inicio",
-                defaultNote = "Encendido",
+                defaultNote = "Apagado",
             ),
             Feature(
                 SHARED_MESSAGES,
@@ -459,8 +464,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 SECRET_WORD,
-                SettingsPage.CALLS,
-                17,
+                SettingsPage.TOOLS,
+                100,
                 FeatureControl.Screen,
                 title = null,
                 explanation = R.string.secret_word_settings_body,
@@ -470,9 +475,45 @@ internal object FeatureCatalog {
                 defaultNote = "Sin palabra",
             ),
             Feature(
+                SOS_BUTTON,
+                SettingsPage.TOOLS,
+                10,
+                FeatureControl.Switch(defaultOn = true, preview = { ToolTilePreview(HomeTiles.SOS, it) }),
+                title = R.string.sos_button_title,
+                explanation = R.string.sos_button_body,
+                places = listOf(HomePlace.Tile(HomeTiles.SOS)),
+                afterTrial = AfterTrial.FREE,
+                docName = "Botón «Necesito ayuda»",
+                defaultNote = "En el inicio",
+            ),
+            Feature(
+                STORAGE_BUTTON,
+                SettingsPage.TOOLS,
+                30,
+                FeatureControl.Switch(defaultOn = false, preview = { ToolTilePreview(HomeTiles.STORAGE, it) }),
+                title = R.string.storage_button_title,
+                explanation = R.string.storage_button_body,
+                places = listOf(HomePlace.QuietRow(HomeTiles.STORAGE)),
+                afterTrial = AfterTrial.FREE,
+                docName = "Botón «Espacio del teléfono»",
+                defaultNote = "Oculto (quien actualiza lo conserva)",
+            ),
+            Feature(
+                TORCH_BUTTON,
+                SettingsPage.TOOLS,
+                60,
+                FeatureControl.Switch(defaultOn = false, preview = { ToolTilePreview(HomeTiles.TORCH, it) }),
+                title = R.string.torch_button_title,
+                explanation = R.string.torch_button_body,
+                places = listOf(HomePlace.Tile(HomeTiles.TORCH)),
+                afterTrial = AfterTrial.FREE,
+                docName = "Botón Linterna",
+                defaultNote = "Oculto",
+            ),
+            Feature(
                 FAVORITES,
-                SettingsPage.CALLS,
-                15,
+                SettingsPage.TOOLS,
+                40,
                 FeatureControl.Screen,
                 title = null,
                 explanation = R.string.favorites_edit_body,
@@ -519,8 +560,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 DELIVERY_START,
-                SettingsPage.CALLS,
-                50,
+                SettingsPage.TOOLS,
+                20,
                 FeatureControl.Choice(
                     listOf(
                         FeatureOption(R.string.delivery_options_home),
@@ -538,7 +579,7 @@ internal object FeatureCatalog {
                 places = listOf(HomePlace.QuietRow(HomeTiles.DELIVERY), HomePlace.Banner(BannerSlot.DELIVERY)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Ventana «espero una entrega»",
-                defaultNote = "Desde el inicio",
+                defaultNote = "Desde el inicio; el botón empieza oculto (quien actualiza lo conserva)",
             ),
             Feature(
                 NEW_APPS,
@@ -603,8 +644,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 RECEIVE_CHANGES,
-                SettingsPage.FAMILY,
-                32,
+                SettingsPage.TOOLS,
+                120,
                 FeatureControl.Switch(defaultOn = true, preview = { ChangesPreview(it) }),
                 title = R.string.changes_title,
                 explanation = R.string.changes_body,
@@ -615,8 +656,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 CHECK_IN,
-                SettingsPage.FAMILY,
-                30,
+                SettingsPage.TOOLS,
+                80,
                 FeatureControl.Choice(
                     CheckInRules.HOURS.map { hour ->
                         if (hour < 0) {
@@ -625,6 +666,7 @@ internal object FeatureCatalog {
                             FeatureOption(
                                 R.string.checkin_hour,
                                 text = { stringResource(R.string.checkin_hour, hourText(hour)) },
+                                docLabel = "A las $hour",
                             )
                         }
                     },
@@ -640,8 +682,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 WEEKLY_SUMMARY,
-                SettingsPage.FAMILY,
-                31,
+                SettingsPage.TOOLS,
+                90,
                 FeatureControl.Switch(defaultOn = false, preview = { SummaryPreview(it) }),
                 title = R.string.summary_title,
                 explanation = R.string.summary_body,
@@ -676,8 +718,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 BACKUP,
-                SettingsPage.STATUS,
-                90,
+                SettingsPage.TOOLS,
+                130,
                 FeatureControl.Screen,
                 title = null,
                 explanation = R.string.backup_settings_body,
@@ -688,8 +730,8 @@ internal object FeatureCatalog {
             ),
             Feature(
                 MEDICINES,
-                SettingsPage.STATUS,
-                5,
+                SettingsPage.TOOLS,
+                70,
                 FeatureControl.Screen,
                 title = null,
                 explanation = R.string.medicines_body,

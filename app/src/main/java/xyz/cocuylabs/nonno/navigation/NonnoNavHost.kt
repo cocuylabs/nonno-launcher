@@ -983,6 +983,7 @@ private fun OptionsRoute(
     val tapGuard by container.familySettings.tapGuard.collectAsState()
     val checkIn by container.checkIn.state.collectAsState()
     val receiveChanges by container.changes.receive.collectAsState()
+    val homeTiles by container.familySettings.homeTiles.collectAsState()
     val receivedChanges by container.changes.received.collectAsState()
     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
     val watch by container.quarantineStore.watch.collectAsState()
@@ -1033,6 +1034,24 @@ private fun OptionsRoute(
         onDeliveryStart = viewModel::setDeliveryStart,
         onSendDelivery = onSendDelivery,
         onSendChange = onSendChange,
+        homeTiles = homeTiles,
+        onShowTile = { id, show ->
+            val factory = container.appDirectory.factoryPackages()
+            val extras =
+                container.quarantineStore
+                    .state()
+                    .approved
+                    .filter { it !in factory }
+                    .toSet()
+            if (show) {
+                container.familySettings.showHomeTile(
+                    id,
+                    extras,
+                )
+            } else {
+                container.familySettings.hideHomeTile(id, extras)
+            }
+        },
         receiveChanges = receiveChanges,
         onReceiveChanges = container.changes::setReceive,
         receivedChanges = receivedChanges,

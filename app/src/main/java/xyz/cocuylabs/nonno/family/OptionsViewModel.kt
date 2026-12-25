@@ -144,6 +144,7 @@ internal class OptionsViewModel(
         const val SECTION_FAMILY = "family"
         const val SECTION_STATUS = "status"
         const val SECTION_SAFETY = "safety"
+        const val SECTION_TOOLS = "tools"
         const val SECTION_ABOUT = "about"
     }
 

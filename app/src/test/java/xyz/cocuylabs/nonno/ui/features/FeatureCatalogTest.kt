@@ -147,7 +147,7 @@ class FeatureCatalogTest {
                         }
 
                         is FeatureControl.Choice -> {
-                            c.options.joinToString(", ") { text(it.label) } +
+                            c.options.joinToString(", ") { it.docLabel ?: text(it.label) } +
                                 ", con «Así se ve»"
                         }
 

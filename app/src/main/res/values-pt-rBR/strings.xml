@@ -849,4 +849,15 @@
         <item quantity="many">%d apps permitidos</item>
         <item quantity="other">%d apps permitidos</item>
     </plurals>
+    <string name="options_group_tools">Ferramentas</string>
+    <string name="options_sum_tools">Entrega, favoritos, remédios e mais, cada um se liga aqui</string>
+    <string name="tools_show_on_home">Mostrar no início</string>
+    <string name="sos_button_title">O botão «Preciso de ajuda»</string>
+    <string name="sos_button_body">Liga para o familiar com um toque no início. Se ficar oculto, «Ligar para meu familiar» continua em Ajuda.</string>
+    <string name="storage_button_title">O botão «Espaço do telefone»</string>
+    <string name="storage_button_body">Mostra o espaço livre real do telefone e abre os ajustes de armazenamento. Tira a força dos anúncios que dizem que o telefone está cheio. Não limpa a memória.</string>
+    <string name="torch_button_title">O botão Lanterna</string>
+    <string name="torch_button_body">Acende e apaga a lanterna, e apaga sozinha depois de 10 minutos. Telefones sem flash não mostram.</string>
+    <string name="silence_delivery_hint">Espera uma entrega? Abra a janela de entrega para essa ligação não ser silenciada.</string>
+    <string name="tools_off_home">Não aparece no início.</string>
 </resources>

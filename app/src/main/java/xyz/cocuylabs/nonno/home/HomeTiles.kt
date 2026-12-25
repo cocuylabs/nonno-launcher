@@ -147,10 +147,35 @@ object HomeTiles {
     const val MAX_PINNED = 8
 
     val DEFAULT: List<String> =
+        listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY, SOS, HELP)
+
+    /** Nonno's own buttons that start hidden; the helper shows them from Tools or «Botones del inicio» (plan 022). */
+    val OPTIONAL: List<String> = listOf(DELIVERY, STORAGE, FAVORITES, SCAM_CHECK, TORCH)
+
+    /** The factory home before plan 022, which still had Delivery and Storage. */
+    private val BEFORE_TOOLS: List<String> =
         listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY, SOS, DELIVERY, STORAGE, HELP)
 
-    /** Nonno's own buttons that start hidden: the helper shows them in «Botones del inicio» (plan 002, D4). */
-    val OPTIONAL: List<String> = listOf(FAVORITES, SCAM_CHECK, TORCH)
+    /** Whether [id] is on the home screen now, for the «Mostrar en el inicio» rows. */
+    fun isShown(
+        stored: StoredHomeTiles,
+        id: String,
+    ): Boolean = id in reconcile(stored, emptySet()).order
+
+    /**
+     * Rule 13 (plan 022, D3): on a phone that updates, Delivery and Storage stay where they were. An untouched
+     * layout gets the old factory order written down; a saved one keeps them unless the helper hid them.
+     * A new install keeps [stored] as it is, so both start hidden.
+     */
+    fun keepAfterUpdate(
+        stored: StoredHomeTiles,
+        updated: Boolean,
+    ): StoredHomeTiles {
+        if (!updated) return stored
+        val order = stored.order.ifEmpty { BEFORE_TOOLS }
+        val missing = listOf(DELIVERY, STORAGE).filter { it !in order && it !in stored.hidden }
+        return stored.copy(order = order + missing)
+    }
 
     private const val APP_PREFIX = "app:"
 

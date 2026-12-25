@@ -38,7 +38,7 @@ class FamilySettings(
     private val _alwaysRing = MutableStateFlow(banPrefs.whitelist().toList().sorted())
     private val _quieted = MutableStateFlow(banPrefs.log())
     private val _deliveryStart = MutableStateFlow(readDeliveryStart())
-    private val _homeTiles = MutableStateFlow(readHomeTiles())
+    private val _homeTiles = MutableStateFlow(migrateHomeTiles(context, readHomeTiles()))
     private val _homeMode = MutableStateFlow(readHomeMode())
 
     // Starts locked: removing or uninstalling from the home needs the helper to unlock it behind the PIN.
@@ -52,7 +52,7 @@ class FamilySettings(
     private val _phoneNotices = MutableStateFlow(readPhoneNotices())
     private val _photoPlace = MutableStateFlow(PhotoPlace.CLOCK)
     private val _photoOnLockScreen = MutableStateFlow(prefs.getBoolean(KEY_PHOTO_LOCK, false))
-    private val _weeklyCard = MutableStateFlow(prefs.getBoolean(KEY_WEEKLY_CARD, true))
+    private val _weeklyCard = MutableStateFlow(prefs.getBoolean(KEY_WEEKLY_CARD, false))
     private val _tapGuard = MutableStateFlow(TapGuard.fromName(prefs.getString(KEY_TAP_GUARD, null)))
     private val _dayPart = MutableStateFlow(prefs.getBoolean(KEY_DAY_PART, true))
     private val _readAloud = MutableStateFlow(ReadAloud.fromName(prefs.getString(KEY_READ_ALOUD, null)))
@@ -360,6 +360,26 @@ class FamilySettings(
         return StoredHomeTiles(order, hidden, pageCount, pinned, pages)
     }
 
+    /** Runs once, the first time a Nonno with plan 022 starts (`HomeTiles.keepAfterUpdate`). */
+    private fun migrateHomeTiles(
+        context: Context,
+        stored: StoredHomeTiles,
+    ): StoredHomeTiles {
+        if (prefs.getBoolean(KEY_TOOLS_DONE, false)) return stored
+        // Android sets both times on a fresh install; an update moves only the second one.
+        val updated =
+            runCatching {
+                val info = context.packageManager.getPackageInfo(context.packageName, 0)
+                info.lastUpdateTime > info.firstInstallTime
+            }.getOrDefault(false)
+        val next = HomeTiles.keepAfterUpdate(stored, updated)
+        prefs.edit {
+            if (next != stored) putString(KEY_TILE_ORDER, next.order.joinToString("\n"))
+            putBoolean(KEY_TOOLS_DONE, true)
+        }
+        return next
+    }
+
     private fun editHomeTiles(
         extraPackages: Set<String>,
         transform: (StoredHomeTiles) -> StoredHomeTiles,
@@ -411,6 +431,7 @@ class FamilySettings(
         private const val KEY_HOME_MODE = "home_mode"
         private const val KEY_DELIVERY = "delivery_start"
         private const val KEY_TILE_ORDER = "home_tile_order"
+        private const val KEY_TOOLS_DONE = "tools_home_kept"
         private const val KEY_TILE_HIDDEN = "home_tile_hidden"
         private const val KEY_CLASSIC_PAGES = "classic_page_count"
         private const val KEY_CLASSIC_PINNED = "classic_pinned"

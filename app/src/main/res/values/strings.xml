@@ -838,4 +838,15 @@
         <item quantity="one">%d allowed app</item>
         <item quantity="other">%d allowed apps</item>
     </plurals>
+    <string name="options_group_tools">Tools</string>
+    <string name="options_sum_tools">Delivery, favorites, medicines and more, each turned on here</string>
+    <string name="tools_show_on_home">Show on the home screen</string>
+    <string name="sos_button_title">The “I need help” button</string>
+    <string name="sos_button_body">Calls the helper with one tap from the home screen. If it is hidden, “Call my helper” is still in Help.</string>
+    <string name="storage_button_title">The “Phone space” button</string>
+    <string name="storage_button_body">Shows the phone\'s real free space and opens storage settings. It takes the force out of ads that say the phone is full. It does not clean memory.</string>
+    <string name="torch_button_title">The Flashlight button</string>
+    <string name="torch_button_body">Turns the flashlight on and off, and turns it off by itself after 10 minutes. Phones without a flash do not show it.</string>
+    <string name="silence_delivery_hint">Expecting a delivery? Open the delivery window so that call is not silenced.</string>
+    <string name="tools_off_home">Not on the home screen.</string>
 </resources>

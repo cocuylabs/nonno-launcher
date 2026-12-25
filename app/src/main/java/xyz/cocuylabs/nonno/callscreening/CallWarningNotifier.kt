@@ -50,11 +50,14 @@ internal object CallWarningNotifier {
                 .setAutoCancel(true)
                 .apply {
                     if (risk.level != RiskLevel.GREEN) {
-                        addAction(
-                            R.drawable.ic_stat_nonno,
-                            context.getString(R.string.call_action_delivery),
-                            action(context, digits, ACTION_DELIVERY),
-                        )
+                        // Plan 022, D4: «It is a delivery» only matters when orange and red can be silenced.
+                        if (silencing(context)) {
+                            addAction(
+                                R.drawable.ic_stat_nonno,
+                                context.getString(R.string.call_action_delivery),
+                                action(context, digits, ACTION_DELIVERY),
+                            )
+                        }
                         addAction(
                             R.drawable.ic_stat_nonno,
                             context.getString(R.string.call_action_unknown),
@@ -89,6 +92,12 @@ internal object CallWarningNotifier {
             base
         }
     }
+
+    private fun silencing(context: Context): Boolean =
+        runCatching {
+            (context.applicationContext as NonnoApp)
+                .container.familySettings.silenceRisky.value
+        }.getOrDefault(false)
 
     private fun titleRes(risk: CallRisk): Int =
         when (risk.level) {
