@@ -31,3 +31,4 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | LISTO PARA PUBLICAR (0.19.0) |
 | 20 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | LISTO PARA PUBLICAR (0.20.0) |
 | 21 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | LISTO PARA PUBLICAR (0.21.0) |
+| 22 | [022](022-herramientas.md) | Herramientas: lo puntual sale del núcleo (entrega, espacio, tarjeta) | Todas | LISTO PARA PUBLICAR (0.22.0) |

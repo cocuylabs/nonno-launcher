@@ -812,3 +812,10 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 
 - `backup_body`, `backup_not_included`, `backup_saved`, `backup_code_keep`, `backup_wrong_code`, `backup_broken`, `backup_newer`, `backup_will_change`, `backup_restore_note`, `backup_settings_body`
 - Plurales `backup_favorites`, `backup_medicines`, `backup_apps`
+
+## Herramientas (0.22.0, plan 022)
+
+- `options_group_tools`: Herramientas; `options_sum_tools`
+- `tools_show_on_home`: Mostrar en el inicio; `tools_off_home`
+- `sos_button_title` / `_body`, `storage_button_title` / `_body`, `torch_button_title` / `_body`
+- `silence_delivery_hint`: ¿Esperas una entrega? Abre la ventana de entrega para que esa llamada no se silencie.

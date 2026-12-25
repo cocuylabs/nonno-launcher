@@ -60,11 +60,12 @@ Cada función vive en **una** de las páginas que ya existen. Una página nueva 
 | Página | Qué va |
 | --- | --- |
 | Inicio y apariencia | Botones del inicio, modo, foto, tema, texto, reloj, la banda del inicio |
-| Llamadas | Números silenciados y rechazados, favoritos, palabra secreta, la app de teléfono, la voz en las llamadas |
+| Llamadas | Aviso de llamadas, silenciar naranja y rojo, números silenciados y rechazados, siempre suenan, la app de teléfono, la voz en las llamadas |
 | Apps | Apps permitidas, apps nuevas, apps de cuidado |
-| Seguridad del teléfono | Lista de protección, acceso especial, compartir mensajes con Nonno, «¿Esto es una estafa?» |
-| Familia y PIN | Emparejamiento, mensajes al familiar, «estoy bien», resumen semanal, cambios firmados |
-| Este teléfono | Estado, batería, medicamentos, respaldo |
+| Seguridad del teléfono | Lista de protección, acceso especial, compartir mensajes con Nonno |
+| Herramientas | Lo que resuelve un dolor puntual y se enciende aquí: Necesito ayuda, entrega, espacio del teléfono, favoritos, «¿Esto es una estafa?», linterna, medicamentos, «estoy bien», resumen semanal, palabra secreta, tarjeta de la semana, cambios a distancia, respaldo. Cada una con botón tiene «Mostrar en el inicio» (plan 022) |
+| Familia y PIN | Emparejamiento, mensajes al familiar |
+| Este teléfono | Estado, avisos del teléfono, permisos, apps predeterminadas |
 | Acerca de Nonno | Versión, términos, privacidad |
 
 **Configurar es fácil:**

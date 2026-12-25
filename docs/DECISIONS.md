@@ -1056,3 +1056,13 @@ Decisiones de JC del 2026-12-24.
 - AES-GCM con una clave PBKDF2-SHA256 de 210 000 vueltas sobre un código de 8 símbolos (40 bits): cada intento cuesta.
 - Entra lo que el familiar configuró; no entra el PIN, la recuperación, el emparejamiento, la prueba ni lo propio de este teléfono. De las apps, solo las permitidas.
 - Restaurar reinicia Nonno, para no dejar stores con valores viejos en memoria.
+
+## 2026-12-25 — Herramientas: lo puntual sale del núcleo (plan 022)
+
+- **Contexto (JC):** la ventana de entrega y el «tu teléfono está lleno» eran ejemplos de dolores y quedaron en el núcleo. La ventana solo evita algo cuando el familiar encendió «silenciar naranja y rojo» (apagado de fábrica); si no, la llamada ya suena.
+- **Página nueva de Ajustes, «Herramientas»** (la octava): Entrega, Espacio, Necesito ayuda, Favoritos, «¿Esto es una estafa?», Linterna, Medicamentos, «Estoy bien», resumen semanal, palabra secreta, tarjeta de la semana, cambios a distancia y respaldo. Cada herramienta con botón tiene «Mostrar en el inicio».
+- **«Necesito ayuda»** sigue en el inicio de fábrica y se quita desde Herramientas.
+- **Entrega y Espacio** empiezan ocultos solo en instalaciones nuevas; a quien actualiza no se le mueve el inicio.
+- **«Es un repartidor»** sale en el aviso solo con el silencio de naranja y rojo encendido.
+- **La tarjeta de la semana** nace apagada, para todos.
+- **No hacer:** volver a poner una herramienta en el inicio de fábrica sin pasar por aquí (2026-12-25).

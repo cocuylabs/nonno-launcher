@@ -7,8 +7,8 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `origin/main` = `a2c6b90`; `main` local va bastante más adelante (0.4.0 a 0.21.0), sin subir: JC decide cuándo. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
-- **Build (2026-12-24):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.21.0. 253 pruebas, 84 capturas de referencia.
+- **Repo:** `origin/main` = `a2c6b90`; `main` local va bastante más adelante (0.4.0 a 0.22.0), sin subir: JC decide cuándo. Solo `v0.1.0` tiene etiqueta (0.2.0 y 0.3.0 no). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Build (2026-12-24):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.22.0. 253 pruebas, 84 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
 
@@ -16,7 +16,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 **En Play (0.3.0):** inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
 
-**En `main`, sin publicar (0.4.0 a 0.21.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día y la Linterna; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado. Los botones nuevos empiezan ocultos.
+**En `main`, sin publicar (0.4.0 a 0.22.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día y la Linterna; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado. Los botones nuevos empiezan ocultos.
 
 ## En curso
 
@@ -42,6 +42,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **[Plan 015](../plans/015-estoy-bien-y-resumen-semanal.md), LISTO PARA PUBLICAR como 0.19.0:** «Estoy bien» y resumen semanal.
 - **[Plan 016](../plans/016-cambios-firmados.md), LISTO PARA PUBLICAR como 0.20.0:** cambios firmados a distancia.
 - **[Plan 017](../plans/017-respaldo.md), LISTO PARA PUBLICAR como 0.21.0:** respaldo de la configuración.
+- **[Plan 022](../plans/022-herramientas.md), LISTO PARA PUBLICAR como 0.22.0:** página Herramientas; entrega y espacio salen del inicio de fábrica (quien actualiza los conserva); la tarjeta de la semana nace apagada.
 - **No queda ningún plan por hacer que no espere a JC.** Ver «Preguntas para JC».
 
 ## Preguntas para JC
@@ -56,7 +57,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 | 6 | ¿Se aprueba CameraX para la lupa? | 011 |
 | 7 | ¿Se bajan los reportes de la FTC y qué apps se marcan «se usan en estafas»? | 013 |
 | 8 | ¿La corrección de `sameDigits` sale antes como 0.3.1? | 002 |
-| 9 | La tarjeta de la semana y el momento del día nacen encendidos también para quien actualiza (cambian el inicio): ¿bien? | 006, 011 |
+| 9 | El momento del día nace encendido también para quien actualiza (cambia el reloj): ¿bien? La tarjeta de la semana ya nace apagada (plan 022) | 011 |
 | 10 | ¿WhatsApp deja tocar un enlace `nonno://`? Si no, hace falta un enlace `https` (App Links en cocuylabs.xyz) | 016 y la entrega |
 | 11 | Revisar el kit y las propuestas de «Así se ve»; la redacción de `SCOPE.md` sobre lo que garantiza el código | 018 |
 
