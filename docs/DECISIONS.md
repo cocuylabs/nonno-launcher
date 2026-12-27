@@ -1091,4 +1091,4 @@ Decisiones de JC del 2026-12-24.
 
 - **Rama `release/0.3.1`** desde `6147903` (0.3.0): la corrección (`51950c5`, la misma de `0585b5f`) y la versión (`1b7e066`). La prueba va en `CallPolicyTest`, porque `RejectNumbersTest` no existe en 0.3.0; falla sin la corrección. También cubre «Siempre suenan», que tenía el mismo error.
 - **`versionCode` 4**, el mismo de 0.4.0 en `main`. 0.4.0 nunca se subió a Play y `main` sale después con un código mayor, así que solo el AAB de 0.4.0 deja de poder subirse. `fastlane/.../changelogs/4.txt` en `main` sigue siendo el de 0.4.0; el de 0.3.1 vive en la rama.
-- Comprobado en la rama: spotless, pruebas (158), lint y release de los dos sabores; AAB firmado. La rama y la etiqueta no están subidas: esperan el okay de JC.
+- Comprobado en la rama: spotless, pruebas (158), lint y release de los dos sabores; AAB firmado. La rama y la etiqueta `v0.3.1` se subieron el 2026-12-27 con el okay de JC.

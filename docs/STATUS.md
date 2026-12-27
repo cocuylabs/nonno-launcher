@@ -29,7 +29,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **[Plan 021](../plans/021-foto-de-la-familia.md): 0.9.0 LISTO PARA PUBLICAR** (las tres maneras, la foto en grande, la pantalla de bloqueo); falta el carrusel.
 - **[Plan 005](../plans/005-asistente-de-configuracion.md), LISTO PARA PUBLICAR como 0.10.0:** el asistente paso a paso y la información de emergencia.
 - **[Plan 002](../plans/002-contactos-favoritos.md), LISTO PARA PUBLICAR como 0.11.0:** favoritos.
-- **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0 y en **0.3.1 (`versionCode` 4), LISTO PARA PUBLICAR** en la rama local `release/0.3.1` (desde 0.3.0, solo esa corrección).
+- **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0 y en **0.3.1 (`versionCode` 4), LISTO PARA PUBLICAR** en la rama `release/0.3.1` (etiqueta `v0.3.1`) (desde 0.3.0, solo esa corrección).
 - **[Plan 006](../plans/006-esto-es-una-estafa.md), LISTO PARA PUBLICAR como 0.12.0:** «¿Esto es una estafa?» y la tarjeta de la semana.
 - **[Plan 007](../plans/007-compartir-un-mensaje.md), LISTO PARA PUBLICAR como 0.13.0:** compartir un mensaje con Nonno.
 - **[Plan 003](../plans/003-app-de-telefono.md) y [008](../plans/008-despues-de-la-llamada.md), POR HACER:** JC respondió las preguntas el 2026-12-25.
@@ -47,7 +47,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
-1. **0.3.1, LISTO PARA PUBLICAR:** rama local `release/0.3.1` (`1b7e066`), AAB firmado. Le toca a JC: subir el AAB a producción, y el okay para subir la rama y la etiqueta `v0.3.1`.
+1. **0.3.1, LISTO PARA PUBLICAR:** rama `release/0.3.1` y etiqueta `v0.3.1` en GitHub, AAB firmado. Le toca a JC: subir el AAB a producción.
 2. **Ajustes chicos sobre 0.22.0:** el momento del día apagado por defecto; «Así se ve» plegado; el aviso del contacto guardado al rechazar (001); el aviso «sin internet» (004); la ficha de Play reescrita.
 3. **Planes:** 011 (la lupa, con CameraX), 021 (el carrusel), 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
 4. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
