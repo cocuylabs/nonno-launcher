@@ -1,0 +1,1 @@
+• Corregido: un número de la lista de silenciados podía coincidir con otros del mismo largo y silenciarlos también. Ahora solo se silencia ese número. Lo mismo pasa con los números que siempre suenan.

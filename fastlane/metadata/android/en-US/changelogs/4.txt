@@ -1,0 +1,1 @@
+• Fixed: a number on the silenced list could match other numbers of the same length and silence them too. Now only that number is silenced. The same goes for the numbers that always ring.

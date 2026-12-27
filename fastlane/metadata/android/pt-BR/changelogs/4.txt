@@ -1,0 +1,1 @@
+• Corrigido: um número da lista de silenciados podia coincidir com outros do mesmo tamanho e silenciá-los também. Agora só esse número é silenciado. O mesmo vale para os números que sempre tocam.
