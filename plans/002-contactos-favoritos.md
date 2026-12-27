@@ -79,4 +79,4 @@ Pasa `SCOPE.md` por la regla 1 (un familiar lo pide por su nombre) y la 3 (la ap
 
 ## Respuestas de JC (2026-12-25)
 
-- **La corrección de `sameDigits` sale antes, como 0.3.1:** una rama desde 0.3.0 con ese commit y nada más. Claude la arma; el AAB y Play son de JC.
+- **La corrección de `sameDigits` sale antes, como 0.3.1:** una rama desde 0.3.0 con ese commit y nada más. Claude la arma; el AAB y Play son de JC. **Hecho (2026-12-27):** rama `release/0.3.1`, LISTO PARA PUBLICAR.

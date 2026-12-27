@@ -1086,3 +1086,9 @@ Decisiones de JC del 2026-12-24.
 
 - **JC:** una página principal del producto, una ruta aparte con la guía completa de uso, y términos, privacidad y lo demás en la misma sección, en los tres idiomas. Se hace en el repo del sitio (`cocuy-labs`). Las rutas de hoy (`/nonno/privacy-policy`, `/nonno/terms`) no cambian de dirección.
 - **Respuestas (2026-12-25):** la guía en `/nonno/guide` en los tres idiomas; capturas generadas en el emulador por idioma, con datos de ejemplo; un capítulo para cada teléfono (el de la persona y el del familiar); los App Links, si hacen falta, en `/nonno/open/…` con `assetlinks.json` en la raíz.
+
+## 2026-12-27 — 0.3.1, la corrección de `sameDigits` sobre 0.3.0
+
+- **Rama `release/0.3.1`** desde `6147903` (0.3.0): la corrección (`51950c5`, la misma de `0585b5f`) y la versión (`1b7e066`). La prueba va en `CallPolicyTest`, porque `RejectNumbersTest` no existe en 0.3.0; falla sin la corrección. También cubre «Siempre suenan», que tenía el mismo error.
+- **`versionCode` 4**, el mismo de 0.4.0 en `main`. 0.4.0 nunca se subió a Play y `main` sale después con un código mayor, así que solo el AAB de 0.4.0 deja de poder subirse. `fastlane/.../changelogs/4.txt` en `main` sigue siendo el de 0.4.0; el de 0.3.1 vive en la rama.
+- Comprobado en la rama: spotless, pruebas (158), lint y release de los dos sabores; AAB firmado. La rama y la etiqueta no están subidas: esperan el okay de JC.
