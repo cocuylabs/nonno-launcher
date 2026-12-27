@@ -54,6 +54,9 @@ internal object HelperNumbers {
         val right = callDigits.filter { it.isDigit() }
         if (left.isEmpty() || right.isEmpty()) return false
         if (left == right) return true
+        // Same length but different digits are different numbers. Without this, any two numbers of the same
+        // length matched, so one number on the list stopped every call that arrived in the same format.
+        if (left.length == right.length) return false
         val shorter = minOf(left.length, right.length)
         if (shorter < MIN_SHARED_DIGITS) return false
         val longer = if (left.length >= right.length) left else right

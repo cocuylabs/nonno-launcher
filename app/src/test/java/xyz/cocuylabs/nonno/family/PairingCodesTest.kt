@@ -151,6 +151,19 @@ class CallPolicyTest {
     }
 
     @Test
+    fun anotherNumberOfTheSameLengthIsNotOnTheList() {
+        assertFalse(HelperNumbers.sameDigits("+16502530000", "+16502539999"))
+        assertTrue(HelperNumbers.sameDigits("+16502530000", "+16502530000"))
+        val bans = listOf(ban("+16502530000"))
+        assertEquals(CallQuiet.RING, quiet(bans = bans, level = RiskLevel.YELLOW, digits = "16502539999"))
+        assertEquals(CallQuiet.QUIET_BAN, quiet(bans = bans, level = RiskLevel.YELLOW, digits = "16502530000"))
+        assertEquals(
+            CallQuiet.QUIET_BAN,
+            quiet(bans = bans, whitelist = setOf("+16502539999"), level = RiskLevel.YELLOW, digits = "16502530000"),
+        )
+    }
+
+    @Test
     fun riskyOptInQuietsOnlyOrangeAndRed() {
         assertEquals(CallQuiet.RING, quiet(level = RiskLevel.ORANGE))
         assertEquals(CallQuiet.QUIET_RISKY, quiet(risky = true, level = RiskLevel.ORANGE))
