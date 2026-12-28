@@ -56,6 +56,16 @@ internal fun phoneNotices(problems: List<PhoneProblem>): List<BannerNotice> {
                     onClick = null,
                 )
             }
+
+            PhoneProblem.NO_INTERNET -> {
+                BannerNotice(
+                    problem.slot,
+                    stringResource(R.string.notice_internet_title),
+                    stringResource(R.string.notice_internet_status),
+                    R.drawable.ic_band_no_internet,
+                    action = stringResource(R.string.notice_internet_action),
+                ) { PhoneFixes.openInternet(context) }
+            }
         }
     }
 }
@@ -87,6 +97,17 @@ internal object PhoneFixes {
                 Settings.ACTION_SOUND_SETTINGS
             }
         if (!open(context, panel)) open(context, Settings.ACTION_SOUND_SETTINGS)
+    }
+
+    /** Android's internet panel (Wi-Fi and mobile data) on Android 10+, the Wi-Fi settings before that. */
+    fun openInternet(context: Context) {
+        val panel =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                Settings.Panel.ACTION_INTERNET_CONNECTIVITY
+            } else {
+                Settings.ACTION_WIFI_SETTINGS
+            }
+        if (!open(context, panel)) open(context, Settings.ACTION_WIRELESS_SETTINGS)
     }
 
     fun open(

@@ -115,6 +115,8 @@
     <string name="options_theme_name_light">claro</string>
     <string name="options_theme_name_dark">escuro</string>
     <string name="feature_preview">Fica assim</string>
+    <string name="feature_preview_show">Ver como fica</string>
+    <string name="feature_preview_hide">Ocultar como fica</string>
     <string name="options_color">Cor</string>
     <string name="options_color_body">Por exemplo, os botões do início. Telefone continua verde e Preciso de ajuda continua vermelho.</string>
     <string name="palette_petroleo">Petróleo</string>
@@ -148,7 +150,7 @@
     <string name="ban_reject_risk">Não vai tocar nem ficar nas perdidas, então a pessoa não vai poder retornar. Se for um erro, tire da lista.</string>
     <string name="ban_summary_reject">Este número será rejeitado até %1$s. Não vai tocar nem ficar nas perdidas.</string>
     <string name="ban_summary_reject_forever">Este número será rejeitado até você tirar da lista. Não vai tocar nem ficar nas perdidas.</string>
-    <string name="ban_in_contacts">Está nos seus contatos como %1$s.</string>
+    <string name="ban_in_contacts">Este número está nos contatos deste telefone como %1$s.</string>
     <string name="ban_helper">É o seu familiar pareado. Sempre toca.</string>
     <string name="ban_note_label">Nota (opcional): por quê, ou quem é</string>
     <string name="ban_state_silenced">Silenciado</string>
@@ -569,6 +571,12 @@
     <string name="notice_airplane_limit">O Nonno vê o modo avião. Não mede o sinal.</string>
     <string name="notice_battery_switch">Se a bateria estiver fraca</string>
     <string name="notice_battery_body" formatted="false">Abaixo de 15 % e sem carregar.</string>
+    <string name="notice_internet_title">Sem internet agora.</string>
+    <string name="notice_internet_status">Ligações e mensagens de texto continuam funcionando.</string>
+    <string name="notice_internet_action">Ver o Wi-Fi</string>
+    <string name="notice_internet_switch">Se não houver internet</string>
+    <string name="notice_internet_body">Quando o telefone não tem Wi-Fi nem dados móveis. No modo avião aparece aquele aviso, não este.</string>
+    <string name="notice_internet_limit">O Nonno vê quando não há conexão. Não percebe uma conexão que existe mas não funciona.</string>
     <string name="status_battery">Bateria: %1$d %%</string>
     <string name="status_battery_unknown">Bateria: não se sabe</string>
     <string name="status_sound_on">Som: ligado</string>

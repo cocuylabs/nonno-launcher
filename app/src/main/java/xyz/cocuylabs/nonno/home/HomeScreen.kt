@@ -145,7 +145,7 @@ internal fun HomeScreen(
     onOpenPhoto: () -> Unit = {},
     // Notices other features bring to the band, such as a medicine due now; the band still shows one at a time.
     extraNotices: List<BannerNotice> = emptyList(),
-    dayPart: Boolean = true,
+    dayPart: Boolean = false,
 ) {
     val reading by rememberPhoneReading()
     val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + extraNotices

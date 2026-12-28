@@ -6,7 +6,12 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.BatteryManager
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -27,6 +32,7 @@ internal data class PhoneReading(
     val airplane: Boolean? = null,
     val batteryPercent: Int? = null,
     val charging: Boolean? = null,
+    val noInternet: Boolean? = null,
 )
 
 /** Which phone notices the helper keeps on. All start on: they warn of a problem (`INTEGRATION.md`). */
@@ -34,6 +40,7 @@ data class PhoneNoticeToggles(
     val silent: Boolean = true,
     val airplane: Boolean = true,
     val battery: Boolean = true,
+    val internet: Boolean = true,
 )
 
 /** A problem the home band can name, with its fixed priority. */
@@ -44,6 +51,10 @@ internal enum class PhoneProblem(
     SILENT(BannerSlot.SILENT),
     DO_NOT_DISTURB(BannerSlot.SILENT),
     LOW_BATTERY(BannerSlot.LOW_BATTERY),
+
+    // Calls still work without internet, so it sits under the delivery and check-in bands, which it would
+    // otherwise hide all day for someone with no data plan away from home.
+    NO_INTERNET(BannerSlot.NO_INTERNET),
 }
 
 internal object PhoneHealth {
@@ -67,11 +78,17 @@ internal object PhoneHealth {
             if (toggles.battery && battery != null && battery <= LOW_BATTERY_PERCENT && reading.charging == false) {
                 add(PhoneProblem.LOW_BATTERY)
             }
+            if (toggles.internet && reading.noInternet == true && reading.airplane != true) {
+                add(PhoneProblem.NO_INTERNET)
+            }
         }.sortedBy { it.slot.ordinal }
 }
 
 /** Reads each field on its own; one that fails stays null and never warns. */
-internal fun readPhone(context: Context): PhoneReading {
+internal fun readPhone(
+    context: Context,
+    lostNetwork: Network? = null,
+): PhoneReading {
     val audio = runCatching { context.getSystemService(AudioManager::class.java) }.getOrNull()
     val silent =
         runCatching {
@@ -108,6 +125,7 @@ internal fun readPhone(context: Context): PhoneReading {
     val scale = battery?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
     val status = battery?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
     return PhoneReading(
+        noInternet = readNoInternet(context, lostNetwork),
         silent = silent,
         doNotDisturb = dnd,
         airplane = airplane,
@@ -120,7 +138,23 @@ internal fun readPhone(context: Context): PhoneReading {
     )
 }
 
-/** The phone's state, read again whenever the sound, Do not disturb, airplane mode or the battery changes. */
+/**
+ * True only when Android has no network that offers internet. A network that is there but not working (a hotel
+ * login page) does not warn: saying «no internet» with internet would break rule 11, so this under-warns.
+ * Right after [lostNetwork] goes, Android can still report it as active (seen on the emulator), so it counts as gone.
+ */
+private fun readNoInternet(
+    context: Context,
+    lostNetwork: Network?,
+): Boolean? =
+    runCatching {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java) ?: return@runCatching null
+        val network = connectivity.activeNetwork?.takeIf { it != lostNetwork } ?: return@runCatching true
+        val capabilities = connectivity.getNetworkCapabilities(network) ?: return@runCatching null
+        !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }.getOrNull()
+
+/** The phone's state, read again whenever the sound, Do not disturb, airplane mode, the battery or the network changes. */
 @Composable
 internal fun rememberPhoneReading(): State<PhoneReading> {
     val context = LocalContext.current
@@ -155,7 +189,30 @@ internal fun rememberPhoneReading(): State<PhoneReading> {
                     ContextCompat.RECEIVER_NOT_EXPORTED,
                 )
             }.isSuccess
+        val main = Handler(Looper.getMainLooper())
+        val connectivity = runCatching { context.getSystemService(ConnectivityManager::class.java) }.getOrNull()
+        val network =
+            object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) = reread()
+
+                override fun onLost(network: Network) = reread(lost = network)
+
+                override fun onCapabilitiesChanged(
+                    network: Network,
+                    capabilities: NetworkCapabilities,
+                ) = reread()
+
+                private fun reread(lost: Network? = null) {
+                    state.value = runCatching { readPhone(context, lost) }.getOrDefault(PhoneReading())
+                }
+            }
+        val watching =
+            connectivity != null && runCatching { connectivity.registerDefaultNetworkCallback(network, main) }.isSuccess
         onDispose {
+            if (watching) {
+                val stopped = runCatching { connectivity.unregisterNetworkCallback(network) }
+                if (stopped.isFailure) state.value = PhoneReading()
+            }
             if (registered) {
                 val unregistered = runCatching { context.unregisterReceiver(receiver) }
                 if (unregistered.isFailure) state.value = PhoneReading()

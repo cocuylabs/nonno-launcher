@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,15 +32,17 @@ import xyz.cocuylabs.nonno.ui.theme.Stroke
 
 /**
  * One catalog feature in its settings page (plan 018): the switch or the choices, the «Más sobre esto» note,
- * and «Así se ve», a live sample built from the feature's real pieces. For a switch, «Encendido» and «Apagado»
- * under the sample let the helper compare both without changing anything. [value] is 1 or 0 for a switch,
- * the option index for a choice.
+ * and «Así se ve», a live sample built from the feature's real pieces. The sample starts folded behind
+ * «Ver cómo se ve» so a page with many features stays short. For a switch, «Encendido» and «Apagado» under the
+ * sample let the helper compare both without changing anything. [value] is 1 or 0 for a switch, the option
+ * index for a choice.
  */
 @Composable
 internal fun FeatureToggle(
     feature: Feature,
     value: Int,
     modifier: Modifier = Modifier,
+    previewOpen: Boolean = false,
     onValue: (Int) -> Unit,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
@@ -51,7 +54,7 @@ internal fun FeatureToggle(
                     onCheckedChange = { onValue(if (it) 1 else 0) },
                 )
                 FeatureNote(feature)
-                SwitchPreview(feature, value == 1, control)
+                Folded(previewOpen) { SwitchPreview(feature, value == 1, control) }
             }
 
             is FeatureControl.Choice -> {
@@ -68,7 +71,7 @@ internal fun FeatureToggle(
                     },
                     columns = control.columns,
                 )
-                PreviewFrame(feature) { control.preview(value) }
+                Folded(previewOpen) { PreviewFrame(feature) { control.preview(value) } }
             }
 
             FeatureControl.Screen -> {
@@ -91,6 +94,20 @@ private fun FeatureNote(feature: Feature) {
 }
 
 @Composable
+private fun Folded(
+    startOpen: Boolean,
+    content: @Composable () -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(startOpen) }
+    WideButton(
+        stringResource(if (open) R.string.feature_preview_hide else R.string.feature_preview_show),
+        { open = !open },
+        filled = false,
+    )
+    if (open) content()
+}
+
+@Composable
 private fun SwitchPreview(
     feature: Feature,
     on: Boolean,
@@ -107,7 +124,10 @@ private fun SwitchPreview(
     )
 }
 
-/** «Así se ve»: one element for TalkBack, which reads the example in words instead of the drawing. */
+/**
+ * «Así se ve»: one element for TalkBack, which reads the title and the example in words instead of the drawing.
+ * The «Ver cómo se ve» button above it is the visible title.
+ */
 @Composable
 private fun PreviewFrame(
     feature: Feature,
@@ -116,7 +136,6 @@ private fun PreviewFrame(
     val words = (feature.example ?: feature.explanation)?.let { stringResource(it) }.orEmpty()
     val title = stringResource(R.string.feature_preview)
     val shape = RoundedCornerShape(Radius.card)
-    Text(title, style = NonnoType.help.copy(fontWeight = FontWeight.Bold))
     Box(
         modifier =
             Modifier

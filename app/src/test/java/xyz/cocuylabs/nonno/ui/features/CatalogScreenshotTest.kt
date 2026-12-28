@@ -51,7 +51,7 @@ class CatalogScreenshotTest {
                     }
                 variants { name, dark, scale ->
                     capture("feature_${feature.id}_$name", dark, scale) {
-                        FeatureToggle(feature, start) {}
+                        FeatureToggle(feature, start, previewOpen = true) {}
                     }
                 }
             }

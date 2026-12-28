@@ -117,6 +117,8 @@
     <string name="options_theme_name_light">light</string>
     <string name="options_theme_name_dark">dark</string>
     <string name="feature_preview">This is how it looks</string>
+    <string name="feature_preview_show">See how it looks</string>
+    <string name="feature_preview_hide">Hide how it looks</string>
     <string name="options_color">Color</string>
     <string name="options_color_body">For example, the home buttons. Phone stays green and I need help stays red.</string>
     <string name="palette_petroleo">Teal</string>
@@ -150,7 +152,7 @@
     <string name="ban_reject_risk">It will not ring and will not show in missed calls, so the person cannot call back. If it is a mistake, take it off this list.</string>
     <string name="ban_summary_reject">This number will be rejected until %1$s. It will not ring or show in missed calls.</string>
     <string name="ban_summary_reject_forever">This number will be rejected until you take it off the list. It will not ring or show in missed calls.</string>
-    <string name="ban_in_contacts">This number is in your contacts as %1$s.</string>
+    <string name="ban_in_contacts">This number is saved in this phone\'s contacts as %1$s.</string>
     <string name="ban_helper">This is your paired helper. It always rings.</string>
     <string name="ban_note_label">Note (optional): why, or who it is</string>
     <string name="ban_state_silenced">Silenced</string>
@@ -565,6 +567,12 @@
     <string name="notice_airplane_limit">Nonno sees airplane mode. It does not measure the signal.</string>
     <string name="notice_battery_switch">When the battery is low</string>
     <string name="notice_battery_body" formatted="false">Below 15 % and not charging.</string>
+    <string name="notice_internet_title">No internet right now.</string>
+    <string name="notice_internet_status">Calls and text messages still work.</string>
+    <string name="notice_internet_action">Check Wi-Fi</string>
+    <string name="notice_internet_switch">When there is no internet</string>
+    <string name="notice_internet_body">When the phone has no Wi-Fi and no mobile data. In airplane mode, that notice shows instead.</string>
+    <string name="notice_internet_limit">Nonno sees when there is no connection. It does not notice a connection that is there but not working.</string>
     <string name="status_battery">Battery: %1$d %%</string>
     <string name="status_battery_unknown">Battery: unknown</string>
     <string name="status_sound_on">Sound: on</string>

@@ -54,7 +54,7 @@ class FamilySettings(
     private val _photoOnLockScreen = MutableStateFlow(prefs.getBoolean(KEY_PHOTO_LOCK, false))
     private val _weeklyCard = MutableStateFlow(prefs.getBoolean(KEY_WEEKLY_CARD, false))
     private val _tapGuard = MutableStateFlow(TapGuard.fromName(prefs.getString(KEY_TAP_GUARD, null)))
-    private val _dayPart = MutableStateFlow(prefs.getBoolean(KEY_DAY_PART, true))
+    private val _dayPart = MutableStateFlow(prefs.getBoolean(KEY_DAY_PART, false))
     private val _readAloud = MutableStateFlow(ReadAloud.fromName(prefs.getString(KEY_READ_ALOUD, null)))
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
@@ -139,6 +139,7 @@ class FamilySettings(
             putBoolean(KEY_NOTICE_SILENT, toggles.silent)
             putBoolean(KEY_NOTICE_AIRPLANE, toggles.airplane)
             putBoolean(KEY_NOTICE_BATTERY, toggles.battery)
+            putBoolean(KEY_NOTICE_INTERNET, toggles.internet)
         }
         _phoneNotices.value = toggles
     }
@@ -327,6 +328,7 @@ class FamilySettings(
                 silent = prefs.getBoolean(KEY_NOTICE_SILENT, true),
                 airplane = prefs.getBoolean(KEY_NOTICE_AIRPLANE, true),
                 battery = prefs.getBoolean(KEY_NOTICE_BATTERY, true),
+                internet = prefs.getBoolean(KEY_NOTICE_INTERNET, true),
             )
         }.getOrDefault(PhoneNoticeToggles())
 
@@ -444,6 +446,7 @@ class FamilySettings(
         private const val KEY_NOTICE_SILENT = "notice_silent"
         private const val KEY_NOTICE_AIRPLANE = "notice_airplane"
         private const val KEY_NOTICE_BATTERY = "notice_battery"
+        private const val KEY_NOTICE_INTERNET = "notice_internet"
         private const val KEY_PHOTO_PLACE = "photo_place"
         private const val KEY_PHOTO_LOCK = "photo_lock_screen"
         private const val KEY_WEEKLY_CARD = "weekly_card"

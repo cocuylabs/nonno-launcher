@@ -19,6 +19,8 @@
 
     <!-- Plan 021: only to put the family photo on the lock screen, when the helper turns it on. Normal permission, no dialog. -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Plan 004: only to see that there is no Wi-Fi or mobile data, for the home notice. Normal permission, no dialog, no internet access. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>

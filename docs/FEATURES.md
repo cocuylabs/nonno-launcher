@@ -20,8 +20,9 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | 4 | `LOW_BATTERY` | Aviso: batería baja |
 | 5 | `DELIVERY` | Ventana «espero una entrega» |
 | 6 | `CHECK_IN` | Aviso diario «estoy bien» |
-| 7 | `TRIAL` | — (reservada por su plan) |
-| 8 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
+| 7 | `NO_INTERNET` | Aviso: sin internet |
+| 8 | `TRIAL` | — (reservada por su plan) |
+| 9 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
 
 ### Ajustes, por página
 
@@ -38,7 +39,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Inicio y apariencia | 90 | Foto de la familia | Pantalla o lista | — | Sin foto |
 | Inicio y apariencia | 92 | Dónde va la foto | De fondo, Arriba, en su marco, Junto al reloj, con «Así se ve» | Reloj | Junto al reloj (quien ya tenía foto de fondo, de fondo) |
 | Inicio y apariencia | 94 | Ponerla también en la pantalla de bloqueo | Interruptor, con «Así se ve» | — | Apagado |
-| Inicio y apariencia | 95 | Decir el momento del día | Interruptor, con «Así se ve» | Reloj | Encendido |
+| Inicio y apariencia | 95 | Decir el momento del día | Interruptor, con «Así se ve» | Reloj | Apagado |
 | Inicio y apariencia | 96 | Leer en voz alta | No, Solo con el botón Escuchar, Leer los avisos solos, con «Así se ve» | — | No |
 | Inicio y apariencia | 97 | Ignorar toques repetidos | No, Medio segundo, Un segundo, con «Así se ve» | — | No |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
@@ -69,6 +70,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |
 | Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Banda `NO_SIGNAL` | Encendido |
 | Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Banda `LOW_BATTERY` | Encendido |
+| Este teléfono | 4 | Aviso: sin internet | Interruptor, con «Así se ve» | Banda `NO_INTERNET` | Encendido |
 | Este teléfono | 10 | Permisos | Pantalla o lista | — | — |
 | Este teléfono | 20 | Apps predeterminadas | Pantalla o lista | — | — |
 | Acerca de Nonno | 10 | Versión, términos y privacidad | Pantalla o lista | — | — |

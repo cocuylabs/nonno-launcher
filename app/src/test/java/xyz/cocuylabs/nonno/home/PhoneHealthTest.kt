@@ -1,5 +1,6 @@
 package xyz.cocuylabs.nonno.home
 
+import xyz.cocuylabs.nonno.ui.features.BannerSlot
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -43,14 +44,46 @@ class PhoneHealthTest {
 
     @Test
     fun aSwitchedOffNoticeStaysQuiet() {
-        val everything = PhoneReading(silent = true, airplane = true, batteryPercent = 5, charging = false)
-        val none = PhoneNoticeToggles(silent = false, airplane = false, battery = false)
+        val everything =
+            PhoneReading(silent = true, airplane = true, batteryPercent = 5, charging = false, noInternet = true)
+        val none = PhoneNoticeToggles(silent = false, airplane = false, battery = false, internet = false)
         assertEquals(emptyList(), PhoneHealth.problems(everything, none))
     }
 
     @Test
-    fun theDeliveryKeepsItsPlaceUnderTheProblems() {
-        val slots = PhoneProblem.entries.map { it.slot.ordinal }
-        assertEquals(true, slots.all { it < xyz.cocuylabs.nonno.ui.features.BannerSlot.DELIVERY.ordinal })
+    fun noInternetWarnsOnlyWhenKnownAndNotInAirplaneMode() {
+        assertEquals(listOf(PhoneProblem.NO_INTERNET), PhoneHealth.problems(PhoneReading(noInternet = true), all))
+        assertEquals(emptyList(), PhoneHealth.problems(PhoneReading(noInternet = false), all))
+        assertEquals(emptyList(), PhoneHealth.problems(PhoneReading(noInternet = null), all), "unknown")
+        assertEquals(
+            listOf(PhoneProblem.AIRPLANE),
+            PhoneHealth.problems(PhoneReading(airplane = true, noInternet = true), all),
+            "airplane mode says it already",
+        )
+        assertEquals(
+            emptyList(),
+            PhoneHealth.problems(PhoneReading(noInternet = true), PhoneNoticeToggles(internet = false)),
+        )
+    }
+
+    @Test
+    fun noInternetComesLastOfThePhoneProblems() {
+        val everything = PhoneReading(silent = true, batteryPercent = 5, charging = false, noInternet = true)
+        assertEquals(
+            listOf(PhoneProblem.SILENT, PhoneProblem.LOW_BATTERY, PhoneProblem.NO_INTERNET),
+            PhoneHealth.problems(everything, all),
+        )
+    }
+
+    @Test
+    fun theDeliveryKeepsItsPlaceUnderTheProblemsThatStopCalls() {
+        val slots = (PhoneProblem.entries - PhoneProblem.NO_INTERNET).map { it.slot.ordinal }
+        assertEquals(true, slots.all { it < BannerSlot.DELIVERY.ordinal })
+    }
+
+    @Test
+    fun noInternetNeverHidesTheDeliveryOrTheCheckIn() {
+        assertEquals(true, PhoneProblem.NO_INTERNET.slot.ordinal > BannerSlot.DELIVERY.ordinal)
+        assertEquals(true, PhoneProblem.NO_INTERNET.slot.ordinal > BannerSlot.CHECK_IN.ordinal)
     }
 }

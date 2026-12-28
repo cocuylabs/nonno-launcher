@@ -816,6 +816,12 @@ internal fun OptionsScreen(
                                 }
                             }
 
+                            FeatureCatalog.NOTICE_INTERNET -> {
+                                FeatureToggle(feature, if (state.phoneNotices.internet) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(internet = it == 1))
+                                }
+                            }
+
                             FeatureCatalog.PERMISSIONS -> {
                                 Text(
                                     stringResource(R.string.options_open_settings),

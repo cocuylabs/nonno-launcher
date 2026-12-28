@@ -41,6 +41,7 @@ internal enum class BannerSlot {
     LOW_BATTERY,
     DELIVERY,
     CHECK_IN,
+    NO_INTERNET,
     TRIAL,
     WEEKLY_CARD,
 }
@@ -173,6 +174,7 @@ internal object FeatureCatalog {
     const val NOTICE_SILENT = "notice_silent"
     const val NOTICE_AIRPLANE = "notice_airplane"
     const val NOTICE_BATTERY = "notice_battery"
+    const val NOTICE_INTERNET = "notice_internet"
     const val PERMISSIONS = "permissions"
     const val DEFAULT_APPS = "default_apps"
     const val ABOUT = "about"
@@ -354,13 +356,13 @@ internal object FeatureCatalog {
                 DAY_PART,
                 SettingsPage.HOME,
                 95,
-                FeatureControl.Switch(defaultOn = true, preview = { DayPartPreview(it) }),
+                FeatureControl.Switch(defaultOn = false, preview = { DayPartPreview(it) }),
                 title = R.string.day_part_title,
                 explanation = R.string.day_part_body,
                 places = listOf(HomePlace.Clock),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Decir el momento del día",
-                defaultNote = "Encendido",
+                defaultNote = "Apagado",
             ),
             Feature(
                 READ_ALOUD,
@@ -778,6 +780,20 @@ internal object FeatureCatalog {
                 places = listOf(HomePlace.Banner(BannerSlot.LOW_BATTERY)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso: batería baja",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_INTERNET,
+                SettingsPage.STATUS,
+                4,
+                FeatureControl.Switch(defaultOn = true, preview = { PhoneNoticePreview(PhoneProblem.NO_INTERNET, it) }),
+                title = R.string.notice_internet_switch,
+                explanation = R.string.notice_internet_body,
+                example = R.string.notices_body,
+                limit = R.string.notice_internet_limit,
+                places = listOf(HomePlace.Banner(BannerSlot.NO_INTERNET)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: sin internet",
                 defaultNote = "Encendido",
             ),
             Feature(
