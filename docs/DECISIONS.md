@@ -1173,3 +1173,16 @@ Decisiones de JC, en la segunda ronda del party mode.
 - **La ventana de entrega baja de nivel, sin borrarse (JC: «bastante inútil en la vida real»):** el aviso de llamada amarillo deja de decir «Puede ser un repartidor» (ahora «Si te piden dinero o códigos, cuelga.»); con la ventana abierta su botón queda en su lugar y dice hasta cuándo, sin aviso en el Dynamic Header; sale de la ficha de Play. Sigue apagada y oculta de fábrica, con su enlace firmado, y el filtro sigue bajando el nivel solo mientras está abierta.
 - **Inventario de avisos:** los que hay y cinco que faltan, en `INTEGRATION.md` §1. El más importante: avisar cuando Nonno pierde el filtro de llamadas o las notificaciones. JC decide cuáles entran.
 - **Para el plan 024:** esta versión arregla algo visto en un teléfono real. Conviene que la de producción sea la 0.28.0 en vez de la 0.26.0.
+
+## 2026-12-28 — 0.29.0, los cinco avisos nuevos del Dynamic Header
+
+JC: «hazlos todos, configurables de cuál se muestra».
+
+- **Nonno no puede avisar de las llamadas** (prioridad 2): Android le quitó el filtro (rol de filtro de llamadas, Android 10 y después) o sus notificaciones están apagadas. Se vuelve a leer cada vez que el inicio vuelve al frente. El botón «Avisar a mi familiar» abre un mensaje, solo con un familiar emparejado; sin él, la frase dice que lo pida.
+- **Se instaló una app peligrosa** (5): una app en espera con nota de peligro (`AppWarning`). «Ver» abre la pantalla de apps nuevas. Se va cuando el familiar la permite o la quita.
+- **Después de una llamada con señales de estafa** (6): media hora después de una llamada naranja o roja, «No devuelvas esa llamada». Solo en memoria (`LastScreened`): se va si Nonno se cierra (regla 10).
+- **Una app puede ver lo que hay en tu teléfono** (8): reemplaza la pantalla entera que salía al abrir Nonno; «Ver» la abre y al cerrarla queda vista, como antes.
+- **El teléfono casi lleno** (11): menos de 1 GB o del 5 % libre (`StorageSnapshot.almostFull`), con «Ver el espacio».
+- **Cada uno tiene su interruptor**, encendido de fábrica, en la página donde vive lo que avisa: Este teléfono (filtro y espacio), Apps, Llamadas y Seguridad.
+- **El Dynamic Header reserva el alto del más alto de los avisos de texto fijo** (los del teléfono y el de la llamada). Encontrado en el emulador: con solo el de silencio reservado, el de la llamada, de tres líneas, bajaba la grilla 90 px.
+- **Comprobado en emulador:** la llamada riesgosa y «OK»; la app peligrosa (la app vacía «GBWhatsApp»); el filtro quitado y devuelto con `cmd role`; el disco lleno a propósito y vaciado. La grilla no se movió en ningún caso. **Falta:** el de acceso especial (sale en el Xiaomi por Nova Launcher, que estaba bloqueado).

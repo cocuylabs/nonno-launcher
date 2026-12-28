@@ -871,3 +871,12 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 
 - `call_warning_yellow`: Si te piden dinero o códigos, cuelga. (Antes: «Puede ser un repartidor. Nunca des claves ni códigos.»)
 - `weekly_card_body`: «… arriba en el inicio …» en vez de «en la banda del inicio».
+
+## Avisos nuevos del Dynamic Header (0.29.0)
+
+- `notice_protection_title` / `_status` / `_message`: Nonno ya no avisa de las llamadas. / Pídele a tu familiar que lo vuelva a encender. / Nonno dejó de avisar de las llamadas en mi teléfono. ¿Me ayudas a encenderlo?
+- `notice_danger_app_status`: No está en el inicio. (El título es el de la nota de la app.)
+- `notice_risky_call_title` / `_status` / `_action`: No devuelvas esa llamada: tenía señales de estafa. / Te llamó un número con señales de estafa. / Entendido
+- `notice_storage_title` / `_status` / `_action`: El teléfono está casi lleno. / Quedan {n} GB libres. / Ver el espacio
+- `notice_see`: Ver
+- Interruptores y explicaciones: `notice_*_switch` y `notice_*_body` de los cinco.

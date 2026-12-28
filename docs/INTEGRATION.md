@@ -33,27 +33,24 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 **El Dynamic Header nunca se apila ni cambia de alto.** Con un aviso, la hora queda en una línea («1:18 p. m. · Lunes») y el aviso muestra su frase y el botón que lo arregla; la segunda frase la lee TalkBack. Si hay más de un aviso, se muestra el de mayor prioridad, y el resto queda en «Para revisar» dentro de Ajustes. Prioridad, de mayor a menor:
 
 1. Sin señal o modo avión (plan 004)
-2. El teléfono en silencio (plan 004)
-3. Un medicamento que toca ahora (plan 010)
-4. Batería baja (plan 004)
-5. «¿Le avisas a tu familia que estás bien?» (plan 015)
-6. Sin internet (plan 004). Las llamadas siguen funcionando, así que va debajo de «Estoy bien»: a quien no tiene datos fuera de casa se lo taparía todo el día.
-7. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
-8. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+2. Nonno no puede avisar de las llamadas: Android le quitó el filtro o sus notificaciones están apagadas. El botón avisa al familiar, si hay uno.
+3. El teléfono en silencio (plan 004)
+4. Un medicamento que toca ahora (plan 010)
+5. Se instaló una app peligrosa (control remoto o copia de WhatsApp), hasta que el familiar la permita o la quite. «Ver» abre su pantalla.
+6. Después de una llamada naranja o roja, media hora: «No devuelvas esa llamada» (en memoria).
+7. Batería baja (plan 004)
+8. Una app puede ver lo que hay en tu teléfono. Antes era una pantalla entera al abrir Nonno; ahora «Ver» la abre.
+9. «¿Le avisas a tu familia que estás bien?» (plan 015)
+10. Sin internet (plan 004). Las llamadas siguen funcionando, así que va debajo de «Estoy bien»: a quien no tiene datos fuera de casa se lo taparía todo el día.
+11. El teléfono casi lleno: menos de 1 GB o del 5 % libre, medido en el teléfono.
+12. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
+13. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+
+Cada aviso tiene su interruptor en Ajustes, encendido de fábrica (JC, 2026-12-28): la página de cada uno está en [`FEATURES.md`](FEATURES.md).
 
 El orden vive en `HeaderSlot` (`ui/features/FeatureCatalog.kt`) y lo dibuja `DynamicHeader`; `FeatureCatalogTest` falla si dos funciones piden el mismo lugar.
 
 **No es un aviso:** la ventana de entrega abierta. Su botón queda en su lugar y dice hasta cuándo (JC, 2026-12-28).
-
-**Avisos que faltan (inventario del 2026-12-28, JC decide cuáles entran):**
-
-| Aviso propuesto | Por qué | Lugar propuesto |
-| --- | --- | --- |
-| «Nonno ya no avisa de las llamadas» | Si Android le quita a Nonno el filtro de llamadas o se apagan sus notificaciones, las llamadas suenan sin aviso y hoy nadie se entera. Botón: «Avisar a mi familiar». | Después de modo avión |
-| «Se instaló una app que puede controlar tu teléfono» (o una copia de WhatsApp) | Hoy es solo una notificación, que se pierde entre las demás. Botón: «Ver». | Después del medicamento |
-| «Te llamó un número con señales de estafa» (plan 008) | Después de una llamada naranja o roja, unos minutos, para no devolverla. | Después del medicamento |
-| «Una app puede ver lo que hay en tu teléfono» | Hoy es una pantalla entera al abrir Nonno; como aviso no interrumpe. | Encima de «Estoy bien» |
-| «El teléfono está casi lleno» | Cuando de verdad queda poco espacio, las fotos y WhatsApp fallan. Botón: «Ver el espacio». | Debajo de sin internet |
 
 Un problema que la persona puede arreglar lleva el botón que lo arregla («Activar el sonido»). Uno que no, dice a quién llamar.
 

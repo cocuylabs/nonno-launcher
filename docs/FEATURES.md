@@ -15,13 +15,18 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | Prioridad | Aviso | Función |
 | --- | --- | --- |
 | 1 | `NO_SIGNAL` | Aviso: modo avión |
-| 2 | `SILENT` | Aviso: el teléfono en silencio |
-| 3 | `MEDICINE` | Medicamentos |
-| 4 | `LOW_BATTERY` | Aviso: batería baja |
-| 5 | `CHECK_IN` | Aviso diario «estoy bien» |
-| 6 | `NO_INTERNET` | Aviso: sin internet |
-| 7 | `TRIAL` | — (reservada por su plan) |
-| 8 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
+| 2 | `PROTECTION_OFF` | Aviso: Nonno no puede avisar de las llamadas |
+| 3 | `SILENT` | Aviso: el teléfono en silencio |
+| 4 | `MEDICINE` | Medicamentos |
+| 5 | `DANGER_APP` | Aviso: se instaló una app peligrosa |
+| 6 | `RISKY_CALL` | Aviso: te llamó un número con señales de estafa |
+| 7 | `LOW_BATTERY` | Aviso: batería baja |
+| 8 | `SPECIAL_ACCESS` | Aviso: una app puede ver tu teléfono |
+| 9 | `CHECK_IN` | Aviso diario «estoy bien» |
+| 10 | `NO_INTERNET` | Aviso: sin internet |
+| 11 | `STORAGE_FULL` | Aviso: el teléfono casi lleno |
+| 12 | `TRIAL` | — (reservada por su plan) |
+| 13 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
 
 ### Ajustes, por página
 
@@ -43,13 +48,16 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | Inicio y apariencia | 97 | Ignorar toques repetidos | No, Medio segundo, Un segundo, con «Así se ve» | — | No |
 | Llamadas | 5 | Nonno como app de teléfono | Pantalla o lista | — | Apagado (la activa el familiar; Android pregunta) |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
+| Llamadas | 15 | Aviso: te llamó un número con señales de estafa | Interruptor, con «Así se ve» | Dynamic Header `RISKY_CALL` | Encendido |
 | Llamadas | 20 | Números silenciados y rechazados | Pantalla o lista | — | Vacía |
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |
 | Llamadas | 40 | Llamadas silenciadas y rechazadas | Pantalla o lista | — | — |
 | Apps | 10 | Apps nuevas | Pantalla o lista | — | Fuera del inicio hasta que el familiar la permite |
+| Apps | 15 | Aviso: se instaló una app peligrosa | Interruptor, con «Así se ve» | Dynamic Header `DANGER_APP` | Encendido |
 | Apps | 20 | Apps permitidas | Pantalla o lista | — | Las de fábrica |
 | Apps | 30 | Apps de cuidado | Pantalla o lista | — | Play, Facebook, navegador, Archivos, Ajustes |
 | Seguridad del teléfono | 10 | Acceso especial y lista de protección | Pantalla o lista | — | — |
+| Seguridad del teléfono | 15 | Aviso: una app puede ver tu teléfono | Interruptor, con «Así se ve» | Dynamic Header `SPECIAL_ACCESS` | Encendido |
 | Seguridad del teléfono | 20 | Apps de orígenes desconocidos | Pantalla o lista | — | El ajuste del teléfono |
 | Seguridad del teléfono | 42 | Revisar mensajes compartidos | Interruptor, con «Así se ve» | — | Encendido |
 | Herramientas | 10 | Botón «Necesito ayuda» | Interruptor, con «Así se ve» | Botón `sos` | En el inicio |
@@ -68,10 +76,12 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | Herramientas | 130 | Respaldo | Pantalla o lista | — | Sin respaldo |
 | Familia y PIN | 10 | Emparejamiento | Pantalla o lista | — | Sin familiar |
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
+| Este teléfono | 0 | Aviso: Nonno no puede avisar de las llamadas | Interruptor, con «Así se ve» | Dynamic Header `PROTECTION_OFF` | Encendido |
 | Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Dynamic Header `SILENT` | Encendido |
 | Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Dynamic Header `NO_SIGNAL` | Encendido |
 | Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Dynamic Header `LOW_BATTERY` | Encendido |
 | Este teléfono | 4 | Aviso: sin internet | Interruptor, con «Así se ve» | Dynamic Header `NO_INTERNET` | Encendido |
+| Este teléfono | 5 | Aviso: el teléfono casi lleno | Interruptor, con «Así se ve» | Dynamic Header `STORAGE_FULL` | Encendido |
 | Este teléfono | 10 | Permisos | Pantalla o lista | — | — |
 | Este teléfono | 20 | Apps predeterminadas | Pantalla o lista | — | — |
 | Acerca de Nonno | 10 | Versión, términos y privacidad | Pantalla o lista | — | — |
