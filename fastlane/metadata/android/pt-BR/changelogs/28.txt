@@ -1,0 +1,2 @@
+• No alto da tela inicial fica o relógio, ou um aviso no lugar dele, sempre da mesma altura: um aviso não deixa mais botões como Ajuda fora da vista.
+• O aviso de um número desconhecido não fala mais de entregador. A janela de entrega fica como ferramenta.

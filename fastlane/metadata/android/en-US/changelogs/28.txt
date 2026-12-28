@@ -1,0 +1,2 @@
+• The top of the home screen is the clock, or one notice in its place, always the same height: a notice no longer pushes buttons, such as Help, out of view.
+• An unknown number's warning no longer mentions a delivery person. The delivery window stays as a tool.

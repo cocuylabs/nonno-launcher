@@ -1,0 +1,2 @@
+• Arriba del inicio va el reloj, o un aviso en su lugar, siempre del mismo alto: un aviso ya no deja botones como Ayuda fuera de la vista.
+• El aviso de un número desconocido ya no nombra al repartidor. La ventana de entrega queda como herramienta.
