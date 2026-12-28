@@ -1,0 +1,4 @@
+• Nuevo aviso en el inicio cuando no hay internet (ni Wi-Fi ni datos), con «Ver el Wi-Fi». Las llamadas siguen funcionando. Se apaga en Ajustes → Este teléfono.
+• El momento del día («jueves por la tarde») ahora empieza apagado.
+• En Ajustes, «Así se ve» queda plegado: tócalo en «Ver cómo se ve».
+• Al silenciar o rechazar un número guardado, la pantalla dice con qué nombre está en los contactos.

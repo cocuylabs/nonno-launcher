@@ -1,0 +1,4 @@
+• New home notice when there is no internet (no Wi-Fi and no mobile data), with “Check Wi-Fi”. Calls still work. Turn it off in Settings → This phone.
+• The part of the day (“Thursday afternoon”) now starts off.
+• In Settings, the sample stays folded: tap “See how it looks”.
+• When you silence or reject a saved number, the screen says which name it has in the contacts.

@@ -1,0 +1,4 @@
+• Novo aviso na tela inicial quando não há internet (nem Wi-Fi nem dados), com «Ver o Wi-Fi». As ligações continuam funcionando. Desliga em Configurações → Este telefone.
+• O período do dia («quinta à tarde») agora começa desligado.
+• Nas configurações, o exemplo fica fechado: toque em «Ver como fica».
+• Ao silenciar ou rejeitar um número salvo, a tela diz com que nome ele está nos contatos.
