@@ -21,6 +21,11 @@
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- Plan 004: only to see that there is no Wi-Fi or mobile data, for the home notice. Normal permission, no dialog, no internet access. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Plan 011: only for the magnifier, asked the first time it opens. Nothing is saved or sent. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- CAMERA would otherwise hide Nonno from phones and tablets without a camera; they just get no Magnifier button. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>
@@ -140,6 +145,11 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Plan 011: the magnifier, opened only from its home button. -->
+        <activity
+            android:name=".magnifier.MagnifierActivity"
+            android:exported="false" />
 
         <!-- Plan 007: the person shares a message with Nonno; only what they share is read, in memory. -->
         <activity

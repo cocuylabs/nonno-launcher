@@ -866,6 +866,23 @@
     <string name="storage_button_body">Muestra el espacio libre real del teléfono y abre los ajustes de almacenamiento. Le quita fuerza a los anuncios que dicen que el teléfono está lleno. No limpia la memoria.</string>
     <string name="torch_button_title">El botón Linterna</string>
     <string name="torch_button_body">Enciende y apaga la linterna, y la apaga sola a los 10 minutos. Los teléfonos sin flash no lo muestran.</string>
+    <string name="tile_magnifier">Lupa</string>
+    <string name="magnifier_camera_body">Para agrandar la letra chica, Nonno necesita la cámara. No se guarda ni se envía nada: la imagen se queda en esta pantalla.</string>
+    <string name="magnifier_allow">Permitir la cámara</string>
+    <string name="magnifier_blocked_body">La cámara está apagada para Nonno. Abre los ajustes de Nonno, toca Permisos y después Cámara.</string>
+    <string name="magnifier_open_settings">Abrir los ajustes de Nonno</string>
+    <string name="magnifier_closer">Acercar</string>
+    <string name="magnifier_farther">Alejar</string>
+    <string name="magnifier_light">Luz</string>
+    <string name="magnifier_light_off">Apagar la luz</string>
+    <string name="magnifier_freeze">Congelar</string>
+    <string name="magnifier_unfreeze">Seguir</string>
+    <string name="magnifier_zoom">Aumento: %1$s×</string>
+    <string name="magnifier_view">Lo que ve la cámara</string>
+    <string name="magnifier_frozen">La imagen está congelada.</string>
+    <string name="magnifier_failed">La cámara no se abrió. Vuelve e inténtalo otra vez.</string>
+    <string name="magnifier_button_title">El botón Lupa</string>
+    <string name="magnifier_button_body">Abre la cámara para agrandar la letra chica: acercar con botones, luz y congelar la imagen. No guarda nada. Los teléfonos sin cámara no lo muestran.</string>
     <string name="silence_delivery_hint">¿Esperas una entrega? Abre la ventana de entrega para que esa llamada no se silencie.</string>
     <string name="tools_off_home">No se ve en el inicio.</string>
 </resources>

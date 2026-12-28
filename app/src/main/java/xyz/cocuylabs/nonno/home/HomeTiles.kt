@@ -120,6 +120,8 @@ sealed interface HomeTile {
 
     data object Torch : HomeTile
 
+    data object Magnifier : HomeTile
+
     data class App(
         val packageName: String,
     ) : HomeTile
@@ -143,6 +145,7 @@ object HomeTiles {
     const val FAVORITES = "favorites"
     const val SCAM_CHECK = "scam_check"
     const val TORCH = "torch"
+    const val MAGNIFIER = "magnifier"
     const val MAX_PAGES = 5
     const val MAX_PINNED = 8
 
@@ -150,7 +153,7 @@ object HomeTiles {
         listOf(PHONE, MESSAGES, CAMERA, PHOTOS, FAMILY, SOS, HELP)
 
     /** Nonno's own buttons that start hidden; the helper shows them from Tools or «Botones del inicio» (plan 022). */
-    val OPTIONAL: List<String> = listOf(DELIVERY, STORAGE, FAVORITES, SCAM_CHECK, TORCH)
+    val OPTIONAL: List<String> = listOf(DELIVERY, STORAGE, FAVORITES, SCAM_CHECK, TORCH, MAGNIFIER)
 
     /** The factory home before plan 022, which still had Delivery and Storage. */
     private val BEFORE_TOOLS: List<String> =
@@ -434,6 +437,10 @@ object HomeTiles {
 
             TORCH -> {
                 HomeTile.Torch
+            }
+
+            MAGNIFIER -> {
+                HomeTile.Magnifier
             }
 
             else -> {

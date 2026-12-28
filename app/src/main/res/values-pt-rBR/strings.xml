@@ -866,6 +866,23 @@
     <string name="storage_button_body">Mostra o espaço livre real do telefone e abre os ajustes de armazenamento. Tira a força dos anúncios que dizem que o telefone está cheio. Não limpa a memória.</string>
     <string name="torch_button_title">O botão Lanterna</string>
     <string name="torch_button_body">Acende e apaga a lanterna, e apaga sozinha depois de 10 minutos. Telefones sem flash não mostram.</string>
+    <string name="tile_magnifier">Lupa</string>
+    <string name="magnifier_camera_body">Para aumentar a letra miúda, o Nonno precisa da câmera. Nada é salvo nem enviado: a imagem fica nesta tela.</string>
+    <string name="magnifier_allow">Permitir a câmera</string>
+    <string name="magnifier_blocked_body">A câmera está desligada para o Nonno. Abra as configurações do Nonno, toque em Permissões e depois em Câmera.</string>
+    <string name="magnifier_open_settings">Abrir as configurações do Nonno</string>
+    <string name="magnifier_closer">Aproximar</string>
+    <string name="magnifier_farther">Afastar</string>
+    <string name="magnifier_light">Luz</string>
+    <string name="magnifier_light_off">Apagar a luz</string>
+    <string name="magnifier_freeze">Congelar</string>
+    <string name="magnifier_unfreeze">Continuar</string>
+    <string name="magnifier_zoom">Aumento: %1$s×</string>
+    <string name="magnifier_view">O que a câmera vê</string>
+    <string name="magnifier_frozen">A imagem está congelada.</string>
+    <string name="magnifier_failed">A câmera não abriu. Volte e tente de novo.</string>
+    <string name="magnifier_button_title">O botão Lupa</string>
+    <string name="magnifier_button_body">Abre a câmera para aumentar a letra miúda: aproximar com botões, luz e congelar a imagem. Não salva nada. Telefones sem câmera não mostram.</string>
     <string name="silence_delivery_hint">Espera uma entrega? Abra a janela de entrega para essa ligação não ser silenciada.</string>
     <string name="tools_off_home">Não aparece no início.</string>
 </resources>

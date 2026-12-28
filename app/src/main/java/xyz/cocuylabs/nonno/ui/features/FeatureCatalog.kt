@@ -161,6 +161,7 @@ internal object FeatureCatalog {
     const val SOS_BUTTON = "sos_button"
     const val STORAGE_BUTTON = "storage_button"
     const val TORCH_BUTTON = "torch_button"
+    const val MAGNIFIER_BUTTON = "magnifier_button"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -510,6 +511,18 @@ internal object FeatureCatalog {
                 places = listOf(HomePlace.Tile(HomeTiles.TORCH)),
                 afterTrial = AfterTrial.FREE,
                 docName = "Botón Linterna",
+                defaultNote = "Oculto",
+            ),
+            Feature(
+                MAGNIFIER_BUTTON,
+                SettingsPage.TOOLS,
+                65,
+                FeatureControl.Switch(defaultOn = false, preview = { ToolTilePreview(HomeTiles.MAGNIFIER, it) }),
+                title = R.string.magnifier_button_title,
+                explanation = R.string.magnifier_button_body,
+                places = listOf(HomePlace.Tile(HomeTiles.MAGNIFIER)),
+                afterTrial = AfterTrial.FREE,
+                docName = "Botón Lupa",
                 defaultNote = "Oculto",
             ),
             Feature(

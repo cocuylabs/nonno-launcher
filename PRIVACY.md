@@ -41,6 +41,7 @@ None of this is included in Android backups or device-to-device transfers, and n
 - **Notifications** (optional permission): to show call warnings, new-app notices, and delivery-window reminders.
 - **The list of installed apps that can be opened:** to build the home screen and notice new apps.
 - **Whether the phone has a connection** (network-state permission, no dialog): only to say on the home screen that there is no Wi-Fi and no mobile data. Nonno does not see which network it is or what goes through it, and still has no Internet permission.
+- **The camera** (optional permission): only on the Magnifier screen, to show small print bigger. The image is never saved or sent; a frozen image lives only on that screen and is gone when you leave it.
 - **The phone's country** (from the SIM card, or from the mobile network if there is no SIM; no permission needed): to tell a local call from an international one, to recognize local emergency numbers, and to read a phone number typed without a country code.
 - **Which apps have special access** (no permission needed): Android's own lists of apps with an accessibility service turned on, with notification access, or set as device administrator. Nonno reads only the app names, to warn you and your helper when an app that did not come with the phone can read the screen or notifications. Nonno does not see what those apps read.
 

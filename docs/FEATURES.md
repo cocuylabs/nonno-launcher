@@ -58,6 +58,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Herramientas | 40 | Favoritos | Pantalla o lista | Botón `favorites` | Vacía; el botón empieza oculto |
 | Herramientas | 50 | ¿Esto es una estafa? | Pantalla o lista | Botón `scam_check` | Siempre en Ayuda; el botón empieza oculto |
 | Herramientas | 60 | Botón Linterna | Interruptor, con «Así se ve» | Botón `torch` | Oculto |
+| Herramientas | 65 | Botón Lupa | Interruptor, con «Así se ve» | Botón `magnifier` | Oculto |
 | Herramientas | 70 | Medicamentos | Pantalla o lista | Banda `MEDICINE` | Sin recordatorios |
 | Herramientas | 80 | Aviso diario «estoy bien» | No, A las 9, A las 12, A las 18, A las 20, con «Así se ve» | Banda `CHECK_IN` | No |
 | Herramientas | 90 | Resumen semanal | Interruptor, con «Así se ve» | — | Apagado; usa la banda del aviso diario |
@@ -87,15 +88,7 @@ Una sola a la vez. Gana la de número menor; el número es el de `BannerSlot`.
 
 | Prioridad | Aviso | Plan | Valor por defecto |
 | --- | --- | --- | --- |
-| 7 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
-
-### Botones del inicio
-
-Las herramientas con botón empiezan ocultas y se muestran desde Herramientas o «Botones del inicio» (plan 022).
-
-| Botón | Plan | En el inicio al instalar |
-| --- | --- | --- |
-| Lupa | 011 | No, la agrega el familiar |
+| 8 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
 
 ### Ajustes, por página
 

@@ -855,6 +855,23 @@
     <string name="storage_button_body">Shows the phone\'s real free space and opens storage settings. It takes the force out of ads that say the phone is full. It does not clean memory.</string>
     <string name="torch_button_title">The Flashlight button</string>
     <string name="torch_button_body">Turns the flashlight on and off, and turns it off by itself after 10 minutes. Phones without a flash do not show it.</string>
+    <string name="tile_magnifier">Magnifier</string>
+    <string name="magnifier_camera_body">To make small print bigger, Nonno needs the camera. Nothing is saved or sent: the image stays on this screen.</string>
+    <string name="magnifier_allow">Allow the camera</string>
+    <string name="magnifier_blocked_body">The camera is off for Nonno. Open Nonno\'s settings, tap Permissions, then Camera.</string>
+    <string name="magnifier_open_settings">Open Nonno\'s settings</string>
+    <string name="magnifier_closer">Zoom in</string>
+    <string name="magnifier_farther">Zoom out</string>
+    <string name="magnifier_light">Light</string>
+    <string name="magnifier_light_off">Light off</string>
+    <string name="magnifier_freeze">Freeze</string>
+    <string name="magnifier_unfreeze">Keep going</string>
+    <string name="magnifier_zoom">Zoom: %1$s×</string>
+    <string name="magnifier_view">What the camera sees</string>
+    <string name="magnifier_frozen">The image is frozen.</string>
+    <string name="magnifier_failed">The camera did not open. Go back and try again.</string>
+    <string name="magnifier_button_title">The Magnifier button</string>
+    <string name="magnifier_button_body">Opens the camera to make small print bigger: zoom with buttons, a light, and freeze the image. Nothing is saved. Phones without a camera do not show it.</string>
     <string name="silence_delivery_hint">Expecting a delivery? Open the delivery window so that call is not silenced.</string>
     <string name="tools_off_home">Not on the home screen.</string>
 </resources>

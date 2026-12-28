@@ -72,6 +72,7 @@ import xyz.cocuylabs.nonno.clock.LocalDayPart
 import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
+import xyz.cocuylabs.nonno.magnifier.MagnifierActivity
 import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.Chevron
 import xyz.cocuylabs.nonno.ui.ChevronFacing
@@ -747,6 +748,18 @@ private fun gridCell(
             )
         }
 
+        HomeTile.Magnifier -> {
+            val context = LocalContext.current
+            if (!remember { MagnifierActivity.available(context) }) return null
+            HomeCell(
+                HomeTiles.MAGNIFIER,
+                stringResource(R.string.tile_magnifier),
+                { MagnifierActivity.open(context) },
+                TileMark.Drawn(R.drawable.ic_tile_magnifier),
+                TileTone.NORMAL,
+            )
+        }
+
         HomeTile.Favorites -> {
             HomeCell(
                 HomeTiles.FAVORITES,
@@ -1214,6 +1227,10 @@ internal fun ToolTileSample(
 
                     HomeTiles.TORCH -> {
                         Triple(R.string.tile_torch, R.drawable.ic_tile_torch, TileTone.NORMAL)
+                    }
+
+                    HomeTiles.MAGNIFIER -> {
+                        Triple(R.string.tile_magnifier, R.drawable.ic_tile_magnifier, TileTone.NORMAL)
                     }
 
                     HomeTiles.FAVORITES -> {
