@@ -18,16 +18,17 @@ function CallButton({ kind, children, onClick }) {
 }
 
 function Control({ glyph, label, state, on, alert = false, onClick }) {
-  // One row per control, the same in all three: the mark, what it is, and how it is now, said in the positive
+  // One row per control, the same in all three: the mark, what it is, and under it how it is now, said in the positive
   // («Mi voz · Se escucha»), so no one has to undo a double negative in the middle of a call.
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
       style={{ width: '100%', minHeight: 'var(--nn-touch)', borderRadius: 'var(--nn-radius-card)', border: on ? '2px solid transparent' : '2px solid var(--nn-tone-edge)', background: on ? 'var(--nn-fill-primary)' : 'transparent', color: on ? 'var(--nn-on-primary)' : 'var(--nn-on-tone-soft)', display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer', padding: '10px 16px', textAlign: 'left' }}>
       <Glyph name={glyph} size={30} />
-      {/* The name never breaks; when the state does not fit beside it (large text), it moves under it. */}
-      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 12, rowGap: 2 }}>
-        <span style={{ ...T('button'), whiteSpace: 'nowrap' }}>{label}</span>
-        <span style={{ ...T('label'), fontWeight: 600, marginLeft: 'auto', color: alert && !on ? 'var(--nn-text-danger)' : 'inherit' }}>{state}</span>
+      {/* Always two lines, the same in every row: what it is, then how it is now. Rows never change shape with
+          the length of a word or the size of the text. */}
+      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <span style={{ ...T('button'), hyphens: 'none' }}>{label}</span>
+        <span style={{ ...T('help'), fontWeight: 600, color: alert && !on ? 'var(--nn-text-danger)' : 'inherit' }}>{state}</span>
       </span>
     </button>
   );
