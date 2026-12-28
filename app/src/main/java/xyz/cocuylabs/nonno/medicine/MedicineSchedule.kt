@@ -28,7 +28,7 @@ internal object MedicineSchedule {
     const val NAME_MAX = 40
     const val MINUTES_PER_DAY = 24 * 60
 
-    /** A reminder stays on the home band for an hour, then goes away on its own. */
+    /** A reminder stays in the Dynamic Header for an hour, then goes away on its own. */
     const val SHOWN_MINUTES = 60L
 
     fun takesOn(
@@ -76,7 +76,7 @@ internal object MedicineSchedule {
             .filter { takesOn(it, date) }
             .flatMap { medicine -> medicine.minutes.map { Dose(medicine, date, it) } }
 
-    /** Keeps the marks of today and yesterday only: nothing builds up, and the band never needs older ones. */
+    /** Keeps the marks of today and yesterday only: nothing builds up, and the notice never needs older ones. */
     fun prune(
         taken: Set<String>,
         today: LocalDate,

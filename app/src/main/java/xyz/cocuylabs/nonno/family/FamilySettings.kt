@@ -78,7 +78,7 @@ class FamilySettings(
     /** The family's main color. Petróleo until the helper picks another. */
     val palette: StateFlow<NonnoPalette> = _palette.asStateFlow()
 
-    /** Plan 004: the home band warns about silence, airplane mode and low battery. All start on. */
+    /** Plan 004: the Dynamic Header warns about silence, airplane mode and low battery. All start on. */
     val phoneNotices: StateFlow<PhoneNoticeToggles> = _phoneNotices.asStateFlow()
 
     /** Plan 021: where the family photo shows. Settled once at startup by [settlePhotoPlace]. */

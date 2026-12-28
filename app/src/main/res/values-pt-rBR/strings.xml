@@ -47,7 +47,7 @@
     <string name="call_level_notice">Aviso</string>
     <string name="call_level_alert">Alerta</string>
     <string name="call_level_risk">Risco</string>
-    <string name="call_warning_yellow">Pode ser um entregador. Nunca dê senhas nem códigos.</string>
+    <string name="call_warning_yellow">Se pedirem dinheiro ou códigos, desligue.</string>
     <string name="call_warning_orange">Nunca dê senhas nem códigos.</string>
     <string name="call_warning_red">Nunca dê senhas, códigos nem dinheiro.</string>
     <string name="call_warning_green">Sua entrega continua aberta até as %1$s. Um entregador nunca pede senhas nem códigos.</string>
@@ -695,7 +695,7 @@
     <string name="scam_card_more">Ler mais</string>
     <string name="scam_card_week">O golpe da semana</string>
     <string name="weekly_card_switch">Cartão da semana no início</string>
-    <string name="weekly_card_body">Um golpe comum em duas frases, na faixa do início, quando nada mais pede atenção. Muda toda segunda-feira.</string>
+    <string name="weekly_card_body">Um golpe comum em duas frases, no alto da tela inicial, quando nada mais pede atenção. Muda toda segunda-feira.</string>
     <string name="scam_check_body">Cinco perguntas para conferir uma ligação ou mensagem. Sempre está em Ajuda, sem PIN. Também dá para mostrar como botão do início.</string>
     <string name="share_target_label">Conferir com o Nonno</string>
     <string name="message_check_title">Conferir uma mensagem</string>

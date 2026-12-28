@@ -1,19 +1,27 @@
 const NNh = window.NonnoLauncherDesignSystem_71753f;
-const { Clock, Tile, HelpDoor, Backdrop, Sheet, HomeIcon, Dock, Slot, PageDots, Button, Help, Note } = NNh;
+const { DynamicHeader, Tile, HelpDoor, Backdrop, Sheet, HomeIcon, Dock, Slot, PageDots, Button, Help } = NNh;
+
+// The one notice of the Dynamic Header (C-HEADER), by variant. An open delivery window is not a notice: its button says until when.
+const HEADER_NOTICES = {
+  silent: { title: 'Tu teléfono está en silencio.', action: 'Activar el sonido', say: 'Sube el volumen del timbre.' },
+  internet: { title: 'No hay internet ahora.', action: 'Ver el Wi-Fi', say: 'Abre el panel de Internet.' },
+};
+const headerNotice = (v, go, say) => {
+  const n = HEADER_NOTICES[String(v).replace(/-side$/, '')];
+  return n && { title: n.title, action: n.action, onAction: () => (n.to ? go(n.to, 'open') : say(n.say)) };
+};
 
 function HomeBasic({ v, go, say, setV }) {
-  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp', silent = v === 'silent';
+  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp';
   const sys = (n) => () => say('Abre ' + n + ' del teléfono.');
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <Backdrop placeholder={photo} />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 0', gap: 12 }}>
-        <Clock onPhoto={photo} time="10:42" weekday="Jueves" date="24 de diciembre" />
+        <DynamicHeader onPhoto={photo} time="10:42" weekday="Jueves" date="24 de diciembre" notice={headerNotice(v, go, say)} timeAt={String(v).endsWith('-side') ? 'side' : 'top'} />
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
           {/* Like visibleColumns() in GridColumns.kt: two per row while the longest name fits, else one. */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))', gap: 12 }}>
-            {silent && <div style={{ gridColumn: '1 / -1' }}><Note band title="Tu teléfono está en silencio." action="Activar el sonido" onAction={() => say('Sube el volumen del timbre.')}>No vas a escuchar las llamadas.</Note></div>}
-            {!silent && delivery && <Tile label="Entrega hasta las 14:30" status="El teléfono sigue sonando" tone="warning" glyph="delivery" size="wide" onClick={() => go('S-DELIVERY', 'open')} />}
             <Tile label="Teléfono" glyph="phone" tone="action" onClick={sys('Teléfono')} />
             <Tile label="Mensajes" glyph="messages" onClick={sys('Mensajes')} />
             <Tile label="Cámara" glyph="camera" onClick={sys('Cámara')} />
@@ -24,7 +32,7 @@ function HomeBasic({ v, go, say, setV }) {
             <Tile label="Play Store" glyph="store" onClick={() => go('S-EDU', 'play')} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {!delivery && <Tile label="Espero una entrega" tone="quiet" glyph="delivery" size="row" onClick={() => go('S-DELIVERY')} />}
+            <Tile label={delivery ? 'Entrega hasta las 14:30' : 'Espero una entrega'} tone="quiet" glyph="delivery" size="row" onClick={() => go('S-DELIVERY', delivery ? 'open' : undefined)} />
             <Tile label="Espacio del teléfono" tone="quiet" glyph="storage" size="row" onClick={() => go('S-STORAGE')} />
             {nohelp ? <HelpDoor onClick={() => go('S-PIN', 'enter')} /> : <Tile label="Ayuda" tone="quiet" glyph="help" size="row" onClick={() => go('S-PIN', 'enter')} />}
           </div>
@@ -61,7 +69,7 @@ function HomeClassic({ v, go, say, setV, forceSheet }) {
     <div style={{ position: 'absolute', inset: 0 }}>
       <Backdrop placeholder={photo} />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', padding: '8px 16px 12px', gap: 8 }}>
-        <Clock onPhoto={photo} size="medium" time="10:42" weekday="Jueves" date="24 de diciembre" />
+        <DynamicHeader onPhoto={photo} size="medium" time="10:42" weekday="Jueves" date="24 de diciembre" notice={headerNotice(v, go, say)} timeAt={String(v).endsWith('-side') ? 'side' : 'top'} />
         <div onPointerDown={down} onPointerUp={up} onPointerLeave={() => clearTimeout(hold.current)}
           style={{ flex: 1, minHeight: 0, overflowY: drag ? 'hidden' : 'auto', borderRadius: 24, border: '2px ' + (drag ? 'dashed var(--nn-fill-primary)' : 'solid transparent'), padding: 6, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gridAutoRows: 'min-content', gap: '12px 4px', alignContent: 'start', touchAction: 'pan-y' }}>
           {pages[p].length === 0

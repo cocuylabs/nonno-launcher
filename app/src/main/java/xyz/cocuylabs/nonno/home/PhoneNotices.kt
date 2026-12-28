@@ -9,16 +9,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BannerNotice
+import xyz.cocuylabs.nonno.ui.HeaderNotice
 
-/** The home band words and fix for each phone problem (plan 004). Nonno never turns off airplane mode or Do not disturb itself. */
+/** The Dynamic Header words and fix for each phone problem (plan 004). Nonno never turns off airplane mode or Do not disturb itself. */
 @Composable
-internal fun phoneNotices(problems: List<PhoneProblem>): List<BannerNotice> {
+internal fun phoneNotices(problems: List<PhoneProblem>): List<HeaderNotice> {
     val context = LocalContext.current
     return problems.map { problem ->
         when (problem) {
             PhoneProblem.AIRPLANE -> {
-                BannerNotice(
+                HeaderNotice(
                     problem.slot,
                     stringResource(R.string.notice_airplane_title),
                     stringResource(R.string.notice_airplane_status),
@@ -28,7 +28,7 @@ internal fun phoneNotices(problems: List<PhoneProblem>): List<BannerNotice> {
             }
 
             PhoneProblem.SILENT -> {
-                BannerNotice(
+                HeaderNotice(
                     problem.slot,
                     stringResource(R.string.notice_silent_title),
                     stringResource(R.string.notice_silent_status),
@@ -38,7 +38,7 @@ internal fun phoneNotices(problems: List<PhoneProblem>): List<BannerNotice> {
             }
 
             PhoneProblem.DO_NOT_DISTURB -> {
-                BannerNotice(
+                HeaderNotice(
                     problem.slot,
                     stringResource(R.string.notice_dnd_title),
                     stringResource(R.string.notice_dnd_status),
@@ -48,7 +48,7 @@ internal fun phoneNotices(problems: List<PhoneProblem>): List<BannerNotice> {
             }
 
             PhoneProblem.LOW_BATTERY -> {
-                BannerNotice(
+                HeaderNotice(
                     problem.slot,
                     stringResource(R.string.notice_battery_title),
                     stringResource(R.string.notice_battery_status),
@@ -58,7 +58,7 @@ internal fun phoneNotices(problems: List<PhoneProblem>): List<BannerNotice> {
             }
 
             PhoneProblem.NO_INTERNET -> {
-                BannerNotice(
+                HeaderNotice(
                     problem.slot,
                     stringResource(R.string.notice_internet_title),
                     stringResource(R.string.notice_internet_status),

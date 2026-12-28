@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
  * Color by role, for the chosen [NonnoPalette] (plan 019, Tonal profundo). [dark] is true in dark theme:
  * raised surfaces change tone and draw no shadow. [page] and [card] are the settings page and its cards.
  * [tone], [onTone] and [toneEdge] draw an everyday home button; [medal] and [onMedal] its round mark;
- * [accent] the weekday, quiet-row marks and chevrons; [edge] the neutral border of quiet rows and the band.
+ * [accent] the weekday, quiet-row marks and chevrons; [edge] the neutral border of quiet rows and the Dynamic Header notices.
  */
 @Immutable
 internal data class NonnoSurfaces(

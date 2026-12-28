@@ -34,13 +34,13 @@ import xyz.cocuylabs.nonno.home.phoneNotices
 import xyz.cocuylabs.nonno.scam.MessageResult
 import xyz.cocuylabs.nonno.scam.MessageRiskScorer
 import xyz.cocuylabs.nonno.scam.weeklyCardNotice
-import xyz.cocuylabs.nonno.ui.BannerNotice
-import xyz.cocuylabs.nonno.ui.HomeBanner
+import xyz.cocuylabs.nonno.ui.HeaderNotice
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.ListenButton
 import xyz.cocuylabs.nonno.ui.LocalReadAloud
 import xyz.cocuylabs.nonno.ui.Note
 import xyz.cocuylabs.nonno.ui.NoteTone
+import xyz.cocuylabs.nonno.ui.NoticeCard
 import xyz.cocuylabs.nonno.ui.ReadAloud
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
@@ -134,7 +134,7 @@ internal fun PhoneNoticePreview(
     on: Boolean,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        if (on) phoneNotices(listOf(problem)).firstOrNull()?.let { HomeBanner(it.copy(onClick = null)) }
+        if (on) phoneNotices(listOf(problem)).firstOrNull()?.let { NoticeCard(it.copy(onClick = null)) }
         HomeTilesSample()
     }
 }
@@ -267,7 +267,7 @@ private fun PreviewCaption(text: String) {
 @Composable
 internal fun WeeklyCardPreview(on: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        if (on) HomeBanner(weeklyCardNotice(0, null))
+        if (on) NoticeCard(weeklyCardNotice(0, null))
         HomeTilesSample()
     }
 }
@@ -327,9 +327,9 @@ internal fun TapGuardPreview(choice: Int) {
 internal fun CheckInPreview(choice: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         if (choice > 0) {
-            HomeBanner(
-                BannerNotice(
-                    BannerSlot.CHECK_IN,
+            NoticeCard(
+                HeaderNotice(
+                    HeaderSlot.CHECK_IN,
                     stringResource(R.string.checkin_question),
                     null,
                     R.drawable.ic_tile_family,

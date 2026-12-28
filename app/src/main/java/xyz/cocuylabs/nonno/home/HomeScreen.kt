@@ -55,13 +55,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,13 +76,13 @@ import xyz.cocuylabs.nonno.delivery.DeliveryLinks
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.DeliveryStart
 import xyz.cocuylabs.nonno.magnifier.MagnifierActivity
-import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.Chevron
 import xyz.cocuylabs.nonno.ui.ChevronFacing
-import xyz.cocuylabs.nonno.ui.HomeBanner
+import xyz.cocuylabs.nonno.ui.DynamicHeader
+import xyz.cocuylabs.nonno.ui.HeaderNotice
 import xyz.cocuylabs.nonno.ui.NonnoSheet
 import xyz.cocuylabs.nonno.ui.SheetKind
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import xyz.cocuylabs.nonno.ui.guarded
 import xyz.cocuylabs.nonno.ui.theme.Cream
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
@@ -144,8 +147,8 @@ internal fun HomeScreen(
     noticeToggles: PhoneNoticeToggles = PhoneNoticeToggles(),
     photoPlace: PhotoPlace = PhotoPlace.BACKGROUND,
     onOpenPhoto: () -> Unit = {},
-    // Notices other features bring to the band, such as a medicine due now; the band still shows one at a time.
-    extraNotices: List<BannerNotice> = emptyList(),
+    // Notices other features bring to the Dynamic Header, such as a medicine due now; it still shows one at a time.
+    extraNotices: List<HeaderNotice> = emptyList(),
     dayPart: Boolean = false,
 ) {
     val reading by rememberPhoneReading()
@@ -193,16 +196,23 @@ internal fun HomeScreen(
                             .padding(horizontal = Space.md, vertical = Space.sm),
                     verticalArrangement = Arrangement.spacedBy(Space.md),
                 ) {
-                    if (place == PhotoPlace.FRAME && photo != null) {
-                        PhotoFrame(photo, onOpenPhoto) { HomeClock(now = state.now, onPhoto = true, compact = true) }
-                    } else {
-                        HomeClock(
-                            now = state.now,
-                            onPhoto = behind != null,
-                            compact = false,
-                            photo = photo,
-                            onOpenPhoto = onOpenPhoto,
-                        )
+                    DynamicHeader(
+                        notice = topNotice(health),
+                        shortTime = { ShortTime(state.now, onPhoto = behind != null) },
+                    ) {
+                        if (place == PhotoPlace.FRAME && photo != null) {
+                            PhotoFrame(photo, onOpenPhoto) {
+                                HomeClock(now = state.now, onPhoto = true, compact = true)
+                            }
+                        } else {
+                            HomeClock(
+                                now = state.now,
+                                onPhoto = behind != null,
+                                compact = false,
+                                photo = photo,
+                                onOpenPhoto = onOpenPhoto,
+                            )
+                        }
                     }
                     val cells =
                         tiles.mapNotNull { tile ->
@@ -224,11 +234,9 @@ internal fun HomeScreen(
                         }
                     BasicHome(
                         cells = if (place == PhotoPlace.FRAME && photo != null) cells.framed() else cells,
-                        deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis(),
                         showHelpDoor = tiles.none { it is HomeTile.Help },
                         onPhoto = behind != null,
                         onHelp = onHelp,
-                        health = health,
                         modifier = Modifier.fillMaxWidth().weight(1f),
                     )
                 }
@@ -353,6 +361,45 @@ private fun ClockHeader(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
+
+/** The time and the weekday on one line («1:18 p. m. · Lunes»), above a notice of the Dynamic Header. */
+@Composable
+private fun ShortTime(
+    now: LocalDateTime?,
+    onPhoto: Boolean,
+) {
+    val context = LocalContext.current
+    val locale = currentLocale()
+    val is24Hour = DateFormat.is24HourFormat(context)
+    val timeFormatter =
+        remember(locale, is24Hour) {
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm"), locale)
+        }
+    val weekdayFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEEE", locale) }
+    val shown = now ?: remember { LocalDateTime.ofInstant(Date().toInstant(), ZoneId.systemDefault()) }
+    val weekday = weekdayFormatter.format(shown).replaceFirstChar { it.titlecase(locale) }
+    val accent = LocalNonnoSurfaces.current.accent
+    val line =
+        buildAnnotatedString {
+            append(timeFormatter.format(shown))
+            withStyle(SpanStyle(color = accent)) { append(" · $weekday") }
+        }
+    val text: @Composable () -> Unit = {
+        Text(
+            line,
+            style = NonnoType.button.copy(hyphens = Hyphens.None),
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+        )
+    }
+    if (!onPhoto) {
+        text()
+        return
+    }
+    Surface(color = MaterialTheme.colorScheme.background.asPhotoPlate(), shape = RoundedCornerShape(Radius.card)) {
+        Box(Modifier.padding(horizontal = Space.sm, vertical = Space.xxs)) { text() }
     }
 }
 
@@ -517,7 +564,7 @@ private fun ClassicColumn(
     onDiscardEmptyTail: () -> Unit,
     onFit: (ClassicFit) -> Unit,
     edit: ClassicEditActions?,
-    health: List<BannerNotice>,
+    health: List<HeaderNotice>,
     photo: Bitmap?,
     onOpenPhoto: () -> Unit,
 ) {
@@ -573,24 +620,9 @@ private fun ClassicColumn(
                 .padding(horizontal = Space.md, vertical = Space.sm),
         verticalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
-        HomeClock(now = state.now, onPhoto = onPhoto, compact = true, photo = photo, onOpenPhoto = onOpenPhoto)
-        // In the Classic home the band sits under the clock (`INTEGRATION.md` §1).
-        val deliveryOpen = state.deliveryUntilMillis > System.currentTimeMillis()
-        val delivery =
-            if (deliveryOpen) {
-                deliveryCell(state, onDelivery)?.let {
-                    BannerNotice(
-                        BannerSlot.DELIVERY,
-                        it.label,
-                        stringResource(R.string.delivery_still_rings),
-                        R.drawable.ic_tile_delivery,
-                        onClick = it.onClick,
-                    )
-                }
-            } else {
-                null
-            }
-        topNotice(health + listOfNotNull(delivery))?.let { HomeBanner(it) }
+        DynamicHeader(notice = topNotice(health), shortTime = { ShortTime(state.now, onPhoto) }) {
+            HomeClock(now = state.now, onPhoto = onPhoto, compact = true, photo = photo, onOpenPhoto = onOpenPhoto)
+        }
         ClassicBoard(
             pages = shown,
             pinned = pinned,
@@ -795,16 +827,13 @@ private fun gridCell(
 @Composable
 private fun BasicHome(
     cells: List<HomeCell>,
-    deliveryOpen: Boolean,
     showHelpDoor: Boolean,
     onPhoto: Boolean,
     onHelp: () -> Unit,
-    health: List<BannerNotice>,
     modifier: Modifier = Modifier,
 ) {
     val byId = cells.associateBy { it.id }
-    val placed = placeBasicHome(cells.map { it.id }, deliveryOpen, UxFlags.quietHomeRows)
-    val ringing = stringResource(R.string.delivery_still_rings)
+    val placed = placeBasicHome(cells.map { it.id }, UxFlags.quietHomeRows)
 
     fun present(id: String): HomeCell? {
         val cell = byId[id] ?: return null
@@ -821,19 +850,9 @@ private fun BasicHome(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Space.md),
     ) {
-        val notices =
-            placed.banner.mapNotNull { byId[it] }.map {
-                BannerNotice(BannerSlot.DELIVERY, it.label, ringing, R.drawable.ic_tile_delivery, onClick = it.onClick)
-            }
-        val banner = topNotice(health + notices)
         val grid = placed.grid.mapNotNull { present(it) }
         val quiet = placed.quiet.mapNotNull { present(it) }
-        if (banner != null || grid.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-                banner?.let { HomeBanner(it) }
-                TileGrid(grid)
-            }
-        }
+        TileGrid(grid)
         if (quiet.isNotEmpty() || showHelpDoor) {
             Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 quiet.forEach { Tile(it, Modifier.fillMaxWidth()) }

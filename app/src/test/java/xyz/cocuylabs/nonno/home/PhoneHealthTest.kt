@@ -1,6 +1,6 @@
 package xyz.cocuylabs.nonno.home
 
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -76,14 +76,13 @@ class PhoneHealthTest {
     }
 
     @Test
-    fun theDeliveryKeepsItsPlaceUnderTheProblemsThatStopCalls() {
+    fun theProblemsThatStopCallsComeBeforeTheCheckIn() {
         val slots = (PhoneProblem.entries - PhoneProblem.NO_INTERNET).map { it.slot.ordinal }
-        assertEquals(true, slots.all { it < BannerSlot.DELIVERY.ordinal })
+        assertEquals(true, slots.all { it < HeaderSlot.CHECK_IN.ordinal })
     }
 
     @Test
-    fun noInternetNeverHidesTheDeliveryOrTheCheckIn() {
-        assertEquals(true, PhoneProblem.NO_INTERNET.slot.ordinal > BannerSlot.DELIVERY.ordinal)
-        assertEquals(true, PhoneProblem.NO_INTERNET.slot.ordinal > BannerSlot.CHECK_IN.ordinal)
+    fun noInternetNeverHidesTheCheckIn() {
+        assertEquals(true, PhoneProblem.NO_INTERNET.slot.ordinal > HeaderSlot.CHECK_IN.ordinal)
     }
 }

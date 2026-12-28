@@ -31,15 +31,14 @@ internal enum class SettingsPage(
 }
 
 /**
- * The home band shows one thing at a time: the lowest ordinal wins (`INTEGRATION.md` §1). A new notice takes
+ * The Dynamic Header shows one notice at a time: the lowest ordinal wins (`INTEGRATION.md` §1). A new notice takes
  * its place here, explicitly, so two notices can never claim the same priority.
  */
-internal enum class BannerSlot {
+internal enum class HeaderSlot {
     NO_SIGNAL,
     SILENT,
     MEDICINE,
     LOW_BATTERY,
-    DELIVERY,
     CHECK_IN,
     NO_INTERNET,
     TRIAL,
@@ -56,8 +55,8 @@ internal sealed interface HomePlace {
         val tileId: String,
     ) : HomePlace
 
-    data class Banner(
-        val slot: BannerSlot,
+    data class Header(
+        val slot: HeaderSlot,
     ) : HomePlace
 
     data object Clock : HomePlace
@@ -449,7 +448,7 @@ internal object FeatureCatalog {
                 FeatureControl.Switch(defaultOn = false, preview = { WeeklyCardPreview(it) }),
                 title = R.string.weekly_card_switch,
                 explanation = R.string.weekly_card_body,
-                places = listOf(HomePlace.Banner(BannerSlot.WEEKLY_CARD)),
+                places = listOf(HomePlace.Header(HeaderSlot.WEEKLY_CARD)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Tarjeta de la semana en el inicio",
                 defaultNote = "Apagado",
@@ -603,7 +602,7 @@ internal object FeatureCatalog {
                 short = R.string.delivery_options_short,
                 example = R.string.example_delivery,
                 limit = R.string.notice_delivery,
-                places = listOf(HomePlace.QuietRow(HomeTiles.DELIVERY), HomePlace.Banner(BannerSlot.DELIVERY)),
+                places = listOf(HomePlace.QuietRow(HomeTiles.DELIVERY)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Ventana «espero una entrega»",
                 defaultNote = "Desde el inicio; el botón empieza oculto (quien actualiza lo conserva)",
@@ -702,7 +701,7 @@ internal object FeatureCatalog {
                 ),
                 title = R.string.checkin_title,
                 explanation = R.string.checkin_body,
-                places = listOf(HomePlace.Banner(BannerSlot.CHECK_IN)),
+                places = listOf(HomePlace.Header(HeaderSlot.CHECK_IN)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso diario «estoy bien»",
                 defaultNote = "No",
@@ -714,11 +713,11 @@ internal object FeatureCatalog {
                 FeatureControl.Switch(defaultOn = false, preview = { SummaryPreview(it) }),
                 title = R.string.summary_title,
                 explanation = R.string.summary_body,
-                // It shares the check-in band: the band shows the daily one first, then the summary.
+                // It shares the check-in notice: the Dynamic Header shows the daily one first, then the summary.
                 places = emptyList(),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Resumen semanal",
-                defaultNote = "Apagado; usa la banda del aviso diario",
+                defaultNote = "Apagado; usa el lugar del aviso diario",
             ),
             Feature(
                 PAIRING,
@@ -762,7 +761,7 @@ internal object FeatureCatalog {
                 FeatureControl.Screen,
                 title = null,
                 explanation = R.string.medicines_body,
-                places = listOf(HomePlace.Banner(BannerSlot.MEDICINE)),
+                places = listOf(HomePlace.Header(HeaderSlot.MEDICINE)),
                 afterTrial = AfterTrial.MIXED,
                 docName = "Medicamentos",
                 defaultNote = "Sin recordatorios",
@@ -775,7 +774,7 @@ internal object FeatureCatalog {
                 title = R.string.notice_silent_switch,
                 explanation = R.string.notices_body,
                 example = R.string.notices_body,
-                places = listOf(HomePlace.Banner(BannerSlot.SILENT)),
+                places = listOf(HomePlace.Header(HeaderSlot.SILENT)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso: el teléfono en silencio",
                 defaultNote = "Encendido",
@@ -789,7 +788,7 @@ internal object FeatureCatalog {
                 explanation = R.string.notices_body,
                 example = R.string.notices_body,
                 limit = R.string.notice_airplane_limit,
-                places = listOf(HomePlace.Banner(BannerSlot.NO_SIGNAL)),
+                places = listOf(HomePlace.Header(HeaderSlot.NO_SIGNAL)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso: modo avión",
                 defaultNote = "Encendido",
@@ -802,7 +801,7 @@ internal object FeatureCatalog {
                 title = R.string.notice_battery_switch,
                 explanation = R.string.notice_battery_body,
                 example = R.string.notices_body,
-                places = listOf(HomePlace.Banner(BannerSlot.LOW_BATTERY)),
+                places = listOf(HomePlace.Header(HeaderSlot.LOW_BATTERY)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso: batería baja",
                 defaultNote = "Encendido",
@@ -816,7 +815,7 @@ internal object FeatureCatalog {
                 explanation = R.string.notice_internet_body,
                 example = R.string.notices_body,
                 limit = R.string.notice_internet_limit,
-                places = listOf(HomePlace.Banner(BannerSlot.NO_INTERNET)),
+                places = listOf(HomePlace.Header(HeaderSlot.NO_INTERNET)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso: sin internet",
                 defaultNote = "Encendido",

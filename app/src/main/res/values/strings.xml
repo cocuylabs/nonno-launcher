@@ -49,7 +49,7 @@
     <string name="call_level_notice">Notice</string>
     <string name="call_level_alert">Alert</string>
     <string name="call_level_risk">Risk</string>
-    <string name="call_warning_yellow">It might be a delivery person. Never give out keys or codes.</string>
+    <string name="call_warning_yellow">If they ask for money or codes, hang up.</string>
     <string name="call_warning_orange">Never give out keys or codes.</string>
     <string name="call_warning_red">Never give out keys, codes, or money.</string>
     <string name="call_warning_green">Your delivery window is open until %1$s. A delivery person never asks for keys or codes.</string>
@@ -690,7 +690,7 @@
     <string name="scam_card_more">Read more</string>
     <string name="scam_card_week">Scam of the week</string>
     <string name="weekly_card_switch">Card of the week on the home screen</string>
-    <string name="weekly_card_body">A common scam in two sentences, on the home band, when nothing else needs attention. It changes every Monday.</string>
+    <string name="weekly_card_body">A common scam in two sentences, at the top of the home screen, when nothing else needs attention. It changes every Monday.</string>
     <string name="scam_check_body">Five questions to check a call or a message. Always in Help, without the PIN. You can also show it as a home button.</string>
     <string name="share_target_label">Check with Nonno</string>
     <string name="message_check_title">Check a message</string>

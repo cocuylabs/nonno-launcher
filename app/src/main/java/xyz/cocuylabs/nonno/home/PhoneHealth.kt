@@ -20,7 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 
 /**
  * What the phone says about itself (plan 004). Each field is null when Android would not say: an unknown never
@@ -43,18 +43,18 @@ data class PhoneNoticeToggles(
     val internet: Boolean = true,
 )
 
-/** A problem the home band can name, with its fixed priority. */
+/** A problem the Dynamic Header can name, with its fixed priority. */
 internal enum class PhoneProblem(
-    val slot: BannerSlot,
+    val slot: HeaderSlot,
 ) {
-    AIRPLANE(BannerSlot.NO_SIGNAL),
-    SILENT(BannerSlot.SILENT),
-    DO_NOT_DISTURB(BannerSlot.SILENT),
-    LOW_BATTERY(BannerSlot.LOW_BATTERY),
+    AIRPLANE(HeaderSlot.NO_SIGNAL),
+    SILENT(HeaderSlot.SILENT),
+    DO_NOT_DISTURB(HeaderSlot.SILENT),
+    LOW_BATTERY(HeaderSlot.LOW_BATTERY),
 
     // Calls still work without internet, so it sits under the delivery and check-in bands, which it would
     // otherwise hide all day for someone with no data plan away from home.
-    NO_INTERNET(BannerSlot.NO_INTERNET),
+    NO_INTERNET(HeaderSlot.NO_INTERNET),
 }
 
 internal object PhoneHealth {

@@ -17,7 +17,7 @@ val NightBackground = Color(0xFF0F1B2E)
 val CreamContainer = Color(0xFFF3ECDC)
 val CreamOutline = Color(0xFF6B7690)
 
-/** Neutral border of quiet rows and the home band: 3.3:1 on cream. It drops under 3:1 on [CreamContainer]. */
+/** Neutral border of quiet rows and the Dynamic Header notices: 3.3:1 on cream. It drops under 3:1 on [CreamContainer]. */
 val CreamEdge = Color(0xFF878C99)
 
 // Dark scheme accents (lightened for contrast on NightBackground).

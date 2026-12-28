@@ -23,11 +23,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
@@ -35,30 +43,86 @@ import xyz.cocuylabs.nonno.ui.theme.Radius
 import xyz.cocuylabs.nonno.ui.theme.Space
 import xyz.cocuylabs.nonno.ui.theme.Stroke
 
-/** Something the person must know now, for the home band. [slot] fixes its priority (`INTEGRATION.md` §1). */
-internal data class BannerNotice(
-    val slot: BannerSlot,
+/** Something the person must know now, shown in the Dynamic Header. [slot] fixes its priority (`INTEGRATION.md` §1). */
+internal data class HeaderNotice(
+    val slot: HeaderSlot,
     val title: String,
     val status: String?,
     @param:DrawableRes val mark: Int,
     /** The button that fixes it («Activar el sonido»). A problem the person cannot fix has none. */
     val action: String? = null,
-    /** Null when tapping does nothing: the band is then words only, not a button. */
+    /** Null when tapping does nothing: the notice is then words only, not a button. */
     val onClick: (() -> Unit)?,
 )
 
-/** The band never stacks: of every notice that applies, only the one with the highest priority shows. */
-internal fun topNotice(notices: List<BannerNotice>): BannerNotice? = notices.minByOrNull { it.slot.ordinal }
+/** Notices never stack: of every notice that applies, only the one with the highest priority shows. */
+internal fun topNotice(notices: List<HeaderNotice>): HeaderNotice? = notices.minByOrNull { it.slot.ordinal }
 
-/** The home band (plan 018): amber tint, neutral border, the amber mark and the notice's words. One at a time. */
+/**
+ * The Dynamic Header: the top of both homes at one height (JC, 2026-12-28). Without a notice it shows [clock]. With one,
+ * the notice takes the clock's place under a one-line [shortTime], so the grid under it never moves. The clock and the
+ * tallest common notice are laid out unseen in the same box, so the height is the same with or without a notice;
+ * only a notice taller than both (a long medicine name at the largest text) makes it grow, and text is never cut.
+ */
 @Composable
-internal fun HomeBanner(
-    notice: BannerNotice,
+internal fun DynamicHeader(
+    notice: HeaderNotice?,
+    shortTime: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    clock: @Composable () -> Unit,
+) {
+    val reserve =
+        HeaderNotice(
+            HeaderSlot.SILENT,
+            stringResource(R.string.notice_silent_title),
+            null,
+            R.drawable.ic_band_silent,
+            action = stringResource(R.string.notice_silent_action),
+            onClick = null,
+        )
+    Box(modifier.fillMaxWidth()) {
+        Box(if (notice == null) Modifier else Modifier.unseen()) { clock() }
+        HeaderWithNotice(reserve, shortTime, Modifier.unseen())
+        if (notice != null) HeaderWithNotice(notice, shortTime)
+    }
+}
+
+@Composable
+private fun HeaderWithNotice(
+    notice: HeaderNotice,
+    shortTime: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.xxs),
+    ) {
+        shortTime()
+        NoticeCard(notice)
+    }
+}
+
+/** Laid out for its size only: not drawn, not read by TalkBack, and taps go through to nothing. */
+private fun Modifier.unseen(): Modifier =
+    alpha(0f).clearAndSetSemantics {}.pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+        }
+    }
+
+/**
+ * A notice of the Dynamic Header: amber tint, neutral border, the amber mark, the title, and the button that fixes it.
+ * With a button, the status line is read by TalkBack only, so the notice fits the clock's place.
+ */
+@Composable
+internal fun NoticeCard(
+    notice: HeaderNotice,
     modifier: Modifier = Modifier,
 ) {
     val surfaces = LocalNonnoSurfaces.current
     val shape = RoundedCornerShape(Radius.tile)
-    val content: @Composable () -> Unit = { BannerContent(notice) }
+    val content: @Composable () -> Unit = { NoticeContent(notice) }
     val onClick = notice.onClick
     if (onClick != null) {
         Button(
@@ -81,7 +145,7 @@ internal fun HomeBanner(
 }
 
 @Composable
-private fun BannerContent(notice: BannerNotice) {
+private fun NoticeContent(notice: HeaderNotice) {
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -100,9 +164,19 @@ private fun BannerContent(notice: BannerNotice) {
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(Space.xxs)) {
-                Text(notice.title, style = NonnoType.button.copy(hyphens = Hyphens.None))
-                if (notice.status != null) {
-                    Text(notice.status, style = NonnoType.help.copy(fontWeight = FontWeight.SemiBold))
+                val status = notice.status
+                Text(
+                    notice.title,
+                    style = NonnoType.button.copy(hyphens = Hyphens.None),
+                    modifier =
+                        if (status != null && notice.action != null) {
+                            Modifier.semantics { contentDescription = "${notice.title}. $status" }
+                        } else {
+                            Modifier
+                        },
+                )
+                if (status != null && notice.action == null) {
+                    Text(status, style = NonnoType.help.copy(fontWeight = FontWeight.SemiBold))
                 }
             }
         }

@@ -45,7 +45,7 @@ Nonno avisa y nunca rechaza una llamada · silenciar nace apagado · un número 
 - **Fondos**: crema liso o una foto local recortada a pantalla completa. Sin degradados, sin texturas, sin ilustraciones en pantallas de uso. Ajustes va en el contenedor crema `#F3ECDC` con las tarjetas en crema (en oscuro, noche y tarjetas `#1B2B45`).
 - **Sobre foto**: el reloj va en una placa crema; los botones básicos son opacos (el tono es un color sólido, y las filas tranquilas llevan el fondo crema detrás del borde); los nombres del clásico van sobre una etiqueta crema de radio 8. Nunca blur ni transparencia sobre texto.
 - **Tarjetas**: sin sombra y sin borde de color lateral. Las de Ajustes son crema de radio 24 sobre el contenedor. Las notas son bloques tintados de radio 12; el aviso y la banda llevan borde neutro. Las elevadas (diálogo, hoja, notificación) usan sombra de 4 dp en claro y cambian de tono sin sombra en oscuro.
-- **Bordes**: 2 dp. El botón de cada día y el botón secundario en el color pleno; las filas tranquilas, la banda y lo no elegido en el borde neutro; Volver y los campos en `--nn-outline`. Discontinuo solo para lugares vacíos y zonas de arrastre, y para el «papel» del código de recuperación.
+- **Bordes**: 2 dp. El botón de cada día y el botón secundario en el color pleno; las filas tranquilas, los avisos del Dynamic Header y lo no elegido en el borde neutro; Volver y los campos en `--nn-outline`. Discontinuo solo para lugares vacíos y zonas de arrastre, y para el «papel» del código de recuperación.
 - **Pulsado**: capa navy al 14–16 % encima del relleno (equivale al ripple). Sin escala, sin rebote. Sin hover (es táctil).
 - **Movimiento**: mínimo. 120–220 ms, `cubic-bezier(.2,0,0,1)`, solo para cambiar de estado (interruptor, ancho del punto de página, ícono levantado). Respeta reducir movimiento.
 - **Foco**: anillo de 3 px en primario.
@@ -67,7 +67,7 @@ Namespace del bundle: `window.NonnoLauncherDesignSystem_71753f`.
 - `components/feedback/` — **Note** (C-NOTE-INFO / C-NOTE-WARN), **Chip** (C-CHIP), **Sheet** (C-PAGEMENU + C-DIALOG, SH-OVERLAY)
 - `components/forms/` — **Field** (C-FIELD), **Choice** (C-CHOICE), **SwitchRow** (C-SWITCH), **Section** (C-SECTION), **ValueRow** (C-VALUE), **FeatureToggle** (C-FEATURE: una función del catálogo con «Así se ve», plan 018), **ListRow** (C-ROW)
 - `components/pin/` — **Keypad** (C-KEYPAD), **PinMask** (C-MASK), **Code** (C-CODE), **QrBlock** (C-QR)
-- `components/home/` — **Clock** (C-CLOCK), **Tile** (C-TILE), **HomeIcon** (C-ICON), **Dock** (C-DOCK), **Slot** (C-SLOT), **PageDots** (C-DOTS), **Backdrop** (C-BACKDROP)
+- `components/home/` — **DynamicHeader** (C-HEADER), **Clock** (C-CLOCK), **Tile** (C-TILE), **HomeIcon** (C-ICON), **Dock** (C-DOCK), **Slot** (C-SLOT), **PageDots** (C-DOTS), **Backdrop** (C-BACKDROP)
 - `components/shells/` — **Screen** (SH-SCREEN / SH-FORM / SH-LIST), **Notification** (SH-NOTIF)
 - `components/core/` — **Glyph**, **AppMark**
 
@@ -78,7 +78,9 @@ Namespace del bundle: `window.NonnoLauncherDesignSystem_71753f`.
 - SH-HOME-BASIC y SH-HOME-CLASSIC no son componentes: son la composición del UI kit.
 
 ### Cambios propuestos a piezas (resumen)
-Tonal profundo (plan 019): Tile en tono con el medallón y el nombre centrados · Clock fino con el día en el color · Note con la banda del inicio y su botón · Section como tarjeta · Choice, Chip y SwitchRow en el color · Button secundario en el color.
+Dynamic Header (2026-12-28): arriba de los dos inicios, de un solo alto; el reloj, o un aviso en su lugar con la hora en una línea. Reemplaza a la banda del inicio.
+
+Tonal profundo (plan 019): Tile en tono con el medallón y el nombre centrados · Clock fino con el día en el color · Note con su botón · Section como tarjeta · Choice, Chip y SwitchRow en el color · Button secundario en el color.
 
 Antes: Tile en tres pesos (media, ancha, fila tranquila) · Note con frase-título y tamaño grande · Dock visible en reposo · PinMask en cajas de 56 · Code como «papel» discontinuo · SwitchRow con la palabra del estado · BackButton con chevron · Button con sublínea opcional. Detalle por pantalla en el UI kit.
 

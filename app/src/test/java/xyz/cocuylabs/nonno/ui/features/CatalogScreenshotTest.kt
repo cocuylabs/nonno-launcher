@@ -21,9 +21,9 @@ import org.robolectric.annotation.GraphicsMode
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
-import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.FeatureToggle
-import xyz.cocuylabs.nonno.ui.HomeBanner
+import xyz.cocuylabs.nonno.ui.HeaderNotice
+import xyz.cocuylabs.nonno.ui.NoticeCard
 import xyz.cocuylabs.nonno.ui.theme.NonnoTheme
 import xyz.cocuylabs.nonno.ui.theme.Space
 
@@ -62,12 +62,13 @@ class CatalogScreenshotTest {
         variants { name, dark, scale ->
             capture("home_basic_$name", dark, scale) {
                 Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-                    HomeBanner(
-                        BannerNotice(
-                            BannerSlot.DELIVERY,
-                            "Delivery until 2:30 PM",
-                            "Your phone still rings",
-                            R.drawable.ic_tile_delivery,
+                    NoticeCard(
+                        HeaderNotice(
+                            HeaderSlot.SILENT,
+                            "Your phone is on silent.",
+                            "You will not hear calls.",
+                            R.drawable.ic_band_silent,
+                            action = "Turn the sound on",
                         ) {
                         },
                     )

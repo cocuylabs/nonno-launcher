@@ -19,14 +19,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.MessageIntents
-import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.HeaderNotice
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.ListenButton
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.WideButton
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
 import java.time.LocalDate
@@ -109,7 +109,7 @@ private fun CallHelperButton(helperE164: String) {
     }, action = true)
 }
 
-/** The card of the week, read in full from the home band. */
+/** The card of the week, read in full from its notice in the Dynamic Header. */
 @Composable
 internal fun ScamCardScreen(
     index: Int,
@@ -129,14 +129,14 @@ internal fun ScamCardScreen(
     }
 }
 
-/** The card of the week for the home band: the lowest priority, so any real notice wins (`INTEGRATION.md` §1). */
+/** The card of the week as a Dynamic Header notice: the lowest priority, so any real notice wins (`INTEGRATION.md` §1). */
 @Composable
 internal fun weeklyCardNotice(
     index: Int,
     onOpen: ((Int) -> Unit)?,
-): BannerNotice =
-    BannerNotice(
-        BannerSlot.WEEKLY_CARD,
+): HeaderNotice =
+    HeaderNotice(
+        HeaderSlot.WEEKLY_CARD,
         stringResource(SCAM_CARDS[Math.floorMod(index, SCAM_CARDS.size)].first),
         stringResource(R.string.scam_card_week),
         R.drawable.ic_tile_scam_check,

@@ -8,8 +8,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
-import xyz.cocuylabs.nonno.ui.BannerNotice
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.HeaderNotice
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -33,7 +33,7 @@ internal object CheckInMessages {
 }
 
 /**
- * The home band for «Estoy bien», then the weekly summary, with the delivery's priority (`INTEGRATION.md` §1).
+ * The Dynamic Header notice for «Estoy bien», then the weekly summary, with its own priority (`INTEGRATION.md` §1).
  * Only with a paired helper. [onSend] opens the prefilled message.
  */
 @Composable
@@ -43,13 +43,13 @@ internal fun checkInNotices(
     now: ZonedDateTime,
     onDaily: () -> Unit,
     onSummary: () -> Unit,
-): List<BannerNotice> {
+): List<HeaderNotice> {
     if (!paired) return emptyList()
     val local = now.toLocalDateTime()
     val daily =
         if (CheckInRules.dailyShows(local, state.hour, state.doneOn)) {
-            BannerNotice(
-                BannerSlot.CHECK_IN,
+            HeaderNotice(
+                HeaderSlot.CHECK_IN,
                 stringResource(R.string.checkin_question),
                 null,
                 R.drawable.ic_tile_family,
@@ -62,8 +62,8 @@ internal fun checkInNotices(
     val summaryHour = CheckInAlarms.hourFor(state)
     val summary =
         if (state.weekly && CheckInRules.summaryShows(local, summaryHour, state.doneWeek)) {
-            BannerNotice(
-                BannerSlot.CHECK_IN,
+            HeaderNotice(
+                HeaderSlot.CHECK_IN,
                 stringResource(R.string.summary_question),
                 null,
                 R.drawable.ic_tile_family,

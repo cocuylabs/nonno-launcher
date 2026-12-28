@@ -28,7 +28,7 @@ class FeatureCatalogTest {
 
     @Test
     fun theHomeBandNeverHasTwoNoticesAtOnePriority() {
-        val banners = features.flatMap { f -> f.places.filterIsInstance<HomePlace.Banner>().map { it.slot to f.id } }
+        val banners = features.flatMap { f -> f.places.filterIsInstance<HomePlace.Header>().map { it.slot to f.id } }
         val clashes = banners.groupBy({ it.first }, { it.second }).filterValues { it.size > 1 }
         assertTrue(clashes.isEmpty(), "two features on one band slot: $clashes")
     }
@@ -119,14 +119,14 @@ class FeatureCatalogTest {
 
         val out = StringBuilder()
         out.appendLine()
-        out.appendLine("### La banda del inicio")
+        out.appendLine("### El Dynamic Header")
         out.appendLine()
-        out.appendLine("Una sola a la vez; gana la de número menor (`BannerSlot`).")
+        out.appendLine("Una sola a la vez; gana la de número menor (`HeaderSlot`).")
         out.appendLine()
         out.appendLine("| Prioridad | Aviso | Función |")
         out.appendLine("| --- | --- | --- |")
-        BannerSlot.entries.forEach { slot ->
-            val owner = features.firstOrNull { f -> f.places.any { it == HomePlace.Banner(slot) } }
+        HeaderSlot.entries.forEach { slot ->
+            val owner = features.firstOrNull { f -> f.places.any { it == HomePlace.Header(slot) } }
             out.appendLine(
                 "| ${slot.ordinal + 1} | `${slot.name}` | ${owner?.docName ?: "— (reservada por su plan)"} |",
             )
@@ -176,7 +176,7 @@ class FeatureCatalogTest {
         when (p) {
             is HomePlace.Tile -> "Botón `${p.tileId}`"
             is HomePlace.QuietRow -> "Fila tranquila `${p.tileId}`"
-            is HomePlace.Banner -> "Banda `${p.slot.name}`"
+            is HomePlace.Header -> "Dynamic Header `${p.slot.name}`"
             HomePlace.Clock -> "Reloj"
         }
 

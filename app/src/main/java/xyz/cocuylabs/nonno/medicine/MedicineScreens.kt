@@ -21,9 +21,9 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import kotlinx.coroutines.delay
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.ActionRow
-import xyz.cocuylabs.nonno.ui.BannerNotice
 import xyz.cocuylabs.nonno.ui.ConfirmRemove
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.HeaderNotice
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
@@ -31,7 +31,7 @@ import xyz.cocuylabs.nonno.ui.OptionGroup
 import xyz.cocuylabs.nonno.ui.ScreenHeader
 import xyz.cocuylabs.nonno.ui.SwitchRow
 import xyz.cocuylabs.nonno.ui.WideButton
-import xyz.cocuylabs.nonno.ui.features.BannerSlot
+import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
@@ -58,17 +58,17 @@ internal fun rememberMinute(): ZonedDateTime {
     return now
 }
 
-/** The home band for the earliest dose due now, priority 3 (`INTEGRATION.md` §1), with «Ya la tomé». */
+/** The Dynamic Header notice for the earliest dose due now, priority 3 (`INTEGRATION.md` §1), with «Ya la tomé». */
 @Composable
 internal fun medicineNotice(
     store: MedicineStore,
     now: ZonedDateTime,
     medicines: List<Medicine>,
     taken: Set<String>,
-): BannerNotice? {
+): HeaderNotice? {
     val dose = MedicineSchedule.due(medicines, now, taken).firstOrNull() ?: return null
-    return BannerNotice(
-        BannerSlot.MEDICINE,
+    return HeaderNotice(
+        HeaderSlot.MEDICINE,
         stringResource(R.string.medicine_due, dose.medicine.name),
         null,
         R.drawable.ic_tile_medicine,

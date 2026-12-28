@@ -47,7 +47,7 @@
     <string name="call_level_notice">Aviso</string>
     <string name="call_level_alert">Alerta</string>
     <string name="call_level_risk">Riesgo</string>
-    <string name="call_warning_yellow">Puede ser un repartidor. Nunca des claves ni códigos.</string>
+    <string name="call_warning_yellow">Si te piden dinero o códigos, cuelga.</string>
     <string name="call_warning_orange">Nunca des claves ni códigos.</string>
     <string name="call_warning_red">Nunca des claves, códigos ni dinero.</string>
     <string name="call_warning_green">Tu entrega sigue abierta hasta las %1$s. Un repartidor nunca pide claves ni códigos.</string>
@@ -695,7 +695,7 @@
     <string name="scam_card_more">Leer más</string>
     <string name="scam_card_week">La estafa de la semana</string>
     <string name="weekly_card_switch">Tarjeta de la semana en el inicio</string>
-    <string name="weekly_card_body">Una estafa común en dos frases, en la banda del inicio, cuando nada más pide atención. Cambia cada lunes.</string>
+    <string name="weekly_card_body">Una estafa común en dos frases, arriba en el inicio, cuando nada más pide atención. Cambia cada lunes.</string>
     <string name="scam_check_body">Cinco preguntas para revisar una llamada o un mensaje. Siempre está en Ayuda, sin PIN. También se puede mostrar como botón del inicio.</string>
     <string name="share_target_label">Revisar con Nonno</string>
     <string name="message_check_title">Revisar un mensaje</string>
