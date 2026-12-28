@@ -233,6 +233,34 @@ window.NONNO_NOTES = {
   rules: ['La llamada sigue sonando.', 'Terminar antes pide PIN; sin PIN, termina sola.', 'Enlace mal firmado, vencido o largo no cambia nada.', 'Apagada también rechaza el enlace.'],
   flags: ['Elegir y después confirmar suma un toque respecto de hoy (un toque abría). No toca una regla roja, pero cambia la velocidad: confirmar con el familiar.'],
 },
+'S-CALL': {
+  title: 'Llamada', who: 'Persona, con Nonno como app de teléfono (plan 003)', shell: 'SH-CALL (nueva)',
+  main: 'Contestar o colgar con un toque; en llamada, colgar siempre a la vista.',
+  variants: [['ringing', 'Suena: contacto'], ['risk', 'Suena: señales de estafa'], ['hidden', 'Suena: número oculto'], ['dialing', 'Llamando'], ['active', 'En llamada'], ['keypad', 'Con teclado'], ['failed', 'No salió'], ['ended', 'Terminó']],
+  pieces: [
+    ['SH-CALL', 'nueva', 'Una columna que llena la pantalla: el estado arriba en una línea, la persona en el medio, las acciones fijas abajo. Antes quedaba un vacío grande entre el nombre y los botones (visto en un Xiaomi, 2026-12-28).'],
+    ['Persona', 'nueva', 'Círculo con la inicial, el nombre grande (36) y el número debajo. Con número oculto, «Número oculto».'],
+    ['Contestar y Colgar', 'cambia', 'Verde y rojo profundos con letra crema en los dos temas, alto 96, con su ícono, separados por 24. En el tema oscuro los pasteles parecían apagados.'],
+    ['Controles', 'cambia', 'Tres botones cuadrados con ícono, nombre y «Encendido»/«Apagado»: Altavoz, Silenciar mi voz, Teclado. Antes eran filas de texto sin estado visible.'],
+    ['No salió', 'nueva', 'Si la llamada no sale, la pantalla no se cierra sola: dice «La llamada no salió», que puede ser la señal o el saldo, y ofrece «Volver a llamar» y «Volver al inicio».'],
+    ['Notificación', 'cambia', 'Con el teléfono en uso, la notificación que suena no tapa la pantalla de Nonno: cuando la pantalla está abierta, la notificación queda quieta.'],
+  ],
+  rules: ['Sin deslizar.', 'Colgar siempre a la vista, también con el teclado abierto.', 'El riesgo solo para llamadas entrantes y nunca para un contacto.', 'Telecom sigue sonando; Nonno solo dibuja.'],
+  flags: [],
+},
+'S-DIALER': {
+  title: 'Marcar', who: 'Persona', shell: 'SH-SCREEN',
+  main: 'Marcar un número y llamar.',
+  variants: [['empty', 'Vacío'], ['typed', 'Con número'], ['only', 'Solo favoritos']],
+  pieces: [
+    ['Número', 'cambia', 'Grande, en su propia caja, con el texto «Marca el número» cuando está vacío.'],
+    ['Teclas', 'cambia', 'Más altas (72) y en tono elevado, para que se vean como teclas.'],
+    ['Llamar', 'cambia', 'El mismo verde profundo de Contestar, con su ícono, al lado de Borrar.'],
+    ['Botón Teléfono del inicio', 'cambia', 'Con Nonno como app de teléfono, el botón muestra el ícono del teléfono, no el escudo de Nonno.'],
+  ],
+  rules: ['Una emergencia sale siempre, sin PIN.', 'Con Teléfono oculto, solo el familiar, los favoritos y las emergencias.'],
+  flags: [],
+},
 'S-NOTIF-CALL': {
   title: 'Aviso de llamada', who: 'Persona, durante la llamada', shell: 'SH-NOTIF',
   main: 'Leer el nivel y seguir con la llamada.',
@@ -270,6 +298,7 @@ window.NONNO_NOTES = {
 };
 window.NONNO_ORDER = [
   ['Persona', ['S-HOME-BASIC', 'S-HOME-CLASSIC', 'S-EDU', 'S-STORAGE', 'S-FAMILY', 'S-SOS', 'S-SEND', 'S-DELIVERY']],
+  ['App de teléfono', ['S-CALL', 'S-DIALER']],
   ['Familiar', ['S-PIN', 'S-HELP', 'S-OPTIONS', 'S-TILES', 'S-ALLOWED', 'S-NEWAPP', 'S-PAIR', 'S-SILENCE']],
   ['Fuera de pantalla', ['S-NOTIF-CALL', 'S-NOTIF-APP', 'S-OVERLAY']],
 ];
