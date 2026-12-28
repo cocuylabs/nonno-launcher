@@ -7,7 +7,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `main` con 0.4.0 a 0.26.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0. Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Repo:** `main` con 0.4.0 a 0.26.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0; no se sube a Play (JC, 2026-12-28). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
 - **Build (2026-12-28):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.26.0. 272 pruebas, 104 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
@@ -29,7 +29,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **[Plan 021](../plans/021-foto-de-la-familia.md), LISTO PARA PUBLICAR:** las tres maneras, la foto en grande y la pantalla de bloqueo (0.9.0); el carrusel de hasta 10 fotos, una por día (0.25.0).
 - **[Plan 005](../plans/005-asistente-de-configuracion.md), LISTO PARA PUBLICAR como 0.10.0:** el asistente paso a paso y la información de emergencia.
 - **[Plan 002](../plans/002-contactos-favoritos.md), LISTO PARA PUBLICAR como 0.11.0:** favoritos.
-- **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0 y en **0.3.1 (`versionCode` 4), LISTO PARA PUBLICAR** en la rama `release/0.3.1` (etiqueta `v0.3.1`) (desde 0.3.0, solo esa corrección).
+- **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en `main` desde 0.11.0 y llega a Play con la 0.26.0. La 0.3.1 (`versionCode` 4, rama `release/0.3.1`, etiqueta `v0.3.1`) no se sube: JC prefirió ir directo con la 0.26.0 (2026-12-28).
 - **[Plan 006](../plans/006-esto-es-una-estafa.md), LISTO PARA PUBLICAR como 0.12.0:** «¿Esto es una estafa?» y la tarjeta de la semana.
 - **[Plan 007](../plans/007-compartir-un-mensaje.md), LISTO PARA PUBLICAR como 0.13.0:** compartir un mensaje con Nonno.
 - **[Plan 003](../plans/003-app-de-telefono.md), LISTO PARA PROBAR EN TELÉFONO como 0.26.0:** Nonno como app de teléfono, apagada de fábrica: contestar y colgar con botones, la pantalla en llamada, el teclado y Favoritos. Probado en emulador; **no se publica sin la prueba de JC en un teléfono real** (D3).
@@ -50,9 +50,8 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
 0. **[Plan 024](../plans/024-primeras-instalaciones.md), EN CURSO, va primero (JC, 2026-12-28):** una sola versión a producción con lo que hay en `main`. Lo de Claude está hecho: AAB firmado de la 0.26.0, notas que juntan todo desde la 0.3.0, seis capturas nuevas por idioma, la ficha revisada y los borradores de los posts (`store-listing/*/posts.md`). Le toca a JC: probarla en su Android con la lista del plan (desde la prueba interna), la declaración de `USE_FULL_SCREEN_INTENT`, «Seguridad de los datos», subirla a producción, pegar la ficha y, cuando esté publicada, las capturas, los códigos y los posts. Hoy hay 0 instalaciones.
-1. **0.3.1, LISTO PARA PUBLICAR:** rama `release/0.3.1` y etiqueta `v0.3.1` en GitHub, AAB firmado. Le toca a JC: subir el AAB a producción.
-2. **Planes:** 013 (listas, con los datos de la FTC), 008, lo que falta del 009 y Recientes (003, con `READ_CALL_LOG`, en su propia versión).
-3. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
+1. **Planes:** 013 (listas, con los datos de la FTC), 008, lo que falta del 009 y Recientes (003, con `READ_CALL_LOG`, en su propia versión).
+2. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
 
 **Sigue abierto, de JC:** probar un enlace `nonno://` en WhatsApp real (016 y la entrega), en la ronda de pruebas en teléfonos reales.
 

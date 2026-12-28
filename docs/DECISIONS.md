@@ -1157,5 +1157,5 @@ Decisiones de JC, en la segunda ronda del party mode.
 - **Capturas nuevas en los tres idiomas,** de pantallas reales de la 0.26.0 en emulador: inicio, aviso de llamada, app de control remoto, batería baja, «Necesito ayuda» y «¿Esto es una estafa?». Seis en vez de cinco; sale la del aviso de Google Play, que está detrás del PIN. Números ficticios y una app vacía hecha en local para el aviso de control remoto.
 - **La ficha nombra la app de teléfono** y aclara que el número oculto no pasa por el filtro (con la app de teléfono, la llamada oculta sí llega a la pantalla de Nonno). **Si la app de teléfono no pasa el punto 11 de la prueba de JC,** se sacan esa línea de la ficha y la última viñeta de las notas antes de publicar.
 - **Borradores de los posts** en `store-listing/en-US/posts.md` y `store-listing/es-419/posts.md`, con un enlace UTM por canal. Lo personal queda entre corchetes para JC; nada se inventa. Los publica JC.
-- **La 0.3.1 queda a decisión de JC:** si la 0.26.0 sale pronto, la 0.3.1 ya no hace falta, porque la corrección de `sameDigits` también está en la 0.26.0.
+- **La 0.3.1 no se sube a Play (JC, 2026-12-28):** se va directo con la 0.26.0, que también trae la corrección de `sameDigits`. La rama `release/0.3.1` y la etiqueta `v0.3.1` quedan en GitHub como historia. Hasta que salga la 0.26.0, la 0.3.0 en Play sigue con ese error.
 
