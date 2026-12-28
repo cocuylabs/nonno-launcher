@@ -92,3 +92,4 @@ Se decidió en la sesión de party mode. La entrada completa está en `docs/DECI
 - **Nonno sigue de pago por adelantado.** El plan queda en pausa. Los pasos 1, 4 y 5 se quedan en el código, y no se agrega la librería de pagos.
 - **Disparador:** el plan se retoma si al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas, o en la revisión del 30 de junio de 2027. También cuentan las reseñas que digan que no sabían si les iba a servir. El punto de partida es de 0 instalaciones y 0 ventas.
 - **Si se retoma,** se empieza por el paso 2 y se siguen las decisiones D1 a D8 de este plan.
+- **Julio de 2027 (JC, 2026-12-28):** comprobar el paso 2 en una rama aparte, sin tocar `main`. Se agrega la librería de pagos, se quita `INTERNET` con `tools:node="remove"` y se hace una compra de prueba en un teléfono real. Así, si la prueba gratis se activa, no se traba en el paso 2.

@@ -1121,3 +1121,4 @@ Decisión de JC, en una sesión de party mode (al estilo BMAD) sobre el plan 020
 - **Disparador para volver a decidir:** se revisa el plan 020 si **al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas**, o en la revisión del 30 de junio de 2027 (`SCOPE.md`). También cuentan las reseñas que digan que no sabían si les iba a servir antes de comprarlo.
 - **Lo que se queda:** la puente (0.6.0, marca como comprado a quien paga), `TrialRules` y `AfterTrial` siguen en el código detrás de `PAID_UPFRONT = true`, listos por si se activa la prueba.
 - **Mientras tanto:** las instalaciones se buscan sin cambiar el modelo, con códigos de promoción de Play para familias y reseñas, y con el sabor `foss` gratis.
+- **Para julio de 2027:** comprobar el paso 2 (si la compra funciona sin `INTERNET`) en una rama aparte, para que la prueba gratis quede lista si se activa (plan 020).
