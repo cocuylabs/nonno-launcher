@@ -1,0 +1,2 @@
+• Nova Lupa: um botão que abre a câmera para aumentar a letra miúda de uma receita ou de um frasco. Aproximar e afastar com botões, luz e congelar a imagem. Não salva nem envia nada. Aparece em Configurações → Ferramentas.
+• Pede a permissão da câmera só na primeira vez que a Lupa abre.

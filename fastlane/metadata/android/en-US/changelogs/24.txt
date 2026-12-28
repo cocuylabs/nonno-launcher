@@ -1,0 +1,2 @@
+• New Magnifier: a button that opens the camera to make small print bigger, on a prescription or a bottle. Zoom in and out with buttons, a light, and freeze the image. Nothing is saved or sent. Show it in Settings → Tools.
+• It asks for the camera only the first time the Magnifier opens.

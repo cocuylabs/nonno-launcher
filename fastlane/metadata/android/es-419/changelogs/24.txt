@@ -1,0 +1,2 @@
+• Nueva Lupa: un botón que abre la cámara para agrandar la letra chica de una receta o un frasco. Acercar y Alejar con botones, Luz y Congelar la imagen. No guarda ni envía nada. Se muestra en Ajustes → Herramientas.
+• Pide el permiso de cámara solo la primera vez que se abre la Lupa.
