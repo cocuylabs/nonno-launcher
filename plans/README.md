@@ -27,7 +27,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 14 | [010](010-recordatorios-de-medicamentos.md) | Recordatorios de medicamentos | Accesibilidad | LISTO PARA PUBLICAR (0.15.0) |
 | 15 | [011](011-reloj-lupa-y-linterna.md) | Reloj con el momento del día, lupa y linterna | Accesibilidad | LISTO PARA PUBLICAR (reloj y linterna en 0.16.0, lupa en 0.24.0) |
 | 16 | [012](012-tolerancia-al-temblor.md) | Tolerancia al temblor | Accesibilidad | LISTO PARA PUBLICAR (0.17.0) |
-| 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | POR HACER (desbloqueado) |
+| 17 | [013](013-listas-dentro-de-la-app.md) | Listas dentro de la app: números de estafa y apps de cuidado | Llamadas y apps | EN CURSO: copias de WhatsApp LISTO PARA PUBLICAR (0.27.0); la lista de números espera la descarga |
 | 18 | [014](014-palabra-secreta.md) | Palabra secreta familiar | Llamadas | LISTO PARA PUBLICAR (0.18.0) |
 | 19 | [015](015-estoy-bien-y-resumen-semanal.md) | «Estoy bien» y resumen semanal | Familiar | LISTO PARA PUBLICAR (0.19.0) |
 | 20 | [016](016-cambios-firmados.md) | Cambios firmados a distancia | Familiar | LISTO PARA PUBLICAR (0.20.0) |

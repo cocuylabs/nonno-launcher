@@ -1159,3 +1159,9 @@ Decisiones de JC, en la segunda ronda del party mode.
 - **Borradores de los posts** en `store-listing/en-US/posts.md` y `store-listing/es-419/posts.md`, con un enlace UTM por canal. Lo personal queda entre corchetes para JC; nada se inventa. Los publica JC.
 - **La 0.3.1 no se sube a Play (JC, 2026-12-28):** se va directo con la 0.26.0, que también trae la corrección de `sameDigits`. La rama `release/0.3.1` y la etiqueta `v0.3.1` quedan en GitHub como historia. Hasta que salga la 0.26.0, la 0.3.0 en Play sigue con ese error.
 
+## 2026-12-28 — 0.27.0, el aviso de copias de WhatsApp (plan 013)
+
+- **Los datos de la FTC no se bajan todavía (JC).** La lista de números del plan 013 espera.
+- **Las apps de cuidado se reconocen por el nombre, no por una lista de ids (JC):** no apareció una fuente pública firme con ids de paquete, y esas apps cambian de id. Se avisa de una app que se llama WhatsApp (con un prefijo corto o un sufijo conocido) y no es de WhatsApp; la fuente es el centro de ayuda de WhatsApp. Falsos limpiadores y VPN dudosas quedan fuera.
+- **Un solo lugar, `AppWarning`, decide la nota de peligro** de una app nueva; el control remoto va primero.
+- **Para el plan 024:** la 0.26.0 sigue siendo la versión preparada para producción. Si JC prefiere subir la 0.27.0, hay que rehacer el AAB y juntar sus notas con las de la 0.26.0.

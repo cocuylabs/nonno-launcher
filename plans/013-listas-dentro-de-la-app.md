@@ -1,6 +1,6 @@
 # Plan 013 — Listas que viajan con la app: números de estafa y apps de cuidado
 
-**Estado: POR HACER** (desbloqueado el 2026-12-25; ver «Respuestas de JC»).
+**Estado: EN CURSO.** Las copias de WhatsApp, LISTO PARA PUBLICAR como 0.27.0. La lista de números espera: JC prefirió no bajar todavía los datos de la FTC (2026-12-28).
 
 ## Por qué
 
@@ -59,3 +59,23 @@ Pasa `SCOPE.md` por la regla 2.
 
 - **Números:** se bajan los reportes públicos de la FTC (Do Not Call) desde ftc.gov; JC dio el okay para descargarlos. Se revisa la licencia y la calidad antes de armar la lista.
 - **Apps:** solo ids con fuente pública (FTC, Google, fabricantes de antivirus), cada uno con su fuente y fecha en `docs/`. El aviso dice «Apps como esta se usan en estafas», nunca «esta app es una estafa» (regla 11).
+
+## Respuestas de JC (2026-12-28)
+
+- **Los datos de la FTC no se bajan todavía.** Son CSV diarios en ftc.gov, sin cuenta ni clave, de 0,3 a 2,3 MB cada uno. La FTC dice que no verifica los reportes, no dice nada de números falsificados, y la página no nombra una licencia. La lista de números espera el okay de JC para la descarga.
+- **Las apps, sin lista: se avisa de las copias de WhatsApp por el nombre.** No apareció una fuente pública firme con ids de paquete: Kaspersky (2021) nombra FMWhatsApp sin dar el id, la tabla de McAfee de falsos limpiadores no cargó, y esas apps cambian de id seguido. El centro de ayuda de WhatsApp (faq.whatsapp.com/1217634902127718, leído el 2026-12-28) nombra GB WhatsApp y FM WhatsApp como apps no oficiales que pueden traer malware y hacer que bloqueen la cuenta. Reemplaza el paso 3 (falsos limpiadores, VPN dudosas, copias de WhatsApp con ids verificados).
+
+## Resultado (0.27.0, 2026-12-28)
+
+**Hecho:**
+- `apps/WhatsAppCopies.kt`: una app nueva cuyo nombre es WhatsApp, con un prefijo de hasta 3 letras o un sufijo conocido («GBWhatsApp», «FM WhatsApp», «WhatsApp Plus», «WhatsApp+», «WhatsApp Aero»), y que no es WhatsApp ni WhatsApp Business (`com.whatsapp`, `com.whatsapp.w4b`). Las apps que solo nombran WhatsApp («Status Saver for WhatsApp», stickers) no entran.
+- `apps/AppWarning.kt`: un solo lugar decide la nota de peligro de una app nueva (control remoto primero, después copia de WhatsApp). La usan la notificación (`AppWatch`), la pantalla de app nueva y la lista de Ajustes → Apps.
+- **Sin pantalla nueva ni fila nueva** (`INTEGRATION.md`): la nota sale donde ya salía la de control remoto, con «Quitar esta app» como botón principal. Mismos componentes; sin diseño nuevo en el kit.
+- Textos en tres idiomas: «%1$s no es el WhatsApp de verdad» y «Apps como esta se usan en estafas. Pueden robar tus datos, y WhatsApp puede bloquear la cuenta. Si alguien te pidió instalarla, llama a tu familia.» Dice «apps como esta», nunca «es una estafa» (regla 11).
+- `WhatsAppCopiesTest`.
+
+**Comprobado en emulador:** una app vacía hecha en local, «GBWhatsApp» (`com.gbwhatsapp`): sale la notificación con la nota, y la pantalla de app nueva muestra la nota de peligro y «Quitar esta app».
+
+**Las 15 reglas:** 1 y 4 (no toca llamadas ni emergencias); 6 (sin nombre, no hay nota; nada falla); 9 (permitirla sigue pidiendo el PIN o el código); 10 (nada sale del teléfono; sin lista que bajar); 11 («apps como esta», con la fuente de WhatsApp); 14 (tres idiomas).
+
+**Falta:** la lista de números (pasos 1, 2, 5 y 6), con el okay de JC para bajar los datos de la FTC.

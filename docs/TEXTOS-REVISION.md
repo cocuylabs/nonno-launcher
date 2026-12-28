@@ -860,3 +860,9 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `call_speaker_on` / `_off`, `call_mute` / `call_unmute`, `call_keypad` / `_hide`: Altavoz / Quitar el altavoz, Silenciar mi voz / Activar mi voz, Teclado / Ocultar el teclado
 - `dialer_title` / `dialer_delete` / `dialer_call` / `dialer_call_helper` / `dialer_only_favorites`: Teléfono / Borrar / Llamar / Llamar a mi familiar / Tu familiar dejó solo los favoritos y las emergencias.
 - `phone_app_title` / `_body` / `_on` / `_use` / `_back` / `_back_body` / `_failed`
+
+## Copias de WhatsApp (0.27.0, plan 013)
+
+- `apps_copy_title`: {nombre} no es el WhatsApp de verdad
+- `apps_copy_warning`: Apps como esta se usan en estafas. Pueden robar tus datos, y WhatsApp puede bloquear la cuenta. Si alguien te pidió instalarla, llama a tu familia.
+- `apps_copy_tell_body`: Se instaló una app que copia WhatsApp: {nombre}. Vino de {origen}. Llámame, por favor.
