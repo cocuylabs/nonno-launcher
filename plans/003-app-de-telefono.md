@@ -96,3 +96,19 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real: perder llamadas por no 
 2. Comprobar que el marcador de emergencia de la pantalla de bloqueo sigue siendo el del sistema (sin marcar).
 3. En Play Console, la declaración de `USE_FULL_SCREEN_INTENT` (app de llamadas); actualizar «Seguridad de los datos» y la página de privacidad en cocuylabs.xyz.
 4. El AAB de 0.26.0 y `changelogs/26.txt`, solo después de las pruebas.
+
+## Prueba en un Xiaomi real (2026-12-28, con JC)
+
+Nonno como app de teléfono en un Xiaomi (Android 13, MIUI), con llamadas reales de JC desde otro teléfono.
+
+**Funciona:** activarlo desde Ajustes → Llamadas (Android preguntó); la entrante con «Contestar» y «Colgar» abajo; en llamada, el tiempo, el nombre del contacto y «Altavoz»; colgar desde el otro lado cierra la pantalla; la llamada perdida (Android pone su propia notificación); el marcador con teclas grandes y «Llamar»; «Llamando…» con el nombre.
+
+**Corregido al probar:** como app de teléfono, Android también le pasa al filtro las llamadas de contactos. El filtro no avisaba de ellas en la notificación, pero guardaba su riesgo, y la pantalla de llamada y el Dynamic Header mostraban a un contacto (JC) como «señales de estafa». Ahora el riesgo solo se guarda cuando Nonno avisa.
+
+**Para rediseñar (JC: «la UI de la app de teléfono está rara»):**
+1. El botón Teléfono del inicio muestra el escudo de Nonno, porque toma el ícono de la app de teléfono.
+2. Mientras suena con el teléfono en uso, la notificación de Android tapa «Te están llamando» y el nombre.
+3. Un vacío grande entre el nombre y los botones, sonando y en llamada.
+4. En modo oscuro, los botones quedan en tonos pastel, sin jerarquía; «Colgar» no se impone.
+5. Cuando una llamada no sale (la saliente se cortó con un error de la red), la pantalla se cierra sin decir nada. Debería decir que no salió y ofrecer volver a llamar.
+

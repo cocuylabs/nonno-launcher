@@ -94,7 +94,6 @@ class NonnoCallScreeningService : CallScreeningService() {
         }
         val shown = risk ?: return
         Log.i(TAG, "incoming call risk=${shown.first.level} score=${shown.first.score}")
-        LastScreened.put(digits, shown.first, System.currentTimeMillis())
         // The phone already rings, so this lookup does not delay the call.
         val warn =
             runCatching {
@@ -106,6 +105,9 @@ class NonnoCallScreeningService : CallScreeningService() {
                     emergency = HelperNumbers.isEmergency(digits, emergencyRegion),
                 )
             }.getOrDefault(shown.first.warns)
+        // As the phone app, Nonno also screens calls from contacts. Only a call it warns about is remembered, so the
+        // call screen and the Dynamic Header never show a saved contact as a risk.
+        if (warn) LastScreened.put(digits, shown.first, System.currentTimeMillis())
         if (warn) {
             val warned = runCatching { CallWarningNotifier.show(this, shown.first, digits, shown.second) }
             if (warned.isFailure) Log.i(TAG, "call warning was not shown")
