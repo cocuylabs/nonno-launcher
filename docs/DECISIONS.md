@@ -1102,3 +1102,10 @@ Decisiones de JC del 2026-12-24.
 - **«Así se ve»:** plegado detrás de «Ver cómo se ve» / «Ocultar cómo se ve». El botón hace de título; TalkBack sigue leyendo «Así se ve» con el ejemplo. Las capturas de referencia lo dibujan abierto.
 - **Contacto guardado (001):** el aviso ya existía; ahora dice la frase de JC, «Este número está en sus contactos como {nombre}».
 - **Ficha de Play:** reescrita en los tres idiomas (`store-listing/`), con lo que Nonno hace siempre arriba, las herramientas en una lista y lo que no hace al final. Los nombres son los de la app. Título y descripción breve sin cambios.
+
+## 2026-12-28 — 0.24.0, la lupa (plan 011)
+
+- **CameraX 1.7.0** (`camera-camera2`, `camera-lifecycle`, `camera-view`), aprobada por JC el 2026-12-25. `camera-view` y no `camera-compose`: deja copiar la imagen de la pantalla para «Congelar» sin tomar una foto. El manifiesto final no tiene `INTERNET`.
+- **Una Activity propia,** no una ruta del inicio: la cámara sigue el ciclo de esa pantalla y se cierra al salir (comprobado en emulador). El botón la abre directo, como la Linterna se enciende directo.
+- **Permiso `CAMERA`, con la cámara como función no obligatoria,** para que Play no esconda Nonno de teléfonos y tablets sin cámara.
+- **Decidido al hacerlo:** zoom en pasos de 1×, 2×, 3×, 4×, 6× y 8× (más allá, la imagen se ve borrosa); con la imagen congelada, Acercar y Alejar se apagan; con solo cámara delantera, la lupa usa esa. JC confirma.

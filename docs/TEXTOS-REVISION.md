@@ -784,6 +784,14 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `day_part_early` / `_morning` / `_afternoon` / `_night`: {día} de madrugada / por la mañana / por la tarde / por la noche
 - `day_part_title`, `day_part_body`, `tile_torch`, `tile_torch_on`
 
+## Lupa (0.24.0, plan 011)
+
+- `tile_magnifier`: Lupa
+- `magnifier_camera_body`: Para agrandar la letra chica, Nonno necesita la cámara. No se guarda ni se envía nada: la imagen se queda en esta pantalla.
+- `magnifier_allow` / `magnifier_blocked_body` / `magnifier_open_settings`: Permitir la cámara / La cámara está apagada para Nonno. Abre los ajustes de Nonno, toca Permisos y después Cámara. / Abrir los ajustes de Nonno
+- `magnifier_closer` / `_farther` / `_light` / `_light_off` / `_freeze` / `_unfreeze`: Acercar / Alejar / Luz / Apagar la luz / Congelar / Seguir
+- `magnifier_zoom`, `magnifier_frozen`, `magnifier_failed`, `magnifier_view`, `magnifier_button_title`, `magnifier_button_body`
+
 ## Ignorar toques repetidos (0.17.0, plan 012)
 
 - `tap_guard_title`, `tap_guard_body`, `tap_guard_off` / `_half` / `_one`, `tap_guard_limit`, `tap_guard_preview_on` / `_off`

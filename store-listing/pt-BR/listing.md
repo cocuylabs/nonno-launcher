@@ -44,7 +44,7 @@ Ficam em Configurações → Ferramentas. «Preciso de ajuda» já vem na tela i
 • O resumo da semana e o cartão da semana sobre golpes.
 • «Espero uma entrega»: uma janela de 1, 2 ou 4 horas. As ligações continuam tocando e o aviso lembra que um entregador nunca pede códigos.
 • O espaço real do telefone, contra o anúncio falso de «seu telefone está cheio». Não limpa a memória.
-• Lanterna.
+• Lanterna e Lupa, para ler a letra miúda com a câmera.
 • Mudanças assinadas: o familiar manda um link com uma mudança e a pessoa aceita.
 • Um backup criptografado das configurações.
 
@@ -52,4 +52,4 @@ O QUE ELE NÃO FAZ
 
 O Nonno não usa internet nem mostra anúncios. O que você configura fica no telefone. Não lê o Facebook, nem os SMS, nem o WhatsApp. Não substitui um banco, um médico nem a polícia.
 
-2622 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.
+2666 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.

@@ -26,7 +26,7 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 
 | Lugar | Qué va | Hoy |
 | --- | --- | --- |
-| **Botón** (grilla del Básico, ícono del Clásico) | Algo que la persona abre | Teléfono, Mensajes, Familia, SOS, Entrega, Espacio, Ayuda; ocultos de inicio: Favoritos, «¿Esto es una estafa?», Linterna |
+| **Botón** (grilla del Básico, ícono del Clásico) | Algo que la persona abre | Teléfono, Mensajes, Familia, SOS, Entrega, Espacio, Ayuda; ocultos de inicio: Favoritos, «¿Esto es una estafa?», Linterna, Lupa |
 | **Banda del inicio** (ancha, arriba de la grilla; en el Clásico, bajo el reloj) | Algo que la persona tiene que saber **ahora**. **Una sola a la vez** | Avisos del teléfono, medicamento, entrega abierta, «Estoy bien», tarjeta de la semana |
 | **Filas tranquilas** (bajo la grilla) | Botones de uso ocasional | Entrega cerrada, Espacio, Ayuda (`UxFlags.quietHomeRows`) |
 | **Reloj** | La hora, la fecha y el momento del día | Reloj, día con el momento del día («Jueves por la tarde») y fecha |
@@ -64,7 +64,7 @@ Cada función vive en **una** de las páginas que ya existen. Una página nueva 
 | Llamadas | Aviso de llamadas, silenciar naranja y rojo, números silenciados y rechazados, siempre suenan, la app de teléfono, la voz en las llamadas |
 | Apps | Apps permitidas, apps nuevas, apps de cuidado |
 | Seguridad del teléfono | Lista de protección, acceso especial, compartir mensajes con Nonno |
-| Herramientas | Lo que resuelve un dolor puntual y se enciende aquí: Necesito ayuda, entrega, espacio del teléfono, favoritos, «¿Esto es una estafa?», linterna, medicamentos, «estoy bien», resumen semanal, palabra secreta, tarjeta de la semana, cambios a distancia, respaldo. Cada una con botón tiene «Mostrar en el inicio» (plan 022) |
+| Herramientas | Lo que resuelve un dolor puntual y se enciende aquí: Necesito ayuda, entrega, espacio del teléfono, favoritos, «¿Esto es una estafa?», linterna, lupa, medicamentos, «estoy bien», resumen semanal, palabra secreta, tarjeta de la semana, cambios a distancia, respaldo. Cada una con botón tiene «Mostrar en el inicio» (plan 022) |
 | Familia y PIN | Emparejamiento, mensajes al familiar |
 | Este teléfono | Estado, avisos del teléfono, permisos, apps predeterminadas |
 | Acerca de Nonno | Versión, términos, privacidad |
