@@ -1128,3 +1128,12 @@ Decisión de JC, en una sesión de party mode (al estilo BMAD) sobre el plan 020
 - **Hasta 10 fotos, una distinta cada día, y tocar la foto abre el carrusel** (JC, 2026-12-25).
 - **Decidido al hacerlo:** sin la opción de frecuencia (cada hora, al encender la pantalla): solo cada día, como dijo JC. Agregar una foto no cambia la de hoy. El Clásico cambia o quita la foto que está a la vista. La pantalla de bloqueo no cambia sola cada día. JC confirma.
 - **Solo la foto de hoy en memoria;** las demás se abren al mirarlas. La foto de antes del carrusel queda primera, sin moverla de archivo (regla 13).
+
+## 2026-12-28 — 0.26.0, Nonno como app de teléfono (plan 003)
+
+- **Telecom sigue haciendo sonar el teléfono;** Nonno solo dibuja la pantalla (`IN_CALL_SERVICE_UI`, sin `IN_CALL_SERVICE_RINGING`). Así el timbre, el silencio del filtro y el modo No molestar siguen siendo los de Android.
+- **El marcador de Nonno está apagado mientras Nonno no es la app de teléfono,** para que un número tocado en otra app no ofrezca Nonno a quien no la activó.
+- **«Contestar» y «Colgar» van fijos abajo, separados;** en llamada, «Colgar» también fijo abajo. Encontrado en emulador: con el teclado abierto, Colgar quedaba fuera de la pantalla.
+- **Las llamadas salientes no pasan por el puntaje del filtro.** Con el rol de app de teléfono, Android también las manda al filtro; antes se trataban como entrantes.
+- **Comprobado en emulador:** si Nonno muere en una llamada, la llamada sigue y Telecom usa la pantalla del sistema; una llamada al 911 hecha desde Nonno pasa a la pantalla de emergencia de Android.
+- **No se publica sin la prueba de JC en un teléfono real** (D3). Recientes (`READ_CALL_LOG`) va en otra versión.

@@ -850,3 +850,13 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 
 - `feature_preview_show` / `_hide`: Ver cómo se ve / Ocultar cómo se ve
 - `ban_in_contacts`: Este número está en sus contactos como {nombre}. (Frase de JC. En inglés, “saved in this phone's contacts”, sin pronombre.)
+
+## App de teléfono (0.26.0, plan 003)
+
+- `call_incoming` / `call_dialing` / `call_on_hold` / `call_in_progress_for` / `call_ended`: Te están llamando / Llamando… / En espera / En llamada · {tiempo} / La llamada terminó
+- `call_answer` / `call_hang_up`: Contestar / Colgar
+- `call_hidden_number` / `call_hidden_warning`: Número oculto / Número oculto: si pide dinero o claves, cuelga.
+- `call_no_codes`: Nunca des claves ni códigos por teléfono.
+- `call_speaker_on` / `_off`, `call_mute` / `call_unmute`, `call_keypad` / `_hide`: Altavoz / Quitar el altavoz, Silenciar mi voz / Activar mi voz, Teclado / Ocultar el teclado
+- `dialer_title` / `dialer_delete` / `dialer_call` / `dialer_call_helper` / `dialer_only_favorites`: Teléfono / Borrar / Llamar / Llamar a mi familiar / Tu familiar dejó solo los favoritos y las emergencias.
+- `phone_app_title` / `_body` / `_on` / `_use` / `_back` / `_back_body` / `_failed`

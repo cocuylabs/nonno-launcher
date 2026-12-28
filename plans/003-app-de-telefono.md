@@ -1,6 +1,6 @@
 # Plan 003 — App de teléfono de Nonno
 
-**Estado: POR HACER** (desbloqueado el 2026-12-25; ver «Respuestas de JC»). Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
+**Estado: LISTO PARA PROBAR EN TELÉFONO** como 0.26.0 (`versionCode` 26), 2026-12-28. No se publica sin la prueba de JC en un teléfono real (D3). Recientes va en su propia versión, después. Va séptimo, después del plan 007 (`docs/ROADMAP.md`), y es la entrega más riesgosa. Los planes 008 y 009 dependen de ella. Sale en su propia versión, y no se publica sin probarla en un teléfono real.
 
 ## Por qué
 
@@ -67,3 +67,32 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real: perder llamadas por no 
 - **La activa el familiar, apagada de fábrica,** desde Ajustes → Llamadas, detrás del PIN; «Volver al teléfono del sistema» siempre a mano.
 - **Emergencias:** se prueban con pruebas unitarias (un número de emergencia salta el PIN y el botón Teléfono oculto) y marcando 911 en el emulador, que no tiene red. En teléfonos reales no se marca; se comprueba que el marcador de emergencia de la pantalla de bloqueo sigue siendo el del sistema.
 - **Números ocultos:** en la primera versión, una frase en la pantalla de llamada («Número oculto: si pide dinero o claves, cuelga»). No cambia si suena.
+
+## Resultado (0.26.0, 2026-12-28)
+
+**Hecho:**
+- **El rol**, apagado de fábrica: Ajustes → Llamadas → «Usar Nonno como app de teléfono» (detrás del PIN), y Android pregunta. Encendido, la fila dice que Nonno es la app de teléfono y ofrece «Volver al teléfono del sistema» (las apps predeterminadas de Android). `DialerRole`: el marcador (`DialerActivity`, con `ACTION_DIAL` y `tel:`) está **apagado mientras Nonno no tiene el rol**, así un número tocado en otra app nunca ofrece Nonno; se sincroniza al abrir Nonno y al volver a Ajustes.
+- **`NonnoInCallService`** (`IN_CALL_SERVICE_UI`, sin `IN_CALL_SERVICE_RINGING`): **Telecom sigue haciendo sonar el teléfono**, como siempre; Nonno solo dibuja. `CallBook` junta las llamadas; cada acción va envuelta (regla 3).
+- **Llamada entrante** (`CallActivity`, la única pantalla sobre la pantalla de bloqueo, JC 2026-12-25): «Te están llamando», el nombre o el número grande, el aviso del filtro (`LastScreened`, en memoria, solo para llamadas entrantes), «Número oculto: si pide dinero o claves, cuelga.», y **«Contestar» (verde) y «Colgar» (rojo), separados y fijos abajo**, sin deslizar. Notificación de pantalla completa (`USE_FULL_SCREEN_INTENT`) con Contestar y Colgar.
+- **En llamada:** «En llamada · 3:05», «Altavoz», «Silenciar mi voz», «Teclado» (tonos) y **«Colgar» fijo abajo** (el teclado abierto lo empujaba fuera de la pantalla: encontrado en emulador). Con un número que no está en contactos y sin aviso del filtro: «Nunca des claves ni códigos por teléfono.». Notificación de llamada en curso con Colgar. Se cierra sola al terminar.
+- **Marcar** (`DialerScreen`): teclas grandes, el número agrupado al escribirlo, «Borrar», «Llamar», «Llamar a mi familiar» y Favoritos. `DialPolicy`, puro y probado: una emergencia sale siempre, sin PIN; el familiar emparejado y los favoritos siempre; el resto solo con Teléfono en el inicio (regla 4). Las llamadas salen por Telecom.
+- **Encontrado al hacerlo:** con Nonno como app de teléfono, Android también le pasa al filtro las llamadas que hace la persona; el filtro las trataba como entrantes (aviso, registro de repeticiones y resumen semanal). Ahora una llamada saliente pasa sin puntaje.
+- `PRIVACY.md`, `CLAUDE.md` (regla de producto 2, entradas, comportamiento) y `CRITICAL.md` (cómo se comprueban las reglas 3 y 5).
+
+**Comprobado en emulador** (el rol puesto desde la consola, como si Android hubiera preguntado; llamadas simuladas con `gsm call`):
+- Entrante con el aviso del filtro, Contestar, el tiempo, Silenciar mi voz, el teclado con tonos, y Colgar; rechazar mientras suena.
+- Con la pantalla apagada, la llamada la enciende y muestra la pantalla de Nonno.
+- **Matar a Nonno en medio de una llamada: la llamada sigue y Telecom muestra la notificación de llamada del marcador del sistema** (regla 3).
+- Saliente desde el botón Teléfono y desde un enlace `tel:` (el número llega ya escrito), sin el aviso del filtro.
+- **911:** Nonno la marca sin preguntar y Android la pasa a su propia pantalla de emergencia.
+- Volver al marcador del sistema: el marcador de Nonno se apaga solo y `ACTION_DIAL` abre otra vez el de fábrica.
+
+**No probado:** el altavoz (el emulador solo tiene altavoz); la pantalla de bloqueo con PIN o patrón (poner uno en el emulador cambia un ajuste de seguridad); un número oculto (el emulador no lo simula); TalkBack; el diseño en el kit.
+
+**Las 15 reglas:** 1 (Contestar y Colgar separados; nada se rechaza solo); 2 (Colgar siempre a la vista; el marcador tiene Volver); 3 (respaldo de Telecom comprobado; «Volver al teléfono del sistema»); 4 y 5 (emergencias sin PIN ni reglas del inicio; Telecom sigue sonando; `DialPolicyTest`); 6 (cada llamada al sistema envuelta; sin permiso de notificaciones la pantalla abre igual); 9 (el rol, detrás del PIN); 10 (nada se guarda: el riesgo, solo en memoria; sin `READ_CALL_LOG`); 11 (la frase de número oculto no promete cubrirlos); 12 (botones con texto, sin deslizar); 14 (tres idiomas).
+
+**Le toca a JC, antes de publicar:**
+1. En los teléfonos de tus papás (Google Phone y Samsung Phone): activar Nonno como app de teléfono, una llamada entrante real con la pantalla bloqueada (con PIN o patrón), contestar, el altavoz, colgar; una saliente; forzar el cierre de Nonno durante una llamada; «Volver al teléfono del sistema».
+2. Comprobar que el marcador de emergencia de la pantalla de bloqueo sigue siendo el del sistema (sin marcar).
+3. En Play Console, la declaración de `USE_FULL_SCREEN_INTENT` (app de llamadas); actualizar «Seguridad de los datos» y la página de privacidad en cocuylabs.xyz.
+4. El AAB de 0.26.0 y `changelogs/26.txt`, solo después de las pruebas.

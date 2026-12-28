@@ -7,8 +7,8 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `main` con 0.4.0 a 0.25.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0. Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
-- **Build (2026-12-28):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.25.0. 266 pruebas, 104 capturas de referencia.
+- **Repo:** `main` con 0.4.0 a 0.26.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0. Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Build (2026-12-28):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.26.0. 272 pruebas, 104 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
 
@@ -16,7 +16,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 **En Play (0.3.0):** inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
 
-**En `main`, sin publicar (0.4.0 a 0.25.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, también sin internet; medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo, con un carrusel de hasta 10; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día, la Linterna y la Lupa; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado. Los botones nuevos empiezan ocultos.
+**En `main`, sin publicar (0.4.0 a 0.26.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, también sin internet; medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo, con un carrusel de hasta 10; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día, la Linterna y la Lupa; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado; Nonno como app de teléfono (apagada de fábrica). Los botones nuevos empiezan ocultos.
 
 ## En curso
 
@@ -32,7 +32,8 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0 y en **0.3.1 (`versionCode` 4), LISTO PARA PUBLICAR** en la rama `release/0.3.1` (etiqueta `v0.3.1`) (desde 0.3.0, solo esa corrección).
 - **[Plan 006](../plans/006-esto-es-una-estafa.md), LISTO PARA PUBLICAR como 0.12.0:** «¿Esto es una estafa?» y la tarjeta de la semana.
 - **[Plan 007](../plans/007-compartir-un-mensaje.md), LISTO PARA PUBLICAR como 0.13.0:** compartir un mensaje con Nonno.
-- **[Plan 003](../plans/003-app-de-telefono.md) y [008](../plans/008-despues-de-la-llamada.md), POR HACER:** JC respondió las preguntas el 2026-12-25.
+- **[Plan 003](../plans/003-app-de-telefono.md), LISTO PARA PROBAR EN TELÉFONO como 0.26.0:** Nonno como app de teléfono, apagada de fábrica: contestar y colgar con botones, la pantalla en llamada, el teclado y Favoritos. Probado en emulador; **no se publica sin la prueba de JC en un teléfono real** (D3).
+- **[Plan 008](../plans/008-despues-de-la-llamada.md), POR HACER:** JC respondió las preguntas el 2026-12-25; ya tiene la app de teléfono.
 - **[Plan 009](../plans/009-leer-en-voz-alta.md), EN CURSO:** leer los avisos, LISTO PARA PUBLICAR como 0.14.0; decir quién llama espera al 003.
 - **[Plan 010](../plans/010-recordatorios-de-medicamentos.md), LISTO PARA PUBLICAR como 0.15.0:** recordatorios de medicamentos.
 - **[Plan 011](../plans/011-reloj-lupa-y-linterna.md), LISTO PARA PUBLICAR:** el momento del día y la linterna como 0.16.0; la lupa como 0.24.0 (CameraX), oculta de inicio, en Herramientas.
@@ -49,7 +50,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
 1. **0.3.1, LISTO PARA PUBLICAR:** rama `release/0.3.1` y etiqueta `v0.3.1` en GitHub, AAB firmado. Le toca a JC: subir el AAB a producción.
-2. **Planes:** 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
+2. **Planes:** 013 (listas, con los datos de la FTC), 008, lo que falta del 009 y Recientes (003, con `READ_CALL_LOG`, en su propia versión).
 3. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
 
 **Sigue abierto, de JC:** probar un enlace `nonno://` en WhatsApp real (016 y la entrega), en la ronda de pruebas en teléfonos reales.
