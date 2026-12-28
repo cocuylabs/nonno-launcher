@@ -1,2 +1,4 @@
-• Five new notices at the top of the home screen, each with its own switch: Nonno cannot warn about calls, a dangerous app was installed, do not call back a number with signs of a scam, an app can see your phone, and the phone is almost full.
-• The app-access notice no longer fills the screen when Nonno opens.
+• New look: large type, six high-contrast colors, and family photos (up to 10, one a day).
+• At the top of the home screen, the clock or one notice that says what to do: silent phone, low battery, no internet, a dangerous app, a call with signs of a scam.
+• Tools the helper turns on: Favorites, “Is this a scam?”, a family secret word, medicine reminders, “I am fine”, flashlight, magnifier, and an encrypted backup.
+• Nonno can be the phone app: answer and hang up without swiping. It starts off.

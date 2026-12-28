@@ -1,2 +1,4 @@
-• Cinco avisos nuevos arriba en el inicio, cada uno con su interruptor: Nonno no puede avisar de las llamadas, se instaló una app peligrosa, no devolver una llamada con señales de estafa, una app puede ver tu teléfono y el teléfono casi lleno.
-• El aviso de apps con acceso ya no ocupa toda la pantalla al abrir Nonno.
+• Nuevo aspecto: letra grande, seis colores con alto contraste y fotos de la familia (hasta 10, una por día).
+• Arriba del inicio, el reloj o un aviso que dice qué hacer: silencio, poca batería, sin internet, una app peligrosa, una llamada sospechosa.
+• Herramientas que el familiar enciende: Favoritos, «¿Esto es una estafa?», palabra secreta, medicamentos, «estoy bien», linterna, lupa y respaldo cifrado.
+• Nonno puede ser la app de teléfono: contestar y colgar sin deslizar. Viene apagada.

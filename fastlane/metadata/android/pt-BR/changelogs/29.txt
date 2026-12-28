@@ -1,2 +1,4 @@
-• Cinco avisos novos no alto da tela inicial, cada um com seu interruptor: o Nonno não pode avisar das ligações, um app perigoso foi instalado, não retornar uma ligação com sinais de golpe, um app pode ver seu telefone e o telefone quase cheio.
-• O aviso de apps com acesso não ocupa mais a tela toda ao abrir o Nonno.
+• Visual novo: letra grande, seis cores com alto contraste e fotos da família (até 10, uma por dia).
+• No alto da tela inicial, o relógio ou um aviso que diz o que fazer: silencioso, pouca bateria, sem internet, um app perigoso, uma ligação com sinais de golpe.
+• Ferramentas que o familiar liga: Favoritos, «Isso é golpe?», palavra secreta, remédios, «estou bem», lanterna, lupa e backup criptografado.
+• O Nonno pode ser o app de telefone: atender e desligar sem deslizar. Vem desligado.

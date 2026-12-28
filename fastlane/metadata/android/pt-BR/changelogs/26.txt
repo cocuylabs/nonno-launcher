@@ -1,4 +1,3 @@
-• Visual novo: letra grande, seis cores com alto contraste e fotos da família (até 10, uma por dia).
-• A tela inicial avisa se o telefone está no silencioso, com pouca bateria ou sem internet, com o botão que resolve.
-• Ferramentas que o familiar liga em Configurações: Favoritos, «Isso é golpe?», palavra secreta, remédios, «estou bem», lanterna, lupa e backup criptografado.
-• O Nonno pode ser o app de telefone: atender e desligar sem deslizar. Vem desligado.
+• O Nonno pode ser o app de telefone: atender e desligar com dois botões grandes, sem deslizar, também com o telefone bloqueado. Na ligação: alto-falante, silenciar a voz, teclado e Desligar sempre à vista.
+• Discar com teclas grandes, Favoritos e «Ligar para meu familiar». As emergências sempre saem.
+• Vem desligado: o familiar ativa em Configurações → Ligações, e pode voltar ao telefone do sistema quando quiser.

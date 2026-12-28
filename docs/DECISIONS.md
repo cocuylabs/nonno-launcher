@@ -1186,3 +1186,11 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Cada uno tiene su interruptor**, encendido de fábrica, en la página donde vive lo que avisa: Este teléfono (filtro y espacio), Apps, Llamadas y Seguridad.
 - **El Dynamic Header reserva el alto del más alto de los avisos de texto fijo** (los del teléfono y el de la llamada). Encontrado en el emulador: con solo el de silencio reservado, el de la llamada, de tres líneas, bajaba la grilla 90 px.
 - **Comprobado en emulador:** la llamada riesgosa y «OK»; la app peligrosa (la app vacía «GBWhatsApp»); el filtro quitado y devuelto con `cmd role`; el disco lleno a propósito y vaciado. La grilla no se movió en ningún caso. **Falta:** el de acceso especial (sale en el Xiaomi por Nova Launcher, que estaba bloqueado).
+
+## 2026-12-28 — La versión de producción del plan 024 pasa a ser la 0.29.0
+
+- **JC:** sube la 0.29.0 en vez de la 0.26.0, porque trae el Dynamic Header, que arregla Ayuda escondida en el Clásico (visto en un Xiaomi real).
+- **`changelogs/29.txt` resume todo desde la 0.3.0** (489 a 498 caracteres); `26.txt` vuelve a sus notas de la app de teléfono.
+- **AAB firmado y verificado,** con la misma clave de subida, fuera del repo.
+- **Capturas sacadas de nuevo** de la 0.29.0 en los tres idiomas: cambiaron el inicio y el aviso de batería, que ahora va en el Dynamic Header.
+

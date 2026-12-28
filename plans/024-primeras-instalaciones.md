@@ -24,7 +24,7 @@ Pasa `SCOPE.md`, porque la métrica principal son las instalaciones activas. No 
 
 ## Pasos
 
-1. **La versión de producción.** Con lo que hay en `main` (0.26.0 o la que siga), según `docs/PUBLISHING.md`. Antes, la prueba en el Android de JC (D7).
+1. **La versión de producción.** Con lo que hay en `main` (la 0.29.0), según `docs/PUBLISHING.md`. Antes, la prueba en el Android de JC (D7).
 2. **Capturas nuevas** en en-US y es-419, primero del aspecto Tonal profundo, y en pt-BR después. Solo lo que está en esa versión. Si se puede, un video de 30 segundos del emparejamiento con el QR.
 3. **Pegar la ficha** de `store-listing/`, revisada contra lo que trae la versión publicada.
 4. **Pedir códigos de promoción** en Play Console (unos 500 por trimestre).
@@ -37,9 +37,9 @@ Pasa `SCOPE.md`, porque la métrica principal son las instalaciones activas. No 
 
 | Paso | Estado | Dónde |
 | --- | --- | --- |
-| 1. Versión de producción | **0.26.0 (`versionCode` 26), AAB firmado y verificado.** Falta la prueba de JC y subirla **(JC)** | Notas en `fastlane/metadata/android/*/changelogs/26.txt`, que ahora resumen todo desde la 0.3.0 |
-| 2. Capturas | **Hechas en los tres idiomas**, de pantallas reales de la 0.26.0: inicio, aviso de llamada, app de control remoto, batería baja, «Necesito ayuda» y «¿Esto es una estafa?». Falta el video del QR. Se suben cuando la versión esté en producción **(JC)** | `fastlane/metadata/android/*/images/phoneScreenshots/1.png` … `6.png`, armadas con `design/brand/store/compose.py` |
-| 3. Ficha | **Revisada contra la 0.26.0:** suma la app de teléfono y aclara el número oculto. Falta pegarla **(JC)** | `store-listing/*/listing.md` |
+| 1. Versión de producción | **0.29.0 (`versionCode` 29), AAB firmado y verificado** (JC, 2026-12-28: en vez de la 0.26.0, porque trae el Dynamic Header, que arregla Ayuda escondida en un Xiaomi real). Falta la prueba de JC y subirla **(JC)** | Notas en `fastlane/metadata/android/*/changelogs/29.txt`, que resumen todo desde la 0.3.0 |
+| 2. Capturas | **Hechas en los tres idiomas**, de pantallas reales de la 0.29.0: inicio, aviso de llamada, app de control remoto, batería baja, «Necesito ayuda» y «¿Esto es una estafa?». Falta el video del QR. Se suben cuando la versión esté en producción **(JC)** | `fastlane/metadata/android/*/images/phoneScreenshots/1.png` … `6.png`, armadas con `design/brand/store/compose.py` |
+| 3. Ficha | **Revisada contra la 0.29.0:** suma la app de teléfono, aclara el número oculto y saca la ventana de entrega. Falta pegarla **(JC)** | `store-listing/*/listing.md` |
 | 4. Códigos de promoción | **(JC)** | Play Console |
 | 5. Post en inglés | **Borradores listos** (Show HN, Reddit), con huecos para JC y un enlace UTM por canal | `store-listing/en-US/posts.md` |
 | 6. Post en español | **Borrador listo** | `store-listing/es-419/posts.md` |
