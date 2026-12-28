@@ -1147,4 +1147,4 @@ Decisiones de JC, en la segunda ronda del party mode.
 - **No hay una ronda a mano con conocidos:** JC no tiene esa red y sus papás están lejos. Las primeras instalaciones salen de posts públicos (Show HN, Reddit, grupos de familias latinas en EE. UU.), con códigos de promoción a cambio de una opinión, nunca de una reseña.
 - **Se mide con enlaces UTM y Play Console**, sin tocar el código (regla 10).
 - **`foss` en IzzyOnDroid o F-Droid queda para después.**
-- **Pendiente de JC:** cómo se hace la prueba con sus papás a distancia antes de publicar (propuesta en el plan 024).
+- **La prueba antes de publicar es en el Android de JC**, con la lista del plan 024 e instalando desde la prueba interna de Play. La de sus papás, cuando se pueda, no frena la publicación. Reemplaza, para esta versión, «la probaron los papás de JC» de `ROADMAP.md`.

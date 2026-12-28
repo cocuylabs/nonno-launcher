@@ -20,10 +20,11 @@ Pasa `SCOPE.md`, porque la métrica principal son las instalaciones activas. No 
 | D4 | **Los códigos de promoción se dan a cambio de una opinión, nunca de una reseña.** Play prohíbe las reseñas a cambio de algo | Política de Play |
 | D5 | **Se mide con enlaces UTM** (`utm_source`, `utm_campaign`) en los enlaces a Play, y se mira la adquisición en Play Console. Nada cambia en el código (regla 10) | Propuesta aceptada con D1 |
 | D6 | **`foss` en IzzyOnDroid o F-Droid queda para después:** no suma a la métrica, y la verificación de desarrollador de enero de 2027 lo complica | Propuesta aceptada con D1 |
+| D7 | **La prueba antes de publicar es en el Android de JC**, con la lista de «Prueba en el teléfono de JC». La de sus papás, cuando se pueda, no frena la publicación | JC, 2026-12-28 |
 
 ## Pasos
 
-1. **La versión de producción.** Con lo que hay en `main` (0.26.0 o la que siga), según `docs/PUBLISHING.md`. Antes, la prueba a distancia con los papás de JC (ver «Abierto»).
+1. **La versión de producción.** Con lo que hay en `main` (0.26.0 o la que siga), según `docs/PUBLISHING.md`. Antes, la prueba en el Android de JC (D7).
 2. **Capturas nuevas** en en-US y es-419, primero del aspecto Tonal profundo, y en pt-BR después. Solo lo que está en esa versión. Si se puede, un video de 30 segundos del emparejamiento con el QR.
 3. **Pegar la ficha** de `store-listing/`, revisada contra lo que trae la versión publicada.
 4. **Pedir códigos de promoción** en Play Console (unos 500 por trimestre).
@@ -31,6 +32,22 @@ Pasa `SCOPE.md`, porque la métrica principal son las instalaciones activas. No 
 6. **El post, en español:** grupos de familias latinas en EE. UU., con la misma historia, en la voz de `docs/VOICE.md`.
 7. **La web del plan 023** como destino de los posts, si está lista. No bloquea el paso 5: el post puede apuntar a Play y a GitHub.
 8. **Lo que cuenten los primeros usuarios** entra en la versión siguiente, como pide `SCOPE.md` → Lo primero.
+
+## Prueba en el teléfono de JC
+
+Se instala desde la prueba interna de Play (el mismo AAB que va a producción), no con un APK de debug.
+
+1. Nonno como inicio. Atrás en el inicio no hace nada, y el botón de inicio de Android vuelve a la grilla.
+2. Elegir el PIN; entrar a Ajustes; un PIN equivocado no entra.
+3. El botón de emergencia abre el marcador con el número. **No se llama a emergencias.**
+4. Una llamada desde otro teléfono con un número desconocido: suena y sale el aviso.
+5. Silenciar ese número a mano: la próxima llamada no suena y queda en el registro de llamadas.
+6. «Necesito ayuda» llama al familiar con un toque (con un familiar emparejado, si hay un segundo teléfono).
+7. Instalar una app desde Play: queda fuera del inicio hasta permitirla en Opciones.
+8. La ventana de entrega de 1 hora, y terminarla antes con el PIN.
+9. Texto del teléfono al máximo y modo oscuro: nada cortado ni con «…» en el inicio ni en Ajustes.
+10. Reiniciar el teléfono: Nonno vuelve como inicio, y un recordatorio de medicamento puesto antes sigue en pie.
+11. Si se enciende Nonno como app de teléfono (003): contestar y colgar sin deslizar.
 
 ## Reglas en riesgo
 
@@ -49,5 +66,5 @@ Pasa `SCOPE.md`, porque la métrica principal son las instalaciones activas. No 
 
 ## Abierto
 
-- **La prueba con los papás de JC, a distancia.** El `ROADMAP` pide que la prueben antes de publicar, pero están lejos. Propuesta: agregar sus cuentas a la prueba interna de Play («Nonno - prueba interna»), que instalen desde ahí y hacer la prueba por videollamada de WhatsApp, con una lista corta (llamar, «Necesito ayuda», una llamada de un número desconocido, emparejar). JC decide.
+- La prueba con los papás de JC, cuando se pueda (por ejemplo, con la prueba interna de Play y una videollamada). Lo que encuentren entra en la versión siguiente.
 - La fecha del post: después de que la versión de producción pase la revisión de Play.
