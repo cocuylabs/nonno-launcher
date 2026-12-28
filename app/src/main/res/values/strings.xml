@@ -461,6 +461,9 @@
     <string name="apps_remote_title">%1$s can let someone control your phone</string>
     <string name="apps_remote_warning">This app can let another person control your phone. If someone who is not your family asked you to install it, it is a scam. Hang up and call your family.</string>
     <string name="apps_remote_tell_body">A remote-control app was installed: %1$s. It came from %2$s. Someone could control my phone with it. Please call me.</string>
+    <string name="apps_copy_title">%1$s is not the real WhatsApp</string>
+    <string name="apps_copy_warning">Apps like this are used in scams. They can steal your data, and WhatsApp can block the account. If someone asked you to install it, call your family.</string>
+    <string name="apps_copy_tell_body">An app that copies WhatsApp was installed: %1$s. It came from %2$s. Please call me.</string>
     <string name="options_group_safety">Phone safety</string>
     <string name="options_sum_safety_ok">No app with special access to review</string>
     <plurals name="options_sum_safety_look">

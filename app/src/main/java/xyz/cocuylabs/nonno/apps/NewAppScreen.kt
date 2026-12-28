@@ -147,9 +147,8 @@ private fun NewAppDetail(
     val record = pairing.record()
     val helper = record?.takeIf { it.role == PhoneRole.HOME }?.helperE164
     val canUseCode = pinStore.hasPin() || record != null
-    val remote = RemoteControlApps.matches(packageName)
-    val tell =
-        stringResource(if (remote) R.string.apps_remote_tell_body else R.string.apps_tell_body, label, origin)
+    val warning = AppWarning.of(packageName, label)
+    val tell = stringResource(warning?.tellBody ?: R.string.apps_tell_body, label, origin)
     val allowEnabled = canUseCode && !locked
     val handleAllow = {
         val fresh = store.gate()
@@ -172,8 +171,8 @@ private fun NewAppDetail(
         modifier = modifier,
         onBack = onBack,
         bottom = {
-            // For a remote-control app, removing is the safe default; allowing stays possible below.
-            if (remote) {
+            // For an app with a danger note, removing is the safe default; allowing stays possible below.
+            if (warning != null) {
                 WideButton(stringResource(R.string.apps_remove), onClick = handleRemove, danger = true)
             } else {
                 WideButton(stringResource(R.string.apps_allow), onClick = handleAllow, enabled = allowEnabled)
@@ -195,10 +194,10 @@ private fun NewAppDetail(
                 )
             }
         }
-        if (remote) {
+        if (warning != null) {
             DangerNote(
-                text = stringResource(R.string.apps_remote_warning),
-                title = stringResource(R.string.apps_remote_title, label),
+                text = stringResource(warning.body),
+                title = stringResource(warning.title, label),
                 size = NoteSize.LARGE,
             )
         }
@@ -206,7 +205,7 @@ private fun NewAppDetail(
             explanation = stringResource(R.string.apps_note_body),
             limit = stringResource(R.string.apps_detail_limit),
         )
-        if (!remote) {
+        if (warning == null) {
             WideButton(stringResource(R.string.apps_remove), onClick = handleRemove, filled = false, danger = true)
         }
         if (helper != null) {
@@ -257,7 +256,7 @@ private fun NewAppDetail(
                     color = MaterialTheme.colorScheme.error,
                 )
             }
-            if (remote) {
+            if (warning != null) {
                 WideButton(
                     stringResource(R.string.apps_allow),
                     onClick = handleAllow,

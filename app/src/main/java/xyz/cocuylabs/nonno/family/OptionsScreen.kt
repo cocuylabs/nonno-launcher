@@ -71,8 +71,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.AppWarning
 import xyz.cocuylabs.nonno.apps.CarefulApp
-import xyz.cocuylabs.nonno.apps.RemoteControlApps
 import xyz.cocuylabs.nonno.checkin.CheckInRules
 import xyz.cocuylabs.nonno.checkin.CheckInState
 import xyz.cocuylabs.nonno.home.ClassicFit
@@ -708,8 +708,8 @@ internal fun OptionsScreen(
                                     )
                                     pendingApps.forEach { (packageName, label) ->
                                         Text(label, style = MaterialTheme.typography.titleLarge)
-                                        if (RemoteControlApps.matches(packageName)) {
-                                            DangerNote(stringResource(R.string.apps_remote_title, label))
+                                        AppWarning.of(packageName, label)?.let { warning ->
+                                            DangerNote(stringResource(warning.title, label))
                                         }
                                         ActionRow(stringResource(R.string.apps_allow)) { onApproveApp(packageName) }
                                         DangerAction(

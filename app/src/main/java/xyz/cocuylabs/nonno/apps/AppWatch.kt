@@ -44,14 +44,14 @@ internal class AppWatch(
             if (counted.isFailure) Log.i("NonnoAppWatch", "weekly count was not saved")
         }
         if (announce && arrived.isNotEmpty()) {
-            val remote = arrived.firstOrNull(RemoteControlApps::matches)
-            val name =
-                directory.describe(remote ?: arrived.first())?.label ?: context.getString(R.string.apps_unknown_name)
+            val labels = arrived.associateWith { directory.describe(it)?.label }
+            val warned = arrived.firstNotNullOfOrNull { app -> AppWarning.of(app, labels[app])?.let { app to it } }
+            val name = labels[warned?.first ?: arrived.first()] ?: context.getString(R.string.apps_unknown_name)
             val title: String
             val text: String
-            if (remote != null) {
-                title = context.getString(R.string.apps_remote_title, name)
-                text = context.getString(R.string.apps_remote_warning)
+            if (warned != null) {
+                title = context.getString(warned.second.title, name)
+                text = context.getString(warned.second.body)
             } else if (arrived.size == 1) {
                 title = context.getString(R.string.apps_notice_title_one, name)
                 text = context.getString(R.string.apps_notice_one)
