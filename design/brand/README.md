@@ -43,7 +43,7 @@ Archivos finales en `store/`:
 - `phone-1.png` … `phone-4.png` — capturas de teléfono 1080 × 1920, en este orden: inicio básico, aviso de Play Store, aviso de llamada, enviar mensaje.
 - El ícono de la ficha está en `store-listing/play-icon-512.png`.
 
-Copias para fastlane en `fastlane/metadata/android/{en-US,es-419,pt-BR}/images/` (`icon.png`, `featureGraphic.png`, `phoneScreenshots/1.png` … `5.png`). Desde 0.2.0 las capturas son por idioma y salen de pantallas reales de la app en un emulador (inicio, aviso de Google Play, aviso de llamada, enviar mensaje, app de control remoto), armadas con `store/compose.py`. Los `phone-*.png` de esta carpeta son los originales del diseño (solo en español). Subir solo imágenes:
+Copias para fastlane en `fastlane/metadata/android/{en-US,es-419,pt-BR}/images/` (`icon.png`, `featureGraphic.png`, `phoneScreenshots/1.png` … `6.png`). Las capturas son por idioma y salen de pantallas reales de la 0.26.0 en un emulador, con el aspecto Tonal profundo: inicio, aviso de llamada, app de control remoto, batería baja en el inicio, «Necesito ayuda» y «¿Esto es una estafa?». Las arma `store/compose.py`. Los números son ficticios (+44 20 7946 0958, del rango de Ofcom para ficción; el familiar, +1 650-555-0100) y la app de control remoto es una app vacía hecha en local, «Remote Help», con el paquete de AnyDesk, así no aparece ninguna marca real. Los `phone-*.png` de esta carpeta son los originales del diseño (solo en español). Subir solo imágenes:
 `fastlane supply --skip_upload_apk --skip_upload_aab --skip_upload_metadata --skip_upload_changelogs --package_name xyz.cocuylabs.nonno --json_key <clave.json>`.
 La clave de la cuenta de servicio la crea el dueño de la cuenta y nunca entra al repo (`.gitignore`).
 

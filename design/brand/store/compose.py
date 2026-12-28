@@ -2,9 +2,9 @@
 Builds the Play phone screenshots (1080 x 1920): headline, navy phone frame, real screen.
 
 Usage: python3 compose.py <locale> <raw dir> <out dir>
-<raw dir> holds emulator captures (1080 x 2400): home.png, play.png, send.png,
-remote.png, shade.png (notification shade with Nonno's call warning expanded) and
-card.txt (that card's bounds as "x1 y1 x2 y2"). Needs Pillow.
+<raw dir> holds emulator captures (1080 x 2400): home.png, shade.png (notification shade
+with Nonno's call warning expanded), card.txt (that card's bounds as "x1 y1 x2 y2"),
+remote.png, status.png (a home notice), sos.png and scam.png. Needs Pillow.
 """
 
 import sys
@@ -21,20 +21,23 @@ STATUS_BAR = 130  # the raw status bar shows debug icons; the originals had none
 
 HEADLINES = {
     'en-US': ['Big buttons. Only what your helper chose.',
-              'Before Google Play opens, a clear warning.',
-              'Warns about numbers you don\'t know. The call still rings.',
-              'Nothing leaves the phone until you press Send.',
-              'Nonno warns when a remote-control app is installed.'],
+              'Warns about calls with signs of a scam. The call still rings.',
+              'Nonno warns when a remote-control app is installed.',
+              'Says what is wrong with the phone, in plain words.',
+              '“I need help” calls your helper with one tap.',
+              'Not sure? A few questions to stop and think.'],
     'es-419': ['Botones grandes. Solo lo que tu familiar eligió.',
-               'Antes de abrir Google Play, un aviso claro.',
-               'Avisa si no conoces el número. La llamada sigue sonando.',
-               'Nada sale del teléfono hasta que pulsas Enviar.',
-               'Si se instala una app de control remoto, Nonno avisa.'],
+               'Avisa si una llamada tiene señales de estafa. La llamada sigue sonando.',
+               'Si se instala una app de control remoto, Nonno avisa.',
+               'Dice qué le pasa al teléfono, con palabras simples.',
+               '«Necesito ayuda» llama a tu familiar con un toque.',
+               '¿Tienes dudas? Unas preguntas para pensarlo con calma.'],
     'pt-BR': ['Botões grandes. Só o que seu familiar escolheu.',
-              'Antes de abrir o Google Play, um aviso claro.',
-              'Avisa se você não conhece o número. A ligação continua tocando.',
-              'Nada sai do telefone até você tocar em Enviar.',
-              'O Nonno avisa quando um app de controle remoto é instalado.'],
+              'Avisa se uma ligação tem sinais de golpe. A ligação continua tocando.',
+              'O Nonno avisa quando um app de controle remoto é instalado.',
+              'Diz o que está errado com o telefone, em palavras simples.',
+              '«Preciso de ajuda» liga para seu familiar com um toque.',
+              'Em dúvida? Algumas perguntas para pensar com calma.'],
 }
 
 def font(size):
@@ -101,7 +104,6 @@ if __name__ == '__main__':
     shade = Image.open(f'{raw}/shade.png').convert('RGB')
     x1, y1, x2, y2 = map(int, open(f'{raw}/card.txt').read().split())
     card = shade.crop((x1, y1, x2, y2))
-    shots = [home, Image.open(f'{raw}/play.png').convert('RGB'), home,
-             Image.open(f'{raw}/send.png').convert('RGB'), Image.open(f'{raw}/remote.png').convert('RGB')]
+    shots = [home, home] + [Image.open(f'{raw}/{name}.png').convert('RGB') for name in ('remote', 'status', 'sos', 'scam')]
     for i, s in enumerate(shots):
-        compose(locale, i, s, card if i == 2 else None).save(f'{out}/{i + 1}.png', optimize=True)
+        compose(locale, i, s, card if i == 1 else None).save(f'{out}/{i + 1}.png', optimize=True)
