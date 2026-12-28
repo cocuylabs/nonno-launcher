@@ -1185,7 +1185,7 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **El teléfono casi lleno** (11): menos de 1 GB o del 5 % libre (`StorageSnapshot.almostFull`), con «Ver el espacio».
 - **Cada uno tiene su interruptor**, encendido de fábrica, en la página donde vive lo que avisa: Este teléfono (filtro y espacio), Apps, Llamadas y Seguridad.
 - **El Dynamic Header reserva el alto del más alto de los avisos de texto fijo** (los del teléfono y el de la llamada). Encontrado en el emulador: con solo el de silencio reservado, el de la llamada, de tres líneas, bajaba la grilla 90 px.
-- **Comprobado en emulador:** la llamada riesgosa y «OK»; la app peligrosa (la app vacía «GBWhatsApp»); el filtro quitado y devuelto con `cmd role`; el disco lleno a propósito y vaciado. La grilla no se movió en ningún caso. **Falta:** el de acceso especial (sale en el Xiaomi por Nova Launcher, que estaba bloqueado).
+- **Comprobado en emulador:** la llamada riesgosa y «OK»; la app peligrosa (la app vacía «GBWhatsApp»); el filtro quitado y devuelto con `cmd role`; el disco lleno a propósito y vaciado. La grilla no se movió en ningún caso. **Comprobado en un Xiaomi real (Android 13, MIUI, inicio Clásico):** con el aviso de silencio se ven los 8 botones, también Ayuda; «Activar el sonido» abre el panel de volumen de MIUI (MIUI no deja que Nonno lo active solo), y al subir el tono el aviso se va; aparece el de acceso especial (Nova Launcher), «Ver» abre la explicación y «Cerrar» lo deja visto. La grilla queda en el mismo lugar con los tres estados.
 
 ## 2026-12-28 — La versión de producción del plan 024 pasa a ser la 0.29.0
 
