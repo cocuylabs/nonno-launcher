@@ -1,8 +1,10 @@
 package xyz.cocuylabs.nonno.phone
 
+import android.content.Context
 import android.os.Build
 import android.telecom.Call
 import android.telecom.CallAudioState
+import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.telecom.TelecomManager
 import android.telecom.VideoProfile
@@ -19,6 +21,9 @@ internal data class CallView(
     val hidden: Boolean,
     val connectedAtMillis: Long,
     val incoming: Boolean,
+    /** How it ended, once it has; a call the person made that never went out stays on screen (see [CallEnd]). */
+    val end: CallEnd = CallEnd.NORMAL,
+    val endedAtMillis: Long = 0L,
 )
 
 internal enum class CallPhase { RINGING, DIALING, ACTIVE, HOLDING, ENDED }
@@ -40,6 +45,7 @@ internal object CallBook {
     private val incoming = mutableSetOf<Call>()
     private val _current = MutableStateFlow<CallView?>(null)
     private val _audio = MutableStateFlow(CallAudio())
+    private val _screenShown = MutableStateFlow(false)
 
     // Weak: Telecom owns the service's life; Nonno only borrows it for the speaker and the microphone.
     private var service: WeakReference<InCallService>? = null
@@ -47,6 +53,13 @@ internal object CallBook {
     /** The call to show: a ringing one first, then the one in progress. Null when there is none. */
     val current: StateFlow<CallView?> = _current.asStateFlow()
     val audio: StateFlow<CallAudio> = _audio.asStateFlow()
+
+    /** Nonno's call screen is in front: the ringing notification then stays quiet instead of covering it. */
+    val screenShown: StateFlow<Boolean> = _screenShown.asStateFlow()
+
+    fun screenShown(shown: Boolean) {
+        _screenShown.value = shown
+    }
 
     private val callback =
         object : Call.Callback() {
@@ -78,10 +91,26 @@ internal object CallBook {
     }
 
     fun remove(call: Call) {
+        val last = runCatching { view(call) }.getOrNull()
         call.unregisterCallback(callback)
         calls -= call
         incoming -= call
         refresh()
+        // Android forgets a call once it ends; the screen keeps the last one so it can say how it ended.
+        if (_current.value == null && last != null) {
+            _current.value = last.copy(phase = CallPhase.ENDED, endedAtMillis = System.currentTimeMillis())
+        }
+    }
+
+    /** The call screen closed: nothing to show until the next call. */
+    fun forgetEnded() {
+        if (_current.value?.phase == CallPhase.ENDED) _current.value = null
+    }
+
+    /** «Volver a llamar» after a call that did not go out. False when Android refused it. */
+    fun redial(context: Context): Boolean {
+        val number = _current.value?.number ?: return false
+        return DialerRole.place(context, number)
     }
 
     fun audioChanged(
@@ -135,12 +164,23 @@ internal object CallBook {
         val hidden =
             details.handlePresentation != TelecomManager.PRESENTATION_ALLOWED ||
                 details.handle?.schemeSpecificPart.isNullOrBlank()
+        val phase = phaseOf(call)
         return CallView(
-            phase = phaseOf(call),
+            phase = phase,
             number = if (hidden) null else details.handle?.schemeSpecificPart,
             hidden = hidden,
             connectedAtMillis = details.connectTimeMillis,
             incoming = call in incoming,
+            end =
+                if (phase == CallPhase.ENDED) {
+                    CallEnds.of(
+                        details.disconnectCause?.code ?: DisconnectCause.UNKNOWN,
+                        outgoing = call !in incoming,
+                        connected = details.connectTimeMillis > 0L,
+                    )
+                } else {
+                    CallEnd.NORMAL
+                },
         )
     }
 

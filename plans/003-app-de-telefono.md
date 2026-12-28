@@ -112,3 +112,16 @@ Nonno como app de teléfono en un Xiaomi (Android 13, MIUI), con llamadas reales
 4. En modo oscuro, los botones quedan en tonos pastel, sin jerarquía; «Colgar» no se impone.
 5. Cuando una llamada no sale (la saliente se cortó con un error de la red), la pantalla se cierra sin decir nada. Debería decir que no salió y ofrecer volver a llamar.
 
+## Rediseño (2026-12-28, después de la prueba en el Xiaomi)
+
+Diseño en el kit (`S-CALL`, `S-DIALER`), revisado por JC; después en el código.
+
+- **Una columna que llena la pantalla:** el estado arriba en una línea, la persona en el medio (círculo con la inicial, o el teléfono para un número; el nombre grande; el número de un contacto debajo), las acciones fijas abajo.
+- **Contestar, Colgar y Llamar** en verde y rojo profundos con letra crema en los dos temas, con su ícono, alto 96 (`CallButton`, `Measure.callButton`). Los pasteles del tema oscuro se veían apagados.
+- **Controles en filas iguales** (`CallControl`): ícono, qué es, y debajo cómo está, dicho en positivo: Altavoz · Apagado/Encendido, Mi voz · Se oye/No se oye (en rojo, micrófono tachado), Teclado · Mostrar/Ocultar. Antes, «Silenciar mi voz · Apagado» era una doble negación. Van con la persona en la zona que se desplaza; solo «Colgar» queda fijo abajo, así la letra grande nunca lo empuja.
+- **Cómo terminó una llamada saliente** (`CallEnds`, con pruebas): no contestaron (ocupado o sin respuesta) o no salió (error de la red, sin saldo). La pantalla se queda con «Volver a llamar» y «Volver al inicio»; las demás se cierran solas con la duración.
+- **La notificación que suena** pasa al canal tranquilo mientras la pantalla de Nonno está a la vista: ya no la tapa.
+- **El botón Teléfono del inicio** dibuja el teléfono cuando la app de teléfono es Nonno.
+- **Marcador:** el número en su caja, teclas de 72 en tono elevado, «Llamar» en el verde de Contestar (gris hasta que el número se puede llamar).
+
+**Comprobado en emulador:** suena sin banner encima; contestar; altavoz y «Mi voz · No se oye»; saliente desde el marcador; colgar muestra «Duró 0:27» y se cierra. **Falta en el Xiaomi:** «La llamada no salió» (allí la saliente se corta por la red) y verlo en el tema oscuro real.

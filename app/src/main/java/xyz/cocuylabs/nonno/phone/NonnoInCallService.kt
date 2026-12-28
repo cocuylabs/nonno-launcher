@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
 
@@ -24,22 +25,24 @@ class NonnoInCallService : InCallService() {
         super.onCreate()
         CallBook.attach(this)
         scope.launch {
-            CallBook.current.distinctUntilChangedBy { it?.phase to it?.number }.collect { view ->
-                val shown = runCatching { CallNotifications.update(this@NonnoInCallService, view) }
-                if (shown.isFailure) {
-                    Log.i(
-                        TAG,
-                        "call notification failed: ${shown.exceptionOrNull()?.javaClass?.simpleName}",
-                    )
+            combine(CallBook.current, CallBook.screenShown) { view, screen -> view to screen }
+                .distinctUntilChangedBy { (view, screen) -> Triple(view?.phase, view?.number, screen) }
+                .collect { (view, screen) ->
+                    val shown = runCatching { CallNotifications.update(this@NonnoInCallService, view, screen) }
+                    if (shown.isFailure) {
+                        Log.i(
+                            TAG,
+                            "call notification failed: ${shown.exceptionOrNull()?.javaClass?.simpleName}",
+                        )
+                    }
                 }
-            }
         }
     }
 
     override fun onDestroy() {
         scope.cancel()
         CallBook.detach(this)
-        val cleared = runCatching { CallNotifications.update(this, null) }
+        val cleared = runCatching { CallNotifications.update(this, null, screenShown = false) }
         if (cleared.isFailure) Log.i(TAG, "call notification stayed")
         super.onDestroy()
     }

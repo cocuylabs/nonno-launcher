@@ -29,9 +29,14 @@ internal object CallNotifications {
     private const val CHANNEL_ONGOING = "calls_ongoing"
     private const val ID = 3001
 
+    /**
+     * [screenShown]: Nonno's call screen is in front. A ringing call then goes on the quiet channel, so Android does
+     * not drop its banner over «Te están llamando» and the caller's name (seen on a Xiaomi in use, 2026-12-28).
+     */
     fun update(
         context: Context,
         view: CallView?,
+        screenShown: Boolean,
     ) {
         val manager = NotificationManagerCompat.from(context)
         if (view == null || view.phase == CallPhase.ENDED) {
@@ -40,6 +45,8 @@ internal object CallNotifications {
         }
         if (!allowed(context)) return
         ensureChannels(context)
+        // Moving a ringing call to the quiet channel: the old banner goes first, or Android may keep it up.
+        if (view.phase == CallPhase.RINGING && screenShown) manager.cancel(ID)
         val caller =
             Person
                 .Builder()
@@ -50,7 +57,7 @@ internal object CallNotifications {
         val notification =
             if (view.phase == CallPhase.RINGING) {
                 NotificationCompat
-                    .Builder(context, CHANNEL_RINGING)
+                    .Builder(context, if (screenShown) CHANNEL_ONGOING else CHANNEL_RINGING)
                     .setSmallIcon(R.drawable.ic_stat_nonno)
                     .setContentTitle(caller.name)
                     .setContentText(context.getString(R.string.call_incoming))
@@ -58,7 +65,7 @@ internal object CallNotifications {
                     .setPriority(NotificationCompat.PRIORITY_MAX)
                     .setOngoing(true)
                     .setContentIntent(open)
-                    .setFullScreenIntent(open, true)
+                    .apply { if (!screenShown) setFullScreenIntent(open, true) }
                     .setStyle(
                         NotificationCompat.CallStyle.forIncomingCall(
                             caller,

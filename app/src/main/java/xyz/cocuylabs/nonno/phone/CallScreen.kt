@@ -1,11 +1,17 @@
 package xyz.cocuylabs.nonno.phone
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +24,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -32,24 +39,31 @@ import xyz.cocuylabs.nonno.callscreening.RiskLevel
 import xyz.cocuylabs.nonno.family.ContactBook
 import xyz.cocuylabs.nonno.family.ContactMatch
 import xyz.cocuylabs.nonno.family.HelperNumbers
+import xyz.cocuylabs.nonno.ui.CallButton
+import xyz.cocuylabs.nonno.ui.CallControl
+import xyz.cocuylabs.nonno.ui.CallPerson
 import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
-import xyz.cocuylabs.nonno.ui.NonnoForm
+import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.WideButton
+import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
 import xyz.cocuylabs.nonno.ui.theme.Space
 
 /**
- * Plan 003: who is calling in large type, the filter's warning when there is one, and big buttons with words
- * (rule 12): «Contestar» and «Colgar» while it rings; speaker, microphone, keypad and «Colgar» during the call.
+ * Plan 003, redesigned after the Xiaomi test: the state in one line at the top, who is on the line in the middle,
+ * and the actions fixed at the bottom. «Contestar» and «Colgar» are the largest buttons in Nonno (rule 12); during
+ * the call only «Colgar» is fixed, so large text can scroll the rest and never push it away. A call the person
+ * made that did not go out stays on screen with «Volver a llamar».
  */
 @Composable
 internal fun CallScreen(
     call: CallView?,
+    onRedial: () -> Unit,
+    onHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val audio by CallBook.audio.collectAsState()
     val number = call?.number
     val contact by produceState<ContactMatch>(ContactMatch.Unknown, number) {
         value =
@@ -61,88 +75,225 @@ internal fun CallScreen(
                 }
             }
     }
-    // Only for a call that came in: a call the person makes was never screened.
+    val saved = (contact as? ContactMatch.Named)?.name
+    val name = saved ?: number?.let { HelperNumbers.display(it) } ?: stringResource(R.string.call_hidden_number)
+    // A saved contact shows its number under the name; an unsaved one is the number itself, and the filter's note
+    // already says it is not saved.
+    val detail = if (saved != null && number != null) HelperNumbers.display(number) else null
+    when {
+        call == null || call.phase == CallPhase.ENDED -> Ended(call, name, detail, onRedial, onHome, modifier)
+        call.phase == CallPhase.RINGING -> Ringing(call, name, detail, modifier)
+        else -> InCall(call, name, detail, warnedAlready = saved != null, modifier = modifier)
+    }
+}
+
+@Composable
+private fun CallFrame(
+    status: String,
+    modifier: Modifier = Modifier,
+    bottom: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier =
+            modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .safeDrawingPadding()
+                .padding(horizontal = Space.lg, vertical = Space.md),
+        verticalArrangement = Arrangement.spacedBy(Space.md),
+    ) {
+        Text(
+            status,
+            style = NonnoType.label,
+            color = LocalNonnoSurfaces.current.accent,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        // Centered while it fits; with large text it scrolls from the top instead of being cut.
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = maxHeight),
+                verticalArrangement = Arrangement.spacedBy(Space.lg, Alignment.CenterVertically),
+                content = content,
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(Space.lg), content = bottom)
+    }
+}
+
+/** Answer above, hang up below, apart, so a shaky tap does not hit the wrong one. */
+@Composable
+private fun Ringing(
+    call: CallView,
+    name: String,
+    detail: String?,
+    modifier: Modifier,
+) {
+    CallFrame(
+        stringResource(R.string.call_incoming),
+        modifier,
+        bottom = {
+            CallButton(stringResource(R.string.call_answer), R.drawable.ic_call_phone, answer = true, CallBook::answer)
+            CallButton(stringResource(R.string.call_hang_up), R.drawable.ic_call_end, answer = false, CallBook::decline)
+        },
+    ) {
+        CallPerson(name, detail)
+        riskNote(call)
+    }
+}
+
+/** The filter's warning, for a call that came in only; a hidden number gets its own sentence. */
+@Composable
+private fun riskNote(call: CallView): Boolean {
     val risk =
-        remember(number, call?.incoming) {
-            number?.takeIf { call.incoming }?.let {
+        remember(call.number, call.incoming) {
+            call.number?.takeIf { call.incoming }?.let {
                 LastScreened.get(it.filter(Char::isDigit), System.currentTimeMillis())
             }
         }
-    val ringing = call?.phase == CallPhase.RINGING
-    val live = call != null && call.phase != CallPhase.ENDED
-    // «Colgar», and «Contestar» while it rings, stay fixed at the bottom: never scrolled away by the keypad.
-    NonnoForm(
-        modifier = modifier,
+    return when {
+        call.hidden -> {
+            DisclaimerNote(stringResource(R.string.call_hidden_warning))
+            true
+        }
+
+        risk != null && risk.warns && risk.level == RiskLevel.RED -> {
+            DangerNote(
+                stringResource(CallWarningNotifier.messageRes(risk)),
+                title = stringResource(CallWarningNotifier.titleRes(risk)),
+            )
+            true
+        }
+
+        risk != null && risk.warns && risk.level != RiskLevel.GREEN -> {
+            DisclaimerNote(
+                stringResource(CallWarningNotifier.messageRes(risk)),
+                title = stringResource(CallWarningNotifier.titleRes(risk)),
+            )
+            true
+        }
+
+        else -> {
+            false
+        }
+    }
+}
+
+@Composable
+private fun InCall(
+    call: CallView,
+    name: String,
+    detail: String?,
+    warnedAlready: Boolean,
+    modifier: Modifier,
+) {
+    val audio by CallBook.audio.collectAsState()
+    var keypad by rememberSaveable { mutableStateOf(false) }
+    CallFrame(
+        phaseText(call),
+        modifier,
         bottom = {
-            if (ringing) {
-                Ringing()
-            } else if (live) {
-                WideButton(stringResource(R.string.call_hang_up), CallBook::hangUp, danger = true)
-            }
+            CallButton(stringResource(R.string.call_hang_up), R.drawable.ic_call_end, answer = false, CallBook::hangUp)
         },
     ) {
-        if (call == null || call.phase == CallPhase.ENDED) {
+        if (keypad) {
             Text(
-                stringResource(R.string.call_ended),
+                name,
                 style = NonnoType.title,
+                color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            return@NonnoForm
+            Keypad(onKey = CallBook::tone)
+        } else {
+            CallPerson(name, detail)
+            val warned = riskNote(call)
+            if (!warned && !warnedAlready) DisclaimerNote(stringResource(R.string.call_no_codes))
         }
-        Text(
-            phaseText(call),
-            style = NonnoType.label,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            (contact as? ContactMatch.Named)?.name
-                ?: number?.let { HelperNumbers.display(it) }
-                ?: stringResource(R.string.call_hidden_number),
-            style = NonnoType.title,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        val warned = call.hidden || (risk != null && risk.warns && risk.level != RiskLevel.GREEN)
-        when {
-            call.hidden -> {
-                DisclaimerNote(stringResource(R.string.call_hidden_warning))
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+            CallControl(
+                R.drawable.ic_call_speaker,
+                stringResource(R.string.call_speaker),
+                stringResource(if (audio.speaker) R.string.call_state_on else R.string.call_state_off),
+                on = audio.speaker,
+                onClick = { CallBook.setSpeaker(!audio.speaker) },
+            )
+            CallControl(
+                if (audio.muted) R.drawable.ic_call_mic_off else R.drawable.ic_call_mic,
+                stringResource(R.string.call_my_voice),
+                stringResource(if (audio.muted) R.string.call_voice_muted else R.string.call_voice_heard),
+                on = false,
+                alert = audio.muted,
+                onClick = { CallBook.setMuted(!audio.muted) },
+            )
+            CallControl(
+                R.drawable.ic_call_dialpad,
+                stringResource(R.string.call_keypad),
+                stringResource(if (keypad) R.string.call_keypad_hide else R.string.call_keypad_show),
+                on = keypad,
+                onClick = { keypad = !keypad },
+            )
+        }
+    }
+}
 
-            risk != null && risk.warns && risk.level == RiskLevel.RED -> {
-                DangerNote(
-                    stringResource(CallWarningNotifier.messageRes(risk)),
-                    title = stringResource(CallWarningNotifier.titleRes(risk)),
+@Composable
+private fun Ended(
+    call: CallView?,
+    name: String,
+    detail: String?,
+    onRedial: () -> Unit,
+    onHome: () -> Unit,
+    modifier: Modifier,
+) {
+    val end = call?.end ?: CallEnd.NORMAL
+    if (call == null || end == CallEnd.NORMAL) {
+        val lasted =
+            call
+                ?.takeIf { it.connectedAtMillis > 0L && it.endedAtMillis > it.connectedAtMillis }
+                ?.let { CallClock.format((it.endedAtMillis - it.connectedAtMillis) / MILLIS_PER_SECOND) }
+        CallFrame(
+            stringResource(R.string.call_ended),
+            modifier,
+            bottom = {
+                Text(
+                    stringResource(R.string.call_closes_soon),
+                    style = NonnoType.help,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
                 )
-            }
-
-            risk != null && risk.warns && risk.level != RiskLevel.GREEN -> {
-                DisclaimerNote(
-                    stringResource(CallWarningNotifier.messageRes(risk)),
-                    title = stringResource(CallWarningNotifier.titleRes(risk)),
-                )
-            }
+            },
+        ) {
+            if (call != null) CallPerson(name, lasted?.let { stringResource(R.string.call_lasted, it) } ?: detail)
         }
-        if (!ringing && !warned && contact !is ContactMatch.Named) {
-            DisclaimerNote(stringResource(R.string.call_no_codes))
-        }
-        if (!ringing) {
-            Spacer(Modifier.height(Space.md))
-            InCall(audio)
-        }
+        return
+    }
+    val failed = end == CallEnd.FAILED
+    CallFrame(
+        stringResource(if (failed) R.string.call_failed_title else R.string.call_not_answered_title),
+        modifier,
+        bottom = {
+            CallButton(stringResource(R.string.call_again), R.drawable.ic_call_phone, answer = true, onRedial)
+            WideButton(stringResource(R.string.call_back_home), onHome, filled = false)
+        },
+    ) {
+        CallPerson(name, detail)
+        InfoNote(
+            explanation = stringResource(if (failed) R.string.call_failed_body else R.string.call_not_answered_body),
+        )
     }
 }
 
 @Composable
 private fun phaseText(call: CallView): String =
     when (call.phase) {
-        CallPhase.RINGING -> {
-            stringResource(R.string.call_incoming)
-        }
-
-        CallPhase.DIALING -> {
+        CallPhase.DIALING, CallPhase.RINGING -> {
             stringResource(R.string.call_dialing)
         }
 
@@ -162,42 +313,6 @@ private fun phaseText(call: CallView): String =
             stringResource(R.string.call_in_progress_for, CallClock.format(seconds))
         }
     }
-
-/** Answer above, hang up below, apart, so a shaky tap does not hit the wrong one. */
-@Composable
-private fun Ringing() {
-    Column(verticalArrangement = Arrangement.spacedBy(Space.xl)) {
-        WideButton(stringResource(R.string.call_answer), CallBook::answer, action = true)
-        WideButton(stringResource(R.string.call_hang_up), CallBook::decline, danger = true)
-    }
-}
-
-@Composable
-private fun InCall(audio: CallAudio) {
-    var keypad by rememberSaveable { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-            WideButton(
-                stringResource(if (audio.speaker) R.string.call_speaker_off else R.string.call_speaker_on),
-                { CallBook.setSpeaker(!audio.speaker) },
-                Modifier.weight(1f),
-                filled = audio.speaker,
-            )
-            WideButton(
-                stringResource(if (audio.muted) R.string.call_unmute else R.string.call_mute),
-                { CallBook.setMuted(!audio.muted) },
-                Modifier.weight(1f),
-                filled = audio.muted,
-            )
-        }
-        WideButton(
-            stringResource(if (keypad) R.string.call_keypad_hide else R.string.call_keypad),
-            { keypad = !keypad },
-            filled = false,
-        )
-        if (keypad) Keypad(onKey = CallBook::tone)
-    }
-}
 
 private const val TICK_MILLIS = 1000L
 private const val MILLIS_PER_SECOND = 1000L

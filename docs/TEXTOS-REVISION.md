@@ -880,3 +880,14 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `notice_storage_title` / `_status` / `_action`: El teléfono está casi lleno. / Quedan {n} GB libres. / Ver el espacio
 - `notice_see`: Ver
 - Interruptores y explicaciones: `notice_*_switch` y `notice_*_body` de los cinco.
+
+## App de teléfono, rediseño (2026-12-28)
+
+- `call_speaker` / `call_state_on` / `call_state_off`: Altavoz / Encendido / Apagado
+- `call_my_voice` / `call_voice_heard` / `call_voice_muted`: Mi voz / Se oye / No se oye
+- `call_keypad_show` / `call_keypad_hide`: Mostrar / Ocultar
+- `call_failed_title` / `_body`: La llamada no salió / Puede ser la señal o el saldo del teléfono. Prueba otra vez en un momento.
+- `call_not_answered_title` / `_body`: No contestaron / Puede que estén ocupados. Prueba otra vez en un rato.
+- `call_again` / `call_back_home`: Volver a llamar / Volver al inicio
+- `call_lasted` / `call_closes_soon`: Duró {tiempo} / Se cierra sola en un momento.
+- `dialer_hint`: Marca el número

@@ -42,6 +42,10 @@ object Measure {
 
     /** The family photo: a circle by the clock (F3) and the height of its frame on top (F2), plan 021. */
     val photoCircle = 120.dp
+
+    // The call screen (plan 003): the caller's initial, and Contestar and Colgar, the largest buttons in Nonno.
+    val callAvatar = 112.dp
+    val callButton = 96.dp
     val photoFrame = 220.dp
     val previewCell = 20.dp
 

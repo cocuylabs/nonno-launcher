@@ -515,14 +515,24 @@ private fun appCell(
     labelRes: Int,
     context: Context,
     onClick: () -> Unit,
-): HomeCell =
-    HomeCell(
+): HomeCell {
+    val packageName = remember(app) { HomeLogos.packageName(context, app) }
+    // With Nonno as the phone app (plan 003), the app behind Phone is Nonno itself: its shield would stand where the
+    // person looks for a phone, so the button draws the phone instead (seen on a Xiaomi, 2026-12-28).
+    val mark =
+        if (packageName == context.packageName) {
+            TileMark.Drawn(R.drawable.ic_call_phone)
+        } else {
+            TileMark.App(packageName)
+        }
+    return HomeCell(
         id,
         stringResource(labelRes),
         onClick,
-        TileMark.App(remember(app) { HomeLogos.packageName(context, app) }),
+        mark,
         if (app == HomeApp.PHONE) TileTone.ACTION else TileTone.NORMAL,
     )
+}
 
 @Composable
 private fun deliveryCell(

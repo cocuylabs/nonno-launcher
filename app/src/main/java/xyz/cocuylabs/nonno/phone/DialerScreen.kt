@@ -21,6 +21,9 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.Favorite
 import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.ui.ActionRow
+import xyz.cocuylabs.nonno.ui.CallButton
+import xyz.cocuylabs.nonno.ui.DialKey
+import xyz.cocuylabs.nonno.ui.DialedNumber
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.ScreenHeader
@@ -50,29 +53,22 @@ internal fun DialerScreen(
     NonnoScreen(modifier, onBack = onBack) {
         ScreenHeader(stringResource(R.string.dialer_title))
         val shown = remember(typed, region) { DialPolicy.grouped(typed, region) }
-        Text(
-            shown.ifEmpty { " " },
-            style = NonnoType.title.copy(fontFeatureSettings = "tnum"),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = typed },
-        )
+        DialedNumber(shown, stringResource(R.string.dialer_hint), spoken = typed)
         Keypad(onKey = { typed = DialPolicy.typed(typed, it) })
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
-            WideButton(
-                stringResource(R.string.dialer_delete),
-                { typed = typed.dropLast(1) },
-                Modifier.weight(1f),
-                filled = false,
-                enabled = typed.isNotEmpty(),
-            )
-            WideButton(
-                stringResource(R.string.dialer_call),
-                { onCall(typed) },
-                Modifier.weight(1f),
-                action = true,
-                enabled = allowed,
-            )
-        }
+        WideButton(
+            stringResource(R.string.dialer_delete),
+            { typed = typed.dropLast(1) },
+            filled = false,
+            enabled = typed.isNotEmpty(),
+        )
+        // «Llamar» is the same deep green as «Contestar», greyed until the number may be called.
+        CallButton(
+            stringResource(R.string.dialer_call),
+            R.drawable.ic_call_phone,
+            answer = true,
+            onClick = { onCall(typed) },
+            enabled = allowed,
+        )
         if (!phoneOnHome && typed.any { it.isDigit() } && !allowed) {
             DisclaimerNote(stringResource(R.string.dialer_only_favorites))
         }
@@ -103,7 +99,7 @@ internal fun Keypad(
         listOf("123", "456", "789", "*0#").forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
                 row.forEach { key ->
-                    WideButton(key.toString(), { onKey(key) }, Modifier.weight(1f), filled = false)
+                    DialKey(key.toString(), { onKey(key) }, Modifier.weight(1f))
                 }
             }
         }

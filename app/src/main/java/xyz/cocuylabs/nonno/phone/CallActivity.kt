@@ -29,16 +29,37 @@ class CallActivity : ComponentActivity() {
         val container = (application as NonnoApp).container
         setContent {
             val call by CallBook.current.collectAsState()
-            LaunchedEffect(call?.phase) {
-                if (call == null || call?.phase == CallPhase.ENDED) {
+            LaunchedEffect(call?.phase, call?.end) {
+                // A call that did not go out stays until the person chooses «Volver a llamar» or «Volver al inicio».
+                if (call == null || (call?.phase == CallPhase.ENDED && call?.end == CallEnd.NORMAL)) {
                     delay(CLOSE_AFTER_MILLIS)
-                    if (CallBook.current.value.let { it == null || it.phase == CallPhase.ENDED }) finish()
+                    val now = CallBook.current.value
+                    if (now == null || (now.phase == CallPhase.ENDED && now.end == CallEnd.NORMAL)) finish()
                 }
             }
             NonnoThemeFrom(container.familySettings) {
-                CallScreen(call)
+                CallScreen(
+                    call,
+                    onRedial = { if (!CallBook.redial(this)) finish() },
+                    onHome = { finish() },
+                )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        CallBook.screenShown(true)
+    }
+
+    override fun onPause() {
+        CallBook.screenShown(false)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) CallBook.forgetEnded()
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {
