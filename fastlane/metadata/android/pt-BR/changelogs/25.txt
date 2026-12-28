@@ -1,0 +1,3 @@
+• Carrossel de fotos da família: até 10 fotos, e a tela inicial mostra uma diferente a cada dia. Escolha e ordene em Configurações → Início e aparência → Fotos da tela inicial.
+• Ao tocar na foto, ela aparece grande, com «Anterior» e «Próxima» para ver as outras.
+• A foto que você já tinha fica como a primeira.

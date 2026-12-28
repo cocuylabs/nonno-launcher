@@ -1,0 +1,3 @@
+• Family photo carousel: up to 10 photos, and the home screen shows a different one each day. Pick and order them in Settings → Home and look → Home photos.
+• Tap the photo to see it big, with “Previous” and “Next” to go through the others.
+• The photo you already had stays as the first one.

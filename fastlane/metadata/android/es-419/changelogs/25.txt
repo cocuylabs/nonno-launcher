@@ -1,0 +1,3 @@
+• Carrusel de fotos de la familia: hasta 10 fotos, y el inicio muestra una distinta cada día. Se eligen y ordenan en Ajustes → Inicio y apariencia → Fotos del inicio.
+• Al tocar la foto se ve en grande, con «Anterior» y «Siguiente» para pasar las demás.
+• La foto que ya tenías queda como la primera.
