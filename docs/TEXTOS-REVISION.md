@@ -731,6 +731,15 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `notices_body`: Salen en el inicio, uno a la vez, con el botón que los arregla.
 - `notice_airplane_limit`: Nonno ve el modo avión. No mide la señal.
 
+## El carrusel de fotos (0.25.0, plan 021)
+
+- `photos_title` / `photos_count`: Fotos del inicio / {n} fotos
+- `photos_body`: Hasta 10. Con más de una, el inicio muestra otra cada día, en este orden. Un toque en la foto las muestra todas.
+- `photos_item` / `photos_today`: Foto {n} / En el inicio hoy
+- `photos_remove` / `photos_remove_question`: Quitar la foto {n} / ¿Quitarla de Nonno? Sigue en las fotos del teléfono.
+- `photos_add` / `photos_full`: Agregar una foto / Ya hay 10 fotos. Quita una para agregar otra.
+- `photos_previous` / `photos_next` / `photos_position`: Anterior / Siguiente / Foto {n} de {total}
+
 ## La foto de la familia (0.9.0, plan 021)
 
 - `photo_place_title` / `_body`: Dónde va la foto / Detrás de todo, arriba en su marco, o en un círculo junto al reloj. En el marco o junto al reloj, un toque la muestra en grande.

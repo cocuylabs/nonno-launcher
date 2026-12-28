@@ -7,8 +7,8 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `main` con 0.4.0 a 0.24.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0. Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
-- **Build (2026-12-28):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.24.0. 261 pruebas, 104 capturas de referencia.
+- **Repo:** `main` con 0.4.0 a 0.25.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0. Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Build (2026-12-28):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.25.0. 266 pruebas, 104 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
 
@@ -16,7 +16,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 **En Play (0.3.0):** inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
 
-**En `main`, sin publicar (0.4.0 a 0.24.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, también sin internet; medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día, la Linterna y la Lupa; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado. Los botones nuevos empiezan ocultos.
+**En `main`, sin publicar (0.4.0 a 0.25.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, también sin internet; medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo, con un carrusel de hasta 10; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día, la Linterna y la Lupa; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado. Los botones nuevos empiezan ocultos.
 
 ## En curso
 
@@ -26,7 +26,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **[Plan 020](../plans/020-prueba-gratis.md), EN PAUSA (JC, 2026-12-28):** Nonno sigue de pago por adelantado. La puente 0.6.0 sale igual. Se retoma si al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas, o en la revisión del 30 de junio de 2027.
 - **[Plan 001](../plans/001-rechazar-numeros.md), LISTO PARA PUBLICAR como 0.7.0:** silenciar o rechazar número por número, con nota. Falta la prueba en teléfonos reales y una pregunta de JC.
 - **[Plan 004](../plans/004-estado-del-telefono.md), LISTO PARA PUBLICAR como 0.8.0:** el estado del teléfono en la banda del inicio.
-- **[Plan 021](../plans/021-foto-de-la-familia.md): 0.9.0 LISTO PARA PUBLICAR** (las tres maneras, la foto en grande, la pantalla de bloqueo); falta el carrusel.
+- **[Plan 021](../plans/021-foto-de-la-familia.md), LISTO PARA PUBLICAR:** las tres maneras, la foto en grande y la pantalla de bloqueo (0.9.0); el carrusel de hasta 10 fotos, una por día (0.25.0).
 - **[Plan 005](../plans/005-asistente-de-configuracion.md), LISTO PARA PUBLICAR como 0.10.0:** el asistente paso a paso y la información de emergencia.
 - **[Plan 002](../plans/002-contactos-favoritos.md), LISTO PARA PUBLICAR como 0.11.0:** favoritos.
 - **Corrección grave** (`sameDigits`, desde 0.2.0): un número de la lista podía silenciar otros del mismo largo. Está en 0.11.0 y en **0.3.1 (`versionCode` 4), LISTO PARA PUBLICAR** en la rama `release/0.3.1` (etiqueta `v0.3.1`) (desde 0.3.0, solo esa corrección).
@@ -49,7 +49,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
 1. **0.3.1, LISTO PARA PUBLICAR:** rama `release/0.3.1` y etiqueta `v0.3.1` en GitHub, AAB firmado. Le toca a JC: subir el AAB a producción.
-2. **Planes:** 021 (el carrusel), 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
+2. **Planes:** 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
 3. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
 
 **Sigue abierto, de JC:** probar un enlace `nonno://` en WhatsApp real (016 y la entrega), en la ronda de pruebas en teléfonos reales.

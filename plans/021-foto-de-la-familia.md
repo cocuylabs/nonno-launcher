@@ -1,6 +1,6 @@
 # Plan 021 — La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo
 
-**Estado: EN CURSO.** Las tres maneras, la foto en grande y la pantalla de bloqueo están LISTAS PARA PUBLICAR como 0.9.0 (`versionCode` 9), 2026-12-24. Falta el carrusel (D6): ver «Estado del trabajo».
+**Estado: LISTO PARA PUBLICAR.** Las tres maneras, la foto en grande y la pantalla de bloqueo como 0.9.0 (`versionCode` 9, 2026-12-24); el carrusel (D6) como 0.25.0 (`versionCode` 25, 2026-12-28).
 
 ## Por qué
 
@@ -103,3 +103,26 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre.
 ## Respuestas de JC (2026-12-25)
 
 - **Carrusel:** hasta 10 fotos, cambia cada día de fábrica, y tocar la foto abre el carrusel.
+
+## Resultado del carrusel (0.25.0, 2026-12-28)
+
+**Hecho:**
+- `home/PhotoCarousel.kt`, puro y probado (`PhotoCarouselTest`): hasta 10 fotos en el orden del familiar; la foto de antes del carrusel (`home-background.jpg`) pasa a ser la primera (regla 13); un orden roto, repetido o con nombres raros se limpia, y una foto borrada se salta (regla 6); una foto distinta cada día, en orden; Subir y Bajar sin salirse de la lista.
+- `HomeBackground` guarda la lista (`home-photos.txt` con el orden) y tiene en memoria **solo la foto de hoy**: diez fotos decodificadas serían unos 35 MB. La vista grande y la lista abren las demás cuando se miran, fuera del hilo de la pantalla.
+- **El inicio** cambia de foto cuando cambia la fecha, sin alarmas nuevas. **La vista grande** abre en la foto de hoy, con «Foto 2 de 5», «Anterior» y «Siguiente» arriba de la foto, siempre a la vista (regla 12); con una sola foto no hay botones ni contador. Cambiar de día no mueve lo que la persona está mirando.
+- **Ajustes → Inicio y apariencia → Foto de la familia:** sin fotos, «Elegir una foto»; con fotos, «Fotos del inicio: 3 fotos» abre la lista, con miniatura, «En el inicio hoy», Subir, Bajar y Quitar con confirmación (la foto sigue en las fotos del teléfono), y «Agregar una foto» hasta 10.
+- **El Clásico:** «Cambiar la foto de fondo» y «Quitar la foto de fondo» actúan sobre la foto que está a la vista.
+- **Pantalla de bloqueo:** muestra la foto del inicio al encenderla; cambiar o quitar esa foto la cambia ahí; quitar la última vuelve al fondo de fábrica. No cambia sola cada día (paso 6).
+- `PRIVACY.md`: hasta 10 fotos, solo en el teléfono.
+
+**Decidido al hacerlo** (JC confirma): la foto cambia **cada día**, sin la opción «Cambiar la foto» (cada hora, al encender la pantalla): JC dijo «cambia cada día», y es una fila menos. Agregar una foto no cambia la que se ve hoy.
+
+**Comprobado en emulador** (fotos puestas a mano en la carpeta de Nonno, para no entrar a Ajustes con el PIN): la foto del día en el inicio, la vista grande con «Anterior», «Siguiente» y la vuelta completa, una foto borrada que se salta, y una sola foto de antes del carrusel, sin botones.
+
+**No hecho:** la lista de Ajustes no se vio en el emulador (está detrás del PIN); el diseño en el kit; el paso del asistente.
+
+**Las 15 reglas:** 2 (Volver siempre); 6 (una foto rota se salta); 8 (quitar pide confirmación y dice que la foto sigue en el teléfono); 10 (nada sale del teléfono); 12 (botones, no deslizar); 13 (la foto de antes queda primera); 14 (tres idiomas).
+
+**Le toca a JC:**
+1. Revisar la lista en Ajustes y el carrusel con fotos reales, en un teléfono.
+2. El AAB de 0.25.0 y `changelogs/25.txt`; actualizar la página de privacidad en cocuylabs.xyz (hasta 10 fotos).

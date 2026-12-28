@@ -29,7 +29,7 @@ LO QUE HACE SIEMPRE
 • Revisa un mensaje que le compartes. Desde Compartir, le pasas a Nonno un mensaje raro y busca señales de estafa en el teléfono, sin guardarlo.
 • Dice qué le pasa al teléfono. El inicio avisa si está en silencio, en modo avión, con poca batería o sin internet, con el botón que lo arregla.
 • Un familiar emparejado. Se empareja en persona, con un código en la pantalla. No hay cuenta ni servidor. Los ajustes piden un PIN.
-• Fácil de leer. Letra grande, seis colores con alto contraste, la foto de la familia y, si hace falta, lectura en voz alta e ignorar toques repetidos.
+• Fácil de leer. Letra grande, seis colores con alto contraste, las fotos de la familia (hasta 10, una por día) y, si hace falta, lectura en voz alta e ignorar toques repetidos.
 
 HERRAMIENTAS QUE EL FAMILIAR ENCIENDE
 
@@ -52,4 +52,4 @@ LO QUE NO HACE
 
 Nonno no usa internet ni muestra anuncios. Lo que configuras se queda en el teléfono. No lee Facebook, ni los SMS, ni WhatsApp. No reemplaza a un banco, a un médico ni a la policía.
 
-2712 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.
+2738 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.

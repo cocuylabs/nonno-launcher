@@ -29,7 +29,7 @@ O QUE ELE SEMPRE FAZ
 • Confere uma mensagem que você compartilha. Pelo Compartilhar, você passa ao Nonno uma mensagem estranha e ele procura sinais de golpe no telefone, sem guardá-la.
 • Diz o que há com o telefone. A tela inicial avisa se ele está no silencioso, no modo avião, com pouca bateria ou sem internet, com o botão que resolve.
 • Um familiar pareado. O pareamento é pessoalmente, com um código na tela. Sem conta e sem servidor. As configurações pedem um PIN.
-• Fácil de ler. Letra grande, seis cores com alto contraste, a foto da família e, se precisar, leitura em voz alta e ignorar toques repetidos.
+• Fácil de ler. Letra grande, seis cores com alto contraste, as fotos da família (até 10, uma por dia) e, se precisar, leitura em voz alta e ignorar toques repetidos.
 
 FERRAMENTAS QUE O FAMILIAR LIGA
 
@@ -52,4 +52,4 @@ O QUE ELE NÃO FAZ
 
 O Nonno não usa internet nem mostra anúncios. O que você configura fica no telefone. Não lê o Facebook, nem os SMS, nem o WhatsApp. Não substitui um banco, um médico nem a polícia.
 
-2666 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.
+2690 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.

@@ -29,7 +29,7 @@ WHAT IT ALWAYS DOES
 • Checks a message you share. From Share, you pass Nonno a strange message and it looks for signs of a scam on the phone, without keeping it.
 • Says what is wrong with the phone. The home screen warns when the phone is silent, in airplane mode, low on battery, or without internet, with the button that fixes it.
 • A paired family helper. Pairing is in person, with a code on the screen. No account, no server. Settings ask for a PIN.
-• Easy to read. Large type, six high-contrast colors, the family photo, and when needed, read aloud and ignore repeated taps.
+• Easy to read. Large type, six high-contrast colors, family photos (up to 10, one a day), and when needed, read aloud and ignore repeated taps.
 
 TOOLS THE HELPER TURNS ON
 
@@ -52,4 +52,4 @@ WHAT IT DOES NOT DO
 
 Nonno does not use the internet and shows no ads. What you set up stays on the phone. It does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
 
-2529 characters. Paste the paragraphs above this line. The count line stays out of Play Console.
+2548 characters. Paste the paragraphs above this line. The count line stays out of Play Console.
