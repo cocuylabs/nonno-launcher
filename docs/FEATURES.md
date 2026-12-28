@@ -42,6 +42,7 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Inicio y apariencia | 95 | Decir el momento del día | Interruptor, con «Así se ve» | Reloj | Apagado |
 | Inicio y apariencia | 96 | Leer en voz alta | No, Solo con el botón Escuchar, Leer los avisos solos, con «Así se ve» | — | No |
 | Inicio y apariencia | 97 | Ignorar toques repetidos | No, Medio segundo, Un segundo, con «Así se ve» | — | No |
+| Llamadas | 5 | Nonno como app de teléfono | Pantalla o lista | — | Apagado (la activa el familiar; Android pregunta) |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
 | Llamadas | 20 | Números silenciados y rechazados | Pantalla o lista | — | Vacía |
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |
@@ -95,7 +96,6 @@ Una sola a la vez. Gana la de número menor; el número es el de `BannerSlot`.
 | Página | Función | Plan | Control | Valor por defecto |
 | --- | --- | --- | --- | --- |
 | Llamadas | Usar la lista de números con reportes | 013 | Interruptor | Encendido |
-| Llamadas | App de teléfono de Nonno | 003 | Interruptor | Apagado (propuesta) |
 | Llamadas | Decir quién llama | 009 | Interruptor | Apagado |
 | Llamadas | Preguntar al colgar con un desconocido | 008 | Interruptor | Encendido con la app de teléfono |
 | Apps | Apps del banco | 008 | Lista | Vacía |

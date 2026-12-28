@@ -82,6 +82,7 @@ import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
+import xyz.cocuylabs.nonno.phone.DialerRole
 import xyz.cocuylabs.nonno.remote.ReceivedChange
 import xyz.cocuylabs.nonno.remote.changeText
 import xyz.cocuylabs.nonno.scam.SharedMessages
@@ -646,6 +647,10 @@ internal fun OptionsScreen(
                                 )
                             }
 
+                            FeatureCatalog.PHONE_APP -> {
+                                PhoneAppSection()
+                            }
+
                             FeatureCatalog.SILENCED_NUMBERS -> {
                                 ActionRow(
                                     stringResource(R.string.options_numbers),
@@ -988,6 +993,52 @@ private fun pageTitle(page: String?): Int =
         OptionsViewModel.SECTION_ABOUT -> R.string.options_group_about
         else -> R.string.options_title
     }
+
+/**
+ * Plan 003: Nonno as the phone app, off from the factory. Android asks before it changes; «Volver al teléfono del
+ * sistema» is always there once it is on (rule 3).
+ */
+@Composable
+private fun PhoneAppSection() {
+    val context = LocalContext.current
+    var held by remember { mutableStateOf(DialerRole.held(context)) }
+    var failed by remember { mutableStateOf(false) }
+    val ask =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            held = DialerRole.held(context)
+            failed = !held
+            DialerRole.sync(context)
+        }
+    RefreshOnResume {
+        held = DialerRole.held(context)
+        DialerRole.sync(context)
+    }
+    Text(stringResource(R.string.phone_app_title), style = NonnoType.label)
+    InfoNote(explanation = stringResource(R.string.phone_app_body))
+    if (held) {
+        Text(stringResource(R.string.phone_app_on), style = NonnoType.body)
+        WideButton(
+            stringResource(R.string.phone_app_back),
+            { context.openSafely(DialerRole.systemSettings()) },
+            filled = false,
+        )
+        Text(stringResource(R.string.phone_app_back_body), style = NonnoType.help)
+    } else {
+        WideButton(
+            stringResource(R.string.phone_app_use),
+            {
+                failed = false
+                val intent = DialerRole.request(context)
+                if (intent == null) {
+                    failed = true
+                } else {
+                    ask.launch(intent)
+                }
+            },
+        )
+        if (failed) DisclaimerNote(stringResource(R.string.phone_app_failed))
+    }
+}
 
 /** No photo yet: one button picks the first. With photos, a row opens the list (plan 021, the carousel). */
 @Composable

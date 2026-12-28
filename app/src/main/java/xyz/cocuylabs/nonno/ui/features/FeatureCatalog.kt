@@ -162,6 +162,7 @@ internal object FeatureCatalog {
     const val STORAGE_BUTTON = "storage_button"
     const val TORCH_BUTTON = "torch_button"
     const val MAGNIFIER_BUTTON = "magnifier_button"
+    const val PHONE_APP = "phone_app"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
     const val DELIVERY_START = "delivery_start"
@@ -548,6 +549,17 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.MIXED,
                 docName = "Números silenciados y rechazados",
                 defaultNote = "Vacía",
+            ),
+            Feature(
+                PHONE_APP,
+                SettingsPage.CALLS,
+                5,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.phone_app_body,
+                afterTrial = AfterTrial.MIXED,
+                docName = "Nonno como app de teléfono",
+                defaultNote = "Apagado (la activa el familiar; Android pregunta)",
             ),
             Feature(
                 ALWAYS_RING,

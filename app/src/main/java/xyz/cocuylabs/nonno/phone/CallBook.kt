@@ -1,0 +1,166 @@
+package xyz.cocuylabs.nonno.phone
+
+import android.os.Build
+import android.telecom.Call
+import android.telecom.CallAudioState
+import android.telecom.InCallService
+import android.telecom.TelecomManager
+import android.telecom.VideoProfile
+import android.util.Log
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.lang.ref.WeakReference
+
+/** What the call screen draws for one call (plan 003). */
+internal data class CallView(
+    val phase: CallPhase,
+    val number: String?,
+    val hidden: Boolean,
+    val connectedAtMillis: Long,
+    val incoming: Boolean,
+)
+
+internal enum class CallPhase { RINGING, DIALING, ACTIVE, HOLDING, ENDED }
+
+internal data class CallAudio(
+    val speaker: Boolean = false,
+    val muted: Boolean = false,
+)
+
+/**
+ * The calls Telecom gave Nonno's [NonnoInCallService], in one place for the call screen and the notification.
+ * Every action runs inside runCatching: a failed answer or hang-up leaves the call as Android has it, never lost
+ * (rule 3). Android keeps ringing until the person answers or the caller gives up.
+ */
+internal object CallBook {
+    private val calls = mutableListOf<Call>()
+
+    // A call that arrived ringing is incoming; Android 9 and older do not say the direction otherwise.
+    private val incoming = mutableSetOf<Call>()
+    private val _current = MutableStateFlow<CallView?>(null)
+    private val _audio = MutableStateFlow(CallAudio())
+
+    // Weak: Telecom owns the service's life; Nonno only borrows it for the speaker and the microphone.
+    private var service: WeakReference<InCallService>? = null
+
+    /** The call to show: a ringing one first, then the one in progress. Null when there is none. */
+    val current: StateFlow<CallView?> = _current.asStateFlow()
+    val audio: StateFlow<CallAudio> = _audio.asStateFlow()
+
+    private val callback =
+        object : Call.Callback() {
+            override fun onStateChanged(
+                call: Call,
+                state: Int,
+            ) = refresh()
+
+            override fun onDetailsChanged(
+                call: Call,
+                details: Call.Details,
+            ) = refresh()
+        }
+
+    fun attach(inCall: InCallService) {
+        service = WeakReference(inCall)
+    }
+
+    fun detach(inCall: InCallService) {
+        if (service?.get() === inCall) service = null
+    }
+
+    fun add(call: Call) {
+        if (call in calls) return
+        calls += call
+        if (phaseOf(call) == CallPhase.RINGING) incoming += call
+        call.registerCallback(callback)
+        refresh()
+    }
+
+    fun remove(call: Call) {
+        call.unregisterCallback(callback)
+        calls -= call
+        incoming -= call
+        refresh()
+    }
+
+    fun audioChanged(
+        speaker: Boolean,
+        muted: Boolean,
+    ) {
+        _audio.value = CallAudio(speaker, muted)
+    }
+
+    fun answer() = act("answer") { ringing()?.answer(VideoProfile.STATE_AUDIO_ONLY) }
+
+    fun decline() = act("decline") { ringing()?.reject(false, null) }
+
+    fun hangUp() = act("hang up") { shown()?.disconnect() }
+
+    fun setMuted(muted: Boolean) = act("mute") { service?.get()?.setMuted(muted) }
+
+    fun setSpeaker(on: Boolean) =
+        act("speaker") {
+            @Suppress("DEPRECATION") // requestCallEndpointChange needs the endpoint list, from Android 14 only.
+            service?.get()?.setAudioRoute(
+                if (on) CallAudioState.ROUTE_SPEAKER else CallAudioState.ROUTE_WIRED_OR_EARPIECE,
+            )
+        }
+
+    fun tone(key: Char) =
+        act("tone") {
+            val call = shown() ?: return@act
+            call.playDtmfTone(key)
+            call.stopDtmfTone()
+        }
+
+    private fun act(
+        name: String,
+        block: () -> Unit,
+    ) {
+        val done = runCatching(block)
+        if (done.isFailure) Log.i(TAG, "$name failed: ${done.exceptionOrNull()?.javaClass?.simpleName}")
+    }
+
+    private fun ringing(): Call? = calls.firstOrNull { phaseOf(it) == CallPhase.RINGING }
+
+    private fun shown(): Call? = ringing() ?: calls.lastOrNull { phaseOf(it) != CallPhase.ENDED } ?: calls.lastOrNull()
+
+    private fun refresh() {
+        _current.value = shown()?.let { view(it) }
+    }
+
+    private fun view(call: Call): CallView {
+        val details = call.details
+        val hidden =
+            details.handlePresentation != TelecomManager.PRESENTATION_ALLOWED ||
+                details.handle?.schemeSpecificPart.isNullOrBlank()
+        return CallView(
+            phase = phaseOf(call),
+            number = if (hidden) null else details.handle?.schemeSpecificPart,
+            hidden = hidden,
+            connectedAtMillis = details.connectTimeMillis,
+            incoming = call in incoming,
+        )
+    }
+
+    /** A state Nonno does not know shows as a call in progress, with Colgar: never «Contestar» by mistake. */
+    fun phaseOf(call: Call): CallPhase =
+        when (stateOf(call)) {
+            Call.STATE_RINGING -> CallPhase.RINGING
+            Call.STATE_ACTIVE -> CallPhase.ACTIVE
+            Call.STATE_HOLDING -> CallPhase.HOLDING
+            Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING -> CallPhase.ENDED
+            else -> CallPhase.DIALING
+        }
+
+    private fun stateOf(call: Call): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            call.details.state
+        } else {
+            @Suppress("DEPRECATION") // Call.Details.state exists from Android 12 only.
+            call.state
+        }
+
+    private const val TAG = "NonnoCalls"
+}

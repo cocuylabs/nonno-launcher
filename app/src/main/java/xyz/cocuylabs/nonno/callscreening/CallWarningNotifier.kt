@@ -99,7 +99,7 @@ internal object CallWarningNotifier {
                 .container.familySettings.silenceRisky.value
         }.getOrDefault(false)
 
-    private fun titleRes(risk: CallRisk): Int =
+    fun titleRes(risk: CallRisk): Int =
         when (risk.level) {
             RiskLevel.GREEN -> R.string.call_title_green
             RiskLevel.YELLOW -> R.string.call_title_yellow
@@ -115,7 +115,7 @@ internal object CallWarningNotifier {
             RiskLevel.RED -> R.string.call_level_risk
         }
 
-    private fun messageRes(risk: CallRisk): Int =
+    fun messageRes(risk: CallRisk): Int =
         when {
             risk.level == RiskLevel.GREEN && RiskReason.MARKED_DELIVERY in risk.reasons -> R.string.call_warning_marked
             risk.level == RiskLevel.ORANGE -> R.string.call_warning_orange

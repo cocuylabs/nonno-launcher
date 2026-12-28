@@ -1,0 +1,84 @@
+package xyz.cocuylabs.nonno.phone
+
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import kotlinx.coroutines.delay
+import xyz.cocuylabs.nonno.NonnoApp
+import xyz.cocuylabs.nonno.ui.theme.NonnoThemeFrom
+
+/**
+ * The call screen (plan 003). The only Nonno screen allowed over the lock screen (JC, 2026-12-25), so a ringing
+ * phone can be answered with one tap and no swipe. It closes by itself a moment after the call ends.
+ */
+class CallActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        showOverLockScreen()
+        answerIfAsked(intent)
+        val container = (application as NonnoApp).container
+        setContent {
+            val call by CallBook.current.collectAsState()
+            LaunchedEffect(call?.phase) {
+                if (call == null || call?.phase == CallPhase.ENDED) {
+                    delay(CLOSE_AFTER_MILLIS)
+                    if (CallBook.current.value.let { it == null || it.phase == CallPhase.ENDED }) finish()
+                }
+            }
+            NonnoThemeFrom(container.familySettings) {
+                CallScreen(call)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        answerIfAsked(intent)
+    }
+
+    private fun answerIfAsked(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_ANSWER, false) == true) CallBook.answer()
+    }
+
+    private fun showOverLockScreen() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION") // The window flags are how Android 8.0 shows a screen over the lock screen.
+            window.addFlags(
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
+            )
+        }
+        // The lock stays: «Contestar» and «Colgar» work over it, and nothing else of the phone opens.
+    }
+
+    internal companion object {
+        private const val EXTRA_ANSWER = "answer"
+        private const val CLOSE_AFTER_MILLIS = 1500L
+
+        fun intent(context: Context): Intent =
+            Intent(context, CallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
+        fun pending(
+            context: Context,
+            answer: Boolean,
+        ): PendingIntent =
+            PendingIntent.getActivity(
+                context,
+                if (answer) 1 else 0,
+                intent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(EXTRA_ANSWER, answer),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+    }
+}

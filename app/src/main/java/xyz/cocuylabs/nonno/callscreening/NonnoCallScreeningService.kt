@@ -34,6 +34,14 @@ class NonnoCallScreeningService : CallScreeningService() {
     )
 
     override fun onScreenCall(callDetails: Call.Details) {
+        // Plan 003: as the phone app, Android also screens the calls the person makes. Those are never scored,
+        // warned about, logged or counted: they are let through as they are.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            callDetails.callDirection == Call.Details.DIRECTION_OUTGOING
+        ) {
+            respondToCall(callDetails, CallResponse.Builder().build())
+            return
+        }
         // The phone does not ring until this returns, and it must stay under 5 seconds.
         val number = callDetails.handle?.schemeSpecificPart
         val digits = number.orEmpty().filter { it.isDigit() }
@@ -86,6 +94,7 @@ class NonnoCallScreeningService : CallScreeningService() {
         }
         val shown = risk ?: return
         Log.i(TAG, "incoming call risk=${shown.first.level} score=${shown.first.score}")
+        LastScreened.put(digits, shown.first, System.currentTimeMillis())
         // The phone already rings, so this lookup does not delay the call.
         val warn =
             runCatching {

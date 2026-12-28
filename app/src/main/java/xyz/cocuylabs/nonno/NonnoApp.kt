@@ -3,6 +3,7 @@ package xyz.cocuylabs.nonno
 import android.app.Application
 import xyz.cocuylabs.nonno.checkin.CheckInAlarms
 import xyz.cocuylabs.nonno.medicine.MedicineAlarms
+import xyz.cocuylabs.nonno.phone.DialerRole
 
 class NonnoApp : Application() {
     /** Manual dependency container. Small on purpose; move to Hilt only if it grows. */
@@ -19,6 +20,8 @@ class NonnoApp : Application() {
         CheckInAlarms.schedule(this, container.checkIn.state.value)
         container.trialStore.startIfNeeded()
         container.trialStore.markPurchasedWhilePaidUpfront(BuildConfig.PAID_UPFRONT)
+        // Plan 003: if the person switched phone apps in Android settings, Nonno's dial screen goes back off.
+        DialerRole.sync(this)
     }
 
     companion object {
