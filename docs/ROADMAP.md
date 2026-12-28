@@ -25,7 +25,7 @@ Cada entrega sale en su propia versión, pasa por el kit de `design/system/` ant
 | --- | --- | --- | --- |
 | 1 | Design system Tonal profundo y color principal configurable | [019](../plans/019-design-system-tonal.md) | JC revisó el kit antes del código, y la prueba de contraste pasa con los seis colores |
 | 2 | Base de integración: catálogo, «Así se ve», mapa del espacio, guardia en CI | [018](../plans/018-base-de-integracion.md) | Los ajustes de hoy salen del catálogo con su vista previa, y el CI corre el guardia y las capturas. No hay nada nuevo que probar con los papás |
-| 3 | Prueba gratis de 7 días y compra única (lo que protege nunca se apaga) | [020](../plans/020-prueba-gratis.md) | La ficha pasó a gratis, la compra funciona sin permiso de Internet y quien ya pagó sigue con su compra |
+| 3 | Prueba gratis de 7 días y compra única (lo que protege nunca se apaga) | [020](../plans/020-prueba-gratis.md) | **En pausa (JC, 2026-12-28):** sigue de pago; se retoma con el disparador del plan. Si se retoma: la ficha pasó a gratis, la compra funciona sin permiso de Internet y quien ya pagó sigue con su compra |
 | 4 | Rechazar números: silenciar o rechazar, número por número | [001](../plans/001-rechazar-numeros.md) | Una llamada real rechazada y una silenciada |
 | 5 | El estado del teléfono en el inicio: silencio, señal, batería | [004](../plans/004-estado-del-telefono.md) | La persona arregla un silencio sola |
 | 6 | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | [021](../plans/021-foto-de-la-familia.md) | La abuela ve la foto de la nieta en la manera que eligió el familiar |

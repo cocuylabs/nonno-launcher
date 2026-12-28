@@ -23,7 +23,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **[Plan 019](../plans/019-design-system-tonal.md), LISTO PARA PUBLICAR como 0.4.0:** Tonal profundo con seis colores y la fila «Color».
 - **[Plan 018](../plans/018-base-de-integracion.md), LISTO PARA PUBLICAR como 0.5.0:** el catálogo de funciones, «Así se ve», la banda del inicio, las capturas de referencia y el guardia en CI.
 - Las dos esperan lo de JC (AAB, Play Console, revisión del kit y prueba con sus papás); la lista está en cada plan, «Resultado».
-- **[Plan 020](../plans/020-prueba-gratis.md), puente 0.6.0 LISTO PARA PUBLICAR;** el resto bloqueado en el paso 2 (¿la compra funciona sin permiso de Internet?), espera a JC.
+- **[Plan 020](../plans/020-prueba-gratis.md), EN PAUSA (JC, 2026-12-28):** Nonno sigue de pago por adelantado. La puente 0.6.0 sale igual. Se retoma si al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas, o en la revisión del 30 de junio de 2027.
 - **[Plan 001](../plans/001-rechazar-numeros.md), LISTO PARA PUBLICAR como 0.7.0:** silenciar o rechazar número por número, con nota. Falta la prueba en teléfonos reales y una pregunta de JC.
 - **[Plan 004](../plans/004-estado-del-telefono.md), LISTO PARA PUBLICAR como 0.8.0:** el estado del teléfono en la banda del inicio.
 - **[Plan 021](../plans/021-foto-de-la-familia.md): 0.9.0 LISTO PARA PUBLICAR** (las tres maneras, la foto en grande, la pantalla de bloqueo); falta el carrusel.
@@ -52,7 +52,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 2. **Planes:** 021 (el carrusel), 003 (app de teléfono), 013 (listas, con los datos de la FTC), 008, y lo que falta del 009.
 3. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
 
-**Sigue abierto, de JC:** quedarse de pago upfront o seguir con la prueba gratis (020), que se itera después en una sesión BMAD (party mode); probar un enlace `nonno://` en WhatsApp real (016 y la entrega), en la ronda de pruebas en teléfonos reales.
+**Sigue abierto, de JC:** probar un enlace `nonno://` en WhatsApp real (016 y la entrega), en la ronda de pruebas en teléfonos reales.
 
 ## Falta (abierto)
 

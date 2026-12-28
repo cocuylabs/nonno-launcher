@@ -12,7 +12,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | --- | --- | --- | --- | --- |
 | 1 | [019](019-design-system-tonal.md) | Design system Tonal profundo y color principal configurable (seis colores, Petróleo por defecto) | Accesibilidad | LISTO PARA PUBLICAR (0.4.0) |
 | 2 | [018](018-base-de-integracion.md) | Base de integración: catálogo de funciones, «Así se ve», mapa del espacio y guardia en CI | Todas | LISTO PARA PUBLICAR (0.5.0) |
-| 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | EN CURSO (puente 0.6.0 listo; JC evalúa quedarse de pago) |
+| 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | EN PAUSA (sigue de pago; se revisa al 31 mar 2027 o al 30 jun 2027) |
 | 4 | [001](001-rechazar-numeros.md) | Rechazar números: silenciar o rechazar, número por número, con una nota | Llamadas | LISTO PARA PUBLICAR (0.7.0) |
 | 5 | [004](004-estado-del-telefono.md) | El estado del teléfono en el inicio: silencio, señal, batería | Accesibilidad | LISTO PARA PUBLICAR (0.8.0) |
 | 6 | [021](021-foto-de-la-familia.md) | La foto de la familia: de fondo, en su marco, junto al reloj y en la pantalla de bloqueo | Accesibilidad | EN CURSO (0.9.0 listo: maneras, foto en grande, bloqueo; falta el carrusel) |

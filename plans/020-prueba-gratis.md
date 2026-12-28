@@ -1,6 +1,6 @@
 # Plan 020 — Prueba gratis de 7 días y compra única
 
-**Estado: EN CURSO** (desde el 2026-12-24). El paso 1 (versión puente 0.6.0) está LISTO PARA PUBLICAR, y los pasos 4 y 5 están hechos. **Bloqueado en el paso 2:** espera a JC (ver «Estado del trabajo»). Propuesta de orden: después del 018 y antes del 001 (`docs/ROADMAP.md`). JC puede adelantarlo. Sale en su propia versión, y antes necesita una versión de pago puente (paso 1).
+**Estado: EN PAUSA** (desde el 2026-12-28). JC decidió seguir de pago por adelantado (ver «Decisión de JC (2026-12-28)»). Están hechos el paso 1 (versión puente 0.6.0), el 4 y el 5, que quedan en el código detrás de `PAID_UPFRONT`. Se retoma si se cumple el disparador. Propuesta de orden: después del 018 y antes del 001 (`docs/ROADMAP.md`). JC puede adelantarlo. Sale en su propia versión, y antes necesita una versión de pago puente (paso 1).
 
 ## Por qué
 
@@ -84,3 +84,11 @@ Hoy Nonno es de pago en Play (US$2,39 en EE. UU.). Una familia tiene que comprar
 ## Respuestas de JC (2026-12-25)
 
 - **Paso 2 sin decidir:** JC evalúa quedarse de pago upfront y cerrar el plan con la versión puente. **La decisión se itera después en una sesión BMAD (party mode)** (JC, 2026-12-25). No se agrega la librería de pagos hasta entonces.
+
+## Decisión de JC (2026-12-28)
+
+Se decidió en la sesión de party mode. La entrada completa está en `docs/DECISIONS.md` (2026-12-28).
+
+- **Nonno sigue de pago por adelantado.** El plan queda en pausa. Los pasos 1, 4 y 5 se quedan en el código, y no se agrega la librería de pagos.
+- **Disparador:** el plan se retoma si al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas, o en la revisión del 30 de junio de 2027. También cuentan las reseñas que digan que no sabían si les iba a servir. El punto de partida es de 0 instalaciones y 0 ventas.
+- **Si se retoma,** se empieza por el paso 2 y se siguen las decisiones D1 a D8 de este plan.

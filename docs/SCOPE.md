@@ -53,8 +53,8 @@ JC, 2026-12-25 (plan 022). **El núcleo protege siempre y nace encendido:** el i
 
 ## Distribución y precio
 
-- **Prueba gratis de 7 días y un cobro y listo** (JC, 2026-12-24; plan 020): Nonno es gratis en Play, y al terminar la prueba se compra una sola vez dentro de la app (base US$2,35, un neto de unos US$2). Sin suscripción ni anuncios.
-- **Lo que protege nunca se apaga por falta de pago.** Al vencer la prueba, el teléfono de la persona sigue igual que estaba. Solo se bloquea cambiar ajustes, salvo lo que deshace algo. A la persona nunca se le pide dinero; la compra está solo en Ajustes, con PIN.
+- **De pago por adelantado en Play, un cobro y listo** (JC, 2026-12-28): base US$2,35, un neto de unos US$2. Sin suscripción, anuncios ni compras dentro de la app. Lo que más importa son las instalaciones: a US$2, Nonno es un regalo.
+- **La prueba gratis de 7 días (plan 020) está en pausa.** Se retoma si al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas, o en la revisión del 30 de junio de 2027. Si se activa, lo que protege nunca se apaga por falta de pago, y a la persona nunca se le pide dinero.
 - **`foss` tiene todas las funciones**, se compila gratis y no tiene prueba ni compra (`BuildConfig.DISTRIBUTION` distingue la tienda).
 - Pasar de pago a gratis no tiene vuelta atrás: una app gratis no vuelve a ser de pago sin otra ficha con otro paquete.
 

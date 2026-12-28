@@ -1109,3 +1109,15 @@ Decisiones de JC del 2026-12-24.
 - **Una Activity propia,** no una ruta del inicio: la cámara sigue el ciclo de esa pantalla y se cierra al salir (comprobado en emulador). El botón la abre directo, como la Linterna se enciende directo.
 - **Permiso `CAMERA`, con la cámara como función no obligatoria,** para que Play no esconda Nonno de teléfonos y tablets sin cámara.
 - **Decidido al hacerlo:** zoom en pasos de 1×, 2×, 3×, 4×, 6× y 8× (más allá, la imagen se ve borrosa); con la imagen congelada, Acercar y Alejar se apagan; con solo cámara delantera, la lupa usa esa. JC confirma.
+
+## 2026-12-28 — Nonno sigue de pago por adelantado; la prueba gratis queda en pausa (plan 020)
+
+Decisión de JC, en una sesión de party mode (al estilo BMAD) sobre el plan 020.
+
+- **Nonno sigue de pago por adelantado en Play** (base US$2,35). Reemplaza «gratis con prueba de 7 días» en `SCOPE.md` (2026-12-24). La librería de pagos no entra.
+- **Razón:** el cambio a gratis es irreversible, y seguir de pago deja la puerta abierta. La prueba gratis depende de que la compra funcione sin el permiso de Internet (paso 2), algo que nadie comprobó. Con D3 (lo que protege nunca se apaga), la prueba se vuelve en la práctica «gratis, y se paga para cambiar ajustes», y eso es mucho código delicado para cobrar US$2.
+- **Lo que pesa más:** las instalaciones activas. JC: Nonno es «un regalo para el mundo», y a US$2 el cobro también es un regalo.
+- **Punto de partida:** 0 instalaciones y 0 ventas (2026-12-28, según JC).
+- **Disparador para volver a decidir:** se revisa el plan 020 si **al 31 de marzo de 2027 hay menos de unas 30 instalaciones activas**, o en la revisión del 30 de junio de 2027 (`SCOPE.md`). También cuentan las reseñas que digan que no sabían si les iba a servir antes de comprarlo.
+- **Lo que se queda:** la puente (0.6.0, marca como comprado a quien paga), `TrialRules` y `AfterTrial` siguen en el código detrás de `PAID_UPFRONT = true`, listos por si se activa la prueba.
+- **Mientras tanto:** las instalaciones se buscan sin cambiar el modelo, con códigos de promoción de Play para familias y reseñas, y con el sabor `foss` gratis.
