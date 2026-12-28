@@ -1,0 +1,2 @@
+• Cinco avisos novos no alto da tela inicial, cada um com seu interruptor: o Nonno não pode avisar das ligações, um app perigoso foi instalado, não retornar uma ligação com sinais de golpe, um app pode ver seu telefone e o telefone quase cheio.
+• O aviso de apps com acesso não ocupa mais a tela toda ao abrir o Nonno.

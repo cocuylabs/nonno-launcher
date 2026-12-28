@@ -1,0 +1,2 @@
+• Five new notices at the top of the home screen, each with its own switch: Nonno cannot warn about calls, a dangerous app was installed, do not call back a number with signs of a scam, an app can see your phone, and the phone is almost full.
+• The app-access notice no longer fills the screen when Nonno opens.
