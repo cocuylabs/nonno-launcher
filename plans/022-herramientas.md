@@ -58,5 +58,5 @@ Pasa `SCOPE.md` por la regla 1 y la experiencia (una sola manera de encender cad
 
 ## Respuestas de JC (2026-12-25)
 
-- **La ficha de Play se reescribe** con el núcleo arriba y las herramientas en una lista («Herramientas que el familiar enciende»), en los tres idiomas.
+- **La ficha de Play se reescribe** con el núcleo arriba y las herramientas en una lista («Herramientas que el familiar enciende»), en los tres idiomas. Hecho en 0.23.0 (2026-12-27); JC la pega en Play Console.
 - **`SCOPE.md`** suma «Núcleo y herramientas»; lo editó Claude con el okay de JC.

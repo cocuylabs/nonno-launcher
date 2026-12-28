@@ -109,4 +109,4 @@ Pasa `SCOPE.md` por la regla 2 (le quita un riesgo real a la persona: el número
 
 ## Respuestas de JC (2026-12-25)
 
-- **Rechazar a un contacto guardado no necesita que la persona lo confirme.** Antes de confirmar, la pantalla del familiar dice «Este número está en sus contactos como {nombre}». Falta hacerlo.
+- **Rechazar a un contacto guardado no necesita que la persona lo confirme.** Antes de confirmar, la pantalla del familiar dice «Este número está en sus contactos como {nombre}». Hecho en 0.23.0.

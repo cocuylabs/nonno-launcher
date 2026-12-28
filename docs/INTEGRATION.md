@@ -6,7 +6,7 @@ Nonno es **un solo producto**, no una colección de funciones (JC, 2026-12-24: �
 
 - **El catálogo de funciones** (`ui/features/FeatureCatalog.kt`). Cada función configurable se declara una vez: página, posición, control, valor por defecto, lugar en el inicio y vista previa. Cada página de Ajustes recorre su lista del catálogo en ese orden, y `FeatureCatalogTest` falla si dos funciones chocan en una página, en un botón del inicio o en la banda, o si falta un texto en un idioma.
 - **El mapa del espacio**, [`FEATURES.md`](FEATURES.md). Lo genera esa prueba con cada función, su lugar y su valor por defecto, y falla si el archivo del repo no coincide.
-- **«Así se ve»** (`ui/FeatureToggle.kt`) junto a cada interruptor y cada grupo de opciones: una muestra viva hecha con los componentes reales de la función (`ui/features/FeaturePreviews.kt`). Un interruptor o una opción del catálogo sin vista previa no compila.
+- **«Así se ve»** (`ui/FeatureToggle.kt`) junto a cada interruptor y cada grupo de opciones, plegado detrás de «Ver cómo se ve»: una muestra viva hecha con los componentes reales de la función (`ui/features/FeaturePreviews.kt`). Un interruptor o una opción del catálogo sin vista previa no compila.
 - **La banda del inicio** (`ui/HomeBanner.kt`): una pieza, una sola a la vez, con la prioridad fija de `BannerSlot`. Cada función le pasa su aviso al inicio por `extraNotices`; el inicio elige el de mayor prioridad.
 - **Los botones nuevos de Nonno empiezan ocultos** (`HomeTiles.OPTIONAL`): el inicio de quien actualiza no cambia hasta que el familiar los muestra en «Botones del inicio» (regla 13).
 - **Las piezas comunes filtran los toques repetidos** (`guarded()` en `ui/TapGuard.kt`, plan 012). Una pieza nueva de `ui/` que se toca envuelve su clic igual.
@@ -39,8 +39,9 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 4. Batería baja (plan 004)
 5. Entrega abierta (existe)
 6. «¿Le avisas a tu familia que estás bien?» (plan 015)
-7. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
-8. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+7. Sin internet (plan 004). Las llamadas siguen funcionando, así que va debajo de la entrega y de «Estoy bien»: a quien no tiene datos fuera de casa se los taparía todo el día.
+8. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
+9. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
 
 El orden vive en `BannerSlot` (`ui/features/FeatureCatalog.kt`) y lo dibuja `HomeBanner`; `FeatureCatalogTest` falla si dos funciones piden el mismo lugar.
 
@@ -70,7 +71,7 @@ Cada función vive en **una** de las páginas que ya existen. Una página nueva 
 
 **Configurar es fácil:**
 
-- **Una fila por función**, declarada en el catálogo y dibujada con `FeatureToggle`: el título, una línea de resumen (las llaves `*_short`), el interruptor o las opciones, y **«Así se ve»**, la miniatura de la función encendida, con «Encendido» y «Apagado» para comparar. Lo largo va en «Más sobre esto».
+- **Una fila por función**, declarada en el catálogo y dibujada con `FeatureToggle`: el título, una línea de resumen (las llaves `*_short`), el interruptor o las opciones, y **«Así se ve»** (plegado, se abre con «Ver cómo se ve»), la miniatura de la función encendida, con «Encendido» y «Apagado» para comparar. Lo largo va en «Más sobre esto».
 - **Elegir es tocar:** `ChoiceCards` para 2 a 4 opciones, nunca un campo libre si una lista alcanza.
 - **El valor por defecto está escrito en el plan** y es el más seguro para la persona (regla 1). Regla general: lo que avisa de un problema en el teléfono nace **encendido**; lo que suena, envía algo o cambia cómo se contesta nace **apagado** hasta que el familiar lo activa.
 - **«Para revisar»** arriba de Ajustes junta lo que pide atención.

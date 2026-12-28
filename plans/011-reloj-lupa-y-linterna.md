@@ -79,4 +79,4 @@ Pasa `SCOPE.md` por la regla 1.
 ## Respuestas de JC (2026-12-25)
 
 - **CameraX aprobada** para la lupa (dependencia nueva, `androidx.camera`, Apache 2.0).
-- **El momento del día pasa a apagado por defecto,** configurable con su «Así se ve». Cambia lo de 0.16.0 (que nacía encendido).
+- **El momento del día pasa a apagado por defecto,** configurable con su «Así se ve». Cambia lo de 0.16.0 (que nacía encendido). Hecho en 0.23.0.

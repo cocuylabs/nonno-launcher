@@ -1092,3 +1092,13 @@ Decisiones de JC del 2026-12-24.
 - **Rama `release/0.3.1`** desde `6147903` (0.3.0): la corrección (`51950c5`, la misma de `0585b5f`) y la versión (`1b7e066`). La prueba va en `CallPolicyTest`, porque `RejectNumbersTest` no existe en 0.3.0; falla sin la corrección. También cubre «Siempre suenan», que tenía el mismo error.
 - **`versionCode` 4**, el mismo de 0.4.0 en `main`. 0.4.0 nunca se subió a Play y `main` sale después con un código mayor, así que solo el AAB de 0.4.0 deja de poder subirse. `fastlane/.../changelogs/4.txt` en `main` sigue siendo el de 0.4.0; el de 0.3.1 vive en la rama.
 - Comprobado en la rama: spotless, pruebas (158), lint y release de los dos sabores; AAB firmado. La rama y la etiqueta `v0.3.1` se subieron el 2026-12-27 con el okay de JC.
+
+## 2026-12-27 — 0.23.0, los ajustes chicos sobre 0.22.0
+
+- **«Sin internet» (004):** `ACCESS_NETWORK_STATE` (permiso normal, sin diálogo; Nonno sigue sin `INTERNET`). Avisa solo cuando Android no tiene ninguna red con internet; una red que está pero no funciona no avisa (regla 11). El modo avión le gana. Encendido, con interruptor en Ajustes → Este teléfono. «Ver el Wi-Fi» abre el panel de internet de Android (10+) o los ajustes de Wi-Fi.
+- **Su lugar en la banda, decidido al hacerlo:** debajo de la entrega y de «Estoy bien», encima de la prueba gratis y la tarjeta. Las llamadas siguen funcionando sin internet, y quien no tiene datos fuera de casa lo vería todo el día tapando esos avisos. Los demás avisos del teléfono siguen arriba de la entrega. JC confirma.
+- **Encontrado en emulador:** justo después de perder el Wi-Fi, Android todavía da esa red como activa, y el aviso no salía una de cada tres veces. La red que se acaba de perder cuenta como perdida; 5 de 5 después del arreglo.
+- **Momento del día (011):** nace apagado. Quien instaló 0.16.0 a 0.22.0 y nunca lo tocó también lo ve apagado (ninguna de esas versiones salió a Play).
+- **«Así se ve»:** plegado detrás de «Ver cómo se ve» / «Ocultar cómo se ve». El botón hace de título; TalkBack sigue leyendo «Así se ve» con el ejemplo. Las capturas de referencia lo dibujan abierto.
+- **Contacto guardado (001):** el aviso ya existía; ahora dice la frase de JC, «Este número está en sus contactos como {nombre}».
+- **Ficha de Play:** reescrita en los tres idiomas (`store-listing/`), con lo que Nonno hace siempre arriba, las herramientas en una lista y lo que no hace al final. Los nombres son los de la app. Título y descripción breve sin cambios.

@@ -1,6 +1,6 @@
 # Nonno Launcher — Google Play listing (en-US)
 
-Draft for Play Console. Not legal advice. A lawyer should review the in-app consent and the scam-education screen before release. Do not publish until the Play account owner is chosen and the ButApps name check is done.
+Text for Play Console, pasted by hand. The core goes first and the tools in a list (JC, 2026-12-25).
 
 Limits: title 30 characters, short description 80, full description 4000. Counts are under each field.
 
@@ -20,20 +20,36 @@ A simple home screen for seniors: big text, scam call warnings, a family helper.
 
 Nonno says no.
 
-The helper decides which apps show on the home screen and which numbers to watch. Nonno warns. It does not promise to stop every scam.
+Nonno Launcher is a calm home screen for an older adult, with a family helper beside them. The type is large, each screen asks for one clear action, and the phone still works as a phone. Nonno warns. It does not promise to stop every scam.
 
-Nonno Launcher is a calm home screen for an older adult, with a family helper beside them. The type is large. Each screen asks for one clear action. The phone still works as a phone.
+WHAT IT ALWAYS DOES
 
-Calls still ring. Nonno never rejects a call on its own. A warning can show for a number that is not saved. The helper can turn on silence for risky calls, and can silence or reject a number they add by hand, with a note. Both stay off until they choose. Emergency numbers and the paired helper always ring. Calls that hide their number never reach Nonno, so those still ring with no warning from this app.
+• Warns about calls. When a number that is not saved shows signs of a scam, a warning appears. The call still rings: Nonno does not reject a call unless the helper asked for it. The helper can silence risky calls, or silence or reject a number they add by hand. Emergency numbers and the paired helper always ring. Calls that hide their number never reach Nonno.
+• Holds new apps. A new app, including one from Google Play, stays off the home screen until the helper allows it. Nonno cannot stop an install and cannot close other apps.
+• Checks a message you share. From Share, you pass Nonno a strange message and it looks for signs of a scam on the phone, without keeping it.
+• Says what is wrong with the phone. The home screen warns when the phone is silent, in airplane mode, low on battery, or without internet, with the button that fixes it.
+• A paired family helper. Pairing is in person, with a code on the screen. No account, no server. Settings ask for a PIN.
+• Easy to read. Large type, six high-contrast colors, the family photo, and when needed, read aloud and ignore repeated taps.
 
-Phone, Messages, Camera, and Photos stay on the home screen. A new app, including one from Google Play, stays off until the helper allows it. The helper can hide an app that is already installed and open the phone screen that asks before deleting it. Nonno cannot stop an install and cannot close other apps. An app hidden from this home screen can still open from a notification or from another app. An ad that says the phone will fill up in minutes is a scam. Nonno shows the real free space for photos and files. It does not clean memory.
+TOOLS THE HELPER TURNS ON
 
-Pair the helper in person, with a code on the screen. There is no account and no server. "I need help" calls the helper with one tap. The person can also write: the message opens in WhatsApp or the text app, and they still press Send. A map link is added only if they allow location, and the message still opens if they say no.
+They live in Settings → Tools. "I need help" starts on the home screen; the others start off.
 
-"I expect a delivery" starts a window of 1, 2, or 4 hours, or the rest of today. Calls still ring. The warning still says a delivery person never asks for keys or codes.
+• "I need help": calls the helper with one tap, or opens a message the person sends.
+• Favorites: up to 8 people to call with one tap.
+• "Is this a scam?": a few short questions to pause in time.
+• The family secret word, to tell whether a caller is really family.
+• Medicine reminders.
+• Daily "I am fine": a reminder to tell the helper all is well.
+• The weekly summary and the scam card of the week.
+• "I expect a delivery": a window of 1, 2, or 4 hours. Calls still ring and the warning says a delivery driver never asks for codes.
+• The phone's real free space, against the fake "your phone is full" ad. It does not clean memory.
+• Flashlight.
+• Signed changes: the helper sends a link with one change and the person accepts it.
+• An encrypted backup of the settings.
 
-Nonno does not use the internet. It does not show ads. The call list, the PIN, and the pairing code stay on the phone.
+WHAT IT DOES NOT DO
 
-Nonno does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
+Nonno does not use the internet and shows no ads. What you set up stays on the phone. It does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
 
-1891 characters. Paste the paragraphs above this line. The count line stays out of Play Console.
+2478 characters. Paste the paragraphs above this line. The count line stays out of Play Console.

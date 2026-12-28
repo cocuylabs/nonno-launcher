@@ -820,6 +820,16 @@ Petróleo, Marino, Índigo, Ciruela, Cacao, Grafito. En inglés, Petróleo es «
 - `sos_button_title` / `_body`, `storage_button_title` / `_body`, `torch_button_title` / `_body`
 - `silence_delivery_hint`: ¿Esperas una entrega? Abre la ventana de entrega para que esa llamada no se silencie.
 
-## Sin internet (propuesto, plan 004)
+## Sin internet (0.23.0, plan 004)
 
-- Aviso: «No hay internet ahora. Las llamadas y los mensajes de texto siguen funcionando.» + «Ver el Wi-Fi». JC pidió revisarlo (sin nombrar WhatsApp; foco EE. UU.). En inglés: “No internet right now. Calls and text messages still work.” + “Check Wi-Fi”.
+JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
+
+- `notice_internet_title` / `_status` / `_action`: No hay internet ahora. / Las llamadas y los mensajes de texto siguen funcionando. / Ver el Wi-Fi
+- `notice_internet_switch`: Si no hay internet
+- `notice_internet_body`: Cuando el teléfono no tiene Wi-Fi ni datos. En modo avión sale ese aviso, no este.
+- `notice_internet_limit`: Nonno ve cuando no hay conexión. No nota una conexión que está pero no funciona.
+
+## Ajustes chicos (0.23.0)
+
+- `feature_preview_show` / `_hide`: Ver cómo se ve / Ocultar cómo se ve
+- `ban_in_contacts`: Este número está en sus contactos como {nombre}. (Frase de JC. En inglés, “saved in this phone's contacts”, sin pronombre.)
