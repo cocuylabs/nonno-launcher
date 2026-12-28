@@ -4,10 +4,10 @@ Nonno es **un solo producto**, no una colección de funciones (JC, 2026-12-24: �
 
 **Lo garantiza el código, no la memoria:**
 
-- **El catálogo de funciones** (`ui/features/FeatureCatalog.kt`). Cada función configurable se declara una vez: página, posición, control, valor por defecto, lugar en el inicio y vista previa. Cada página de Ajustes recorre su lista del catálogo en ese orden, y `FeatureCatalogTest` falla si dos funciones chocan en una página, en un botón del inicio o en la banda, o si falta un texto en un idioma.
+- **El catálogo de funciones** (`ui/features/FeatureCatalog.kt`). Cada función configurable se declara una vez: página, posición, control, valor por defecto, lugar en el inicio y vista previa. Cada página de Ajustes recorre su lista del catálogo en ese orden, y `FeatureCatalogTest` falla si dos funciones chocan en una página, en un botón del inicio o en el Dynamic Header, o si falta un texto en un idioma.
 - **El mapa del espacio**, [`FEATURES.md`](FEATURES.md). Lo genera esa prueba con cada función, su lugar y su valor por defecto, y falla si el archivo del repo no coincide.
 - **«Así se ve»** (`ui/FeatureToggle.kt`) junto a cada interruptor y cada grupo de opciones, plegado detrás de «Ver cómo se ve»: una muestra viva hecha con los componentes reales de la función (`ui/features/FeaturePreviews.kt`). Un interruptor o una opción del catálogo sin vista previa no compila.
-- **La banda del inicio** (`ui/HomeBanner.kt`): una pieza, una sola a la vez, con la prioridad fija de `BannerSlot`. Cada función le pasa su aviso al inicio por `extraNotices`; el inicio elige el de mayor prioridad.
+- **El Dynamic Header** (`ui/DynamicHeader.kt`): arriba de los dos inicios, de un solo alto. Muestra el reloj, o un aviso en su lugar, uno a la vez, con la prioridad fija de `HeaderSlot`. Cada función le pasa su aviso al inicio por `extraNotices`; el inicio elige el de mayor prioridad. El reloj y el aviso más alto se acomodan sin verse en el mismo lugar, así la grilla no se mueve cuando aparece un aviso.
 - **Los botones nuevos de Nonno empiezan ocultos** (`HomeTiles.OPTIONAL`): el inicio de quien actualiza no cambia hasta que el familiar los muestra en «Botones del inicio» (regla 13).
 - **Las piezas comunes filtran los toques repetidos** (`guarded()` en `ui/TapGuard.kt`, plan 012). Una pieza nueva de `ui/` que se toca envuelve su clic igual.
 - **Quitar algo de una lista pide confirmación** con `ConfirmRemove` (regla 8).
@@ -27,23 +27,33 @@ Ninguna función inventa su propio lugar. Usa uno de estos.
 | Lugar | Qué va | Hoy |
 | --- | --- | --- |
 | **Botón** (grilla del Básico, ícono del Clásico) | Algo que la persona abre | Teléfono, Mensajes, Familia, SOS, Entrega, Espacio, Ayuda; ocultos de inicio: Favoritos, «¿Esto es una estafa?», Linterna, Lupa |
-| **Banda del inicio** (ancha, arriba de la grilla; en el Clásico, bajo el reloj) | Algo que la persona tiene que saber **ahora**. **Una sola a la vez** | Avisos del teléfono, medicamento, entrega abierta, «Estoy bien», tarjeta de la semana |
-| **Filas tranquilas** (bajo la grilla) | Botones de uso ocasional | Entrega cerrada, Espacio, Ayuda (`UxFlags.quietHomeRows`) |
-| **Reloj** | La hora, la fecha y el momento del día | Reloj, día con el momento del día («Jueves por la tarde») y fecha |
+| **Dynamic Header** (arriba, de un solo alto, en los dos inicios) | La hora y la fecha; o, en su lugar, algo que la persona tiene que saber **ahora**. **Un aviso a la vez** | Reloj, día con el momento del día («Jueves por la tarde») y fecha; avisos del teléfono, medicamento, «Estoy bien», tarjeta de la semana |
+| **Filas tranquilas** (bajo la grilla) | Botones de uso ocasional | Entrega, Espacio, Ayuda (`UxFlags.quietHomeRows`) |
 
-**La banda del inicio nunca se apila.** Si hay más de una cosa, se muestra la de mayor prioridad, y el resto queda en «Para revisar» dentro de Ajustes. Prioridad, de mayor a menor:
+**El Dynamic Header nunca se apila ni cambia de alto.** Con un aviso, la hora queda en una línea («1:18 p. m. · Lunes») y el aviso muestra su frase y el botón que lo arregla; la segunda frase la lee TalkBack. Si hay más de un aviso, se muestra el de mayor prioridad, y el resto queda en «Para revisar» dentro de Ajustes. Prioridad, de mayor a menor:
 
 1. Sin señal o modo avión (plan 004)
 2. El teléfono en silencio (plan 004)
 3. Un medicamento que toca ahora (plan 010)
 4. Batería baja (plan 004)
-5. Entrega abierta (existe)
-6. «¿Le avisas a tu familia que estás bien?» (plan 015)
-7. Sin internet (plan 004). Las llamadas siguen funcionando, así que va debajo de la entrega y de «Estoy bien»: a quien no tiene datos fuera de casa se los taparía todo el día.
-8. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
-9. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
+5. «¿Le avisas a tu familia que estás bien?» (plan 015)
+6. Sin internet (plan 004). Las llamadas siguen funcionando, así que va debajo de «Estoy bien»: a quien no tiene datos fuera de casa se lo taparía todo el día.
+7. «Tu familiar tiene que activar Nonno» (plan 020). Nunca pide dinero a la persona.
+8. Tarjeta de la semana (plan 006). Nunca le quita el lugar a un problema.
 
-El orden vive en `BannerSlot` (`ui/features/FeatureCatalog.kt`) y lo dibuja `HomeBanner`; `FeatureCatalogTest` falla si dos funciones piden el mismo lugar.
+El orden vive en `HeaderSlot` (`ui/features/FeatureCatalog.kt`) y lo dibuja `DynamicHeader`; `FeatureCatalogTest` falla si dos funciones piden el mismo lugar.
+
+**No es un aviso:** la ventana de entrega abierta. Su botón queda en su lugar y dice hasta cuándo (JC, 2026-12-28).
+
+**Avisos que faltan (inventario del 2026-12-28, JC decide cuáles entran):**
+
+| Aviso propuesto | Por qué | Lugar propuesto |
+| --- | --- | --- |
+| «Nonno ya no avisa de las llamadas» | Si Android le quita a Nonno el filtro de llamadas o se apagan sus notificaciones, las llamadas suenan sin aviso y hoy nadie se entera. Botón: «Avisar a mi familiar». | Después de modo avión |
+| «Se instaló una app que puede controlar tu teléfono» (o una copia de WhatsApp) | Hoy es solo una notificación, que se pierde entre las demás. Botón: «Ver». | Después del medicamento |
+| «Te llamó un número con señales de estafa» (plan 008) | Después de una llamada naranja o roja, unos minutos, para no devolverla. | Después del medicamento |
+| «Una app puede ver lo que hay en tu teléfono» | Hoy es una pantalla entera al abrir Nonno; como aviso no interrumpe. | Encima de «Estoy bien» |
+| «El teléfono está casi lleno» | Cuando de verdad queda poco espacio, las fotos y WhatsApp fallan. Botón: «Ver el espacio». | Debajo de sin internet |
 
 Un problema que la persona puede arreglar lleva el botón que lo arregla («Activar el sonido»). Uno que no, dice a quién llamar.
 
@@ -60,7 +70,7 @@ Cada función vive en **una** de las páginas que ya existen. Una página nueva 
 
 | Página | Qué va |
 | --- | --- |
-| Inicio y apariencia | Botones del inicio, modo, foto, tema, texto, reloj, la banda del inicio |
+| Inicio y apariencia | Botones del inicio, modo, foto, tema, texto, reloj, el Dynamic Header |
 | Llamadas | Aviso de llamadas, silenciar naranja y rojo, números silenciados y rechazados, siempre suenan, la app de teléfono, la voz en las llamadas |
 | Apps | Apps permitidas, apps nuevas, apps de cuidado |
 | Seguridad del teléfono | Lista de protección, acceso especial, compartir mensajes con Nonno |
@@ -100,7 +110,7 @@ Una función sale cuando cumple todo esto, y su plan lo anota:
 - [ ] No deja ninguna pantalla sin salida (regla 2), y si falla o le falta un permiso, explica qué pasa (regla 6).
 - [ ] Textos en en, es y pt-BR con la voz de Nonno (regla 14).
 - [ ] Las capturas de referencia de su vista previa y de cada pantalla nueva están en el repo, JC las revisó contra el kit, y el guardia pasa.
-- [ ] No suma una notificación, un permiso ni una banda que no estén en su plan.
+- [ ] No suma una notificación, un permiso ni un aviso del Dynamic Header que no estén en su plan.
 
 ## 5. Lo que hace un desorden
 

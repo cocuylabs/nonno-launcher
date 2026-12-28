@@ -42,7 +42,6 @@ They live in Settings → Tools. "I need help" starts on the home screen; the ot
 • Medicine reminders.
 • Daily "I am fine": a reminder to tell the helper all is well.
 • The weekly summary and the scam card of the week.
-• "I expect a delivery": a window of 1, 2, or 4 hours. Calls still ring and the warning says a delivery driver never asks for codes.
 • The phone's real free space, against the fake "your phone is full" ad. It does not clean memory.
 • Flashlight and Magnifier, to read small print with the camera.
 • Signed changes: the helper sends a link with one change and the person accepts it.
@@ -53,4 +52,4 @@ WHAT IT DOES NOT DO
 
 Nonno does not use the internet and shows no ads. What you set up stays on the phone. It does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
 
-2702 characters. Paste the paragraphs above this line. The count line stays out of Play Console.
+2569 characters. Paste the paragraphs above this line. The count line stays out of Play Console.

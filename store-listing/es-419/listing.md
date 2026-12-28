@@ -42,7 +42,6 @@ Están en Ajustes → Herramientas. «Necesito ayuda» viene en el inicio; las d
 • Recordatorios de medicamentos.
 • Aviso diario «estoy bien»: un recordatorio para contarle al familiar que todo va bien.
 • El resumen de la semana y la tarjeta de la semana sobre estafas.
-• «Espero una entrega»: una ventana de 1, 2 o 4 horas. Las llamadas siguen sonando y el aviso recuerda que un repartidor nunca pide códigos.
 • El espacio real del teléfono, contra el anuncio falso de «tu teléfono está lleno». No limpia la memoria.
 • Linterna y Lupa, para leer la letra chica con la cámara.
 • Cambios firmados: el familiar manda un enlace con un cambio y la persona lo acepta.
@@ -53,4 +52,4 @@ LO QUE NO HACE
 
 Nonno no usa internet ni muestra anuncios. Lo que configuras se queda en el teléfono. No lee Facebook, ni los SMS, ni WhatsApp. No reemplaza a un banco, a un médico ni a la policía.
 
-2901 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.
+2760 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.

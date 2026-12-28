@@ -866,3 +866,8 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `apps_copy_title`: {nombre} no es el WhatsApp de verdad
 - `apps_copy_warning`: Apps como esta se usan en estafas. Pueden robar tus datos, y WhatsApp puede bloquear la cuenta. Si alguien te pidió instalarla, llama a tu familia.
 - `apps_copy_tell_body`: Se instaló una app que copia WhatsApp: {nombre}. Vino de {origen}. Llámame, por favor.
+
+## Dynamic Header y entrega (0.28.0)
+
+- `call_warning_yellow`: Si te piden dinero o códigos, cuelga. (Antes: «Puede ser un repartidor. Nunca des claves ni códigos.»)
+- `weekly_card_body`: «… arriba en el inicio …» en vez de «en la banda del inicio».

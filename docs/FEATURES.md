@@ -8,9 +8,9 @@ Lo escribe `FeatureCatalogTest` desde el catálogo (`ui/features/FeatureCatalog.
 
 <!-- Generado por FeatureCatalogTest: no editar a mano. -->
 
-### La banda del inicio
+### El Dynamic Header
 
-Una sola a la vez; gana la de número menor (`BannerSlot`).
+Una sola a la vez; gana la de número menor (`HeaderSlot`).
 
 | Prioridad | Aviso | Función |
 | --- | --- | --- |
@@ -18,11 +18,10 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | 2 | `SILENT` | Aviso: el teléfono en silencio |
 | 3 | `MEDICINE` | Medicamentos |
 | 4 | `LOW_BATTERY` | Aviso: batería baja |
-| 5 | `DELIVERY` | Ventana «espero una entrega» |
-| 6 | `CHECK_IN` | Aviso diario «estoy bien» |
-| 7 | `NO_INTERNET` | Aviso: sin internet |
-| 8 | `TRIAL` | — (reservada por su plan) |
-| 9 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
+| 5 | `CHECK_IN` | Aviso diario «estoy bien» |
+| 6 | `NO_INTERNET` | Aviso: sin internet |
+| 7 | `TRIAL` | — (reservada por su plan) |
+| 8 | `WEEKLY_CARD` | Tarjeta de la semana en el inicio |
 
 ### Ajustes, por página
 
@@ -54,25 +53,25 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 | Seguridad del teléfono | 20 | Apps de orígenes desconocidos | Pantalla o lista | — | El ajuste del teléfono |
 | Seguridad del teléfono | 42 | Revisar mensajes compartidos | Interruptor, con «Así se ve» | — | Encendido |
 | Herramientas | 10 | Botón «Necesito ayuda» | Interruptor, con «Así se ve» | Botón `sos` | En el inicio |
-| Herramientas | 20 | Ventana «espero una entrega» | Cualquiera la abre, Pedir el PIN, Apagada, con «Así se ve» | Fila tranquila `delivery`, Banda `DELIVERY` | Desde el inicio; el botón empieza oculto (quien actualiza lo conserva) |
+| Herramientas | 20 | Ventana «espero una entrega» | Cualquiera la abre, Pedir el PIN, Apagada, con «Así se ve» | Fila tranquila `delivery` | Desde el inicio; el botón empieza oculto (quien actualiza lo conserva) |
 | Herramientas | 30 | Botón «Espacio del teléfono» | Interruptor, con «Así se ve» | Fila tranquila `storage` | Oculto (quien actualiza lo conserva) |
 | Herramientas | 40 | Favoritos | Pantalla o lista | Botón `favorites` | Vacía; el botón empieza oculto |
 | Herramientas | 50 | ¿Esto es una estafa? | Pantalla o lista | Botón `scam_check` | Siempre en Ayuda; el botón empieza oculto |
 | Herramientas | 60 | Botón Linterna | Interruptor, con «Así se ve» | Botón `torch` | Oculto |
 | Herramientas | 65 | Botón Lupa | Interruptor, con «Así se ve» | Botón `magnifier` | Oculto |
-| Herramientas | 70 | Medicamentos | Pantalla o lista | Banda `MEDICINE` | Sin recordatorios |
-| Herramientas | 80 | Aviso diario «estoy bien» | No, A las 9, A las 12, A las 18, A las 20, con «Así se ve» | Banda `CHECK_IN` | No |
-| Herramientas | 90 | Resumen semanal | Interruptor, con «Así se ve» | — | Apagado; usa la banda del aviso diario |
+| Herramientas | 70 | Medicamentos | Pantalla o lista | Dynamic Header `MEDICINE` | Sin recordatorios |
+| Herramientas | 80 | Aviso diario «estoy bien» | No, A las 9, A las 12, A las 18, A las 20, con «Así se ve» | Dynamic Header `CHECK_IN` | No |
+| Herramientas | 90 | Resumen semanal | Interruptor, con «Así se ve» | — | Apagado; usa el lugar del aviso diario |
 | Herramientas | 100 | Palabra secreta | Pantalla o lista | — | Sin palabra |
-| Herramientas | 110 | Tarjeta de la semana en el inicio | Interruptor, con «Así se ve» | Banda `WEEKLY_CARD` | Apagado |
+| Herramientas | 110 | Tarjeta de la semana en el inicio | Interruptor, con «Así se ve» | Dynamic Header `WEEKLY_CARD` | Apagado |
 | Herramientas | 120 | Recibir cambios de tu familiar | Interruptor, con «Así se ve» | — | Encendido |
 | Herramientas | 130 | Respaldo | Pantalla o lista | — | Sin respaldo |
 | Familia y PIN | 10 | Emparejamiento | Pantalla o lista | — | Sin familiar |
 | Familia y PIN | 20 | Cambiar el PIN | Pantalla o lista | — | Sin PIN de fábrica |
-| Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Banda `SILENT` | Encendido |
-| Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Banda `NO_SIGNAL` | Encendido |
-| Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Banda `LOW_BATTERY` | Encendido |
-| Este teléfono | 4 | Aviso: sin internet | Interruptor, con «Así se ve» | Banda `NO_INTERNET` | Encendido |
+| Este teléfono | 1 | Aviso: el teléfono en silencio | Interruptor, con «Así se ve» | Dynamic Header `SILENT` | Encendido |
+| Este teléfono | 2 | Aviso: modo avión | Interruptor, con «Así se ve» | Dynamic Header `NO_SIGNAL` | Encendido |
+| Este teléfono | 3 | Aviso: batería baja | Interruptor, con «Así se ve» | Dynamic Header `LOW_BATTERY` | Encendido |
+| Este teléfono | 4 | Aviso: sin internet | Interruptor, con «Así se ve» | Dynamic Header `NO_INTERNET` | Encendido |
 | Este teléfono | 10 | Permisos | Pantalla o lista | — | — |
 | Este teléfono | 20 | Apps predeterminadas | Pantalla o lista | — | — |
 | Acerca de Nonno | 10 | Versión, términos y privacidad | Pantalla o lista | — | — |
@@ -83,13 +82,13 @@ Una sola a la vez; gana la de número menor (`BannerSlot`).
 
 Escrito a mano. Cuando un plan sale, su función entra al catálogo y deja esta lista.
 
-### La banda del inicio
+### El Dynamic Header
 
-Una sola a la vez. Gana la de número menor; el número es el de `BannerSlot`.
+Un aviso a la vez. Gana el de número menor; el número es el de `HeaderSlot`.
 
 | Prioridad | Aviso | Plan | Valor por defecto |
 | --- | --- | --- | --- |
-| 8 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
+| 7 | «Tu familiar tiene que activar Nonno» (prueba vencida o por vencer; se descarta y avisa al familiar) | 020 | Solo en `play`, los últimos 3 días de la prueba y después |
 
 ### Ajustes, por página
 

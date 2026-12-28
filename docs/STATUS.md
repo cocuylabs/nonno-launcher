@@ -7,7 +7,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `main` con 0.4.0 a 0.27.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0; no se sube a Play (JC, 2026-12-28). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
+- **Repo:** `main` con 0.4.0 a 0.28.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0; no se sube a Play (JC, 2026-12-28). Dos PR de Dependabot abiertos (#1 `zxing`, #2 `libphonenumber`).
 - **Build (2026-12-28):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre 0.26.0. 272 pruebas, 104 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
@@ -16,7 +16,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 **En Play (0.3.0):** inicio Básico (dos columnas, botones que el familiar ordena y oculta) y Clásico (pantallas, fijas, bloqueado por defecto), foto de fondo, tema. Ayuda sin PIN con «Llamar a mi familiar»; «Necesito ayuda» llama con un toque. Ajustes en páginas detrás de un PIN con hash. Aviso de llamadas por niveles, sin rechazar; números silenciados con duración y registro; ventana «espero una entrega». Emparejamiento en persona con QR. Cuarentena de apps nuevas, aviso de apps de control remoto, apps con acceso especial, lista de protección, espacio real del teléfono. Mensajes y estado del teléfono desde Familia.
 
-**En `main`, sin publicar (0.4.0 a 0.27.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; la banda del inicio (avisos del teléfono, también sin internet; medicamento, entrega, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo, con un carrusel de hasta 10; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día, la Linterna y la Lupa; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado; Nonno como app de teléfono (apagada de fábrica); el aviso de copias de WhatsApp. Los botones nuevos empiezan ocultos.
+**En `main`, sin publicar (0.4.0 a 0.28.0):** Tonal profundo con seis colores; catálogo de funciones con «Así se ve»; el Dynamic Header arriba del inicio (el reloj, o un aviso en su lugar: avisos del teléfono, también sin internet; medicamento, «Estoy bien», tarjeta de la semana); rechazar números con nota; la foto de la familia en tres lugares y en la pantalla de bloqueo, con un carrusel de hasta 10; asistente de configuración; Favoritos; «¿Esto es una estafa?» y Compartir → Revisar con Nonno; leer en voz alta; el momento del día, la Linterna y la Lupa; ignorar toques repetidos; palabra secreta; cambios firmados a distancia; respaldo cifrado; Nonno como app de teléfono (apagada de fábrica); el aviso de copias de WhatsApp. Los botones nuevos empiezan ocultos.
 
 ## En curso
 
@@ -45,6 +45,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 - **[Plan 017](../plans/017-respaldo.md), LISTO PARA PUBLICAR como 0.21.0:** respaldo de la configuración.
 - **[Plan 022](../plans/022-herramientas.md), LISTO PARA PUBLICAR como 0.22.0:** página Herramientas; entrega y espacio salen del inicio de fábrica (quien actualiza los conserva); la tarjeta de la semana nace apagada.
 - **0.23.0, LISTO PARA PUBLICAR:** el aviso «sin internet» (004), el momento del día apagado por defecto (011), «Así se ve» plegado, el aviso del contacto guardado con su nombre (001) y la ficha de Play reescrita (`store-listing/`; JC la pega en Play Console). Comprobado en emulador: el aviso sale sin Wi-Fi ni datos, se va con el Wi-Fi, el modo avión le gana, y «Ver el Wi-Fi» abre el panel de Internet.
+- **0.28.0, LISTO PARA PUBLICAR:** el Dynamic Header (el reloj o un aviso en su lugar, de un solo alto: arregla Ayuda escondida en el Clásico, visto en un Xiaomi real) y la ventana de entrega como herramienta menor (el aviso de llamada ya no nombra al repartidor). Inventario de avisos que faltan en `INTEGRATION.md` §1, para que JC decida.
 - Ver «Lo que sigue».
 
 ## Lo que sigue (respuestas de JC del 2026-12-25)
