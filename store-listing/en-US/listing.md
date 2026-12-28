@@ -24,7 +24,7 @@ Nonno Launcher is a calm home screen for an older adult, with a family helper be
 
 WHAT IT ALWAYS DOES
 
-• Warns about calls. When a number that is not saved shows signs of a scam, a warning appears. The call still rings: Nonno does not reject a call unless the helper asked for it. The helper can silence risky calls, or silence or reject a number they add by hand. Emergency numbers and the paired helper always ring. Calls that hide their number never reach Nonno.
+• Warns about calls. When a number that is not saved shows signs of a scam, a warning appears. The call still rings: Nonno does not reject a call unless the helper asked for it. The helper can silence risky calls, or silence or reject a number they add by hand. Emergency numbers and the paired helper always ring. Calls that hide their number never reach Nonno's call filter.
 • Holds new apps. A new app, including one from Google Play, stays off the home screen until the helper allows it. Nonno cannot stop an install and cannot close other apps.
 • Checks a message you share. From Share, you pass Nonno a strange message and it looks for signs of a scam on the phone, without keeping it.
 • Says what is wrong with the phone. The home screen warns when the phone is silent, in airplane mode, low on battery, or without internet, with the button that fixes it.
@@ -47,9 +47,10 @@ They live in Settings → Tools. "I need help" starts on the home screen; the ot
 • Flashlight and Magnifier, to read small print with the camera.
 • Signed changes: the helper sends a link with one change and the person accepts it.
 • An encrypted backup of the settings.
+• Nonno as the phone app: answer and hang up with two big buttons, no swiping. It is turned on in Settings → Calls, and Android asks first.
 
 WHAT IT DOES NOT DO
 
 Nonno does not use the internet and shows no ads. What you set up stays on the phone. It does not read Facebook, texts, or WhatsApp. It does not replace a bank, a doctor, or the police.
 
-2548 characters. Paste the paragraphs above this line. The count line stays out of Play Console.
+2702 characters. Paste the paragraphs above this line. The count line stays out of Play Console.

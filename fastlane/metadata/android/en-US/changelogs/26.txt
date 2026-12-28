@@ -1,3 +1,4 @@
-• Nonno can be the phone app: answer and hang up with two big buttons, no swiping, also on a locked phone. During a call: speaker, mute, keypad, and Hang up always in view.
-• Dial with big keys, Favorites, and “Call my helper”. Emergency calls always go through.
-• It starts off: the helper turns it on in Settings → Calls, and can go back to the phone's own app anytime.
+• New look: large type, six high-contrast colors, and family photos (up to 10, one a day).
+• The home screen says when the phone is silent, low on battery, or without internet, with the button that fixes it.
+• Tools the helper turns on in Settings: Favorites, “Is this a scam?”, a family secret word, medicine reminders, “I am fine”, flashlight, magnifier, and an encrypted backup.
+• Nonno can be the phone app: answer and hang up without swiping. It starts off.

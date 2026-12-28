@@ -1148,3 +1148,14 @@ Decisiones de JC, en la segunda ronda del party mode.
 - **Se mide con enlaces UTM y Play Console**, sin tocar el código (regla 10).
 - **`foss` en IzzyOnDroid o F-Droid queda para después.**
 - **La prueba antes de publicar es en el Android de JC**, con la lista del plan 024 e instalando desde la prueba interna de Play. La de sus papás, cuando se pueda, no frena la publicación. Reemplaza, para esta versión, «la probaron los papás de JC» de `ROADMAP.md`.
+
+## 2026-12-28 — La versión de producción del plan 024: 0.26.0, lista para la prueba de JC
+
+- **La versión que sube es la 0.26.0 (`versionCode` 26),** sin una versión nueva: `main` no cambió en código desde el commit `14aedb7`. AAB firmado con la clave de subida de siempre (la misma huella que el de 0.3.1), fuera del repo.
+- **Las notas de `changelogs/26.txt` ahora resumen todo lo nuevo desde la 0.3.0,** no solo la app de teléfono, porque son las que se pegan en producción (462 a 475 caracteres).
+- **Las reglas de `CRITICAL.md` se pasaron versión por versión** (sus entradas, de 0.4.0 a 0.26.0). Permisos nuevos desde la 0.3.0: `ACCESS_NETWORK_STATE` (0.23.0), `CAMERA` (0.24.0), `SET_WALLPAPER` (0.9.0) y `USE_FULL_SCREEN_INTENT` (0.26.0). Sigue sin `INTERNET` ni `READ_CALL_LOG`. Play Console pide la declaración de `USE_FULL_SCREEN_INTENT` y revisar «Seguridad de los datos» **(JC)**.
+- **Capturas nuevas en los tres idiomas,** de pantallas reales de la 0.26.0 en emulador: inicio, aviso de llamada, app de control remoto, batería baja, «Necesito ayuda» y «¿Esto es una estafa?». Seis en vez de cinco; sale la del aviso de Google Play, que está detrás del PIN. Números ficticios y una app vacía hecha en local para el aviso de control remoto.
+- **La ficha nombra la app de teléfono** y aclara que el número oculto no pasa por el filtro (con la app de teléfono, la llamada oculta sí llega a la pantalla de Nonno). **Si la app de teléfono no pasa el punto 11 de la prueba de JC,** se sacan esa línea de la ficha y la última viñeta de las notas antes de publicar.
+- **Borradores de los posts** en `store-listing/en-US/posts.md` y `store-listing/es-419/posts.md`, con un enlace UTM por canal. Lo personal queda entre corchetes para JC; nada se inventa. Los publica JC.
+- **La 0.3.1 queda a decisión de JC:** si la 0.26.0 sale pronto, la 0.3.1 ya no hace falta, porque la corrección de `sameDigits` también está en la 0.26.0.
+

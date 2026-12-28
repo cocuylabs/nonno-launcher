@@ -24,7 +24,7 @@ O Nonno Launcher é uma tela inicial tranquila para uma pessoa idosa, com um fam
 
 O QUE ELE SEMPRE FAZ
 
-• Avisa sobre as ligações. Se um número não salvo tem sinais de golpe, aparece um aviso. A ligação continua tocando: o Nonno não rejeita uma ligação se o familiar não pediu. O familiar pode silenciar as ligações com sinais de risco, ou silenciar ou rejeitar um número que adicionar à mão. As emergências e o familiar pareado sempre tocam. As ligações com número oculto não chegam ao Nonno.
+• Avisa sobre as ligações. Se um número não salvo tem sinais de golpe, aparece um aviso. A ligação continua tocando: o Nonno não rejeita uma ligação se o familiar não pediu. O familiar pode silenciar as ligações com sinais de risco, ou silenciar ou rejeitar um número que adicionar à mão. As emergências e o familiar pareado sempre tocam. As ligações com número oculto não passam pelo filtro do Nonno.
 • Deixa os apps novos em espera. Um app novo, também do Google Play, fica fora da tela inicial até o familiar permitir. O Nonno não pode impedir uma instalação nem fechar outros apps.
 • Confere uma mensagem que você compartilha. Pelo Compartilhar, você passa ao Nonno uma mensagem estranha e ele procura sinais de golpe no telefone, sem guardá-la.
 • Diz o que há com o telefone. A tela inicial avisa se ele está no silencioso, no modo avião, com pouca bateria ou sem internet, com o botão que resolve.
@@ -47,9 +47,10 @@ Ficam em Configurações → Ferramentas. «Preciso de ajuda» já vem na tela i
 • Lanterna e Lupa, para ler a letra miúda com a câmera.
 • Mudanças assinadas: o familiar manda um link com uma mudança e a pessoa aceita.
 • Um backup criptografado das configurações.
+• O Nonno como app de telefone: atender e desligar com dois botões grandes, sem deslizar. Liga-se em Configurações → Ligações, e o Android pergunta antes.
 
 O QUE ELE NÃO FAZ
 
 O Nonno não usa internet nem mostra anúncios. O que você configura fica no telefone. Não lê o Facebook, nem os SMS, nem o WhatsApp. Não substitui um banco, um médico nem a polícia.
 
-2690 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.
+2857 caracteres. Cole os parágrafos acima. Esta linha de contagem não entra no Play Console.

@@ -1,3 +1,4 @@
-• Nonno puede ser la app de teléfono: contestar y colgar con dos botones grandes, sin deslizar, también con el teléfono bloqueado. En la llamada: altavoz, silenciar la voz, teclado y Colgar siempre a la vista.
-• Marcar con teclas grandes, Favoritos y «Llamar a mi familiar». Las emergencias salen siempre.
-• Viene apagada: el familiar la activa en Ajustes → Llamadas, y puede volver al teléfono del sistema cuando quiera.
+• Nuevo aspecto: letra grande, seis colores con alto contraste y fotos de la familia (hasta 10, una por día).
+• El inicio avisa si el teléfono está en silencio, con poca batería o sin internet, con el botón que lo arregla.
+• Herramientas que el familiar enciende en Ajustes: Favoritos, «¿Esto es una estafa?», palabra secreta, medicamentos, «estoy bien», linterna, lupa y respaldo cifrado.
+• Nonno puede ser la app de teléfono: contestar y colgar sin deslizar. Viene apagada.

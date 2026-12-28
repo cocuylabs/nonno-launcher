@@ -1,6 +1,6 @@
 # Estado de Nonno
 
-_Actualizado el 2026-12-25 (America/Santiago)._
+_Actualizado el 2026-12-28 (America/Santiago)._
 
 Este archivo existe para que una sesión que arranca en frío sepa qué está publicado, qué está en curso y qué falta, sin reconstruirlo desde el código ni desde la bitácora. **Reescribe los bloques cuando dejen de ser ciertos**; no agregues entradas con fecha abajo. La historia va en [`NEXT.md`](NEXT.md) (bitácora) y [`DECISIONS.md`](DECISIONS.md) (decisiones).
 
@@ -49,7 +49,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
-0. **[Plan 024](../plans/024-primeras-instalaciones.md), va primero (JC, 2026-12-28):** una sola versión a producción con lo que hay en `main`, ficha y capturas nuevas, y posts públicos con la historia. Hoy hay 0 instalaciones. Antes de publicar, JC lo prueba en su Android con la lista del plan.
+0. **[Plan 024](../plans/024-primeras-instalaciones.md), EN CURSO, va primero (JC, 2026-12-28):** una sola versión a producción con lo que hay en `main`. Lo de Claude está hecho: AAB firmado de la 0.26.0, notas que juntan todo desde la 0.3.0, seis capturas nuevas por idioma, la ficha revisada y los borradores de los posts (`store-listing/*/posts.md`). Le toca a JC: probarla en su Android con la lista del plan (desde la prueba interna), la declaración de `USE_FULL_SCREEN_INTENT`, «Seguridad de los datos», subirla a producción, pegar la ficha y, cuando esté publicada, las capturas, los códigos y los posts. Hoy hay 0 instalaciones.
 1. **0.3.1, LISTO PARA PUBLICAR:** rama `release/0.3.1` y etiqueta `v0.3.1` en GitHub, AAB firmado. Le toca a JC: subir el AAB a producción.
 2. **Planes:** 013 (listas, con los datos de la FTC), 008, lo que falta del 009 y Recientes (003, con `READ_CALL_LOG`, en su propia versión).
 3. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.

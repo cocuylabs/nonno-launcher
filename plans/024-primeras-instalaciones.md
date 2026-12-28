@@ -1,6 +1,6 @@
 # Plan 024 — Las primeras instalaciones
 
-**Estado: POR HACER** (decidido por JC el 2026-12-28, en una sesión de party mode). Va antes que cualquier entrega nueva: sin instalaciones, nada de lo que está en `main` le llega a nadie. **Meta:** unas 30 instalaciones activas al 31 de marzo de 2027, que es el disparador del plan 020.
+**Estado: EN CURSO** (decidido por JC el 2026-12-28, en una sesión de party mode). Lo de Claude está hecho; falta lo de JC (ver «Avance»). Va antes que cualquier entrega nueva: sin instalaciones, nada de lo que está en `main` le llega a nadie. **Meta:** unas 30 instalaciones activas al 31 de marzo de 2027, que es el disparador del plan 020.
 
 ## Por qué
 
@@ -32,6 +32,20 @@ Pasa `SCOPE.md`, porque la métrica principal son las instalaciones activas. No 
 6. **El post, en español:** grupos de familias latinas en EE. UU., con la misma historia, en la voz de `docs/VOICE.md`.
 7. **La web del plan 023** como destino de los posts, si está lista. No bloquea el paso 5: el post puede apuntar a Play y a GitHub.
 8. **Lo que cuenten los primeros usuarios** entra en la versión siguiente, como pide `SCOPE.md` → Lo primero.
+
+## Avance (2026-12-28)
+
+| Paso | Estado | Dónde |
+| --- | --- | --- |
+| 1. Versión de producción | **0.26.0 (`versionCode` 26), AAB firmado y verificado.** Falta la prueba de JC y subirla **(JC)** | Notas en `fastlane/metadata/android/*/changelogs/26.txt`, que ahora resumen todo desde la 0.3.0 |
+| 2. Capturas | **Hechas en los tres idiomas**, de pantallas reales de la 0.26.0: inicio, aviso de llamada, app de control remoto, batería baja, «Necesito ayuda» y «¿Esto es una estafa?». Falta el video del QR. Se suben cuando la versión esté en producción **(JC)** | `fastlane/metadata/android/*/images/phoneScreenshots/1.png` … `6.png`, armadas con `design/brand/store/compose.py` |
+| 3. Ficha | **Revisada contra la 0.26.0:** suma la app de teléfono y aclara el número oculto. Falta pegarla **(JC)** | `store-listing/*/listing.md` |
+| 4. Códigos de promoción | **(JC)** | Play Console |
+| 5. Post en inglés | **Borradores listos** (Show HN, Reddit), con huecos para JC y un enlace UTM por canal | `store-listing/en-US/posts.md` |
+| 6. Post en español | **Borrador listo** | `store-listing/es-419/posts.md` |
+| 7. Web del plan 023 | No está lista; no bloquea | Repo `cocuy-labs` |
+
+Si la app de teléfono no pasa el punto 11 de la prueba, antes de publicar se sacan su línea de la ficha y la última viñeta de las notas.
 
 ## Prueba en el teléfono de JC
 

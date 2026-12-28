@@ -24,7 +24,7 @@ Nonno Launcher es una pantalla de inicio tranquila para un adulto mayor, con un 
 
 LO QUE HACE SIEMPRE
 
-• Avisa de las llamadas. Si un número no guardado tiene señales de estafa, sale un aviso. La llamada sigue sonando: Nonno no rechaza una llamada si tu familiar no lo pidió. El familiar puede silenciar las llamadas con señales de riesgo, o silenciar o rechazar un número que agregue a mano. Las emergencias y el familiar emparejado siempre suenan. Las llamadas con número oculto no llegan a Nonno.
+• Avisa de las llamadas. Si un número no guardado tiene señales de estafa, sale un aviso. La llamada sigue sonando: Nonno no rechaza una llamada si tu familiar no lo pidió. El familiar puede silenciar las llamadas con señales de riesgo, o silenciar o rechazar un número que agregue a mano. Las emergencias y el familiar emparejado siempre suenan. Las llamadas con número oculto no pasan por el filtro de Nonno.
 • Deja en espera las apps nuevas. Una app nueva, también de Google Play, queda fuera del inicio hasta que el familiar la permita. Nonno no puede impedir una instalación ni cerrar otras apps.
 • Revisa un mensaje que le compartes. Desde Compartir, le pasas a Nonno un mensaje raro y busca señales de estafa en el teléfono, sin guardarlo.
 • Dice qué le pasa al teléfono. El inicio avisa si está en silencio, en modo avión, con poca batería o sin internet, con el botón que lo arregla.
@@ -47,9 +47,10 @@ Están en Ajustes → Herramientas. «Necesito ayuda» viene en el inicio; las d
 • Linterna y Lupa, para leer la letra chica con la cámara.
 • Cambios firmados: el familiar manda un enlace con un cambio y la persona lo acepta.
 • Un respaldo cifrado de los ajustes.
+• Nonno como app de teléfono: contestar y colgar con dos botones grandes, sin deslizar. Se enciende en Ajustes → Llamadas, y Android pregunta antes.
 
 LO QUE NO HACE
 
 Nonno no usa internet ni muestra anuncios. Lo que configuras se queda en el teléfono. No lee Facebook, ni los SMS, ni WhatsApp. No reemplaza a un banco, a un médico ni a la policía.
 
-2738 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.
+2901 caracteres. Pega los párrafos de arriba. Esta línea de conteo no va en Play Console.

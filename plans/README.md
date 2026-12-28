@@ -10,7 +10,7 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 
 | Orden | Plan | Qué | Columna | Estado |
 | --- | --- | --- | --- | --- |
-| Primero | [024](024-primeras-instalaciones.md) | Las primeras instalaciones: una versión a producción, ficha, capturas y posts públicos | Distribución | POR HACER (JC, 2026-12-28) |
+| Primero | [024](024-primeras-instalaciones.md) | Las primeras instalaciones: una versión a producción, ficha, capturas y posts públicos | Distribución | EN CURSO: AAB, capturas, ficha y borradores listos; falta lo de JC |
 | 1 | [019](019-design-system-tonal.md) | Design system Tonal profundo y color principal configurable (seis colores, Petróleo por defecto) | Accesibilidad | LISTO PARA PUBLICAR (0.4.0) |
 | 2 | [018](018-base-de-integracion.md) | Base de integración: catálogo de funciones, «Así se ve», mapa del espacio y guardia en CI | Todas | LISTO PARA PUBLICAR (0.5.0) |
 | 3 | [020](020-prueba-gratis.md) | Prueba gratis de 7 días y compra única; al vencer, lo que protege nunca se apaga | Distribución | EN PAUSA (sigue de pago; se revisa al 31 mar 2027 o al 30 jun 2027) |
