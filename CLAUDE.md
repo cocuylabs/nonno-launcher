@@ -63,7 +63,7 @@ Atkinson Hyperlegible Next. Tonal profundo (plan 019): cream `#FFFCF5` backgroun
 
 ## Where things are
 
-- `app/src/main/java/xyz/cocuylabs/nonno/` code: `home/` (basic and classic home layouts, tiles, background photo), `help/` (PIN gate + help), `family/` (pairing, Options, SOS, messages, silenced numbers), `callscreening/` (`NonnoCallScreeningService` + pure `CallRiskScorer`), `apps/` (launching real apps, quarantine, careful-app notice, storage), `delivery/` (delivery window), `navigation/`, `ui/` (screen shell, components, `theme/`), `clock/`.
+- `app/src/main/java/xyz/cocuylabs/nonno/` code: `home/` (basic and classic home layouts, tiles, the family photos and their carousel), `help/` (PIN gate + help), `family/` (pairing, Options, SOS, messages, silenced numbers), `callscreening/` (`NonnoCallScreeningService` + pure `CallRiskScorer`), `apps/` (launching real apps, quarantine, careful-app notice, storage), `delivery/` (delivery window), `navigation/`, `ui/` (screen shell, components, `theme/`), `clock/`.
 - `app/src/main/res/` strings in `values/` (English source), `values-es/`, `values-pt-rBR/`; font in `font/`.
 - `app/src/test/` unit tests, one package per feature.
 - `.github/workflows/ci.yml` CI, `.github/dependabot.yml`.

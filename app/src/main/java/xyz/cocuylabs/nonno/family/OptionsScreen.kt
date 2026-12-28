@@ -191,9 +191,9 @@ internal fun OptionsScreen(
     onClassicDragLocked: (Boolean) -> Unit,
     onFixedLayout: (FixedLayout) -> Unit,
     onPageLayout: (PageColumns) -> Unit,
-    hasPhoto: Boolean,
+    photoCount: Int,
     onPickPhoto: (Uri) -> Boolean,
-    onRemovePhoto: () -> Unit,
+    onPhotos: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     sources: List<Pair<Int, String>>,
     onUnknownSource: (String) -> Unit,
@@ -493,7 +493,11 @@ internal fun OptionsScreen(
                                     explanation = stringResource(R.string.photo_body),
                                     example = stringResource(R.string.example_photo),
                                 )
-                                HomePhotoSection(hasPhoto, onPickPhoto, onRemovePhoto)
+                                HomePhotoSection(
+                                    photoCount,
+                                    onPickPhoto,
+                                    go(OptionsViewModel.SECTION_HOME, onPhotos),
+                                )
                             }
 
                             FeatureCatalog.RECEIVE_CHANGES -> {
@@ -557,7 +561,7 @@ internal fun OptionsScreen(
                                     val wanted = value == 1
                                     lockFailed =
                                         when {
-                                            wanted && !hasPhoto -> R.string.photo_lock_needs_photo
+                                            wanted && photoCount == 0 -> R.string.photo_lock_needs_photo
                                             !onPhotoOnLockScreen(wanted) -> R.string.photo_lock_failed
                                             else -> null
                                         }
@@ -985,36 +989,29 @@ private fun pageTitle(page: String?): Int =
         else -> R.string.options_title
     }
 
+/** No photo yet: one button picks the first. With photos, a row opens the list (plan 021, the carousel). */
 @Composable
 private fun HomePhotoSection(
-    hasPhoto: Boolean,
+    photoCount: Int,
     onPickPhoto: (Uri) -> Boolean,
-    onRemovePhoto: () -> Unit,
+    onPhotos: () -> Unit,
 ) {
     var failed by remember { mutableStateOf(false) }
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) failed = !onPickPhoto(uri)
         }
-    OptionSwitch(
-        label = stringResource(R.string.photo_title),
-        checked = hasPhoto,
-        onCheckedChange = { turnOn ->
-            if (turnOn) {
-                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            } else {
-                failed = false
-                onRemovePhoto()
-            }
-        },
-    )
-    if (hasPhoto) {
+    if (photoCount == 0) {
         WideButton(
             stringResource(R.string.photo_choose),
-            {
-                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            },
+            { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
             filled = false,
+        )
+    } else {
+        ValueRow(
+            label = stringResource(R.string.photos_title),
+            value = pluralStringResource(R.plurals.photos_count, photoCount, photoCount),
+            onClick = onPhotos,
         )
     }
     if (failed) {

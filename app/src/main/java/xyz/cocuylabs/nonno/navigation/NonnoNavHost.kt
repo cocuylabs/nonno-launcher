@@ -85,6 +85,7 @@ import xyz.cocuylabs.nonno.home.HomeTiles
 import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 import xyz.cocuylabs.nonno.home.PhotoScreen
+import xyz.cocuylabs.nonno.home.PhotosEditScreen
 import xyz.cocuylabs.nonno.medicine.MedicineAddScreen
 import xyz.cocuylabs.nonno.medicine.MedicinesScreen
 import xyz.cocuylabs.nonno.medicine.medicineNotice
@@ -166,6 +167,9 @@ data object FavoritesEditKey : NavKey
 
 @Serializable
 data object FavoriteAddKey : NavKey
+
+@Serializable
+data object PhotosEditKey : NavKey
 
 @Serializable
 data object ScamCheckKey : NavKey
@@ -311,8 +315,8 @@ fun NonnoNavHost(container: AppContainer) {
                                 onHide = { id -> container.familySettings.hideHomeTile(id, extras) },
                                 canUninstall = { id -> HomeTiles.packageOf(id) in extras },
                                 onUninstall = { id -> HomeTiles.packageOf(id)?.let(container.appDirectory::uninstall) },
-                                onPickPhoto = { uri -> container.familyPhoto.pick(resolver, uri) },
-                                onRemovePhoto = container.familyPhoto::remove,
+                                onPickPhoto = { uri -> container.familyPhoto.replaceShown(resolver, uri) },
+                                onRemovePhoto = container.familyPhoto::removeShown,
                             )
                         }
                     val tiles = layout.order.mapNotNull { HomeTiles.toTile(it) }
@@ -328,6 +332,8 @@ fun NonnoNavHost(container: AppContainer) {
                                 }.toMap()
                         }
                     val pending by container.accessWatch.notice.collectAsState()
+                    val today = state.now?.toLocalDate()
+                    LaunchedEffect(today) { today?.let { container.homeBackground.showDay(it.toEpochDay()) } }
                     val trusted by container.safetyStore.trusted.collectAsState()
                     val weeklyCard by container.familySettings.weeklyCard.collectAsState()
                     val medicines by container.medicines.medicines.collectAsState()
@@ -489,6 +495,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
                         onFavorites = { backStack.add(FavoritesEditKey) },
+                        onPhotos = { backStack.add(PhotosEditKey) },
                         onMedicines = { backStack.add(MedicinesKey) },
                         onSecretWord = { backStack.add(SecretWordKey) },
                         onBackup = { backStack.add(BackupKey) },
@@ -526,6 +533,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onRemovePairing = { backStack.add(RemovePairKey) },
                         onNumbers = { backStack.add(SilenceListKey) },
                         onFavorites = { backStack.add(FavoritesEditKey) },
+                        onPhotos = { backStack.add(PhotosEditKey) },
                         onMedicines = { backStack.add(MedicinesKey) },
                         onSecretWord = { backStack.add(SecretWordKey) },
                         onBackup = { backStack.add(BackupKey) },
@@ -735,8 +743,17 @@ fun NonnoNavHost(container: AppContainer) {
                     )
                 }
                 entry<PhotoKey> {
-                    val photo by container.homeBackground.photo.collectAsState()
-                    PhotoScreen(photo = photo, onBack = { backStack.removeLastOrNull() })
+                    PhotoScreen(container.homeBackground, onBack = { backStack.removeLastOrNull() })
+                }
+                entry<PhotosEditKey> {
+                    val resolver = LocalContext.current.contentResolver
+                    PhotosEditScreen(
+                        container.homeBackground,
+                        onAdd = { uri -> container.familyPhoto.add(resolver, uri) },
+                        onMove = container.familyPhoto::move,
+                        onRemove = container.familyPhoto::remove,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
                 }
                 entry<SosKey> {
                     val tiles by container.familySettings.homeTiles.collectAsState()
@@ -951,6 +968,7 @@ private fun OptionsRoute(
     onRemovePairing: () -> Unit,
     onNumbers: () -> Unit,
     onFavorites: () -> Unit,
+    onPhotos: () -> Unit,
     onMedicines: () -> Unit,
     onSecretWord: () -> Unit,
     onBackup: () -> Unit,
@@ -975,7 +993,7 @@ private fun OptionsRoute(
             container.appDirectory.firstInstalled(packages)?.let { label to it }
         }
     val context = LocalContext.current
-    val background by container.homeBackground.photo.collectAsState()
+    val photoNames by container.homeBackground.names.collectAsState()
     val photoPlace by container.familySettings.photoPlace.collectAsState()
     val photoOnLockScreen by container.familySettings.photoOnLockScreen.collectAsState()
     val readAloud by container.familySettings.readAloud.collectAsState()
@@ -1101,9 +1119,9 @@ private fun OptionsRoute(
                     .toSet()
             viewModel.setFixedLayout(layout, extras)
         },
-        hasPhoto = background != null,
-        onPickPhoto = { uri -> container.familyPhoto.pick(context.contentResolver, uri) },
-        onRemovePhoto = container.familyPhoto::remove,
+        photoCount = photoNames.size,
+        onPickPhoto = { uri -> container.familyPhoto.add(context.contentResolver, uri) },
+        onPhotos = onPhotos,
         photoPlace = photoPlace,
         onPhotoPlace = container.familySettings::setPhotoPlace,
         photoOnLockScreen = photoOnLockScreen,

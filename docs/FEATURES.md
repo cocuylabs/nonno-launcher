@@ -94,8 +94,6 @@ Una sola a la vez. Gana la de número menor; el número es el de `BannerSlot`.
 
 | Página | Función | Plan | Control | Valor por defecto |
 | --- | --- | --- | --- | --- |
-| Inicio y apariencia | El carrusel de fotos | 021 | Elegir y ordenar varias fotos; «Anterior» y «Siguiente» en la foto en grande | Una sola foto |
-| Inicio y apariencia | Cambiar la foto (con más de una) | 021 | Cada hora, cada día o al encender la pantalla | Cada día (propuesta) |
 | Llamadas | Usar la lista de números con reportes | 013 | Interruptor | Encendido |
 | Llamadas | App de teléfono de Nonno | 003 | Interruptor | Apagado (propuesta) |
 | Llamadas | Decir quién llama | 009 | Interruptor | Apagado |

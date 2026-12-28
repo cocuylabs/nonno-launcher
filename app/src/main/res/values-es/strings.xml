@@ -319,7 +319,6 @@
     <string name="classic_screen_of">Pantalla %1$d de %2$d</string>
     <string name="classic_previous">Anterior</string>
     <string name="classic_next">Siguiente</string>
-    <string name="photo_title">Foto del inicio</string>
     <string name="photo_body">La foto se queda en este teléfono. El reloj y los nombres van sobre una placa del tema para que se lean bien.</string>
     <string name="photo_choose">Elegir una foto</string>
     <string name="photo_failed">No se pudo guardar esa foto. Prueba con otra.</string>
@@ -584,6 +583,22 @@
     <string name="photo_open">Ver la foto en grande</string>
     <string name="photo_description">La foto de la familia</string>
     <string name="photo_gone">La foto ya no está en este teléfono.</string>
+    <string name="photos_title">Fotos del inicio</string>
+    <string name="photos_body">Hasta 10. Con más de una, el inicio muestra otra cada día, en este orden. Un toque en la foto las muestra todas.</string>
+    <string name="photos_item">Foto %1$d</string>
+    <string name="photos_today">En el inicio hoy</string>
+    <string name="photos_remove">Quitar la foto %1$d</string>
+    <string name="photos_remove_question">¿Quitarla de Nonno? Sigue en las fotos del teléfono.</string>
+    <string name="photos_add">Agregar una foto</string>
+    <string name="photos_full">Ya hay 10 fotos. Quita una para agregar otra.</string>
+    <string name="photos_previous">Anterior</string>
+    <string name="photos_next">Siguiente</string>
+    <string name="photos_position">Foto %1$d de %2$d</string>
+    <plurals name="photos_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="many">%1$d fotos</item>
+        <item quantity="other">%1$d fotos</item>
+    </plurals>
     <string name="photo_place_title">Dónde va la foto</string>
     <string name="photo_place_body">Detrás de todo, arriba en su marco, o en un círculo junto al reloj. En el marco o junto al reloj, un toque la muestra en grande.</string>
     <string name="photo_place_background">De fondo</string>

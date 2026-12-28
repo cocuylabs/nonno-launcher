@@ -319,7 +319,6 @@
     <string name="classic_screen_of">Tela %1$d de %2$d</string>
     <string name="classic_previous">Anterior</string>
     <string name="classic_next">Próxima</string>
-    <string name="photo_title">Foto da tela inicial</string>
     <string name="photo_body">A foto fica neste telefone. O relógio e os nomes ficam sobre uma placa do tema para continuar fáceis de ler.</string>
     <string name="photo_choose">Escolher uma foto</string>
     <string name="photo_failed">Não foi possível guardar essa foto. Tente outra.</string>
@@ -584,6 +583,22 @@
     <string name="photo_open">Ver a foto em tamanho grande</string>
     <string name="photo_description">A foto da família</string>
     <string name="photo_gone">A foto não está mais neste telefone.</string>
+    <string name="photos_title">Fotos da tela inicial</string>
+    <string name="photos_body">Até 10. Com mais de uma, a tela inicial mostra outra a cada dia, nesta ordem. Um toque na foto mostra todas.</string>
+    <string name="photos_item">Foto %1$d</string>
+    <string name="photos_today">Na tela inicial hoje</string>
+    <string name="photos_remove">Tirar a foto %1$d</string>
+    <string name="photos_remove_question">Tirar do Nonno? Ela continua nas fotos do telefone.</string>
+    <string name="photos_add">Adicionar uma foto</string>
+    <string name="photos_full">Já há 10 fotos. Tire uma para adicionar outra.</string>
+    <string name="photos_previous">Anterior</string>
+    <string name="photos_next">Próxima</string>
+    <string name="photos_position">Foto %1$d de %2$d</string>
+    <plurals name="photos_count">
+        <item quantity="one">%1$d foto</item>
+        <item quantity="many">%1$d fotos</item>
+        <item quantity="other">%1$d fotos</item>
+    </plurals>
     <string name="photo_place_title">Onde fica a foto</string>
     <string name="photo_place_body">Atrás de tudo, em cima na moldura, ou num círculo ao lado do relógio. Na moldura ou ao lado do relógio, um toque mostra em tamanho grande.</string>
     <string name="photo_place_background">De fundo</string>

@@ -316,7 +316,6 @@
     <string name="classic_screen_of">Screen %1$d of %2$d</string>
     <string name="classic_previous">Previous</string>
     <string name="classic_next">Next</string>
-    <string name="photo_title">Home photo</string>
     <string name="photo_body">The photo stays on this phone. The clock and the names sit on a tinted plate so they stay easy to read.</string>
     <string name="photo_choose">Choose a photo</string>
     <string name="photo_failed">That photo could not be saved. Try another one.</string>
@@ -580,6 +579,21 @@
     <string name="photo_open">See the photo full screen</string>
     <string name="photo_description">The family photo</string>
     <string name="photo_gone">The photo is no longer on this phone.</string>
+    <string name="photos_title">Home photos</string>
+    <string name="photos_body">Up to 10. With more than one, the home screen shows a different one each day, in this order. A tap on the photo shows them all.</string>
+    <string name="photos_item">Photo %1$d</string>
+    <string name="photos_today">On the home screen today</string>
+    <string name="photos_remove">Remove photo %1$d</string>
+    <string name="photos_remove_question">Remove it from Nonno? It stays in the phone\'s photos.</string>
+    <string name="photos_add">Add a photo</string>
+    <string name="photos_full">There are already 10 photos. Remove one to add another.</string>
+    <string name="photos_previous">Previous</string>
+    <string name="photos_next">Next</string>
+    <string name="photos_position">Photo %1$d of %2$d</string>
+    <plurals name="photos_count">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
     <string name="photo_place_title">Where the photo goes</string>
     <string name="photo_place_body">Behind everything, on top in its frame, or in a circle by the clock. In the frame or by the clock, a tap shows it full screen.</string>
     <string name="photo_place_background">Behind everything</string>
