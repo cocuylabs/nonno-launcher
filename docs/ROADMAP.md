@@ -15,11 +15,15 @@ Las etapas grandes tienen su plan en [`plans/`](../plans/README.md).
 | Seguridad: aviso de apps de control remoto, apps con acceso especial, lista de protección, estado del teléfono por mensaje | 0.2.0 |
 | Ayuda sin PIN, «Necesito ayuda» llama con un toque, ajustes en páginas, términos de uso | 0.3.0 |
 
+## Antes que nada: las primeras instalaciones
+
+**[Plan 024](../plans/024-primeras-instalaciones.md)** (JC, 2026-12-28): lo que hay en `main` sube a producción **en una sola versión**, no una por entrega. Después, la ficha, las capturas y los posts públicos. La meta son unas 30 instalaciones activas al 31 de marzo de 2027.
+
 ## Ahora: pulir Nonno, en 21 entregas
 
 Lo primero es pulir Nonno y hacerlo de verdad útil (`SCOPE.md` → Lo primero). Primero va el design system Tonal con el color principal configurable (plan 019, JC, 2026-12-24), para que todo lo que sigue nazca con el aspecto nuevo. Después, la base de integración (plan 018): el catálogo de funciones, «Así se ve» junto a cada interruptor y el guardia en CI, para que todo lo que sigue nazca integrado. Las tres entregas del teléfono las decidió JC el 2026-12-15; las otras 14 salen de las ideas del 2026-12-24, que JC hizo entrar todas, **con una UI bien integrada y fáciles de configurar** (regla 15, [`INTEGRATION.md`](INTEGRATION.md)). El orden va intercalado (JC, 2026-12-24): cada versión trae algo que la persona nota de inmediato. Del 008 en adelante, el orden es una propuesta.
 
-Cada entrega sale en su propia versión, pasa por el kit de `design/system/` antes del código y se prueba con los papás de JC en sus teléfonos antes de empezar la siguiente. Lo que se trabe en esa prueba, también en lo que ya estaba publicado, entra en la versión siguiente. **Toda entrega se cierra cuando está publicada, cumple la lista de `INTEGRATION.md` §4 y la probaron los papás de JC**, más lo que diga su fila.
+Cada entrega tiene su propia versión en `main` (a Play sube una versión que junta varias, plan 024), pasa por el kit de `design/system/` antes del código y se prueba con los papás de JC en sus teléfonos antes de empezar la siguiente. Lo que se trabe en esa prueba, también en lo que ya estaba publicado, entra en la versión siguiente. **Toda entrega se cierra cuando está publicada, cumple la lista de `INTEGRATION.md` §4 y la probaron los papás de JC**, más lo que diga su fila.
 
 | # | Entrega | Plan | Además, se cierra cuando |
 | --- | --- | --- | --- |

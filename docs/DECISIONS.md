@@ -1137,3 +1137,14 @@ Decisión de JC, en una sesión de party mode (al estilo BMAD) sobre el plan 020
 - **Las llamadas salientes no pasan por el puntaje del filtro.** Con el rol de app de teléfono, Android también las manda al filtro; antes se trataban como entrantes.
 - **Comprobado en emulador:** si Nonno muere en una llamada, la llamada sigue y Telecom usa la pantalla del sistema; una llamada al 911 hecha desde Nonno pasa a la pantalla de emergencia de Android.
 - **No se publica sin la prueba de JC en un teléfono real** (D3). Recientes (`READ_CALL_LOG`) va en otra versión.
+
+## 2026-12-28 — Las primeras instalaciones (plan 024)
+
+Decisiones de JC, en la segunda ronda del party mode.
+
+- **Una sola versión a producción** con lo que hay en `main` (0.4.0 a 0.26.0), en vez de una por entrega. En Play sigue la 0.3.0, y la ficha nueva describe herramientas que no tiene. Reemplaza en `ROADMAP.md` la regla de publicar cada entrega por separado; las entregas siguen numeradas en `main`.
+- **La historia se cuenta en público** («lo hice para mis papás»), sin sus nombres, números ni fotos.
+- **No hay una ronda a mano con conocidos:** JC no tiene esa red y sus papás están lejos. Las primeras instalaciones salen de posts públicos (Show HN, Reddit, grupos de familias latinas en EE. UU.), con códigos de promoción a cambio de una opinión, nunca de una reseña.
+- **Se mide con enlaces UTM y Play Console**, sin tocar el código (regla 10).
+- **`foss` en IzzyOnDroid o F-Droid queda para después.**
+- **Pendiente de JC:** cómo se hace la prueba con sus papás a distancia antes de publicar (propuesta en el plan 024).

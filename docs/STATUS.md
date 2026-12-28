@@ -49,6 +49,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
+0. **[Plan 024](../plans/024-primeras-instalaciones.md), va primero (JC, 2026-12-28):** una sola versión a producción con lo que hay en `main`, ficha y capturas nuevas, y posts públicos con la historia. Hoy hay 0 instalaciones. Falta que JC decida cómo hacer la prueba con sus papás a distancia.
 1. **0.3.1, LISTO PARA PUBLICAR:** rama `release/0.3.1` y etiqueta `v0.3.1` en GitHub, AAB firmado. Le toca a JC: subir el AAB a producción.
 2. **Planes:** 013 (listas, con los datos de la FTC), 008, lo que falta del 009 y Recientes (003, con `READ_CALL_LOG`, en su propia versión).
 3. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
