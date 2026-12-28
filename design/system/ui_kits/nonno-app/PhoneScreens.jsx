@@ -17,16 +17,18 @@ function CallButton({ kind, children, onClick }) {
   );
 }
 
-function Control({ glyph, label, on, onClick }) {
-  // Three fixed rows, the same in every button: the mark, the name in room for two lines, the state. A name that
-  // wraps («Silenciar mi voz») no longer moves its mark or its state out of line with the others.
-  const help = T('help');
+function Control({ glyph, label, state, on, alert = false, onClick }) {
+  // One row per control, the same in all three: the mark, what it is, and how it is now, said in the positive
+  // («Mi voz · Se escucha»), so no one has to undo a double negative in the middle of a call.
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      style={{ minWidth: 0, borderRadius: 'var(--nn-radius-card)', border: on ? '2px solid transparent' : '2px solid var(--nn-tone-edge)', background: on ? 'var(--nn-fill-primary)' : 'transparent', color: on ? 'var(--nn-on-primary)' : 'var(--nn-on-tone-soft)', display: 'grid', gridTemplateRows: `32px calc(${help.lineHeight} * 2) ${help.lineHeight}`, rowGap: 6, justifyItems: 'center', alignItems: 'center', cursor: 'pointer', padding: '12px 6px' }}>
-      <Glyph name={glyph} size={32} />
-      <span style={{ ...help, fontWeight: 700, textAlign: 'center', hyphens: 'none', textWrap: 'balance' }}>{label}</span>
-      <span style={{ ...help, fontWeight: 400 }}>{on ? 'Encendido' : 'Apagado'}</span>
+      style={{ width: '100%', minHeight: 'var(--nn-touch)', borderRadius: 'var(--nn-radius-card)', border: on ? '2px solid transparent' : '2px solid var(--nn-tone-edge)', background: on ? 'var(--nn-fill-primary)' : 'transparent', color: on ? 'var(--nn-on-primary)' : 'var(--nn-on-tone-soft)', display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer', padding: '10px 16px', textAlign: 'left' }}>
+      <Glyph name={glyph} size={30} />
+      {/* The name never breaks; when the state does not fit beside it (large text), it moves under it. */}
+      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 12, rowGap: 2 }}>
+        <span style={{ ...T('button'), whiteSpace: 'nowrap' }}>{label}</span>
+        <span style={{ ...T('label'), fontWeight: 600, marginLeft: 'auto', color: alert && !on ? 'var(--nn-text-danger)' : 'inherit' }}>{state}</span>
+      </span>
     </button>
   );
 }
@@ -73,11 +75,10 @@ function CallScreen({ v, setV, say, home }) {
   React.useEffect(() => { setKeypad(v === 'keypad'); }, [v]);
   const hangUp = <CallButton kind="hangup" onClick={() => setV('ended')}>Colgar</CallButton>;
   const controls = (
-    // Three across at normal text; with large text they fall to two or one per row, never cutting a name.
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(calc(96px*var(--nn-text-scale)), 1fr))', gap: 10 }}>
-      <Control glyph="speaker" label="Altavoz" on={speaker} onClick={() => setSpeaker((x) => !x)} />
-      <Control glyph="mic-off" label="Silenciar mi voz" on={muted} onClick={() => setMuted((x) => !x)} />
-      <Control glyph="dialpad" label="Teclado" on={keypad} onClick={() => setKeypad((x) => !x)} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <Control glyph="speaker" label="Altavoz" state={speaker ? 'Encendido' : 'Apagado'} on={speaker} onClick={() => setSpeaker((x) => !x)} />
+      <Control glyph={muted ? 'mic-off' : 'mic'} label="Mi voz" state={muted ? 'No se oye' : 'Se oye'} on={false} alert={muted} onClick={() => setMuted((x) => !x)} />
+      <Control glyph="dialpad" label="Teclado" state={keypad ? 'Ocultar' : 'Mostrar'} on={keypad} onClick={() => setKeypad((x) => !x)} />
     </div>
   );
   if (v === 'ringing' || v === 'risk' || v === 'hidden') {
