@@ -241,7 +241,7 @@ window.NONNO_NOTES = {
     ['SH-CALL', 'nueva', 'Una columna que llena la pantalla: el estado arriba en una línea, la persona en el medio, las acciones fijas abajo. Antes quedaba un vacío grande entre el nombre y los botones (visto en un Xiaomi, 2026-12-28).'],
     ['Persona', 'nueva', 'Círculo con la inicial, el nombre grande (36) y el número debajo. Con número oculto, «Número oculto».'],
     ['Contestar y Colgar', 'cambia', 'Verde y rojo profundos con letra crema en los dos temas, alto 96, con su ícono, separados por 24. En el tema oscuro los pasteles parecían apagados.'],
-    ['Controles', 'cambia', 'Tres botones cuadrados con ícono, nombre y «Encendido»/«Apagado»: Altavoz, Silenciar mi voz, Teclado. Antes eran filas de texto sin estado visible.'],
+    ['Controles', 'cambia', 'Tres botones con ícono, nombre y «Encendido»/«Apagado»: Altavoz, Silenciar mi voz, Teclado. Por dentro, las mismas tres filas en los tres (ícono, nombre en lugar para dos líneas, estado), así un nombre largo no descoloca nada. Van con la persona en la zona que se desplaza: con letra grande pasan a dos o una por fila y solo «Colgar» queda fijo abajo. Antes eran filas de texto sin estado visible.'],
     ['No salió', 'nueva', 'Si la llamada no sale, la pantalla no se cierra sola: dice «La llamada no salió», que puede ser la señal o el saldo, y ofrece «Volver a llamar» y «Volver al inicio».'],
     ['Notificación', 'cambia', 'Con el teléfono en uso, la notificación que suena no tapa la pantalla de Nonno: cuando la pantalla está abierta, la notificación queda quieta.'],
   ],

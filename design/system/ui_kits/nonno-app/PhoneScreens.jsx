@@ -18,12 +18,15 @@ function CallButton({ kind, children, onClick }) {
 }
 
 function Control({ glyph, label, on, onClick }) {
+  // Three fixed rows, the same in every button: the mark, the name in room for two lines, the state. A name that
+  // wraps («Silenciar mi voz») no longer moves its mark or its state out of line with the others.
+  const help = T('help');
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      style={{ flex: 1, minWidth: 0, minHeight: 112, borderRadius: 'var(--nn-radius-card)', border: on ? '2px solid transparent' : '2px solid var(--nn-tone-edge)', background: on ? 'var(--nn-fill-primary)' : 'transparent', color: on ? 'var(--nn-on-primary)' : 'var(--nn-on-tone-soft)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer', padding: 8 }}>
+      style={{ minWidth: 0, borderRadius: 'var(--nn-radius-card)', border: on ? '2px solid transparent' : '2px solid var(--nn-tone-edge)', background: on ? 'var(--nn-fill-primary)' : 'transparent', color: on ? 'var(--nn-on-primary)' : 'var(--nn-on-tone-soft)', display: 'grid', gridTemplateRows: `32px calc(${help.lineHeight} * 2) ${help.lineHeight}`, rowGap: 6, justifyItems: 'center', alignItems: 'center', cursor: 'pointer', padding: '12px 6px' }}>
       <Glyph name={glyph} size={32} />
-      <span style={{ ...T('help'), fontWeight: 700, textAlign: 'center', hyphens: 'none', textWrap: 'balance' }}>{label}</span>
-      <span style={{ ...T('help'), fontWeight: 400 }}>{on ? 'Encendido' : 'Apagado'}</span>
+      <span style={{ ...help, fontWeight: 700, textAlign: 'center', hyphens: 'none', textWrap: 'balance' }}>{label}</span>
+      <span style={{ ...help, fontWeight: 400 }}>{on ? 'Encendido' : 'Apagado'}</span>
     </button>
   );
 }
@@ -42,7 +45,10 @@ function CallFrame({ status, children, bottom }) {
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--nn-bg)', display: 'flex', flexDirection: 'column', padding: '24px 20px 16px', gap: 16 }}>
       <span style={{ ...T('label'), textAlign: 'center', color: 'var(--nn-accent)' }}>{status}</span>
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 20 }}>{children}</div>
+      {/* Centered while it fits; with large text it scrolls from the top instead of cutting it off. */}
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ marginBlock: 'auto', display: 'flex', flexDirection: 'column', gap: 20 }}>{children}</div>
+      </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>{bottom}</div>
     </div>
   );
@@ -67,7 +73,8 @@ function CallScreen({ v, setV, say, home }) {
   React.useEffect(() => { setKeypad(v === 'keypad'); }, [v]);
   const hangUp = <CallButton kind="hangup" onClick={() => setV('ended')}>Colgar</CallButton>;
   const controls = (
-    <div style={{ display: 'flex', gap: 10 }}>
+    // Three across at normal text; with large text they fall to two or one per row, never cutting a name.
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(calc(96px*var(--nn-text-scale)), 1fr))', gap: 10 }}>
       <Control glyph="speaker" label="Altavoz" on={speaker} onClick={() => setSpeaker((x) => !x)} />
       <Control glyph="mic-off" label="Silenciar mi voz" on={muted} onClick={() => setMuted((x) => !x)} />
       <Control glyph="dialpad" label="Teclado" on={keypad} onClick={() => setKeypad((x) => !x)} />
@@ -87,10 +94,12 @@ function CallScreen({ v, setV, say, home }) {
   if (v === 'dialing' || v === 'active' || v === 'keypad') {
     const status = v === 'dialing' ? 'Llamando…' : 'En llamada · 3:05';
     return (
-      <CallFrame status={status} bottom={<>{controls}{hangUp}</>}>
+      // Only Colgar is fixed at the bottom; the controls scroll with the person at large text, so Colgar never leaves.
+      <CallFrame status={status} bottom={hangUp}>
         {keypad
           ? <><span style={{ ...T('title'), textAlign: 'center', color: 'var(--nn-fg)' }}>Mamá</span><Keys onKey={(k) => say('Tono ' + k + '.')} /></>
           : <Person name="Mamá" detail="+56 9 5555 0123" initial="M" />}
+        {controls}
       </CallFrame>
     );
   }
