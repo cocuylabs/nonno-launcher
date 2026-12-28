@@ -575,6 +575,27 @@
     <string name="notice_internet_switch">When there is no internet</string>
     <string name="notice_internet_body">When the phone has no Wi-Fi and no mobile data. In airplane mode, that notice shows instead.</string>
     <string name="notice_internet_limit">Nonno sees when there is no connection. It does not notice a connection that is there but not working.</string>
+    <string name="notice_protection_title">Nonno is not warning about calls.</string>
+    <string name="notice_protection_status">Ask your helper to turn it back on.</string>
+    <string name="notice_protection_message">Nonno stopped warning about calls on my phone. Can you help me turn it back on?</string>
+    <string name="notice_protection_switch">When Nonno cannot warn about calls</string>
+    <string name="notice_protection_body">When Android takes the call filter away from Nonno, or its notifications are off. Calls still ring, with no warning.</string>
+    <string name="notice_storage_title">The phone is almost full.</string>
+    <string name="notice_storage_status">%1$s GB free.</string>
+    <string name="notice_storage_action">See the space</string>
+    <string name="notice_storage_switch">When the phone is almost full</string>
+    <string name="notice_storage_body" formatted="false">Under 1 GB or 5 % free, measured on this phone. An ad saying the phone is full is not this notice.</string>
+    <string name="notice_danger_app_status">It is not on the home screen.</string>
+    <string name="notice_danger_app_switch">When a dangerous app is installed</string>
+    <string name="notice_danger_app_body">A remote-control app or a copy of WhatsApp, at the top of the home screen until the helper allows it or removes it.</string>
+    <string name="notice_risky_call_title">Do not call that number back: it had signs of a scam.</string>
+    <string name="notice_risky_call_status">A number with signs of a scam called you.</string>
+    <string name="notice_risky_call_action">OK</string>
+    <string name="notice_risky_call_switch">After a call with signs of a scam</string>
+    <string name="notice_risky_call_body">For half an hour after an orange or red call. Nothing is saved: it goes away if Nonno closes.</string>
+    <string name="notice_access_switch">When an app can see your phone</string>
+    <string name="notice_access_body">An app that can read the screen or the notifications, or manage the phone, and that the helper did not mark as trusted.</string>
+    <string name="notice_see">See</string>
     <string name="status_battery">Battery: %1$d %%</string>
     <string name="status_battery_unknown">Battery: unknown</string>
     <string name="status_sound_on">Sound: on</string>

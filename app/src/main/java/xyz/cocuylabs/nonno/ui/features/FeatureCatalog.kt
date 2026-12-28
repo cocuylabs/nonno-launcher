@@ -36,11 +36,16 @@ internal enum class SettingsPage(
  */
 internal enum class HeaderSlot {
     NO_SIGNAL,
+    PROTECTION_OFF,
     SILENT,
     MEDICINE,
+    DANGER_APP,
+    RISKY_CALL,
     LOW_BATTERY,
+    SPECIAL_ACCESS,
     CHECK_IN,
     NO_INTERNET,
+    STORAGE_FULL,
     TRIAL,
     WEEKLY_CARD,
 }
@@ -176,6 +181,11 @@ internal object FeatureCatalog {
     const val NOTICE_AIRPLANE = "notice_airplane"
     const val NOTICE_BATTERY = "notice_battery"
     const val NOTICE_INTERNET = "notice_internet"
+    const val NOTICE_PROTECTION = "notice_protection"
+    const val NOTICE_STORAGE = "notice_storage"
+    const val NOTICE_DANGER_APP = "notice_danger_app"
+    const val NOTICE_RISKY_CALL = "notice_risky_call"
+    const val NOTICE_ACCESS = "notice_access"
     const val PERMISSIONS = "permissions"
     const val DEFAULT_APPS = "default_apps"
     const val ABOUT = "about"
@@ -818,6 +828,74 @@ internal object FeatureCatalog {
                 places = listOf(HomePlace.Header(HeaderSlot.NO_INTERNET)),
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Aviso: sin internet",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_PROTECTION,
+                SettingsPage.STATUS,
+                0,
+                FeatureControl.Switch(
+                    defaultOn = true,
+                    preview = { PhoneNoticePreview(PhoneProblem.PROTECTION_OFF, it) },
+                ),
+                title = R.string.notice_protection_switch,
+                explanation = R.string.notice_protection_body,
+                example = R.string.notices_body,
+                places = listOf(HomePlace.Header(HeaderSlot.PROTECTION_OFF)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: Nonno no puede avisar de las llamadas",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_STORAGE,
+                SettingsPage.STATUS,
+                5,
+                FeatureControl.Switch(
+                    defaultOn = true,
+                    preview = { PhoneNoticePreview(PhoneProblem.STORAGE_FULL, it) },
+                ),
+                title = R.string.notice_storage_switch,
+                explanation = R.string.notice_storage_body,
+                example = R.string.notices_body,
+                places = listOf(HomePlace.Header(HeaderSlot.STORAGE_FULL)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: el teléfono casi lleno",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_DANGER_APP,
+                SettingsPage.APPS,
+                15,
+                FeatureControl.Switch(defaultOn = true, preview = { DangerAppNoticePreview(it) }),
+                title = R.string.notice_danger_app_switch,
+                explanation = R.string.notice_danger_app_body,
+                places = listOf(HomePlace.Header(HeaderSlot.DANGER_APP)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: se instaló una app peligrosa",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_RISKY_CALL,
+                SettingsPage.CALLS,
+                15,
+                FeatureControl.Switch(defaultOn = true, preview = { RiskyCallNoticePreview(it) }),
+                title = R.string.notice_risky_call_switch,
+                explanation = R.string.notice_risky_call_body,
+                places = listOf(HomePlace.Header(HeaderSlot.RISKY_CALL)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: te llamó un número con señales de estafa",
+                defaultNote = "Encendido",
+            ),
+            Feature(
+                NOTICE_ACCESS,
+                SettingsPage.SAFETY,
+                15,
+                FeatureControl.Switch(defaultOn = true, preview = { AccessNoticePreview(it) }),
+                title = R.string.notice_access_switch,
+                explanation = R.string.notice_access_body,
+                places = listOf(HomePlace.Header(HeaderSlot.SPECIAL_ACCESS)),
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aviso: una app puede ver tu teléfono",
                 defaultNote = "Encendido",
             ),
             Feature(

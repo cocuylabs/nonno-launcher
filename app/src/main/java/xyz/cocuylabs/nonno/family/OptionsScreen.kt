@@ -836,6 +836,36 @@ internal fun OptionsScreen(
                                 }
                             }
 
+                            FeatureCatalog.NOTICE_PROTECTION -> {
+                                FeatureToggle(feature, if (state.phoneNotices.protection) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(protection = it == 1))
+                                }
+                            }
+
+                            FeatureCatalog.NOTICE_STORAGE -> {
+                                FeatureToggle(feature, if (state.phoneNotices.storage) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(storage = it == 1))
+                                }
+                            }
+
+                            FeatureCatalog.NOTICE_DANGER_APP -> {
+                                FeatureToggle(feature, if (state.phoneNotices.dangerApp) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(dangerApp = it == 1))
+                                }
+                            }
+
+                            FeatureCatalog.NOTICE_RISKY_CALL -> {
+                                FeatureToggle(feature, if (state.phoneNotices.riskyCall) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(riskyCall = it == 1))
+                                }
+                            }
+
+                            FeatureCatalog.NOTICE_ACCESS -> {
+                                FeatureToggle(feature, if (state.phoneNotices.access) 1 else 0) {
+                                    onPhoneNotices(state.phoneNotices.copy(access = it == 1))
+                                }
+                            }
+
                             FeatureCatalog.PERMISSIONS -> {
                                 Text(
                                     stringResource(R.string.options_open_settings),

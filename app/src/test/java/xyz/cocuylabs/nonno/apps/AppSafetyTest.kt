@@ -125,6 +125,28 @@ class StorageAmountTest {
         assertEquals("1.0", formatStorageAmount(1024L * 1024L * 1024L, Locale.US))
         assertEquals("0.0", formatStorageAmount(-1, Locale.US))
     }
+
+    @Test
+    fun underOneGigabyteIsAlmostFull() {
+        assertEquals(true, StorageSnapshot(freeBytes = 900L * MEGABYTE, totalBytes = 16L * GIGABYTE).almostFull())
+    }
+
+    @Test
+    fun underFivePercentIsAlmostFullOnABigPhone() {
+        assertEquals(true, StorageSnapshot(freeBytes = 5L * GIGABYTE, totalBytes = 128L * GIGABYTE).almostFull())
+        assertEquals(false, StorageSnapshot(freeBytes = 7L * GIGABYTE, totalBytes = 128L * GIGABYTE).almostFull())
+    }
+
+    @Test
+    fun aSizeAndroidWouldNotGiveNeverWarns() {
+        assertEquals(false, StorageSnapshot(freeBytes = 0L, totalBytes = 0L).almostFull())
+        assertEquals(false, StorageSnapshot(freeBytes = -1L, totalBytes = 64L * GIGABYTE).almostFull())
+    }
+
+    private companion object {
+        const val MEGABYTE = 1024L * 1024L
+        const val GIGABYTE = 1024L * MEGABYTE
+    }
 }
 
 class ApprovalAcceptanceTest {

@@ -4,7 +4,7 @@ window.NONNO_NOTES = {
 'S-HOME-BASIC': {
   title: 'Inicio básico', who: 'Persona', shell: 'SH-HOME-BASIC',
   main: 'Abrir una app o una acción con un toque.',
-  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['internet', 'Sin internet'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
+  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['internet', 'Sin internet'], ['protection', 'Sin filtro'], ['danger', 'App peligrosa'], ['risky', 'Después de una llamada'], ['access', 'Acceso especial'], ['storage', 'Casi lleno'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
   pieces: [
     ['C-BACKDROP', 'queda', 'Crema, oscuro o foto local. Con foto, los botones ya son opacos: solo el reloj necesita pastilla.'],
     ['C-HEADER (Dynamic Header)', 'nueva', 'Arriba, de un solo alto: el reloj, o un aviso en su lugar. Con un aviso, la hora queda en una línea corta («10:42 · Jueves», arriba o al lado; JC elige) y el aviso muestra su frase y su botón. El reloj se acomoda escondido en la misma celda, así el Dynamic Header tiene siempre su alto y la grilla no se mueve. Solo con texto muy grande un aviso más alto que el reloj la hace crecer; nunca se corta el texto. Reemplaza a la banda del inicio.'],
@@ -12,7 +12,8 @@ window.NONNO_NOTES = {
     ['C-TILE', 'cambia', 'Tonal profundo: los de cada día son un bloque de color (el color al 34 % sobre crema), borde de 2 en el color pleno, medallón de 48 y el nombre centrados, en la tinta del color. Radio 28, alto 132. Teléfono sigue en verde sólido y Necesito ayuda en rojo sólido. El color lo elige el familiar entre seis (barra izquierda → Color).'],
     ['Filas tranquilas', 'cambia', 'Sin relleno, borde neutro de 2, radio 20, alto 72, ícono en el color y chevron: Espero una entrega, Espacio del teléfono, Ayuda.'],
     ['C-TILE ancho', 'funde', 'Ya no hay botón ancho: con la entrega abierta, su botón queda en su lugar y dice hasta cuándo («Entrega hasta las 14:30»). No es un aviso del Dynamic Header (JC, 2026-12-28).'],
-    ['Banda del inicio', 'funde', 'Entra en el Dynamic Header: un aviso a la vez, el de mayor prioridad (BannerSlot), en el lugar del reloj.'],
+    ['Banda del inicio', 'funde', 'Entra en el Dynamic Header: un aviso a la vez, el de mayor prioridad (HeaderSlot), en el lugar del reloj.'],
+    ['Avisos nuevos', 'nueva', 'Del inventario del 2026-12-28, cada uno con su interruptor: Nonno no puede avisar de las llamadas, app peligrosa instalada, después de una llamada con señales de estafa, una app puede ver el teléfono (antes una pantalla entera al abrir) y teléfono casi lleno.'],
     ['C-HELPDOOR', 'cambia', 'Dibujado igual que una fila tranquila, para que no parezca un error.'],
     ['C-DIALOG', 'funde', 'Pasa a la pieza única de SH-OVERLAY (diálogo centrado, botón Aceptar).'],
   ],

@@ -61,8 +61,8 @@ internal fun topNotice(notices: List<HeaderNotice>): HeaderNotice? = notices.min
 /**
  * The Dynamic Header: the top of both homes at one height (JC, 2026-12-28). Without a notice it shows [clock]. With one,
  * the notice takes the clock's place under a one-line [shortTime], so the grid under it never moves. The clock and the
- * tallest common notice are laid out unseen in the same box, so the height is the same with or without a notice;
- * only a notice taller than both (a long medicine name at the largest text) makes it grow, and text is never cut.
+ * notices with fixed words are laid out unseen in the same box, so the height is the same with or without a notice;
+ * only a taller one (a long medicine or app name at the largest text) makes it grow, and text is never cut.
  */
 @Composable
 internal fun DynamicHeader(
@@ -71,18 +71,29 @@ internal fun DynamicHeader(
     modifier: Modifier = Modifier,
     clock: @Composable () -> Unit,
 ) {
-    val reserve =
-        HeaderNotice(
-            HeaderSlot.SILENT,
-            stringResource(R.string.notice_silent_title),
-            null,
-            R.drawable.ic_band_silent,
-            action = stringResource(R.string.notice_silent_action),
-            onClick = null,
-        )
+    // Every notice whose words are fixed, laid out unseen: the tallest sets the height. A medicine or app name can
+    // still be longer; then the header grows rather than cut the name.
+    val reserves =
+        listOf(
+            R.string.notice_silent_title to R.string.notice_silent_action,
+            R.string.notice_airplane_title to R.string.notice_airplane_action,
+            R.string.notice_protection_title to R.string.apps_tell,
+            R.string.notice_risky_call_title to R.string.notice_risky_call_action,
+            R.string.notice_internet_title to R.string.notice_internet_action,
+            R.string.notice_storage_title to R.string.notice_storage_action,
+        ).map { (title, action) ->
+            HeaderNotice(
+                HeaderSlot.SILENT,
+                stringResource(title),
+                null,
+                R.drawable.ic_band_silent,
+                action = stringResource(action),
+                onClick = null,
+            )
+        }
     Box(modifier.fillMaxWidth()) {
         Box(if (notice == null) Modifier else Modifier.unseen()) { clock() }
-        HeaderWithNotice(reserve, shortTime, Modifier.unseen())
+        reserves.forEach { HeaderWithNotice(it, shortTime, Modifier.unseen()) }
         if (notice != null) HeaderWithNotice(notice, shortTime)
     }
 }

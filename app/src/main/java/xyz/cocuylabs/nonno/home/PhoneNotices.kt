@@ -6,17 +6,50 @@ import android.media.AudioManager
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.StorageSnapshot
+import xyz.cocuylabs.nonno.apps.formatStorageAmount
 import xyz.cocuylabs.nonno.ui.HeaderNotice
 
 /** The Dynamic Header words and fix for each phone problem (plan 004). Nonno never turns off airplane mode or Do not disturb itself. */
 @Composable
-internal fun phoneNotices(problems: List<PhoneProblem>): List<HeaderNotice> {
+internal fun phoneNotices(
+    problems: List<PhoneProblem>,
+    storage: StorageSnapshot? = null,
+    onTellHelper: (() -> Unit)? = null,
+    onStorage: () -> Unit = {},
+): List<HeaderNotice> {
     val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
     return problems.map { problem ->
         when (problem) {
+            // The person cannot give the filter back without the PIN: the button tells the helper, when there is one.
+            PhoneProblem.PROTECTION_OFF -> {
+                HeaderNotice(
+                    problem.slot,
+                    stringResource(R.string.notice_protection_title),
+                    stringResource(R.string.notice_protection_status),
+                    R.drawable.ic_stat_nonno,
+                    action = onTellHelper?.let { stringResource(R.string.apps_tell) },
+                    onClick = onTellHelper,
+                )
+            }
+
+            PhoneProblem.STORAGE_FULL -> {
+                val free = formatStorageAmount(storage?.freeBytes ?: 0L, locale)
+                HeaderNotice(
+                    problem.slot,
+                    stringResource(R.string.notice_storage_title),
+                    stringResource(R.string.notice_storage_status, free),
+                    R.drawable.ic_tile_storage,
+                    action = stringResource(R.string.notice_storage_action),
+                    onClick = onStorage,
+                )
+            }
+
             PhoneProblem.AIRPLANE -> {
                 HeaderNotice(
                     problem.slot,

@@ -10,8 +10,10 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.os.StatFs
 import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -19,7 +21,14 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import xyz.cocuylabs.nonno.apps.StorageSnapshot
+import xyz.cocuylabs.nonno.apps.almostFull
+import xyz.cocuylabs.nonno.family.callScreeningHeld
 import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 
 /**
@@ -33,14 +42,22 @@ internal data class PhoneReading(
     val batteryPercent: Int? = null,
     val charging: Boolean? = null,
     val noInternet: Boolean? = null,
+    /** Android took the call filter away from Nonno, or its notifications are off: calls ring with no warning. */
+    val callsUnwarned: Boolean? = null,
+    val storage: StorageSnapshot? = null,
 )
 
-/** Which phone notices the helper keeps on. All start on: they warn of a problem (`INTEGRATION.md`). */
+/** Which Dynamic Header notices the helper keeps on. All start on: they warn of a problem (`INTEGRATION.md`). */
 data class PhoneNoticeToggles(
     val silent: Boolean = true,
     val airplane: Boolean = true,
     val battery: Boolean = true,
     val internet: Boolean = true,
+    val protection: Boolean = true,
+    val storage: Boolean = true,
+    val dangerApp: Boolean = true,
+    val riskyCall: Boolean = true,
+    val access: Boolean = true,
 )
 
 /** A problem the Dynamic Header can name, with its fixed priority. */
@@ -48,13 +65,15 @@ internal enum class PhoneProblem(
     val slot: HeaderSlot,
 ) {
     AIRPLANE(HeaderSlot.NO_SIGNAL),
+    PROTECTION_OFF(HeaderSlot.PROTECTION_OFF),
     SILENT(HeaderSlot.SILENT),
     DO_NOT_DISTURB(HeaderSlot.SILENT),
     LOW_BATTERY(HeaderSlot.LOW_BATTERY),
 
-    // Calls still work without internet, so it sits under the delivery and check-in bands, which it would
-    // otherwise hide all day for someone with no data plan away from home.
+    // Calls still work without internet, so it sits under the check-in, which it would otherwise hide all day
+    // for someone with no data plan away from home.
     NO_INTERNET(HeaderSlot.NO_INTERNET),
+    STORAGE_FULL(HeaderSlot.STORAGE_FULL),
 }
 
 internal object PhoneHealth {
@@ -68,6 +87,7 @@ internal object PhoneHealth {
     ): List<PhoneProblem> =
         buildList {
             if (toggles.airplane && reading.airplane == true) add(PhoneProblem.AIRPLANE)
+            if (toggles.protection && reading.callsUnwarned == true) add(PhoneProblem.PROTECTION_OFF)
             if (toggles.silent) {
                 when {
                     reading.doNotDisturb == true -> add(PhoneProblem.DO_NOT_DISTURB)
@@ -81,6 +101,7 @@ internal object PhoneHealth {
             if (toggles.internet && reading.noInternet == true && reading.airplane != true) {
                 add(PhoneProblem.NO_INTERNET)
             }
+            if (toggles.storage && reading.storage?.almostFull() == true) add(PhoneProblem.STORAGE_FULL)
         }.sortedBy { it.slot.ordinal }
 }
 
@@ -135,7 +156,24 @@ internal fun readPhone(
                 -1 -> null
                 else -> status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
             },
+        callsUnwarned = readCallsUnwarned(context),
+        storage =
+            runCatching {
+                val stat = StatFs(Environment.getDataDirectory().absolutePath)
+                StorageSnapshot(stat.availableBytes, stat.totalBytes)
+            }.getOrNull(),
     )
+}
+
+/**
+ * True when calls would ring with no warning: Android took the call filter away (Android 10 and later, where the
+ * filter is a role), or Nonno's notifications are off. Unknown stays null and never warns (rule 6).
+ */
+private fun readCallsUnwarned(context: Context): Boolean? {
+    val screening = runCatching { callScreeningHeld(context) }.getOrNull()
+    val notifications = runCatching { NotificationManagerCompat.from(context).areNotificationsEnabled() }.getOrNull()
+    if (screening == false || notifications == false) return true
+    return if (screening == null && notifications == null) null else false
 }
 
 /**
@@ -154,11 +192,26 @@ private fun readNoInternet(
         !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }.getOrNull()
 
-/** The phone's state, read again whenever the sound, Do not disturb, airplane mode, the battery or the network changes. */
+/**
+ * The phone's state, read again whenever the sound, Do not disturb, airplane mode, the battery or the network
+ * changes, and each time the home comes back to the front (the call filter, the notifications and the space have no
+ * broadcast of their own).
+ */
 @Composable
 internal fun rememberPhoneReading(): State<PhoneReading> {
     val context = LocalContext.current
     val state = remember { mutableStateOf(runCatching { readPhone(context) }.getOrDefault(PhoneReading())) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    state.value = runCatching { readPhone(context) }.getOrDefault(PhoneReading())
+                }
+            }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
     DisposableEffect(context) {
         val receiver =
             object : BroadcastReceiver() {

@@ -3,6 +3,7 @@ package xyz.cocuylabs.nonno.navigation
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -37,6 +39,7 @@ import xyz.cocuylabs.nonno.apps.CarefulApp
 import xyz.cocuylabs.nonno.apps.EducationScreen
 import xyz.cocuylabs.nonno.apps.FACEBOOK_PACKAGES
 import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
+import xyz.cocuylabs.nonno.apps.NewAppActivity
 import xyz.cocuylabs.nonno.apps.NewAppsScreen
 import xyz.cocuylabs.nonno.apps.StorageScreen
 import xyz.cocuylabs.nonno.backup.BackupScreen
@@ -86,6 +89,9 @@ import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 import xyz.cocuylabs.nonno.home.PhotoScreen
 import xyz.cocuylabs.nonno.home.PhotosEditScreen
+import xyz.cocuylabs.nonno.home.accessNotice
+import xyz.cocuylabs.nonno.home.dangerAppNotice
+import xyz.cocuylabs.nonno.home.riskyCallNotice
 import xyz.cocuylabs.nonno.medicine.MedicineAddScreen
 import xyz.cocuylabs.nonno.medicine.MedicinesScreen
 import xyz.cocuylabs.nonno.medicine.medicineNotice
@@ -344,10 +350,17 @@ fun NonnoNavHost(container: AppContainer) {
                     val dayPart by container.familySettings.dayPart.collectAsState()
                     // A Trust tap in Options takes effect at once, without waiting for the next resume.
                     val notice = pending.filterNot { it.packageName in trusted }
+                    var accessOpen by remember { mutableStateOf(false) }
+                    val waitingApps by container.quarantineStore.pending.collectAsState()
+                    var riskyClosed by remember { mutableIntStateOf(0) }
+                    val homeContext = LocalContext.current
+                    val helperRecord = container.pairingStore.record()
+                    val canTellHelper = helperRecord?.role == PhoneRole.HOME && helperRecord.helperE164 != null
+                    val showAccess = accessOpen && notice.isNotEmpty()
                     Box(Modifier.fillMaxSize()) {
                         HomeScreen(
                             // TalkBack must not wander onto the grid behind the notice.
-                            modifier = if (notice.isEmpty()) Modifier else Modifier.clearAndSetSemantics {},
+                            modifier = if (!showAccess) Modifier else Modifier.clearAndSetSemantics {},
                             state = state,
                             tiles = tiles,
                             appLabels = appLabels,
@@ -376,9 +389,29 @@ fun NonnoNavHost(container: AppContainer) {
                             onFavorites = { backStack.add(FavoritesKey) },
                             onScamCheck = { backStack.add(ScamCheckKey) },
                             dayPart = dayPart,
+                            onTellHelper = if (canTellHelper) { body -> backStack.add(SendKey(body)) } else null,
                             extraNotices =
                                 listOfNotNull(
                                     medicineNotice(container.medicines, minute, medicines, taken),
+                                    if (phoneNotices.dangerApp) {
+                                        dangerAppNotice(
+                                            waitingApps,
+                                            label = { container.appDirectory.describe(it)?.label },
+                                        ) { homeContext.startActivity(Intent(homeContext, NewAppActivity::class.java)) }
+                                    } else {
+                                        null
+                                    },
+                                    if (phoneNotices.riskyCall) {
+                                        // Read again each minute and right after «Entendido».
+                                        riskyClosed.let {
+                                            riskyCallNotice(
+                                                System.currentTimeMillis(),
+                                            ) { riskyClosed++ }
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    if (phoneNotices.access) accessNotice(notice) { accessOpen = true } else null,
                                     if (weeklyCard) {
                                         weeklyCardNotice(
                                             thisWeeksCard(),
@@ -424,17 +457,20 @@ fun NonnoNavHost(container: AppContainer) {
                             onClassicFit = container.familySettings::noteClassicFit,
                             classicEdit = classicEdit,
                         )
-                        if (notice.isNotEmpty()) {
-                            val record = container.pairingStore.record()
-                            BackHandler(onBack = container.accessWatch::dismiss)
+                        if (showAccess) {
+                            val close = {
+                                container.accessWatch.dismiss()
+                                accessOpen = false
+                            }
+                            BackHandler(onBack = close)
                             AccessNoticeScreen(
                                 apps = notice,
-                                canTell = record?.role == PhoneRole.HOME && record.helperE164 != null,
+                                canTell = canTellHelper,
                                 onTell = { body ->
-                                    container.accessWatch.dismiss()
+                                    close()
                                     backStack.add(SendKey(body))
                                 },
-                                onClose = container.accessWatch::dismiss,
+                                onClose = close,
                             )
                         }
                     }

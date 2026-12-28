@@ -579,6 +579,27 @@
     <string name="notice_internet_switch">Se não houver internet</string>
     <string name="notice_internet_body">Quando o telefone não tem Wi-Fi nem dados móveis. No modo avião aparece aquele aviso, não este.</string>
     <string name="notice_internet_limit">O Nonno vê quando não há conexão. Não percebe uma conexão que existe mas não funciona.</string>
+    <string name="notice_protection_title">O Nonno não está avisando das ligações.</string>
+    <string name="notice_protection_status">Peça ao seu familiar para ligar de novo.</string>
+    <string name="notice_protection_message">O Nonno parou de avisar das ligações no meu telefone. Você me ajuda a ligar de novo?</string>
+    <string name="notice_protection_switch">Se o Nonno não puder avisar das ligações</string>
+    <string name="notice_protection_body">Quando o Android tira do Nonno o filtro de ligações, ou as notificações dele estão desligadas. As ligações continuam tocando, sem aviso.</string>
+    <string name="notice_storage_title">O telefone está quase cheio.</string>
+    <string name="notice_storage_status">Restam %1$s GB livres.</string>
+    <string name="notice_storage_action">Ver o espaço</string>
+    <string name="notice_storage_switch">Se o telefone estiver quase cheio</string>
+    <string name="notice_storage_body" formatted="false">Menos de 1 GB ou de 5 % livre, medido neste telefone. Um anúncio dizendo que o telefone está cheio não é este aviso.</string>
+    <string name="notice_danger_app_status">Não está na tela inicial.</string>
+    <string name="notice_danger_app_switch">Se um app perigoso for instalado</string>
+    <string name="notice_danger_app_body">Um app de controle remoto ou uma cópia do WhatsApp, no alto da tela inicial até o familiar permitir ou remover.</string>
+    <string name="notice_risky_call_title">Não retorne aquela ligação: tinha sinais de golpe.</string>
+    <string name="notice_risky_call_status">Um número com sinais de golpe ligou para você.</string>
+    <string name="notice_risky_call_action">Entendi</string>
+    <string name="notice_risky_call_switch">Depois de uma ligação com sinais de golpe</string>
+    <string name="notice_risky_call_body">Durante meia hora depois de uma ligação laranja ou vermelha. Nada é salvo: some se o Nonno fechar.</string>
+    <string name="notice_access_switch">Se um app puder ver seu telefone</string>
+    <string name="notice_access_body">Um app que pode ler a tela ou as notificações, ou administrar o telefone, e que o familiar não marcou como confiável.</string>
+    <string name="notice_see">Ver</string>
     <string name="status_battery">Bateria: %1$d %%</string>
     <string name="status_battery_unknown">Bateria: não se sabe</string>
     <string name="status_sound_on">Som: ligado</string>

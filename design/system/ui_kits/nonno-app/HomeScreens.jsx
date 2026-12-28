@@ -5,10 +5,15 @@ const { DynamicHeader, Tile, HelpDoor, Backdrop, Sheet, HomeIcon, Dock, Slot, Pa
 const HEADER_NOTICES = {
   silent: { title: 'Tu teléfono está en silencio.', action: 'Activar el sonido', say: 'Sube el volumen del timbre.' },
   internet: { title: 'No hay internet ahora.', action: 'Ver el Wi-Fi', say: 'Abre el panel de Internet.' },
+  protection: { title: 'Nonno ya no avisa de las llamadas.', action: 'Avisar a mi familiar', say: 'Abre un mensaje para el familiar.' },
+  danger: { title: 'Remote Help puede dejar que alguien controle tu teléfono', action: 'Ver', to: 'S-NEWAPP' },
+  risky: { title: 'No devuelvas esa llamada: tenía señales de estafa.', action: 'Entendido', say: 'El aviso se cierra.' },
+  access: { title: 'Una app puede ver lo que hay en tu teléfono', action: 'Ver', say: 'Abre la explicación de la app.' },
+  storage: { title: 'El teléfono está casi lleno.', action: 'Ver el espacio', to: 'S-STORAGE' },
 };
 const headerNotice = (v, go, say) => {
   const n = HEADER_NOTICES[String(v).replace(/-side$/, '')];
-  return n && { title: n.title, action: n.action, onAction: () => (n.to ? go(n.to, 'open') : say(n.say)) };
+  return n && { title: n.title, action: n.action, onAction: () => (n.to ? go(n.to) : say(n.say)) };
 };
 
 function HomeBasic({ v, go, say, setV }) {

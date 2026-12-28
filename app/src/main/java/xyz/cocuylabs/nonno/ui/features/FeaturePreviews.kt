@@ -23,13 +23,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.StorageSnapshot
 import xyz.cocuylabs.nonno.checkin.summarySample
 import xyz.cocuylabs.nonno.clock.DayPart
+import xyz.cocuylabs.nonno.family.AccessApp
+import xyz.cocuylabs.nonno.family.AccessKind
 import xyz.cocuylabs.nonno.home.ClassicIconsSample
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
 import xyz.cocuylabs.nonno.home.PhoneProblem
 import xyz.cocuylabs.nonno.home.ToolTileSample
+import xyz.cocuylabs.nonno.home.accessNotice
+import xyz.cocuylabs.nonno.home.dangerAppNotice
 import xyz.cocuylabs.nonno.home.phoneNotices
 import xyz.cocuylabs.nonno.scam.MessageResult
 import xyz.cocuylabs.nonno.scam.MessageRiskScorer
@@ -133,11 +138,54 @@ internal fun PhoneNoticePreview(
     problem: PhoneProblem,
     on: Boolean,
 ) {
+    val sample =
+        phoneNotices(
+            listOf(problem),
+            storage = StorageSnapshot(freeBytes = SAMPLE_FREE_BYTES, totalBytes = SAMPLE_TOTAL_BYTES),
+            onTellHelper = {},
+        ).firstOrNull()
+    NoticePreview(sample, on)
+}
+
+@Composable
+internal fun DangerAppNoticePreview(on: Boolean) {
+    NoticePreview(dangerAppNotice(listOf("com.gbwhatsapp"), label = { "GBWhatsApp" }) {}, on)
+}
+
+@Composable
+internal fun RiskyCallNoticePreview(on: Boolean) {
+    val notice =
+        HeaderNotice(
+            HeaderSlot.RISKY_CALL,
+            stringResource(R.string.notice_risky_call_title),
+            stringResource(R.string.notice_risky_call_status),
+            R.drawable.ic_stat_nonno,
+            action = stringResource(R.string.notice_risky_call_action),
+            onClick = {},
+        )
+    NoticePreview(notice, on)
+}
+
+@Composable
+internal fun AccessNoticePreview(on: Boolean) {
+    val sample = AccessApp("com.example.helper", "Remote Help", setOf(AccessKind.SCREEN))
+    NoticePreview(accessNotice(listOf(sample)) {}, on)
+}
+
+/** A notice of the Dynamic Header over sample buttons; it never acts in a preview. */
+@Composable
+private fun NoticePreview(
+    notice: HeaderNotice?,
+    on: Boolean,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        if (on) phoneNotices(listOf(problem)).firstOrNull()?.let { NoticeCard(it.copy(onClick = null)) }
+        if (on && notice != null) NoticeCard(notice.copy(onClick = null))
         HomeTilesSample()
     }
 }
+
+private const val SAMPLE_FREE_BYTES = 700L * 1024L * 1024L
+private const val SAMPLE_TOTAL_BYTES = 64L * 1024L * 1024L * 1024L
 
 /** A stand-in for the family photo: the previews never read the real one (rule 6). */
 @Composable

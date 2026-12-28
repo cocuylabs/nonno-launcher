@@ -579,6 +579,27 @@
     <string name="notice_internet_switch">Si no hay internet</string>
     <string name="notice_internet_body">Cuando el teléfono no tiene Wi-Fi ni datos. En modo avión sale ese aviso, no este.</string>
     <string name="notice_internet_limit">Nonno ve cuando no hay conexión. No nota una conexión que está pero no funciona.</string>
+    <string name="notice_protection_title">Nonno ya no avisa de las llamadas.</string>
+    <string name="notice_protection_status">Pídele a tu familiar que lo vuelva a encender.</string>
+    <string name="notice_protection_message">Nonno dejó de avisar de las llamadas en mi teléfono. ¿Me ayudas a encenderlo?</string>
+    <string name="notice_protection_switch">Si Nonno no puede avisar de las llamadas</string>
+    <string name="notice_protection_body">Cuando Android le quita a Nonno el filtro de llamadas, o sus notificaciones están apagadas. Las llamadas siguen sonando, sin aviso.</string>
+    <string name="notice_storage_title">El teléfono está casi lleno.</string>
+    <string name="notice_storage_status">Quedan %1$s GB libres.</string>
+    <string name="notice_storage_action">Ver el espacio</string>
+    <string name="notice_storage_switch">Si el teléfono está casi lleno</string>
+    <string name="notice_storage_body" formatted="false">Menos de 1 GB o del 5 % libre, medido en este teléfono. Un anuncio que dice que el teléfono está lleno no es este aviso.</string>
+    <string name="notice_danger_app_status">No está en el inicio.</string>
+    <string name="notice_danger_app_switch">Si se instala una app peligrosa</string>
+    <string name="notice_danger_app_body">Una app de control remoto o una copia de WhatsApp, arriba en el inicio hasta que el familiar la permita o la quite.</string>
+    <string name="notice_risky_call_title">No devuelvas esa llamada: tenía señales de estafa.</string>
+    <string name="notice_risky_call_status">Te llamó un número con señales de estafa.</string>
+    <string name="notice_risky_call_action">Entendido</string>
+    <string name="notice_risky_call_switch">Después de una llamada con señales de estafa</string>
+    <string name="notice_risky_call_body">Durante media hora después de una llamada naranja o roja. No se guarda nada: se va si Nonno se cierra.</string>
+    <string name="notice_access_switch">Si una app puede ver tu teléfono</string>
+    <string name="notice_access_body">Una app que puede leer la pantalla o las notificaciones, o administrar el teléfono, y que el familiar no marcó como de confianza.</string>
+    <string name="notice_see">Ver</string>
     <string name="status_battery">Batería: %1$d %%</string>
     <string name="status_battery_unknown">Batería: no se sabe</string>
     <string name="status_sound_on">Sonido: activado</string>

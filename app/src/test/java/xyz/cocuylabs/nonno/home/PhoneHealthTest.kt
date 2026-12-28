@@ -1,5 +1,6 @@
 package xyz.cocuylabs.nonno.home
 
+import xyz.cocuylabs.nonno.apps.StorageSnapshot
 import xyz.cocuylabs.nonno.ui.features.HeaderSlot
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -77,12 +78,61 @@ class PhoneHealthTest {
 
     @Test
     fun theProblemsThatStopCallsComeBeforeTheCheckIn() {
-        val slots = (PhoneProblem.entries - PhoneProblem.NO_INTERNET).map { it.slot.ordinal }
+        val slots =
+            (PhoneProblem.entries - PhoneProblem.NO_INTERNET - PhoneProblem.STORAGE_FULL).map {
+                it.slot.ordinal
+            }
         assertEquals(true, slots.all { it < HeaderSlot.CHECK_IN.ordinal })
     }
 
     @Test
     fun noInternetNeverHidesTheCheckIn() {
         assertEquals(true, PhoneProblem.NO_INTERNET.slot.ordinal > HeaderSlot.CHECK_IN.ordinal)
+    }
+
+    @Test
+    fun callsWithNoWarningComeRightAfterAirplaneMode() {
+        val reading = PhoneReading(airplane = true, callsUnwarned = true, silent = true)
+        assertEquals(
+            listOf(PhoneProblem.AIRPLANE, PhoneProblem.PROTECTION_OFF, PhoneProblem.SILENT),
+            PhoneHealth.problems(reading, all),
+        )
+    }
+
+    @Test
+    fun anUnknownFilterNeverWarns() {
+        assertEquals(emptyList(), PhoneHealth.problems(PhoneReading(callsUnwarned = null), all))
+        assertEquals(emptyList(), PhoneHealth.problems(PhoneReading(callsUnwarned = false), all))
+    }
+
+    @Test
+    fun anAlmostFullPhoneWarnsLast() {
+        val full = StorageSnapshot(freeBytes = 500L * MEGABYTE, totalBytes = 64L * GIGABYTE)
+        val reading = PhoneReading(storage = full, noInternet = true)
+        assertEquals(listOf(PhoneProblem.NO_INTERNET, PhoneProblem.STORAGE_FULL), PhoneHealth.problems(reading, all))
+    }
+
+    @Test
+    fun eachNewNoticeHasItsOwnSwitch() {
+        val full = StorageSnapshot(freeBytes = 0L, totalBytes = 64L * GIGABYTE)
+        val reading = PhoneReading(callsUnwarned = true, storage = full)
+        assertEquals(
+            emptyList(),
+            PhoneHealth.problems(reading, PhoneNoticeToggles(protection = false, storage = false)),
+        )
+    }
+
+    @Test
+    fun theNewNoticesKeepTheirPlaceInTheHeader() {
+        val order = HeaderSlot.entries
+        assertEquals(true, order.indexOf(HeaderSlot.PROTECTION_OFF) < order.indexOf(HeaderSlot.SILENT))
+        assertEquals(true, order.indexOf(HeaderSlot.DANGER_APP) > order.indexOf(HeaderSlot.MEDICINE))
+        assertEquals(true, order.indexOf(HeaderSlot.SPECIAL_ACCESS) < order.indexOf(HeaderSlot.CHECK_IN))
+        assertEquals(true, order.indexOf(HeaderSlot.STORAGE_FULL) > order.indexOf(HeaderSlot.NO_INTERNET))
+    }
+
+    private companion object {
+        const val MEGABYTE = 1024L * 1024L
+        const val GIGABYTE = 1024L * MEGABYTE
     }
 }

@@ -78,7 +78,7 @@ class FamilySettings(
     /** The family's main color. Petróleo until the helper picks another. */
     val palette: StateFlow<NonnoPalette> = _palette.asStateFlow()
 
-    /** Plan 004: the Dynamic Header warns about silence, airplane mode and low battery. All start on. */
+    /** The Dynamic Header notices the helper keeps on (plan 004 and the 2026-12-28 inventory). All start on. */
     val phoneNotices: StateFlow<PhoneNoticeToggles> = _phoneNotices.asStateFlow()
 
     /** Plan 021: where the family photo shows. Settled once at startup by [settlePhotoPlace]. */
@@ -140,6 +140,11 @@ class FamilySettings(
             putBoolean(KEY_NOTICE_AIRPLANE, toggles.airplane)
             putBoolean(KEY_NOTICE_BATTERY, toggles.battery)
             putBoolean(KEY_NOTICE_INTERNET, toggles.internet)
+            putBoolean(KEY_NOTICE_PROTECTION, toggles.protection)
+            putBoolean(KEY_NOTICE_STORAGE, toggles.storage)
+            putBoolean(KEY_NOTICE_DANGER_APP, toggles.dangerApp)
+            putBoolean(KEY_NOTICE_RISKY_CALL, toggles.riskyCall)
+            putBoolean(KEY_NOTICE_ACCESS, toggles.access)
         }
         _phoneNotices.value = toggles
     }
@@ -329,6 +334,11 @@ class FamilySettings(
                 airplane = prefs.getBoolean(KEY_NOTICE_AIRPLANE, true),
                 battery = prefs.getBoolean(KEY_NOTICE_BATTERY, true),
                 internet = prefs.getBoolean(KEY_NOTICE_INTERNET, true),
+                protection = prefs.getBoolean(KEY_NOTICE_PROTECTION, true),
+                storage = prefs.getBoolean(KEY_NOTICE_STORAGE, true),
+                dangerApp = prefs.getBoolean(KEY_NOTICE_DANGER_APP, true),
+                riskyCall = prefs.getBoolean(KEY_NOTICE_RISKY_CALL, true),
+                access = prefs.getBoolean(KEY_NOTICE_ACCESS, true),
             )
         }.getOrDefault(PhoneNoticeToggles())
 
@@ -447,6 +457,11 @@ class FamilySettings(
         private const val KEY_NOTICE_AIRPLANE = "notice_airplane"
         private const val KEY_NOTICE_BATTERY = "notice_battery"
         private const val KEY_NOTICE_INTERNET = "notice_internet"
+        private const val KEY_NOTICE_PROTECTION = "notice_protection"
+        private const val KEY_NOTICE_STORAGE = "notice_storage"
+        private const val KEY_NOTICE_DANGER_APP = "notice_danger_app"
+        private const val KEY_NOTICE_RISKY_CALL = "notice_risky_call"
+        private const val KEY_NOTICE_ACCESS = "notice_access"
         private const val KEY_PHOTO_PLACE = "photo_place"
         private const val KEY_PHOTO_LOCK = "photo_lock_screen"
         private const val KEY_WEEKLY_CARD = "weekly_card"

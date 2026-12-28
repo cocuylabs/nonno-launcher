@@ -150,9 +150,18 @@ internal fun HomeScreen(
     // Notices other features bring to the Dynamic Header, such as a medicine due now; it still shows one at a time.
     extraNotices: List<HeaderNotice> = emptyList(),
     dayPart: Boolean = false,
+    // Writes to the paired helper; null without one, so a notice never offers a button that cannot work.
+    onTellHelper: ((String) -> Unit)? = null,
 ) {
     val reading by rememberPhoneReading()
-    val health = phoneNotices(PhoneHealth.problems(reading, noticeToggles)) + extraNotices
+    val protectionMessage = stringResource(R.string.notice_protection_message)
+    val health =
+        phoneNotices(
+            PhoneHealth.problems(reading, noticeToggles),
+            storage = reading.storage,
+            onTellHelper = onTellHelper?.let { tell -> { tell(protectionMessage) } },
+            onStorage = onStorage,
+        ) + extraNotices
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
