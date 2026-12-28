@@ -1,6 +1,6 @@
 # Plan 024 — Las primeras instalaciones
 
-**Estado: EN CURSO** (decidido por JC el 2026-12-28, en una sesión de party mode). Lo de Claude está hecho; falta lo de JC (ver «Avance»). Va antes que cualquier entrega nueva: sin instalaciones, nada de lo que está en `main` le llega a nadie. **Meta:** unas 30 instalaciones activas al 31 de marzo de 2027, que es el disparador del plan 020.
+**Estado: EN ESPERA** (JC, 2026-12-28, tarde): se sale a producción con todo junto cuando el producto esté más avanzado; JC decide cuándo. El AAB y las capturas de «Avance» quedan como referencia y se rehacen ese día. Decidido antes por JC el mismo día, en una sesión de party mode. **Meta:** unas 30 instalaciones activas al 31 de marzo de 2027, que es el disparador del plan 020.
 
 ## Por qué
 

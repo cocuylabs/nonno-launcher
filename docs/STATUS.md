@@ -51,7 +51,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 
 ## Lo que sigue (respuestas de JC del 2026-12-25)
 
-0. **[Plan 024](../plans/024-primeras-instalaciones.md), EN CURSO, va primero (JC, 2026-12-28):** una sola versión a producción con lo que hay en `main`. Lo de Claude está hecho: AAB firmado de la 0.29.0 (JC, en vez de la 0.26.0), notas que juntan todo desde la 0.3.0 (`changelogs/29.txt`), seis capturas nuevas por idioma, la ficha revisada y los borradores de los posts (`store-listing/*/posts.md`). Le toca a JC: probarla en su Android con la lista del plan (desde la prueba interna), la declaración de `USE_FULL_SCREEN_INTENT`, «Seguridad de los datos», subirla a producción, pegar la ficha y, cuando esté publicada, las capturas, los códigos y los posts. Hoy hay 0 instalaciones.
+0. **[Plan 024](../plans/024-primeras-instalaciones.md), EN ESPERA (JC, 2026-12-28):** se sale a producción con todo junto cuando el producto esté más avanzado; JC decide cuándo. Hasta entonces no se arma un AAB ni se sube la versión por cada cambio. Ya preparado, como referencia: la ficha, las capturas y los borradores de los posts (`store-listing/*/posts.md`); el AAB y las notas se rehacen ese día. Hoy hay 0 instalaciones.
 1. **Planes:** la lista de números del 013 (cuando JC dé el okay para bajar los datos de la FTC), 008, lo que falta del 009 y Recientes (003, con `READ_CALL_LOG`, en su propia versión).
 2. **[Plan 023](../plans/023-web-del-producto.md):** la sección de Nonno en cocuylabs.xyz (página principal, guía de uso, términos y privacidad), en el repo `cocuy-labs`.
 

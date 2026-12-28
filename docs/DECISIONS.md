@@ -1194,3 +1194,9 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **AAB firmado y verificado,** con la misma clave de subida, fuera del repo.
 - **Capturas sacadas de nuevo** de la 0.29.0 en los tres idiomas: cambiaron el inicio y el aviso de batería, que ahora va en el Dynamic Header.
 
+## 2026-12-28 — Producción con todo junto, más adelante
+
+- **JC:** «prefiero salir con todo cuando estemos más avanzados, así que no hace falta compilar a cada rato». El plan 024 queda en espera; JC decide cuándo se sale.
+- **Hasta entonces, ni AAB ni versión nueva por cada cambio.** Se trabaja en `main` y se comprueba con lo de siempre (guardia de UI, spotless, pruebas, capturas, lint y los release de los dos sabores). El `versionCode`, el `versionName`, las notas de Play y el AAB se arman una sola vez, el día de la salida. Reemplaza «cada plan en su propia versión» de las instrucciones de esta tanda.
+- **La corrección del contacto como riesgo (`5e4b123`) queda en `main`** sin versión propia; sale con todo.
+
