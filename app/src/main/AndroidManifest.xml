@@ -28,6 +28,8 @@
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <!-- Plan 003: only while Nonno is the phone app, so a ringing call fills a locked screen with Answer and Hang up. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Plan 003: the call screen turns off when covered (pocket, cheek), as Android's own phone does. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Needed to see which apps can handle the home-screen tiles (Android 11+ package visibility). -->
     <queries>

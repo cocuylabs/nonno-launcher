@@ -1,8 +1,13 @@
 package xyz.cocuylabs.nonno.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +15,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,16 +25,25 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
+import kotlinx.coroutines.launch
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.ui.theme.Action
 import xyz.cocuylabs.nonno.ui.theme.Cream
@@ -72,6 +87,80 @@ internal fun CallButton(
         Icon(painterResource(mark), contentDescription = null, modifier = Modifier.size(Space.xl))
         Box(Modifier.size(Space.sm))
         Text(label, style = NonnoType.button.copy(hyphens = Hyphens.None), textAlign = TextAlign.Center)
+    }
+}
+
+/**
+ * Contestar and Colgar while it rings: a press held for [HOLD_MILLIS] instead of a swipe, with a bar that fills
+ * inside the button. Brushing it in a pocket or with a cheek does nothing, and a shaky hand can still hold it
+ * (JC, 2026-12-28). Until [armed], right after the call turns the screen on, a press does nothing at all.
+ * TalkBack's double tap acts at once: a person who cannot see the bar cannot be asked to hold it.
+ */
+@Composable
+internal fun HoldCallButton(
+    label: String,
+    @DrawableRes mark: Int,
+    answer: Boolean,
+    armed: Boolean,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val progress = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    val shape = RoundedCornerShape(Radius.card)
+    val container = if (answer) Action else Danger
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = Measure.callButton)
+                .clip(shape)
+                .background(container)
+                .border(BorderStroke(Stroke, MaterialTheme.colorScheme.onBackground.copy(alpha = EDGE_ALPHA)), shape)
+                .semantics(mergeDescendants = true) {
+                    role = Role.Button
+                    onClick(label) {
+                        onDone()
+                        true
+                    }
+                }.pointerInput(armed) {
+                    if (!armed) return@pointerInput
+                    detectTapGestures(
+                        onPress = {
+                            val filling =
+                                scope.launch {
+                                    progress.snapTo(0f)
+                                    progress.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing))
+                                    onDone()
+                                }
+                            tryAwaitRelease()
+                            if (progress.value < 1f) filling.cancel()
+                            scope.launch { progress.animateTo(0f, tween(RELEASE_MILLIS)) }
+                        },
+                    )
+                },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .drawBehind {
+                    drawRect(Cream.copy(alpha = FILL_ALPHA), size = size.copy(width = size.width * progress.value))
+                },
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Space.sm),
+            modifier = Modifier.padding(horizontal = Space.md, vertical = Space.sm),
+        ) {
+            Icon(painterResource(mark), contentDescription = null, modifier = Modifier.size(Space.xl), tint = Cream)
+            Text(
+                label,
+                style = NonnoType.button.copy(hyphens = Hyphens.None),
+                color = Cream,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -225,3 +314,6 @@ internal fun DialedNumber(
 }
 
 private const val EDGE_ALPHA = 0.35f
+private const val FILL_ALPHA = 0.35f
+private const val HOLD_MILLIS = 600
+private const val RELEASE_MILLIS = 150

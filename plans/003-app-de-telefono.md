@@ -125,3 +125,15 @@ Diseño en el kit (`S-CALL`, `S-DIALER`), revisado por JC; después en el códig
 - **Marcador:** el número en su caja, teclas de 72 en tono elevado, «Llamar» en el verde de Contestar (gris hasta que el número se puede llamar).
 
 **Comprobado en emulador:** suena sin banner encima; contestar; altavoz y «Mi voz · No se oye»; saliente desde el marcador; colgar muestra «Duró 0:27» y se cierra. **Falta en el Xiaomi:** «La llamada no salió» (allí la saliente se corta por la red) y verlo en el tema oscuro real.
+
+## Contra el toque accidental (JC, 2026-12-28)
+
+JC: «los slides siempre han existido para evitar contestar accidentalmente». Sin deslizar, tres defensas juntas:
+
+1. **Sensor de proximidad:** mientras una llamada suena o sigue, la pantalla se apaga cuando algo tapa la parte de arriba (bolsillo, cartera, mejilla), como el teléfono de Android. Permiso nuevo: `WAKE_LOCK` (lo da Android solo; JC lo aprobó).
+2. **Mantener apretado** «Contestar» y «Colgar» mientras suena: medio segundo, con una barra que se llena dentro del botón y la frase «Mantén apretado medio segundo». Con TalkBack, el doble toque actúa al instante. «Colgar» en llamada sigue siendo un toque: ahí protege el sensor.
+3. **Medio segundo sin responder** después de que la llamada enciende la pantalla.
+
+**También corregido:** el número de una llamada marcada sin código de país se mostraba como de EE. UU. («+1 961234567» en un teléfono en Chile). Ahora se lee en la región del teléfono.
+
+**Visto en el Xiaomi:** «La llamada no salió» se quedó en pantalla con «Volver a llamar» (el teléfono no tenía saldo). Con el teléfono en otra app, MIUI no dejó que la pantalla de llamada se abriera sola (falta «Mostrar ventanas emergentes en segundo plano»); la notificación con «Responder» funcionó. Pendiente: que el asistente de configuración pida ese permiso en Xiaomi.

@@ -891,3 +891,4 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `call_again` / `call_back_home`: Volver a llamar / Volver al inicio
 - `call_lasted` / `call_closes_soon`: Duró {tiempo} / Se cierra sola en un momento.
 - `dialer_hint`: Marca el número
+- `call_hold_hint`: Mantén apretado medio segundo.

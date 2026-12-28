@@ -919,6 +919,7 @@
     <string name="call_on_hold">On hold</string>
     <string name="call_ended">The call ended</string>
     <string name="call_answer">Answer</string>
+    <string name="call_hold_hint">Press and hold for half a second.</string>
     <string name="call_hang_up">Hang up</string>
     <string name="call_hidden_number">Hidden number</string>
     <string name="call_hidden_warning">Hidden number: if they ask for money or passwords, hang up.</string>

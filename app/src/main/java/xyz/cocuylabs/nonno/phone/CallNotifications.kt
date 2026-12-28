@@ -17,6 +17,7 @@ import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.family.ContactBook
 import xyz.cocuylabs.nonno.family.ContactMatch
 import xyz.cocuylabs.nonno.family.HelperNumbers
+import xyz.cocuylabs.nonno.family.HomeRegion
 
 /**
  * The call's notification (plan 003): a ringing call fills the screen, also on a locked phone (JC, 2026-12-25:
@@ -104,7 +105,7 @@ internal object CallNotifications {
     ): String {
         val number = view.number ?: return context.getString(R.string.call_hidden_number)
         val match = runCatching { ContactBook.lookup(context, number) }.getOrDefault(ContactMatch.Unknown)
-        return (match as? ContactMatch.Named)?.name ?: HelperNumbers.display(number)
+        return (match as? ContactMatch.Named)?.name ?: HelperNumbers.display(number, HomeRegion.numberRegion(context))
     }
 
     private fun allowed(context: Context): Boolean {

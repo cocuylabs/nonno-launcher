@@ -1200,3 +1200,9 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Hasta entonces, ni AAB ni versión nueva por cada cambio.** Se trabaja en `main` y se comprueba con lo de siempre (guardia de UI, spotless, pruebas, capturas, lint y los release de los dos sabores). El `versionCode`, el `versionName`, las notas de Play y el AAB se arman una sola vez, el día de la salida. Reemplaza «cada plan en su propia versión» de las instrucciones de esta tanda.
 - **La corrección del contacto como riesgo (`5e4b123`) queda en `main`** sin versión propia; sale con todo.
 
+## 2026-12-28 — La app de teléfono sin deslizar, contra el toque accidental
+
+- **JC aprobó el permiso `WAKE_LOCK`** para apagar la pantalla de llamada cuando el sensor de proximidad está tapado.
+- **Contestar y rechazar se mantienen apretados medio segundo** (barra que se llena), y la pantalla no responde el primer medio segundo. Con TalkBack, el doble toque actúa al instante.
+- **Detalle en el plan 003**, «Contra el toque accidental».
+

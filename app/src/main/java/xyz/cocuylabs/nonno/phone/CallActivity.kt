@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -21,6 +22,8 @@ import xyz.cocuylabs.nonno.ui.theme.NonnoThemeFrom
  * phone can be answered with one tap and no swipe. It closes by itself a moment after the call ends.
  */
 class CallActivity : ComponentActivity() {
+    private var proximity: PowerManager.WakeLock? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -29,6 +32,7 @@ class CallActivity : ComponentActivity() {
         val container = (application as NonnoApp).container
         setContent {
             val call by CallBook.current.collectAsState()
+            LaunchedEffect(call?.phase) { holdProximity(call != null && call?.phase != CallPhase.ENDED) }
             LaunchedEffect(call?.phase, call?.end) {
                 // A call that did not go out stays until the person chooses «Volver a llamar» or «Volver al inicio».
                 if (call == null || (call?.phase == CallPhase.ENDED && call?.end == CallEnd.NORMAL)) {
@@ -57,7 +61,34 @@ class CallActivity : ComponentActivity() {
         super.onPause()
     }
 
+    /**
+     * While a call rings or goes on, the screen turns off when something covers the top of the phone (a pocket, a
+     * bag, a cheek), so it cannot answer, hang up or mute by touch. Android's own phone does the same.
+     */
+    private fun holdProximity(on: Boolean) {
+        val held =
+            runCatching {
+                if (on) {
+                    val power = getSystemService(PowerManager::class.java)
+                    if (proximity == null && power != null &&
+                        power.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)
+                    ) {
+                        proximity =
+                            power.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, PROXIMITY_TAG).apply {
+                                setReferenceCounted(false)
+                                acquire(PROXIMITY_MAX_MILLIS)
+                            }
+                    }
+                } else {
+                    proximity?.release()
+                    proximity = null
+                }
+            }
+        if (held.isFailure) proximity = null
+    }
+
     override fun onDestroy() {
+        holdProximity(false)
         if (isFinishing) CallBook.forgetEnded()
         super.onDestroy()
     }
@@ -87,6 +118,10 @@ class CallActivity : ComponentActivity() {
     internal companion object {
         private const val EXTRA_ANSWER = "answer"
         private const val CLOSE_AFTER_MILLIS = 1500L
+        private const val PROXIMITY_TAG = "nonno:call-proximity"
+
+        // A safety cap: a call longer than this keeps going; only the cover-to-turn-off stops.
+        private const val PROXIMITY_MAX_MILLIS = 4 * 60 * 60 * 1000L
 
         fun intent(context: Context): Intent =
             Intent(context, CallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)

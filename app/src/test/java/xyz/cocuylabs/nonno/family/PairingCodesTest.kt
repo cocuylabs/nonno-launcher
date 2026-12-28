@@ -111,6 +111,9 @@ class HelperNumbersTest {
         assertEquals("+1 650 253 0000", HelperNumbers.display("+16502530000"))
         assertEquals("+55 11 91234 5678", HelperNumbers.display("+5511912345678"))
         assertEquals("not a number", HelperNumbers.display("not a number"))
+        // A call dialed locally comes without its country code: it is read in the phone's region.
+        assertEquals("+56 9 6123 4567", HelperNumbers.display("961234567", "CL"))
+        assertEquals("+1 650 253 0000", HelperNumbers.display("6502530000", "US"))
     }
 
     @Test

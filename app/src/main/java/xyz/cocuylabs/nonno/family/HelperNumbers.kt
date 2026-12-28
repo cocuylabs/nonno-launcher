@@ -31,14 +31,18 @@ internal object HelperNumbers {
     }
 
     /**
-     * A stored number as people read it, in groups: "+1 650 253 0000". Spaces, not hyphens:
-     * Android will not break after a hyphen between digits, so large text split a group.
+     * A number as people read it, in groups: "+1 650 253 0000". Spaces, not hyphens: Android will not break after a
+     * hyphen between digits, so large text split a group. A number without its country code (a call dialed locally)
+     * is read in [region], the phone's own: «961234567» on a phone in Chile is +56, not +1 (seen on a Xiaomi).
      */
-    fun display(e164: String): String {
+    fun display(
+        e164: String,
+        region: String = DEFAULT_REGION,
+    ): String {
         val util = PhoneNumberUtil.getInstance()
         return runCatching {
             util.format(
-                util.parse(e164, DEFAULT_REGION),
+                util.parse(e164, region),
                 PhoneNumberUtil.PhoneNumberFormat.INTERNATIONAL,
             )
         }.getOrDefault(e164)

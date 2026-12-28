@@ -39,11 +39,13 @@ import xyz.cocuylabs.nonno.callscreening.RiskLevel
 import xyz.cocuylabs.nonno.family.ContactBook
 import xyz.cocuylabs.nonno.family.ContactMatch
 import xyz.cocuylabs.nonno.family.HelperNumbers
+import xyz.cocuylabs.nonno.family.HomeRegion
 import xyz.cocuylabs.nonno.ui.CallButton
 import xyz.cocuylabs.nonno.ui.CallControl
 import xyz.cocuylabs.nonno.ui.CallPerson
 import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.HoldCallButton
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
@@ -76,10 +78,11 @@ internal fun CallScreen(
             }
     }
     val saved = (contact as? ContactMatch.Named)?.name
-    val name = saved ?: number?.let { HelperNumbers.display(it) } ?: stringResource(R.string.call_hidden_number)
+    val region = remember { HomeRegion.numberRegion(context) }
+    val name = saved ?: number?.let { HelperNumbers.display(it, region) } ?: stringResource(R.string.call_hidden_number)
     // A saved contact shows its number under the name; an unsaved one is the number itself, and the filter's note
     // already says it is not saved.
-    val detail = if (saved != null && number != null) HelperNumbers.display(number) else null
+    val detail = if (saved != null && number != null) HelperNumbers.display(number, region) else null
     when {
         call == null || call.phase == CallPhase.ENDED -> Ended(call, name, detail, onRedial, onHome, modifier)
         call.phase == CallPhase.RINGING -> Ringing(call, name, detail, modifier)
@@ -126,7 +129,7 @@ private fun CallFrame(
     }
 }
 
-/** Answer above, hang up below, apart, so a shaky tap does not hit the wrong one. */
+/** Answer above, hang up below, apart, each held for a moment: a brush in a pocket or a shaky tap does nothing. */
 @Composable
 private fun Ringing(
     call: CallView,
@@ -134,12 +137,37 @@ private fun Ringing(
     detail: String?,
     modifier: Modifier,
 ) {
+    // A press the moment the call wakes the screen is a hand taking the phone out, not a choice.
+    var armed by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(ARM_MILLIS)
+        armed = true
+    }
     CallFrame(
         stringResource(R.string.call_incoming),
         modifier,
         bottom = {
-            CallButton(stringResource(R.string.call_answer), R.drawable.ic_call_phone, answer = true, CallBook::answer)
-            CallButton(stringResource(R.string.call_hang_up), R.drawable.ic_call_end, answer = false, CallBook::decline)
+            Text(
+                stringResource(R.string.call_hold_hint),
+                style = NonnoType.help,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            HoldCallButton(
+                stringResource(R.string.call_answer),
+                R.drawable.ic_call_phone,
+                answer = true,
+                armed = armed,
+                onDone = CallBook::answer,
+            )
+            HoldCallButton(
+                stringResource(R.string.call_hang_up),
+                R.drawable.ic_call_end,
+                answer = false,
+                armed = armed,
+                onDone = CallBook::decline,
+            )
         },
     ) {
         CallPerson(name, detail)
@@ -315,4 +343,5 @@ private fun phaseText(call: CallView): String =
     }
 
 private const val TICK_MILLIS = 1000L
+private const val ARM_MILLIS = 500L
 private const val MILLIS_PER_SECOND = 1000L

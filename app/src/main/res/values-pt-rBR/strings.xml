@@ -931,6 +931,7 @@
     <string name="call_on_hold">Em espera</string>
     <string name="call_ended">A ligação terminou</string>
     <string name="call_answer">Atender</string>
+    <string name="call_hold_hint">Mantenha pressionado por meio segundo.</string>
     <string name="call_hang_up">Desligar</string>
     <string name="call_hidden_number">Número oculto</string>
     <string name="call_hidden_warning">Número oculto: se pedir dinheiro ou senhas, desligue.</string>
