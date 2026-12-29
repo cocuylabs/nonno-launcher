@@ -1215,3 +1215,10 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Contra una lista envenenada:** la FTC no verifica los reportes. Con 2 estados o más, una sola persona no puede meter un número. La lista va dentro del APK firmado, en el repo, así cada cambio se ve en el diff; las pruebas revisan su forma.
 - **Primera lista:** 6.088 números, del 2026-11-23 al 2026-12-22 (22 archivos diarios, 256.597 reportes, 208.749 números distintos), armada desde el navegador porque la página de la FTC rechaza `curl`.
 - **No:** la clave de la API no es un respaldo de la FTC; Nonno dice «reportados a la FTC», nunca que la FTC lo aprueba (regla 11).
+
+## 2026-12-29 — La página «Hoy», «Noticias» y el aspecto limpio del clásico (plan 025)
+
+- **Decisión:** el inicio clásico suma una página «Hoy» a la izquierda de la primera, que se abre deslizando a la derecha o tocando su punto: fotos de la familia, la tarjeta de la semana, los recordatorios del día y una tarjeta «Noticias». En el básico son dos botones opcionales. «Noticias» abre la app que elige el familiar, con Brave sugerido por su bloqueo de anuncios. Y el clásico suma la opción «Aspecto limpio»: íconos y letra de tamaño normal, sin bandeja marcada.
+- **Razón (JC):** a su papá le encanta el feed de otros launchers y le gusta la vista limpia de un launcher normal; se maneja bien con el teléfono. Deslizar a la derecha no es un gesto escondido en el clásico: es el mismo de sus páginas, con el punto a la vista.
+- **Sin internet:** Nonno no muestra titulares; la tarjeta abre otra app. El aspecto limpio es una opción del clásico, no un tercer modo (JC), y no toca los mínimos de toque ni de contraste.
+

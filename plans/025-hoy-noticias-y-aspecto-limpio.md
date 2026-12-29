@@ -1,0 +1,51 @@
+# Plan 025 — La página «Hoy», «Noticias» y el aspecto limpio del clásico
+
+**Estado: POR HACER** (pedido por JC el 2026-12-29). Primero el diseño en el kit, que revisa JC; después el código.
+
+## Por qué
+
+JC (2026-12-29): a su papá, que se maneja bien con el teléfono, le encanta el feed que algunos launchers muestran al deslizar a la derecha. Y es orgulloso: le gusta la vista limpia de un launcher normal, no una que se vea «para viejos». Nonno no tiene ninguna de las dos cosas.
+
+Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre, para que la persona no cambie de launcher (y pierda los avisos de llamadas y la cuarentena de apps).
+
+## Decisiones
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D1 | **Una página «Hoy» en el inicio clásico, a la izquierda de la primera**: se llega deslizando a la derecha, como entre las otras páginas, o tocando su punto, que lleva una marca propia. No es un gesto escondido: es el mismo de las páginas, con su punto a la vista (regla 5) | JC, 2026-12-29 |
+| D2 | **«Hoy» muestra lo que Nonno ya tiene, sin internet**: las fotos de la familia, la tarjeta de la semana, los recordatorios del día y una tarjeta «Noticias». Nonno no trae titulares: no tiene permiso de internet (`SCOPE.md`) | JC, 2026-12-29 |
+| D3 | **«Noticias» abre la app de noticias que elige el familiar**, con Brave sugerido: bloquea anuncios y rastreadores, por donde entran las estafas de un feed, y su inicio trae su propio feed. Al abrirla sale el aviso del navegador que ya existe (apps cuidadosas) | JC, 2026-12-29 |
+| D4 | **En el inicio básico**, que no tiene páginas: «Hoy» y «Noticias» son dos botones opcionales | JC, 2026-12-29 |
+| D5 | **El aspecto limpio es una opción del clásico**, no un tercer modo: íconos y letra de tamaño normal, sin bandeja marcada, la foto de fondo protagonista. Lo que protege no cambia (avisos de llamadas, cuarentena de apps, Ayuda alcanzable) | JC, 2026-12-29 |
+| D6 | Todo apagado de fábrica y en Ajustes → Herramientas («Página Hoy», «Noticias» con su app) y Ajustes → Inicio y apariencia («Aspecto limpio», solo con el clásico) | `INTEGRATION.md` |
+
+## Integración
+
+- **Inicio:** la página «Hoy» (clásico) o los botones «Hoy» y «Noticias» (básico, `HomeTiles.OPTIONAL`). El Dynamic Header sigue arriba en «Hoy», con sus avisos.
+- **Ajustes:** tres filas en el catálogo de funciones, cada una con «Así se ve». «Noticias» elige la app entre las permitidas; sin app elegida, sugiere Brave y abre su ficha en Play.
+- **Por defecto:** apagado. Una actualización no cambia el inicio de nadie.
+
+## Pasos
+
+1. **Kit (JC revisa):** S-HOME-CLASSIC con la página «Hoy» y su punto; la tarjeta «Noticias»; el aspecto limpio, en claro, oscuro y con foto; los botones del básico; las tres filas de Ajustes.
+2. **Página «Hoy»:** una página más en el clásico, siempre la primera, que no se mueve ni se borra con el menú de páginas. Las piezas reusan las de hoy (foto, tarjeta, recordatorios).
+3. **«Noticias»:** la app elegida se guarda como un paquete permitido; si se desinstala, la tarjeta dice que no está y lleva a Ajustes (regla 2, nunca un callejón).
+4. **Aspecto limpio:** tokens propios del clásico limpio (tamaño de ícono y de nombre, bandeja), sin tocar el básico ni los mínimos de toque (56).
+5. **Opcional, a decidir en el kit:** un enlace en Ajustes al DNS privado de Android para un filtro familiar. Nonno solo abre el ajuste.
+6. Pruebas, capturas de referencia, `FEATURES.md`, textos en los tres idiomas.
+
+## Reglas en riesgo
+
+| Regla | Riesgo | Cómo se evita |
+| --- | --- | --- |
+| 5 | Un gesto que la persona no conoce | El mismo deslizar de las páginas, con su punto a la vista y que se puede tocar |
+| 2 | La app de noticias se desinstaló y la tarjeta no lleva a ningún lado | La tarjeta lo dice y lleva a Ajustes |
+| 11 | Prometer noticias seguras | Nonno dice qué hace Brave (bloquea anuncios) y nada más; el aviso del navegador sigue |
+| 15 | Un modo que se vea de otro producto | El aspecto limpio usa las mismas piezas y tokens, con otros tamaños |
+| — | Menos tamaño, menos legible | Los mínimos de toque y de contraste no cambian; es una opción del familiar, apagada |
+
+## Verificación
+
+- El papá de JC usa «Hoy» y «Noticias» sin ayuda, y vuelve al inicio solo.
+- Con el aspecto limpio, Ayuda sigue alcanzable y los avisos de llamada siguen saliendo.
+- Capturas de referencia del clásico con y sin «Hoy» y con el aspecto limpio, al 100 % y 200 %.
