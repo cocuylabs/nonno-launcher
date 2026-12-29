@@ -88,4 +88,6 @@ Pasa `SCOPE.md` por la regla 2.
 - `scripts/ftc-numbers.py`, sin dependencias: `fetch` baja los días que faltan y guarda por día solo el número, sus reportes y los estados; `build` arma la lista de los últimos 30 días. Probado con una página real de la API y un caché de ejemplo.
 - Pruebas: `ReportedNumbersTest` (la lectura de un número, la región, la lista y la forma del archivo que va en el APK) y `CallRiskScorerTest` (la lista avisa pero no decide un silencio).
 
-**Falta:** la tarea de GitHub (todos los días `fetch`, una vez al mes `build` y un pedido de cambio para JC), que espera el okay de JC para `actions/cache`, y la clave `FTC_API_KEY`. Probar una llamada de un número de la lista en un teléfono con la región en EE. UU.
+**Sin GitHub (JC, 2026-12-29):** el script corre en el Mac de JC una vez al mes, antes de publicar (`PUBLISHING.md`). `fetch` retoma donde quedó, así puede correr de fondo varias horas (unas 5.000 páginas por mes con el límite usual de 1.000 por hora). El caché queda en `build/ftc-cache`, fuera del repo.
+
+**Falta:** que JC saque la clave en api.data.gov/signup y la guarde en `~/.config/nonno/ftc-api-key`; la primera corrida del script; probar una llamada de un número de la lista en un teléfono con la región en EE. UU. (en el emulador ya avisó).

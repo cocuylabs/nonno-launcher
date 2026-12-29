@@ -8,7 +8,8 @@ Two steps, because the FTC's API gives 50 reports a page and a month is about 25
   build  Write app/src/main/res/raw/ftc_numbers.txt from the last DAYS cached days: the numbers reported
          MIN_REPORTS times or more from MIN_STATES states or more.
 
-The API key comes from FTC_API_KEY (an api.data.gov key; JC's, kept as a GitHub secret). The FTC does not verify
+The API key comes from FTC_API_KEY, or else from ~/.config/nonno/ftc-api-key (an api.data.gov key, JC's; never
+in the repo). It runs on JC's Mac once a month, before a release; nothing runs on GitHub (JC, 2026-12-29). The FTC does not verify
 reports, so Nonno only warns about these numbers and never silences them (DECISIONS.md, 2026-12-29).
 """
 
@@ -80,10 +81,20 @@ def fetch_day(day, key, deadline):
         offset += PAGE
 
 
-def cmd_fetch(args):
+KEY_FILE = Path.home() / ".config/nonno/ftc-api-key"
+
+
+def api_key():
     key = os.environ.get("FTC_API_KEY")
+    if not key and KEY_FILE.exists():
+        key = KEY_FILE.read_text().strip()
+    return key
+
+
+def cmd_fetch(args):
+    key = api_key()
     if not key:
-        sys.exit("FTC_API_KEY is not set")
+        sys.exit(f"no API key: set FTC_API_KEY or write it to {KEY_FILE}")
     cache = Path(args.cache)
     cache.mkdir(parents=True, exist_ok=True)
     deadline = time.time() + args.budget_minutes * 60
@@ -138,7 +149,7 @@ def main():
     f = sub.add_parser("fetch")
     f.add_argument("--cache", default="build/ftc-cache")
     f.add_argument("--days", type=int, default=30)
-    f.add_argument("--budget-minutes", type=int, default=300)
+    f.add_argument("--budget-minutes", type=int, default=600)
     f.set_defaults(run=cmd_fetch)
     b = sub.add_parser("build")
     b.add_argument("--cache", default="build/ftc-cache")
