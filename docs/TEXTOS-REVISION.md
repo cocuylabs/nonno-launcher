@@ -892,3 +892,4 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `call_lasted` / `call_closes_soon`: Duró {tiempo} / Se cierra sola en un momento.
 - `dialer_hint`: Marca el número
 - `call_hold_hint`: Mantén apretado medio segundo.
+- `phone_app_xiaomi_title` / `_body` / `_open`: En los Xiaomi, un paso más / Sin esto, la llamada no aparece sola con el teléfono bloqueado o en otra app. En «Otros permisos», activa «Mostrar en pantalla de bloqueo» y «Abrir nuevas ventanas mientras se ejecuta en segundo plano». / Abrir los permisos de Nonno. Los nombres entre comillas son los de MIUI en un Xiaomi con Android 13; en inglés y portugués están sin comprobar en un teléfono.

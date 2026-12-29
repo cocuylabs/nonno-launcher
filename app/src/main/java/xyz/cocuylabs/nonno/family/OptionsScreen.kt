@@ -83,6 +83,7 @@ import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
 import xyz.cocuylabs.nonno.phone.DialerRole
+import xyz.cocuylabs.nonno.phone.XiaomiCallAccess
 import xyz.cocuylabs.nonno.remote.ReceivedChange
 import xyz.cocuylabs.nonno.remote.changeText
 import xyz.cocuylabs.nonno.scam.SharedMessages
@@ -1032,6 +1033,7 @@ private fun pageTitle(page: String?): Int =
 private fun PhoneAppSection() {
     val context = LocalContext.current
     var held by remember { mutableStateOf(DialerRole.held(context)) }
+    var xiaomiMissing by remember { mutableStateOf(XiaomiCallAccess.missing(context)) }
     var failed by remember { mutableStateOf(false) }
     val ask =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -1041,12 +1043,20 @@ private fun PhoneAppSection() {
         }
     RefreshOnResume {
         held = DialerRole.held(context)
+        xiaomiMissing = XiaomiCallAccess.missing(context)
         DialerRole.sync(context)
     }
     Text(stringResource(R.string.phone_app_title), style = NonnoType.label)
     InfoNote(explanation = stringResource(R.string.phone_app_body))
     if (held) {
         Text(stringResource(R.string.phone_app_on), style = NonnoType.body)
+        if (xiaomiMissing) {
+            InfoNote(
+                title = stringResource(R.string.phone_app_xiaomi_title),
+                explanation = stringResource(R.string.phone_app_xiaomi_body),
+            )
+            WideButton(stringResource(R.string.phone_app_xiaomi_open), { XiaomiCallAccess.open(context) })
+        }
         WideButton(
             stringResource(R.string.phone_app_back),
             { context.openSafely(DialerRole.systemSettings()) },

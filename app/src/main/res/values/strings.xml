@@ -956,4 +956,7 @@
     <string name="phone_app_back">Go back to the phone\'s own app</string>
     <string name="phone_app_back_body">Opens Android\'s default apps: pick the phone app that came with the phone.</string>
     <string name="phone_app_failed">Android did not let Nonno become the phone app.</string>
+    <string name="phone_app_xiaomi_title">On a Xiaomi, one more step</string>
+    <string name="phone_app_xiaomi_body">Without it, a call does not show by itself when the phone is locked or in another app. In «Other permissions», turn on «Show on Lock screen» and «Open new windows while running in the background».</string>
+    <string name="phone_app_xiaomi_open">Open Nonno\'s permissions</string>
 </resources>

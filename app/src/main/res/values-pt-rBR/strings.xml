@@ -968,4 +968,7 @@
     <string name="phone_app_back">Voltar ao telefone do sistema</string>
     <string name="phone_app_back_body">Abre os apps padrão do Android: escolha o app de telefone que veio com o telefone.</string>
     <string name="phone_app_failed">O Android não deixou o Nonno ser o app de telefone.</string>
+    <string name="phone_app_xiaomi_title">No Xiaomi, mais um passo</string>
+    <string name="phone_app_xiaomi_body">Sem isso, a ligação não aparece sozinha com o telefone bloqueado ou em outro app. Em «Outras permissões», ative «Mostrar na tela de bloqueio» e «Abrir novas janelas enquanto executa em segundo plano».</string>
+    <string name="phone_app_xiaomi_open">Abrir as permissões do Nonno</string>
 </resources>
