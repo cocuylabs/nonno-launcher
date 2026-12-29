@@ -124,6 +124,7 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         {/* Plan 026: the way in, first and in words. Play opens straight away: the helper already passed the PIN. */}
         <F.Button onClick={() => go('S-NEWAPP', 'installed')}>Instalar una app</F.Button>
         <F.Help>Se abre Google Play. Lo que instales espera a que lo permitas.</F.Help>
+        <F.ValueRow title="Apps recomendadas" value="1 app, con por qué" onClick={() => go('S-NEWAPP', 'recommended')} />
         <F.ValueRow title="Apps nuevas" value="TikTok" status={<F.Chip state="waiting" />} onClick={() => go('S-NEWAPP', 'card')} />
         <F.ValueRow title="Apps del inicio" value="12 permitidas" onClick={() => go('S-ALLOWED')} />
         <F.Help>Play, Facebook, el navegador, Archivos y Ajustes muestran un aviso cada vez que se abren desde Nonno.</F.Help>
@@ -237,6 +238,21 @@ function NewAppScreen({ v, setV, back, go, say }) {
         <F.ScreenHeader>Apps nuevas</F.ScreenHeader>
         <F.Body>Estas apps no están en el inicio. Revísalas de una en una.</F.Body>
         {['TikTok', 'Juego de cartas', 'Radio FM'].map((n) => <F.Button key={n} onClick={() => setV('card')}>{n}</F.Button>)}
+      </F.Screen>
+    );
+  }
+  if (v === 'recommended') {
+    // Plan 027: why, in facts with a source, whose app it is, no affiliation, and the decision is the helper's.
+    return (
+      <F.Screen onBack={back}>
+        <F.ScreenHeader>Apps recomendadas</F.ScreenHeader>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <F.AppMark letter="Brave" size={64} outlined />
+          <div><F.Body><b>Brave</b></F.Body><F.Help>Para leer noticias e internet</F.Help></div>
+        </div>
+        <F.Note tone="info" title="Por qué la recomienda Nonno">Bloquea de fábrica los anuncios y rastreadores de terceros, y por esos anuncios entran muchas estafas. No bloquea los anuncios del propio sitio.</F.Note>
+        <F.Help>Brave es de Brave Software. Nonno no está afiliado ni recibe nada por recomendarla, y no controla lo que la app hace. Instalarla es tu decisión.</F.Help>
+        <F.Button onClick={() => say('Abre la ficha de Brave en Google Play. Al volver, su ficha espera tu PIN.')}>Instalar desde Google Play</F.Button>
       </F.Screen>
     );
   }

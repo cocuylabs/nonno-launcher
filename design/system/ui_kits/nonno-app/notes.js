@@ -135,9 +135,10 @@ window.NONNO_NOTES = {
 'S-NEWAPP': {
   title: 'App nueva', who: 'Familiar', shell: 'SH-FORM',
   main: 'Permitir o no una app nueva.',
-  variants: [['card', 'Ficha'], ['installed', 'Recién instalada'], ['allowed', 'Permitida'], ['wrong', 'Código mal'], ['locked', '5 fallos'], ['nopin', 'Sin PIN'], ['list', 'Varias apps'], ['none', 'Ninguna']],
+  variants: [['card', 'Ficha'], ['installed', 'Recién instalada'], ['allowed', 'Permitida'], ['recommended', 'Apps recomendadas'], ['wrong', 'Código mal'], ['locked', '5 fallos'], ['nopin', 'Sin PIN'], ['list', 'Varias apps'], ['none', 'Ninguna']],
   pieces: [
     ['Nombre y origen', 'cambia', 'Primero, grandes: marca de 64, nombre como título, «Vino de Google Play».'],
+    ['Apps recomendadas', 'nueva', 'Plan 027: una lista corta que arma JC. Cada app con para qué, por qué la recomienda Nonno (hechos con fuente, nunca «segura»), de quién es, que Nonno no está afiliado ni recibe nada y que instalarla es decisión del familiar. «Instalar desde Google Play» abre su ficha oficial, sin referidos; al volver espera el PIN. Fuente: docs/APPS-RECOMENDADAS.md.'],
     ['Permitida', 'nueva', 'Después de «Permitir», una confirmación: «Brave quedó permitida», «Ya está en el inicio», y «Listo» abajo, donde estaba «Permitir», así un segundo toque solo cierra. Las otras apps en espera, con un botón aparte. Antes la ficha de la siguiente app aparecía en el mismo lugar y un segundo toque la permitía (visto en un Xiaomi, JC, 2026-12-29).'],
     ['Recién instalada', 'nueva', 'Plan 026: al volver de «Instalar una app», la ficha se abre sola: «Instalaste Brave», que espera a que la permitas, y el PIN listo (regla 9: el PIN no se salta, JC). Si es un navegador o de noticias, «Usarla para Noticias». Lo que instala la persona sola no abre ninguna ficha.'],
     ['C-NOTE-INFO', 'funde', 'Lo que pasa y el límite en una nota: «No está en el inicio. Puede abrirse sola; Nonno no puede cerrarla.»'],

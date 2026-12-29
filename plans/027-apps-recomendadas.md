@@ -1,6 +1,6 @@
 # Plan 027 — Apps recomendadas
 
-**Estado: POR HACER** (pedido por JC el 2026-12-29). Primero el diseño en el kit, que revisa JC; después el código. Va con o después del plan 026 (instalar una app), que le da su lugar.
+**Estado: POR HACER** (pedido por JC el 2026-12-29). Hecho: la lista con sus fuentes (`docs/APPS-RECOMENDADAS.md`) y el diseño en el kit (S-NEWAPP, «Apps recomendadas»). Esperan a JC: el kit y el texto del aviso; después el código.
 
 ## Por qué
 
@@ -22,7 +22,7 @@ Pasa `SCOPE.md` por las reglas 1 (el familiar lo pediría) y 2 (le quita un ries
 ## Ejemplo de ficha
 
 > **Brave** — para leer noticias e internet.
-> **Por qué la recomienda Nonno:** bloquea anuncios y rastreadores de fábrica, y por los anuncios entran muchas estafas («tu teléfono tiene un virus», premios falsos). Su página de inicio trae noticias (Brave News).
+> **Por qué la recomienda Nonno:** bloquea de fábrica los anuncios y rastreadores de terceros, y por esos anuncios entran muchas estafas («tu teléfono tiene un virus», premios falsos). No bloquea los anuncios del propio sitio. Su página de inicio puede mostrar noticias (Brave News).
 > Brave es de Brave Software. Nonno no está afiliado ni recibe nada por recomendarla, y no controla lo que la app hace. Instalarla es tu decisión.
 > **[Instalar desde Google Play]**
 

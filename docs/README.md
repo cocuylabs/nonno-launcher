@@ -22,6 +22,7 @@ Esta carpeta es la fuente de verdad del producto para quien itere en el repo (Cu
 | [`VOICE.md`](VOICE.md) | Cómo hablan los textos. Léelo antes de tocar `strings.xml`, la ficha o los changelogs. |
 | [`UX-RECOMPOSITION.md`](UX-RECOMPOSITION.md) | Cada pantalla y su rediseño. |
 | [`TEXTOS-REVISION.md`](TEXTOS-REVISION.md) | Textos de la app que esperan revisión. |
+| [`APPS-RECOMENDADAS.md`](APPS-RECOMENDADAS.md) | La lista de apps recomendadas (plan 027), con su porqué, fuentes y el aviso. |
 
 ## Publicar
 
