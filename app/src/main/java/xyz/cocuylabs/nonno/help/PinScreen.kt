@@ -73,7 +73,7 @@ fun PinScreen(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = Space.lg),
+                    .padding(horizontal = Space.edge),
         ) {
             BackButton(onBack, Modifier.padding(top = Space.md))
             Column(

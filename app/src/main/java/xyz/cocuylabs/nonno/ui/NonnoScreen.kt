@@ -62,7 +62,7 @@ fun NonnoScreen(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = Space.lg),
+                    .padding(horizontal = Space.edge),
         ) {
             if (onBack != null) BackButton(onBack, Modifier.padding(top = Space.md))
             Column(
@@ -91,7 +91,7 @@ fun NonnoForm(
                 Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-                    .padding(horizontal = Space.lg),
+                    .padding(horizontal = Space.edge),
         ) {
             if (onBack != null) BackButton(onBack, Modifier.padding(top = Space.md))
             Column(

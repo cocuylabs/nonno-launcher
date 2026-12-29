@@ -16,6 +16,12 @@ object Space {
     val lg = 24.dp
     val xl = 32.dp
     val xxl = 48.dp
+
+    /**
+     * The side margin of every screen. One padding per level (JC, 2026-12-29): with 24 here, a card and a note inside
+     * it left a note's text a third of a 360 dp phone's width.
+     */
+    val edge = 16.dp
 }
 
 /** Home tile, card and button, quiet row, field and note, home icon, and the label that sits on a photo. */

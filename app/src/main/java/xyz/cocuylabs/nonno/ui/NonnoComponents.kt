@@ -24,12 +24,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -175,9 +177,13 @@ internal fun OptionGroup(
                 .background(surfaces.card)
                 .padding(Space.md),
         verticalArrangement = Arrangement.spacedBy(Space.sm),
-        content = content,
-    )
+    ) {
+        CompositionLocalProvider(LocalInCard provides true) { content() }
+    }
 }
+
+/** True inside a card ([OptionGroup]): a note there pads less, so the card's padding and its own do not add up. */
+internal val LocalInCard = staticCompositionLocalOf { false }
 
 @Composable
 internal fun SwitchRow(
@@ -442,22 +448,34 @@ internal fun Note(
         }
     val large = size == NoteSize.LARGE
     val textStyle = (if (large) NonnoType.body else NonnoType.help).copy(hyphens = Hyphens.None)
+    val marked = tone != NoteTone.INFO
+    val padding =
+        when {
+            LocalInCard.current -> Space.sm
+            large -> 20.dp
+            else -> Space.md
+        }
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(if (large) Radius.card else Radius.field))
                 .background(background)
-                .padding(if (large) 20.dp else Space.md),
+                .padding(padding),
         horizontalArrangement = Arrangement.spacedBy(Space.sm),
         verticalAlignment = Alignment.Top,
     ) {
-        if (tone != NoteTone.INFO) {
-            NoteMark(warn = tone == NoteTone.WARN)
-        }
+        // With a title the mark rides on its line, so the text below runs the note's full width (JC, 2026-12-29).
+        if (marked && title == null) NoteMark(warn = tone == NoteTone.WARN)
         Column(verticalArrangement = Arrangement.spacedBy(Space.xs), modifier = Modifier.weight(1f)) {
             if (title != null) {
-                Text(title, style = textStyle.copy(fontWeight = FontWeight.Bold), color = foreground)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Space.xs),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    if (marked) NoteMark(warn = tone == NoteTone.WARN)
+                    Text(title, style = textStyle.copy(fontWeight = FontWeight.Bold), color = foreground)
+                }
             }
             if (body != null) {
                 Text(body, style = textStyle, color = foreground)

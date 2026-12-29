@@ -88,6 +88,7 @@ Cada función vive en **una** de las páginas que ya existen. Una página nueva 
 
 - Solo los componentes de `ui/NonnoComponents.kt` y `ui/NonnoScreen.kt`. Si hace falta uno nuevo, se agrega ahí y al kit de `design/system/`, y lo usa la próxima función que lo necesite.
 - Tamaños, márgenes y radios de `Tokens.kt` (`Space`, `Radius`, `Measure`); colores del tema. Nunca un `dp` ni un color sueltos.
+- Un relleno por nivel (JC, 2026-12-29): el borde de la pantalla es `Space.edge` (16), y un aviso dentro de una tarjeta (`OptionGroup`) rellena 12, no 16. Con título, el «!» del aviso va en la línea del título y el texto usa todo el ancho. Antes, pantalla, tarjeta, aviso y el espacio del «!» le dejaban al texto un tercio de un teléfono de 360 dp.
 - Íconos: marcas sólidas de 24 en `res/drawable`, dibujadas como las que existen (`ic_tile_*`). Siempre con texto.
 - Textos según [`VOICE.md`](VOICE.md), en los tres idiomas, y sus entradas en [`TEXTOS-REVISION.md`](TEXTOS-REVISION.md).
 

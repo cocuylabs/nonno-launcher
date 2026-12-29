@@ -33,7 +33,7 @@ export function Note({ tone = 'info', title, children, example, limit, size = 'r
       {title ? (
         // With a title, the mark rides on its line and everything below takes the note's full width.
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
             {markEl}
             <p style={{ ...line, ...(band ? T('button') : {}), fontWeight: 700 }}>{title}</p>
           </div>
