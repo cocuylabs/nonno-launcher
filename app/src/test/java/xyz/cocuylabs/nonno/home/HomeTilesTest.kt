@@ -344,4 +344,26 @@ class HomeTilesTest {
         assertEquals(false, HomeTiles.DELIVERY in kept.order, "what the helper hid stays hidden")
         assertEquals(true, HomeTiles.STORAGE in kept.order)
     }
+
+    @Test
+    fun aFullPageSendsItsLastIconToTheStartOfTheNext() {
+        val full = listOf("photos", "family", "sos", "delivery", "storage", "help", "camera", "app:a", "app:b", "news")
+        val one = StoredHomeTiles(order = full, pageCount = 1, pages = listOf(full))
+        val spilled = HomeTiles.spill(one, page = 0)
+        assertEquals(2, spilled.pageCount, "a new page when there is none")
+        assertEquals(full.dropLast(1), spilled.pages[0])
+        assertEquals(listOf("news"), spilled.pages[1])
+        // With a next page already there, it goes first on it, ahead of what was there.
+        val two = StoredHomeTiles(order = full + "torch", pageCount = 2, pages = listOf(full, listOf("torch")))
+        assertEquals(listOf("news", "torch"), HomeTiles.spill(two, page = 0).pages[1])
+    }
+
+    @Test
+    fun aLonePageIconOrTheLastPageAllowedStaysPut() {
+        val lone = StoredHomeTiles(order = listOf("news"), pageCount = 1, pages = listOf(listOf("news")))
+        assertEquals(lone.pages, HomeTiles.spill(lone, page = 0).pages)
+        val pages = List(HomeTiles.MAX_PAGES) { listOf("a$it", "b$it") }
+        val atLimit = StoredHomeTiles(order = pages.flatten(), pageCount = pages.size, pages = pages)
+        assertEquals(atLimit.pages, HomeTiles.spill(atLimit, page = HomeTiles.MAX_PAGES - 1).pages)
+    }
 }

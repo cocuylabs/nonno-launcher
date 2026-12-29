@@ -20,7 +20,6 @@ Hoy, probando en su Xiaomi, JC encontró varios problemas que ninguna prueba ni 
 ## Lo que ya entra
 
 - **Los desplazamientos** (antes en el ROADMAP, «Después»): dónde hay que desplazar con letra grande, dónde es de verdad necesario (una lista que crece) y dónde se evita sacando por prioridad (`ui/FitByPriority`, como la llamada y «Hoy»), con menos texto o con dos pasos. Donde quede, que se note que hay más abajo.
-- **Prender un botón con la página llena**: al agregar «Noticias» a mano en el Xiaomi, quedó décimo en una página de 9 y no se veía. Revisar que «Mostrar en el inicio» desde Herramientas siempre lo deje en una página con lugar, y que nunca quede un ícono escondido por falta de espacio.
 - **El aviso del filtro de llamadas tapa «Te están llamando»** (plan 003, pendiente): con Nonno como app de teléfono, ese aviso sobra porque la pantalla ya lo muestra.
 - **Avisos largos**: el de la pantalla de llamada bloqueada (Ajustes → Llamadas) y otros que ocupan media pantalla; acortarlos según `VOICE.md`.
 - **Las pestañas de Brave se juntan**: cada «Noticias» abre una nueva. Ver si conviene reusar la última pestaña de inicio.
@@ -28,6 +27,7 @@ Hoy, probando en su Xiaomi, JC encontró varios problemas que ninguna prueba ni 
 
 ## Ya arreglado hoy (2026-12-29), para no repetirlo
 
+- Una página del clásico que no cabe ya no esconde íconos abajo: el último pasa al principio de la página siguiente, nueva si hace falta (`HomeTiles.spill`, con su prueba), hasta que no sobre nada; en el límite de 5 páginas se desplaza como antes. Pasaba con cualquier botón nuevo o app permitida que caía en una página llena (visto con «Noticias» en el Xiaomi); probado en el emulador con letra al 160 %.
 - Un relleno por nivel: el texto de un aviso dentro de una tarjeta tenía un tercio del ancho.
 - Los puntos de página: rellenos, juntos, con el toque en una parte ancha de la fila.
 - Después de permitir una app, una confirmación en vez de la ficha de la siguiente en el mismo lugar.

@@ -245,6 +245,25 @@ object HomeTiles {
 
     fun addPage(layout: StoredHomeTiles): StoredHomeTiles = addPageAfter(layout, filledPages(layout).lastIndex)
 
+    /**
+     * A classic page shows more than fits: its last icon moves to the start of the next page, a new one if needed, so
+     * nothing hides below the fold (plan 028; on a Xiaomi a shown «Noticias» sat tenth on a page of nine). Called again
+     * while the page still overflows. At the page limit nothing moves and the page scrolls, as before.
+     */
+    fun spill(
+        layout: StoredHomeTiles,
+        page: Int,
+        pinLimit: Int = FixedLayout.LINE_4.capacity,
+    ): StoredHomeTiles {
+        val pages = filledPages(layout)
+        val last = pages.getOrNull(page)?.lastOrNull() ?: return layout
+        if (pages.getOrNull(page)?.size == 1) return layout
+        val room = if (page + 1 < pages.size) layout else addPageAfter(layout, page)
+        val next = filledPages(room).getOrNull(page + 1) ?: return layout
+        val drop = next.firstOrNull()?.let { ClassicDrop.Before(page + 1, it) } ?: ClassicDrop.End(page + 1)
+        return applyDrop(room, last, drop, pinLimit)
+    }
+
     fun addPageAfter(
         layout: StoredHomeTiles,
         index: Int,

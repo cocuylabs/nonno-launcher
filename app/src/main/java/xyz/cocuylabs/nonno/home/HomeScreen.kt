@@ -142,6 +142,7 @@ internal fun HomeScreen(
     pageLayout: Int = PageColumns.FOUR.count,
     onClassicDrop: (String, ClassicDrop) -> Unit = { _, _ -> },
     onAddPage: (Int) -> Unit = {},
+    onClassicOverflow: (Int) -> Unit = {},
     onRemovePage: (Int) -> Unit = {},
     onDiscardEmptyTail: () -> Unit = {},
     onClassicFit: (ClassicFit) -> Unit = {},
@@ -196,6 +197,7 @@ internal fun HomeScreen(
                     onScamCheck = onScamCheck,
                     onDrop = onClassicDrop,
                     onAddPage = onAddPage,
+                    onOverflow = onClassicOverflow,
                     onRemovePage = onRemovePage,
                     onDiscardEmptyTail = onDiscardEmptyTail,
                     onFit = onClassicFit,
@@ -585,6 +587,7 @@ private fun ClassicColumn(
     onScamCheck: () -> Unit,
     onDrop: (String, ClassicDrop) -> Unit,
     onAddPage: (Int) -> Unit,
+    onOverflow: (Int) -> Unit,
     onRemovePage: (Int) -> Unit,
     onDiscardEmptyTail: () -> Unit,
     onFit: (ClassicFit) -> Unit,
@@ -665,6 +668,7 @@ private fun ClassicColumn(
             onFit = onFit,
             modifier = Modifier.fillMaxWidth().weight(1f),
             editActions = edit,
+            onOverflow = onOverflow,
         )
         if (HomeTiles.HELP !in layout.order) {
             HelpDoor(onHelp, onPhoto)

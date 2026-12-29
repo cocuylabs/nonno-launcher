@@ -478,6 +478,7 @@ fun NonnoNavHost(container: AppContainer) {
                             onClassicDrop = { id, drop ->
                                 container.familySettings.applyClassicDrop(id, drop, extras)
                             },
+                            onClassicOverflow = { page -> container.familySettings.spillClassicPage(page, extras) },
                             onAddPage = { index ->
                                 container.familySettings.addClassicPageAfter(extras, index)
                             },

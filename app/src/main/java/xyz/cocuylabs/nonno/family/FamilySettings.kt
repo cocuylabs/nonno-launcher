@@ -282,6 +282,14 @@ class FamilySettings(
         editHomeTiles(extraPackages) { layout -> HomeTiles.drop(layout, id) }
     }
 
+    /** Plan 028: a classic page that overflows sends its last icon to the next page ([HomeTiles.spill]). */
+    fun spillClassicPage(
+        page: Int,
+        extraPackages: Set<String>,
+    ) {
+        editHomeTiles(extraPackages) { layout -> HomeTiles.spill(layout, page, _fixedLayout.value.capacity) }
+    }
+
     fun addClassicPage(
         extraPackages: Set<String>,
         moveId: String? = null,

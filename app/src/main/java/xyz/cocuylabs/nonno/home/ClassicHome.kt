@@ -133,6 +133,7 @@ internal fun ClassicBoard(
     onFit: (ClassicFit) -> Unit = {},
     pagerHeight: Dp? = null,
     editActions: ClassicEditActions? = null,
+    onOverflow: (Int) -> Unit = {},
 ) {
     // Only an unlocked home can remove, uninstall, or change the photo. The lock lives behind the PIN.
     val edit = editActions.takeIf { !locked }
@@ -519,6 +520,16 @@ internal fun ClassicBoard(
                         onDrop = onDrop,
                         fitNames = allNames,
                         onPageFit = { if (pageFit != it) pageFit = it },
+                        // Only a page that shows just its own icons: big text can lend the last page fixed icons
+                        // that did not fit the dock, and those are not the page's to move.
+                        onOverflow =
+                            (index - offset).let { appPage ->
+                                if (shownPages.getOrNull(appPage)?.size == pages.getOrNull(appPage)?.size) {
+                                    { onOverflow(appPage) }
+                                } else {
+                                    null
+                                }
+                            },
                     )
                 }
                 PageDots(
@@ -794,6 +805,7 @@ private fun PageGrid(
     onDrop: (String, ClassicDrop) -> Unit,
     fitNames: List<String> = emptyList(),
     onPageFit: (Int) -> Unit = {},
+    onOverflow: (() -> Unit)? = null,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val wordWidth = rememberLabelWordWidth()
@@ -818,11 +830,16 @@ private fun PageGrid(
                 wordWidthDp = wordWidth,
             )
         val icon = iconSizeDp(cellWidthDp(maxWidth.value, columns)).dp
+        val scroll = rememberScrollState()
+        // Plan 028: a page that would scroll sends its last icon to the next page; nothing hides below the fold.
+        LaunchedEffect(scroll.maxValue, cells.size, draggingId, columns) {
+            if (onOverflow != null && draggingId == null && scroll.maxValue > 0 && cells.size > columns) onOverflow()
+        }
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState(), enabled = draggingId == null),
+                    .verticalScroll(scroll, enabled = draggingId == null),
             verticalArrangement = Arrangement.spacedBy(Space.xs),
         ) {
             cells.chunked(columns).forEach { row ->
