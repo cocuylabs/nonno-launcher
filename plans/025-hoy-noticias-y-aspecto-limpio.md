@@ -32,7 +32,8 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre, para que la p
 3. **«Noticias»:** la app elegida se guarda como un paquete permitido; si se desinstala, la tarjeta dice que no está y lleva a Ajustes (regla 2, nunca un callejón).
 4. **Aspecto limpio:** tokens propios del clásico limpio (tamaño de ícono y de nombre, bandeja), sin tocar el básico ni los mínimos de toque (56).
 5. **Opcional, a decidir en el kit:** un enlace en Ajustes al DNS privado de Android para un filtro familiar. Nonno solo abre el ajuste.
-6. Pruebas, capturas de referencia, `FEATURES.md`, textos en los tres idiomas.
+6. **Los puntos de página, más finos, en los dos aspectos del clásico** (JC, 2026-12-29: los de borde se veían toscos): rellenos de 8, el activo una pastilla de 24, el sol de «Hoy» sin círculo; el blanco de toque sigue en 56.
+7. Pruebas, capturas de referencia, `FEATURES.md`, textos en los tres idiomas.
 
 ## Reglas en riesgo
 
