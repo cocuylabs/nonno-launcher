@@ -121,6 +121,9 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.ValueRow title="Foto del inicio" value="Sin foto. Se queda en este teléfono." onClick={() => say('Abre el selector de fotos.')} />
       </F.Section>
       <F.Section title="Apps" summary="1 app nueva esperando" needsLook open={v === 'apps'} onToggle={tog('apps')}>
+        {/* Plan 026: the way in, first and in words. Play opens straight away: the helper already passed the PIN. */}
+        <F.Button onClick={() => go('S-NEWAPP', 'installed')}>Instalar una app</F.Button>
+        <F.Help>Se abre Google Play. Lo que instales espera a que lo permitas.</F.Help>
         <F.ValueRow title="Apps nuevas" value="TikTok" status={<F.Chip state="waiting" />} onClick={() => go('S-NEWAPP', 'card')} />
         <F.ValueRow title="Apps del inicio" value="12 permitidas" onClick={() => go('S-ALLOWED')} />
         <F.Help>Play, Facebook, el navegador, Archivos y Ajustes muestran un aviso cada vez que se abren desde Nonno.</F.Help>
@@ -227,12 +230,27 @@ function AllowedScreen({ v, back, say }) {
 
 function NewAppScreen({ v, setV, back, go, say }) {
   const [code, setCode] = React.useState(v === 'wrong' || v === 'locked' ? '123456' : '');
+  const [news, setNews] = React.useState(true);
   if (v === 'list') {
     return (
       <F.Screen onBack={back}>
         <F.ScreenHeader>Apps nuevas</F.ScreenHeader>
         <F.Body>Estas apps no están en el inicio. Revísalas de una en una.</F.Body>
         {['TikTok', 'Juego de cartas', 'Radio FM'].map((n) => <F.Button key={n} onClick={() => setV('card')}>{n}</F.Button>)}
+      </F.Screen>
+    );
+  }
+  if (v === 'installed') {
+    // Plan 026: back from «Instalar una app», the new app's card opens by itself. The PIN still asks (rule 9, JC).
+    return (
+      <F.Screen onBack={back} footer={<F.Button onClick={() => (code.length >= 4 ? (say('Brave queda en el inicio' + (news ? ' y se usa para Noticias.' : '.')), back()) : setV('wrong'))}>Permitir y ponerla en el inicio</F.Button>}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <F.AppMark letter="Brave" size={64} outlined />
+          <div><F.ScreenHeader>Instalaste Brave</F.ScreenHeader><F.Help>Vino de Google Play</F.Help></div>
+        </div>
+        <F.Note tone="info" limit="Nonno no puede cerrarla ni impedir que se abra.">Espera a que la permitas. Mientras, no está en el inicio.</F.Note>
+        <F.SwitchRow title="Usarla para Noticias" help="La tarjeta «Noticias» de «Hoy» abre esta app." checked={news} onChange={setNews} />
+        <F.Field code label="PIN o código del familiar" value={code} onChange={setCode} help="El mismo PIN de los Ajustes." />
       </F.Screen>
     );
   }

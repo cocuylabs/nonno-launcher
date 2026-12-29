@@ -34,4 +34,5 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 21 | [017](017-respaldo.md) | Respaldo de la configuración | Familiar | LISTO PARA PUBLICAR (0.21.0) |
 | 22 | [022](022-herramientas.md) | Herramientas: lo puntual sale del núcleo (entrega, espacio, tarjeta) | Todas | LISTO PARA PUBLICAR (0.22.0) |
 | 23 | [023](023-web-del-producto.md) | La sección de Nonno en cocuylabs.xyz: página principal, guía de uso, términos y privacidad | Distribución | POR HACER |
-| 24 | [025](025-hoy-noticias-y-aspecto-limpio.md) | La página «Hoy», «Noticias» (Brave sugerido) y el aspecto limpio del clásico | Inicio | POR HACER: primero el kit |
+| 24 | [025](025-hoy-noticias-y-aspecto-limpio.md) | La página «Hoy», «Noticias» (Brave sugerido) y el aspecto limpio del clásico | Inicio | HECHO EN CÓDIGO, sin publicar |
+| 25 | [026](026-instalar-una-app.md) | Instalar una app sin perderse: el botón, la ficha que se abre sola, el PIN igual | Familiar | POR HACER: el kit espera a JC |

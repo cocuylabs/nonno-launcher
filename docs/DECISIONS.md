@@ -1223,3 +1223,9 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Sin internet:** Nonno no muestra titulares; la tarjeta abre otra app. El aspecto limpio es una opción del clásico, no un tercer modo (JC), y no toca los mínimos de toque ni de contraste.
 - **Los nombres en 18 (JC):** en el aspecto limpio, los nombres de los íconos van en 18, por debajo de los 20 que pide la regla 5 de producto para el texto. Es la única excepción, y solo en una opción del familiar, apagada de fábrica. Los blancos de toque siguen en 56 y el contraste no cambia.
 - **Los puntos de página (JC):** rellenos y juntos, como en un launcher común; lo que se toca es una parte igual de la fila por página, muy por encima de 56.
+
+## 2026-12-29 — Instalar una app sin perderse (plan 026)
+
+- **Decisión:** arriba en Ajustes → Apps, «Instalar una app» abre Google Play directo, sin el aviso de la persona. Al volver a Nonno, la app recién instalada abre su ficha sola, con «Usarla para Noticias» si es un navegador o de noticias.
+- **El PIN se pide igual (JC):** la regla 9 no cambia. La ficha llega con el campo listo; una ventana sin PIN es lo que aprovecharía quien guía a la persona por teléfono.
+- **Razón (JC):** instalar Brave no fue intuitivo: Play escondido entre las apps cuidadosas, un aviso pensado para la persona y la aprobación en otro lugar.

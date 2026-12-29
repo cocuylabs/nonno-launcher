@@ -91,6 +91,7 @@ window.NONNO_NOTES = {
   main: 'Encontrar un grupo y cambiar algo.',
   variants: [['closed', 'Todo cerrado'], ['home', 'Inicio abierto'], ['apps', 'Apps abierto'], ['calls', 'Llamadas abierto'], ['calls-blocked', 'Pantalla de llamada bloqueada'], ['calls-us', 'Llamadas en EE. UU.'], ['delivery', 'Entrega abierto'], ['family', 'Familia abierto'], ['status', 'Permisos abierto']],
   pieces: [
+    ['Instalar una app', 'nueva', 'Plan 026: arriba de la página Apps, con una frase: se abre Google Play y lo que instales espera a que lo permitas. Abre Play directo, sin el aviso de la persona: el familiar ya pasó el PIN (JC, 2026-12-29).'],
     ['«Para revisar»', 'nueva', 'Arriba, solo si hay algo pendiente: una C-VALUE por cosa, que abre su grupo. Lo urgente no queda en el quinto grupo.'],
     ['Números reportados en EE. UU.', 'nueva', 'Solo en un teléfono de EE. UU. (la región del teléfono), y encendido de fábrica: un interruptor en Llamadas. En otro país no aparece. La lista (reportados a la FTC 3 veces o más, desde 2 estados o más, en el último mes) viene con Nonno, sin internet, y se renueva cada mes con la versión (JC, 2026-12-29).'],
     ['Pantalla de llamada bloqueada', 'nueva', 'Con Nonno como app de teléfono, en cualquier marca: si una llamada sigue sonando a los tres segundos sin la pantalla de Nonno al frente, el teléfono la bloqueó. Entra a «Para revisar» y en Llamadas dice qué pasó, con «Abrir los ajustes de Nonno» y «Volver al teléfono del sistema». Una llamada que abre la pantalla sola lo borra. En un Xiaomi sin sus dos permisos de MIUI se ve en cambio «En los Xiaomi, un paso más». Lo mismo que cuenta la insignia de Ayuda (C-BADGE).'],
@@ -134,9 +135,10 @@ window.NONNO_NOTES = {
 'S-NEWAPP': {
   title: 'App nueva', who: 'Familiar', shell: 'SH-FORM',
   main: 'Permitir o no una app nueva.',
-  variants: [['card', 'Ficha'], ['wrong', 'Código mal'], ['locked', '5 fallos'], ['nopin', 'Sin PIN'], ['list', 'Varias apps'], ['none', 'Ninguna']],
+  variants: [['card', 'Ficha'], ['installed', 'Recién instalada'], ['wrong', 'Código mal'], ['locked', '5 fallos'], ['nopin', 'Sin PIN'], ['list', 'Varias apps'], ['none', 'Ninguna']],
   pieces: [
     ['Nombre y origen', 'cambia', 'Primero, grandes: marca de 64, nombre como título, «Vino de Google Play».'],
+    ['Recién instalada', 'nueva', 'Plan 026: al volver de «Instalar una app», la ficha se abre sola: «Instalaste Brave», que espera a que la permitas, y el PIN listo (regla 9: el PIN no se salta, JC). Si es un navegador o de noticias, «Usarla para Noticias». Lo que instala la persona sola no abre ninguna ficha.'],
     ['C-NOTE-INFO', 'funde', 'Lo que pasa y el límite en una nota: «No está en el inicio. Puede abrirse sola; Nonno no puede cerrarla.»'],
     ['C-FIELD', 'queda', 'PIN o código de 6, en modo código.'],
     ['C-BUTTON-PRIMARY Permitir', 'queda', 'Fijo abajo.'],
