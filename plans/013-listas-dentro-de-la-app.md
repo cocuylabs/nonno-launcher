@@ -78,4 +78,6 @@ Pasa `SCOPE.md` por la regla 2.
 
 **Las 15 reglas:** 1 y 4 (no toca llamadas ni emergencias); 6 (sin nombre, no hay nota; nada falla); 9 (permitirla sigue pidiendo el PIN o el código); 10 (nada sale del teléfono; sin lista que bajar); 11 («apps como esta», con la fuente de WhatsApp); 14 (tres idiomas).
 
-**Falta:** la lista de números (pasos 1, 2, 5 y 6), con el okay de JC para bajar los datos de la FTC.
+**La lista de números (JC, 2026-12-29):** solo para teléfonos de EE. UU., sin internet, rearmada cada mes por la API de la FTC (decisión del 2026-12-29 en `DECISIONS.md`). Primera lista: 6.088 números (3 reportes o más, de 2 estados o más, del 2026-11-23 al 2026-12-22).
+
+**Falta:** el diseño del interruptor y del aviso en el kit (JC lo revisa), el código (la lista en `res/raw`, la búsqueda en `CallRiskScorer`, el interruptor en el catálogo), el script de la API y la tarea mensual, con la clave que saca JC.

@@ -89,6 +89,7 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
     </span>
   );
   const [silence, setSilence] = React.useState(false);
+  const [ftc, setFtc] = React.useState(true);
   const [dlv, setDlv] = React.useState('home');
   const tog = (k) => () => setV(v === k ? 'closed' : k);
   return (
@@ -119,12 +120,13 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.Help>Play, Facebook, el navegador, Archivos y Ajustes muestran un aviso cada vez que se abren desde Nonno.</F.Help>
         <F.ValueRow title="Apps desconocidas" value="Abre el ajuste del teléfono" onClick={() => say('Abre el ajuste de orígenes desconocidos.')} />
       </F.Section>
-      <F.Section title="Llamadas" summary={silence ? 'Las llamadas de riesgo pueden quedar en silencio' : 'Las llamadas de riesgo siguen sonando'} open={v === 'calls' || v === 'calls-blocked'} onToggle={tog('calls')}>
+      <F.Section title="Llamadas" summary={silence ? 'Las llamadas de riesgo pueden quedar en silencio' : 'Las llamadas de riesgo siguen sonando'} open={v === 'calls' || v === 'calls-blocked' || v === 'calls-us'} onToggle={tog('calls')}>
         <F.SwitchRow title="Silenciar riesgo" help="Las llamadas naranja y rojas suenan sin sonido. No se rechazan." checked={silence} onChange={setSilence} />
         <F.Note tone="warn">Puede callar a un médico o a un repartidor. Los contactos, los que siempre suenan y las emergencias siguen sonando.</F.Note>
         <F.ValueRow title="Números para silenciar" value="2 números" onClick={() => go('S-SILENCE', 'list')} />
         <F.ValueRow title="Siempre suenan" value="1 número" onClick={() => go('S-SILENCE', 'list')} />
         <F.ValueRow title="Llamadas quietas" value="3 esta semana" onClick={() => go('S-SILENCE', 'list')} />
+        {v === 'calls-us' && <F.SwitchRow title="Números reportados en EE. UU." help="Avisa cuando llama un número que otras personas reportaron a la FTC por llamadas no deseadas. Solo avisa: la llamada suena igual. La lista viene con Nonno y se renueva con cada versión." checked={ftc} onChange={setFtc} />}
         {v === 'calls-blocked' && <>
           <Label>Nonno como app de teléfono</Label>
           <F.Help tone="default">Nonno es la app de teléfono de este teléfono.</F.Help>

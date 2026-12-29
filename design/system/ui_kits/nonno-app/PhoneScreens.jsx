@@ -100,8 +100,8 @@ function CallScreen({ v, setV, say, home }) {
       <Control glyph="dialpad" label="Teclado" state={keypad ? 'Ocultar' : 'Mostrar'} on={keypad} onClick={() => setKeypad((x) => !x)} />
     </div>
   );
-  if (v === 'ringing' || v === 'risk' || v === 'hidden') {
-    const who = { ringing: ['Mamá', '+56 9 5555 0123', 'M'], risk: ['+44 20 7946 0958', 'Un número que no tienes guardado', '?'], hidden: ['Número oculto', null, '?'] }[v];
+  if (v === 'ringing' || v === 'risk' || v === 'hidden' || v === 'reported') {
+    const who = { ringing: ['Mamá', '+56 9 5555 0123', 'M'], risk: ['+44 20 7946 0958', 'Un número que no tienes guardado', '?'], hidden: ['Número oculto', null, '?'], reported: ['+1 202 555 0147', 'Un número que no tienes guardado', '?'] }[v];
     return (
       <CallFrame status="Te están llamando"
         bottom={<><Help align="center">Mantén apretado medio segundo.</Help>
@@ -109,6 +109,8 @@ function CallScreen({ v, setV, say, home }) {
           <CallButton kind="hangup" hold onClick={() => setV('ended')}>Colgar</CallButton></>}>
         <Person name={who[0]} detail={who[1]} initial={who[2]} />
         {v === 'risk' && <Note tone="warn" title="Esta llamada tiene señales de estafa">Nunca des claves ni códigos.</Note>}
+        {/* Only on a US phone with «Números reportados en EE. UU.» on: the FTC list says who reported, never that it is a scam. */}
+        {v === 'reported' && <Note tone="warn" title="Otras personas reportaron este número">Lo reportaron a la FTC por llamadas no deseadas. Nunca des claves ni códigos.</Note>}
         {v === 'hidden' && <Note tone="warn">Si pide dinero o claves, cuelga.</Note>}
       </CallFrame>
     );

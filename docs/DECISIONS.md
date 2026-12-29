@@ -1206,3 +1206,12 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Contestar y rechazar se mantienen apretados medio segundo** (barra que se llena), y la pantalla no responde el primer medio segundo. Con TalkBack, el doble toque actúa al instante.
 - **Detalle en el plan 003**, «Contra el toque accidental».
 
+
+## 2026-12-29 — La lista de números de la FTC, solo en EE. UU. y sin internet
+
+- **Decisión:** Nonno trae dentro del APK una lista de números reportados a la FTC (Do Not Call): los reportados 3 veces o más, desde al menos 2 estados, en el último mes. Solo avisa; nunca silencia ni rechaza (regla 1), y un contacto, un favorito, el familiar, una emergencia o «Siempre suena» le ganan siempre. El interruptor en Ajustes → Llamadas solo aparece en un teléfono de EE. UU. (la región que ya lee Nonno), y allí nace encendido; en otro país no aparece y nada cambia.
+- **Sin internet (JC):** la lista se arma de nuestro lado y viaja con cada versión. Bajarla desde el teléfono pediría el permiso de internet y un servidor, que `SCOPE.md` no deja. Por eso «Nonno no se conecta a nada» sigue siendo cierto.
+- **Una tarea mensual (JC):** un script lee la API de la FTC (`api.ftc.gov`, con una clave de api.data.gov que JC saca y guarda como secreto del repo) y rearma la lista una vez al mes; el cambio queda para que JC lo revise. La página de la FTC bloquea los scripts; la API no (probado el 2026-12-29). De cada reporte se usa solo el número y el estado; el resto (ciudad, código de área de quien reportó) no se guarda.
+- **Contra una lista envenenada:** la FTC no verifica los reportes. Con 2 estados o más, una sola persona no puede meter un número. La lista va dentro del APK firmado, en el repo, así cada cambio se ve en el diff; las pruebas revisan su forma.
+- **Primera lista:** 6.088 números, del 2026-11-23 al 2026-12-22 (22 archivos diarios, 256.597 reportes, 208.749 números distintos), armada desde el navegador porque la página de la FTC rechaza `curl`.
+- **No:** la clave de la API no es un respaldo de la FTC; Nonno dice «reportados a la FTC», nunca que la FTC lo aprueba (regla 11).

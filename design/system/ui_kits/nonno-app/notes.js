@@ -87,9 +87,10 @@ window.NONNO_NOTES = {
 'S-OPTIONS': {
   title: 'Opciones', who: 'Familiar', shell: 'SH-SCREEN de C-SECTION',
   main: 'Encontrar un grupo y cambiar algo.',
-  variants: [['closed', 'Todo cerrado'], ['home', 'Inicio abierto'], ['apps', 'Apps abierto'], ['calls', 'Llamadas abierto'], ['calls-blocked', 'Pantalla de llamada bloqueada'], ['delivery', 'Entrega abierto'], ['family', 'Familia abierto'], ['status', 'Permisos abierto']],
+  variants: [['closed', 'Todo cerrado'], ['home', 'Inicio abierto'], ['apps', 'Apps abierto'], ['calls', 'Llamadas abierto'], ['calls-blocked', 'Pantalla de llamada bloqueada'], ['calls-us', 'Llamadas en EE. UU.'], ['delivery', 'Entrega abierto'], ['family', 'Familia abierto'], ['status', 'Permisos abierto']],
   pieces: [
     ['«Para revisar»', 'nueva', 'Arriba, solo si hay algo pendiente: una C-VALUE por cosa, que abre su grupo. Lo urgente no queda en el quinto grupo.'],
+    ['Números reportados en EE. UU.', 'nueva', 'Solo en un teléfono de EE. UU. (la región del teléfono), y encendido de fábrica: un interruptor en Llamadas. En otro país no aparece. La lista (reportados a la FTC 3 veces o más, desde 2 estados o más, en el último mes) viene con Nonno, sin internet, y se renueva cada mes con la versión (JC, 2026-12-29).'],
     ['Pantalla de llamada bloqueada', 'nueva', 'Con Nonno como app de teléfono, en cualquier marca: si una llamada sigue sonando a los tres segundos sin la pantalla de Nonno al frente, el teléfono la bloqueó. Entra a «Para revisar» y en Llamadas dice qué pasó, con «Abrir los ajustes de Nonno» y «Volver al teléfono del sistema». Una llamada que abre la pantalla sola lo borra. En un Xiaomi sin sus dos permisos de MIUI se ve en cambio «En los Xiaomi, un paso más». Lo mismo que cuenta la insignia de Ayuda (C-BADGE).'],
     ['Página', 'cambia', 'Tonal profundo: el fondo en el contenedor crema y cada grupo en una tarjeta crema de radio 24 (en oscuro, noche y tarjetas #1B2B45). Sin degradado ni sombra.'],
     ['C-SECTION', 'cambia', 'Los seis siguen, cada uno en su tarjeta. Cerrado: título, resumen de una línea y chevron en el color. «! Mira esto» con borde de peligro.'],
@@ -239,18 +240,19 @@ window.NONNO_NOTES = {
 'S-CALL': {
   title: 'Llamada', who: 'Persona, con Nonno como app de teléfono (plan 003)', shell: 'SH-CALL (nueva)',
   main: 'Contestar o colgar con un toque; en llamada, colgar siempre a la vista.',
-  variants: [['ringing', 'Suena: contacto'], ['risk', 'Suena: señales de estafa'], ['hidden', 'Suena: número oculto'], ['dialing', 'Llamando'], ['active', 'En llamada'], ['keypad', 'Con teclado'], ['failed', 'No salió'], ['ended', 'Terminó']],
+  variants: [['ringing', 'Suena: contacto'], ['risk', 'Suena: señales de estafa'], ['reported', 'Suena: reportado a la FTC'], ['hidden', 'Suena: número oculto'], ['dialing', 'Llamando'], ['active', 'En llamada'], ['keypad', 'Con teclado'], ['failed', 'No salió'], ['ended', 'Terminó']],
   pieces: [
     ['SH-CALL', 'nueva', 'Una columna que llena la pantalla: el estado arriba en una línea, la persona en el medio, las acciones fijas abajo. Antes quedaba un vacío grande entre el nombre y los botones (visto en un Xiaomi, 2026-12-28).'],
     ['Persona', 'nueva', 'Círculo con la inicial, el nombre grande (36) y el número debajo. Con número oculto, «Número oculto».'],
     ['Contestar y Colgar', 'cambia', 'Verde y rojo profundos con letra crema en los dos temas, alto 96, con su ícono, separados por 24. En el tema oscuro los pasteles parecían apagados.'],
     ['Controles', 'cambia', 'Tres filas a lo ancho, iguales: el ícono, qué es y cómo está ahora, dicho en positivo: Altavoz · Apagado/Encendido, Mi voz · Se oye/No se oye (en rojo, con el micrófono tachado), Teclado · Mostrar/Ocultar. Antes, «Silenciar mi voz · Apagado» era una doble negación. El estado va siempre debajo del nombre, así las tres filas tienen la misma forma con cualquier palabra y tamaño de letra; las filas van con la persona en la zona que se desplaza y solo «Colgar» queda fijo abajo.'],
     ['Mantener apretado', 'nueva', 'Mientras suena, Contestar y Colgar actúan solo si se mantienen medio segundo: una barra crema se llena dentro del botón, y arriba dice «Mantén apretado medio segundo». Un toque rápido no hace nada. Con TalkBack, el doble toque actúa al instante. Los botones no responden en el primer medio segundo después de que la llamada enciende la pantalla. En llamada, Colgar sigue siendo un toque: ahí protege el sensor de proximidad, que apaga la pantalla al tapar la parte de arriba (JC, 2026-12-28; probado en un Xiaomi).'],
+    ['Reportado a la FTC', 'nueva', 'En un teléfono de EE. UU., si el número está en la lista de la FTC: «Otras personas reportaron este número», que lo reportaron por llamadas no deseadas y «Nunca des claves ni códigos». Dice quién lo reportó, nunca que es una estafa (regla 11). La llamada suena igual. Un contacto nunca lleva este aviso.'],
     ['No salió', 'nueva', 'Si la llamada no sale, la pantalla no se cierra sola: dice «La llamada no salió», que puede ser la señal o el saldo, y ofrece «Volver a llamar» y «Volver al inicio».'],
     ['Notificación', 'cambia', 'Con el teléfono en uso, la notificación que suena no tapa la pantalla de Nonno: cuando la pantalla está abierta, la notificación queda quieta.'],
   ],
   rules: ['Sin deslizar: mantener apretado mientras suena.', 'Colgar siempre a la vista, también con el teclado abierto.', 'El riesgo solo para llamadas entrantes y nunca para un contacto.', 'Telecom sigue sonando; Nonno solo dibuja.'],
-  flags: [],
+  flags: ['Con «Silenciar riesgo» encendido, una llamada en la lista de la FTC queda naranja y se silenciaría. La FTC no verifica los reportes: ¿se silencia también, o la lista solo avisa? Por confirmar.'],
 },
 'S-DIALER': {
   title: 'Marcar', who: 'Persona', shell: 'SH-SCREEN',
