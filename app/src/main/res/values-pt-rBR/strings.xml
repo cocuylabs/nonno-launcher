@@ -998,4 +998,10 @@
     <string name="apps_allowed_more">Outros apps novos ainda esperam. Veja um por um.</string>
     <string name="apps_allowed_next">Ver os outros apps</string>
     <string name="apps_allowed_done">Pronto</string>
+    <string name="install_app_title">Instalar um app</string>
+    <string name="install_app_body">O Google Play abre. O que você instalar espera até você permitir.</string>
+    <string name="apps_installed_title">Você instalou %1$s</string>
+    <string name="apps_allow_installed">Permitir e colocar na tela inicial</string>
+    <string name="apps_use_for_news">Usar para Notícias</string>
+    <string name="apps_use_for_news_body">O cartão «Notícias» de «Hoje» abre este app.</string>
 </resources>

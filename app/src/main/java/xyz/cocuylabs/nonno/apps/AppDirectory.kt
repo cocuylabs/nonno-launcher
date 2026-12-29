@@ -62,11 +62,26 @@ internal class AppDirectory(
      * Plan 025, what «Noticias» opens: Brave when it is here and not waiting for the helper, else the phone's own
      * browser. Null when neither can open. A picker for the helper can come later.
      */
-    fun newsPackage(pending: Set<String>): String? {
+    fun newsPackage(
+        pending: Set<String>,
+        chosen: String? = null,
+    ): String? {
         val installed = launchablePackages() ?: return null
-        return listOfNotNull(BRAVE_PACKAGE.takeIf { it in installed }, resolvedBrowserPackage())
-            .firstOrNull { it !in pending }
+        return pickNews(chosen, installed, resolvedBrowserPackage(), pending)
     }
+
+    /** Plan 026, «Usarla para Noticias»: a browser, or an app Android files under news. */
+    fun isNewsCandidate(packageName: String): Boolean =
+        runCatching {
+            val browses =
+                context.packageManager
+                    .queryIntentActivities(
+                        Intent(Intent.ACTION_VIEW, "https://example.com".toUri()).setPackage(packageName),
+                        0,
+                    ).isNotEmpty()
+            browses ||
+                context.packageManager.getApplicationInfo(packageName, 0).category == ApplicationInfo.CATEGORY_NEWS
+        }.getOrDefault(false)
 
     fun carefulKind(packageName: String): CarefulApp? =
         when {
@@ -243,3 +258,16 @@ internal class AppDirectory(
         const val INCOGNITO = "incognito"
     }
 }
+
+/**
+ * What «Noticias» opens: the app the helper chose (plan 026), then Brave, then the phone's browser; whichever is here
+ * and not waiting for the helper.
+ */
+internal fun pickNews(
+    chosen: String?,
+    installed: Set<String>,
+    defaultBrowser: String?,
+    pending: Set<String>,
+): String? =
+    listOfNotNull(chosen?.takeIf { it in installed }, BRAVE_PACKAGE.takeIf { it in installed }, defaultBrowser)
+        .firstOrNull { it !in pending }

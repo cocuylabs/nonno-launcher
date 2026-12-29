@@ -39,6 +39,7 @@ import xyz.cocuylabs.nonno.apps.CarefulApp
 import xyz.cocuylabs.nonno.apps.EducationScreen
 import xyz.cocuylabs.nonno.apps.FACEBOOK_PACKAGES
 import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
+import xyz.cocuylabs.nonno.apps.InstallSession
 import xyz.cocuylabs.nonno.apps.NewAppActivity
 import xyz.cocuylabs.nonno.apps.NewAppsScreen
 import xyz.cocuylabs.nonno.apps.StorageScreen
@@ -224,6 +225,12 @@ data object HomeTilesKey : NavKey
 @Serializable
 data object NewAppsKey : NavKey
 
+/** Plan 026: back from «Instalar una app», the card of the app that arrived. */
+@Serializable
+data class InstalledAppKey(
+    val packageName: String,
+) : NavKey
+
 @Serializable
 data object StorageKey : NavKey
 
@@ -272,6 +279,15 @@ data class CarefulKey(
 @Composable
 fun NonnoNavHost(container: AppContainer) {
     val backStack = rememberNavBackStack(HomeKey)
+    // Plan 026: what arrives after «Instalar una app» opens its card when the helper comes back to Nonno.
+    val appWatch by container.quarantineStore.watch.collectAsState()
+    LaunchedEffect(appWatch.pending) {
+        val arrived = InstallSession.arrived(appWatch.pending, System.currentTimeMillis())
+        if (arrived.isNotEmpty()) {
+            InstallSession.end()
+            backStack.add(InstalledAppKey(arrived.first()))
+        }
+    }
     val returnHome = (LocalContext.current.findActivity() as? MainActivity)?.returnHome?.intValue ?: 0
     LaunchedEffect(returnHome) {
         if (returnHome == 0) return@LaunchedEffect
@@ -559,6 +575,13 @@ fun NonnoNavHost(container: AppContainer) {
                         onAllowed = { backStack.add(AllowedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
+                        onInstallApp = {
+                            InstallSession.start(
+                                container.quarantineStore.watch.value.pending,
+                                System.currentTimeMillis(),
+                            )
+                            if (!container.appDirectory.launch(CarefulApp.PLAY_STORE)) InstallSession.end()
+                        },
                         onUnknownSource = { packageName ->
                             try {
                                 context.startActivity(container.appDirectory.unknownSourceIntent(packageName))
@@ -597,6 +620,13 @@ fun NonnoNavHost(container: AppContainer) {
                         onAllowed = { backStack.add(AllowedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
+                        onInstallApp = {
+                            InstallSession.start(
+                                container.quarantineStore.watch.value.pending,
+                                System.currentTimeMillis(),
+                            )
+                            if (!container.appDirectory.launch(CarefulApp.PLAY_STORE)) InstallSession.end()
+                        },
                         onUnknownSource = { packageName ->
                             try {
                                 context.startActivity(container.appDirectory.unknownSourceIntent(packageName))
@@ -857,6 +887,17 @@ fun NonnoNavHost(container: AppContainer) {
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
+                entry<InstalledAppKey> { key ->
+                    NewAppsScreen(
+                        store = container.quarantineStore,
+                        directory = container.appDirectory,
+                        pinStore = container.pinStore,
+                        pairing = container.pairingStore,
+                        onBack = { backStack.removeLastOrNull() },
+                        installed = key.packageName,
+                        onUseForNews = container.familySettings::setNewsPackage,
+                    )
+                }
                 entry<StorageKey> {
                     StorageScreen(onBack = { backStack.removeLastOrNull() })
                 }
@@ -1007,7 +1048,9 @@ private fun rememberToday(
     val medicines by container.medicines.medicines.collectAsState()
     val taken by container.medicines.taken.collectAsState()
     val minute = rememberMinute()
-    val newsPackage = remember(watch.pending) { container.appDirectory.newsPackage(watch.pending) }
+    val chosenNews by container.familySettings.newsPackage.collectAsState()
+    val newsPackage =
+        remember(watch.pending, chosenNews) { container.appDirectory.newsPackage(watch.pending, chosenNews) }
     val newsLabel = remember(newsPackage) { newsPackage?.let { container.appDirectory.describe(it)?.label } }
     val nextDose = MedicineSchedule.laterToday(medicines, minute, taken)
     val weekIndex = thisWeeksCard()
@@ -1080,6 +1123,7 @@ private fun OptionsRoute(
     onAllowed: () -> Unit,
     onHomeTiles: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
+    onInstallApp: () -> Unit,
     onUnknownSource: (String) -> Unit,
     onChecklist: () -> Unit,
     onSetup: () -> Unit,
@@ -1243,6 +1287,10 @@ private fun OptionsRoute(
         onCareful = {
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
             onCareful(it)
+        },
+        onInstallApp = {
+            viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
+            onInstallApp()
         },
         sources = sources,
         onUnknownSource = onUnknownSource,

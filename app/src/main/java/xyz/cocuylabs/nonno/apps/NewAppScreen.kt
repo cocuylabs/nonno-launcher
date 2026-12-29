@@ -40,6 +40,7 @@ import xyz.cocuylabs.nonno.ui.NonnoForm
 import xyz.cocuylabs.nonno.ui.NonnoScreen
 import xyz.cocuylabs.nonno.ui.NoteSize
 import xyz.cocuylabs.nonno.ui.ScreenHeader
+import xyz.cocuylabs.nonno.ui.SwitchRow
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.Measure
 import xyz.cocuylabs.nonno.ui.theme.MinTouchTarget
@@ -54,13 +55,16 @@ internal fun NewAppsScreen(
     pairing: PairingStore,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Plan 026: the app that arrived after «Instalar una app»; its card opens first and says so. */
+    installed: String? = null,
+    onUseForNews: ((String) -> Unit)? = null,
 ) {
     val pending by store.pending.collectAsState()
     val context = LocalContext.current
     LaunchedEffect(pending.isEmpty()) {
         if (pending.isEmpty()) NewAppNotifier.cancel(context)
     }
-    var selected by remember { mutableStateOf<String?>(null) }
+    var selected by remember { mutableStateOf(installed) }
     var allowed by remember { mutableStateOf<String?>(null) }
     // After «Permitir», a confirmation, never the next app's card in the same place: on a Xiaomi a second tap on
     // what looked like the same screen allowed another app (JC, 2026-12-29).
@@ -101,6 +105,8 @@ internal fun NewAppsScreen(
         directory = directory,
         pinStore = pinStore,
         pairing = pairing,
+        installed = current == installed,
+        onUseForNews = onUseForNews,
         onAllowed = { label -> allowed = label },
         onBack = {
             if (selected != null && pending.size > 1) selected = null else onBack()
@@ -116,6 +122,8 @@ private fun NewAppDetail(
     directory: AppDirectory,
     pinStore: PinStore,
     pairing: PairingStore,
+    installed: Boolean,
+    onUseForNews: ((String) -> Unit)?,
     onAllowed: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier,
@@ -151,6 +159,9 @@ private fun NewAppDetail(
         }
     // Keyed to the app, so a code typed for one app never approves the next one.
     var code by remember(packageName) { mutableStateOf("") }
+    // Plan 026: a browser or a news app can become what «Noticias» opens, on from the start.
+    val newsCandidate = remember(packageName) { onUseForNews != null && directory.isNewsCandidate(packageName) }
+    var useForNews by remember(packageName) { mutableStateOf(true) }
     var wrong by remember(packageName) { mutableStateOf(false) }
     var cannotSend by remember(packageName) { mutableStateOf(false) }
     var gate by remember { mutableStateOf(store.gate()) }
@@ -177,6 +188,7 @@ private fun NewAppDetail(
             store.saveGate(fresh.succeeded())
             store.approve(packageName)
             NewAppNotifier.cancel(context)
+            if (newsCandidate && useForNews) onUseForNews?.invoke(packageName)
             onAllowed(label)
         } else {
             val failed = fresh.failed(System.currentTimeMillis())
@@ -194,7 +206,11 @@ private fun NewAppDetail(
             if (warning != null) {
                 WideButton(stringResource(R.string.apps_remove), onClick = handleRemove, danger = true)
             } else {
-                WideButton(stringResource(R.string.apps_allow), onClick = handleAllow, enabled = allowEnabled)
+                WideButton(
+                    stringResource(if (installed) R.string.apps_allow_installed else R.string.apps_allow),
+                    onClick = handleAllow,
+                    enabled = allowEnabled,
+                )
             }
         },
     ) {
@@ -205,7 +221,10 @@ private fun NewAppDetail(
         ) {
             AppMark(packageName, label, Measure.icon)
             Column(verticalArrangement = Arrangement.spacedBy(Space.xxs)) {
-                Text(label, style = NonnoType.title.copy(hyphens = Hyphens.None))
+                Text(
+                    if (installed) stringResource(R.string.apps_installed_title, label) else label,
+                    style = NonnoType.title.copy(hyphens = Hyphens.None),
+                )
                 Text(
                     stringResource(R.string.apps_detail_body, origin),
                     style = NonnoType.help,
@@ -240,6 +259,14 @@ private fun NewAppDetail(
             if (cannotSend) {
                 DangerNote(stringResource(R.string.send_missing))
             }
+        }
+        if (newsCandidate) {
+            SwitchRow(
+                title = stringResource(R.string.apps_use_for_news),
+                checked = useForNews,
+                onCheckedChange = { useForNews = it },
+                body = stringResource(R.string.apps_use_for_news_body),
+            )
         }
         if (!canUseCode) {
             DisclaimerNote(stringResource(R.string.apps_need_pin))

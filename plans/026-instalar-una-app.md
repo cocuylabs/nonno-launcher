@@ -1,6 +1,6 @@
 # Plan 026 — Instalar una app sin perderse
 
-**Estado: POR HACER** (pedido por JC el 2026-12-29). Primero el diseño en el kit, que revisa JC; después el código.
+**Estado: HECHO EN CÓDIGO** (2026-12-29), sin publicar. Falta: que JC lo pruebe en su Xiaomi instalando una app desde el botón.
 
 ## Por qué
 
@@ -48,3 +48,12 @@ Pasa `SCOPE.md` por la regla 1: es el familiar quien configura el teléfono, y s
 
 - JC instala una app desde el botón y la permite sin buscar nada.
 - Una app que instala la persona sola no abre ninguna ficha.
+
+## Resultado (2026-12-29)
+
+- **«Instalar una app»** (`INSTALL_APP`, arriba de Ajustes → Apps): un botón y su frase. Abre Google Play directo (`AppDirectory.launch(PLAY_STORE)`), sin el aviso de la persona.
+- **`InstallSession`**: guarda la hora y lo que ya esperaba. Durante 30 minutos, en el mismo arranque de Nonno, lo que llega abre su ficha al volver (`InstalledAppKey`); lo que ya esperaba antes no salta. Una app que instala la persona sola no abre nada. Pruebas: `InstallSessionTest`.
+- **La ficha**: «Instalaste Brave», «Permitir y ponerla en el inicio», y para un navegador o una app de noticias (`AppDirectory.isNewsCandidate`) «Usarla para Noticias», encendido. El PIN se pide igual.
+- **«Noticias»** abre primero la app elegida, después Brave, después el navegador (`pickNews`, con `PickNewsTest`), siempre que esté y no espere al familiar.
+- Después de permitir, la confirmación (el arreglo del mismo día): «Brave quedó permitida».
+

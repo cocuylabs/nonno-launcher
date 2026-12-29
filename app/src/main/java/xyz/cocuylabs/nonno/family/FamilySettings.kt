@@ -35,6 +35,7 @@ class FamilySettings(
     private val _theme = MutableStateFlow(readTheme())
     private val _silenceRisky = MutableStateFlow(prefs.getBoolean(KEY_SILENCE, false))
     private val _reportedNumbers = MutableStateFlow(prefs.getBoolean(KEY_REPORTED_NUMBERS, true))
+    private val _newsPackage = MutableStateFlow(prefs.getString(KEY_NEWS_PACKAGE, null)?.takeIf { it.isNotBlank() })
     private val _bans = MutableStateFlow(banPrefs.bans())
     private val _alwaysRing = MutableStateFlow(banPrefs.whitelist().toList().sorted())
     private val _quieted = MutableStateFlow(banPrefs.log())
@@ -64,6 +65,9 @@ class FamilySettings(
 
     /** Plan 013: warn about numbers reported to the FTC. On from the factory; only a phone in the US shows it. */
     val reportedNumbers: StateFlow<Boolean> = _reportedNumbers.asStateFlow()
+
+    /** Plan 026, «Usarla para Noticias»: the app the helper chose; null lets Nonno pick (Brave, then the browser). */
+    val newsPackage: StateFlow<String?> = _newsPackage.asStateFlow()
     val bans: StateFlow<List<NumberBan>> = _bans.asStateFlow()
     val alwaysRing: StateFlow<List<String>> = _alwaysRing.asStateFlow()
     val quieted: StateFlow<List<SilencedCall>> = _quieted.asStateFlow()
@@ -199,6 +203,11 @@ class FamilySettings(
     fun setSilenceRisky(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_SILENCE, enabled) }
         _silenceRisky.value = enabled
+    }
+
+    fun setNewsPackage(packageName: String?) {
+        prefs.edit { putString(KEY_NEWS_PACKAGE, packageName) }
+        _newsPackage.value = packageName
     }
 
     fun setReportedNumbers(enabled: Boolean) {
@@ -457,6 +466,7 @@ class FamilySettings(
         const val PREFS = "nonno_family"
         const val KEY_SILENCE = "silence_risky"
         private const val KEY_REPORTED_NUMBERS = "reported_numbers"
+        private const val KEY_NEWS_PACKAGE = "news_package"
         const val KEY_NUMBERS = "silenced_numbers" // read once, then stored as number_bans
         private const val KEY_THEME = "theme"
         private const val KEY_HOME_MODE = "home_mode"

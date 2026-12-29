@@ -201,6 +201,7 @@ internal fun OptionsScreen(
     onPickPhoto: (Uri) -> Boolean,
     onPhotos: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
+    onInstallApp: () -> Unit,
     sources: List<Pair<Int, String>>,
     onUnknownSource: (String) -> Unit,
     page: String?,
@@ -721,6 +722,13 @@ internal fun OptionsScreen(
                                         go(OptionsViewModel.SECTION_TOOLS, onSendDelivery),
                                     )
                                 }
+                            }
+
+                            FeatureCatalog.INSTALL_APP -> {
+                                // Plan 026: the way in, first and in words. Play opens straight away: the helper
+                                // already passed the PIN, so the person's warning would only be in the way.
+                                WideButton(stringResource(R.string.install_app_title), onClick = onInstallApp)
+                                Text(stringResource(R.string.install_app_body), style = NonnoType.help)
                             }
 
                             FeatureCatalog.NEW_APPS -> {

@@ -150,6 +150,7 @@ internal object FeatureCatalog {
     const val PHOTO_LOCK = "photo_lock_screen"
     const val SILENCE_RISKY = "silence_risky"
     const val REPORTED_NUMBERS = "reported_numbers"
+    const val INSTALL_APP = "install_app"
     const val SILENCED_NUMBERS = "silenced_numbers"
     const val FAVORITES = "favorites"
     const val SCAM_CHECK = "scam_check"
@@ -668,6 +669,17 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Ventana «espero una entrega»",
                 defaultNote = "Desde el inicio; el botón empieza oculto (quien actualiza lo conserva)",
+            ),
+            Feature(
+                INSTALL_APP,
+                SettingsPage.APPS,
+                5,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.install_app_body,
+                afterTrial = AfterTrial.FREE,
+                docName = "Instalar una app",
+                defaultNote = "Abre Google Play; lo que se instala espera al familiar con el PIN",
             ),
             Feature(
                 NEW_APPS,

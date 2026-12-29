@@ -899,3 +899,6 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `clean_look_title` / `_body` / `example_clean_look`: Aspecto limpio / Íconos y nombres de tamaño normal, sin bandeja detrás de los fijos, como un inicio común. Para quien lee bien. Lo que protege no cambia. / Si activas esto, los íconos quedan un poco más chicos y caben más en cada pantalla.
 - `today_button_title` / `_body`, `news_button_title` / `_body`: Página «Hoy» / En el inicio clásico, una página a la izquierda… / Botón «Noticias» / Abre Brave si está en el teléfono y permitido…
 - `today_title`, `today_news`, `today_news_opens`, `today_news_none`, `today_dose_at`, `today_photos`, `tile_news`: Hoy / Noticias / Abre %1$s / Pídele a tu familiar una app de noticias / Hoy a las %1$s / Fotos de la familia / Noticias
+- `install_app_title` / `install_app_body`: Instalar una app / Se abre Google Play. Lo que instales espera a que lo permitas.
+- `apps_installed_title`, `apps_allow_installed`, `apps_use_for_news` / `_body`: Instalaste %1$s / Permitir y ponerla en el inicio / Usarla para Noticias / La tarjeta «Noticias» de «Hoy» abre esta app.
+- `apps_allowed_title` / `_body` / `_more` / `_next` / `_done`: %1$s quedó permitida / Ya está en el inicio. / Hay otras apps nuevas esperando. Revísalas de una en una. / Ver las otras apps / Listo

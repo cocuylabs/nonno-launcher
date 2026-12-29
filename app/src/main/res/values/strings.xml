@@ -986,4 +986,10 @@
     <string name="apps_allowed_more">Other new apps are still waiting. Look at them one by one.</string>
     <string name="apps_allowed_next">See the other apps</string>
     <string name="apps_allowed_done">Done</string>
+    <string name="install_app_title">Install an app</string>
+    <string name="install_app_body">Google Play opens. What you install waits until you allow it.</string>
+    <string name="apps_installed_title">You installed %1$s</string>
+    <string name="apps_allow_installed">Allow and put it on the home screen</string>
+    <string name="apps_use_for_news">Use it for News</string>
+    <string name="apps_use_for_news_body">The «News» card of «Today» opens this app.</string>
 </resources>
