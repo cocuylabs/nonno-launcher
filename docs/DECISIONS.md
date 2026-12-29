@@ -1234,3 +1234,8 @@ JC: «hazlos todos, configurables de cuál se muestra».
 
 - **Corregido:** al permitir una app nueva, la ficha de la siguiente en espera aparecía en el mismo lugar, con el mismo botón. Sin ninguna señal de que la primera había quedado permitida, JC volvió a tocar y permitió otra app sin querer (en su Xiaomi). Ahora sale «Brave quedó permitida», «Ya está en el inicio» y «Listo» abajo, donde estaba «Permitir»; las otras apps en espera, con un botón aparte. El PIN seguía pidiéndose para cada app.
 
+## 2026-12-29 — Apps recomendadas (plan 027)
+
+- **Decisión:** una lista corta de apps que Nonno recomienda, armada a mano por JC y dentro del APK, cada una con para qué sirve, por qué (hechos con su fuente y fecha) y un botón a su ficha oficial en Google Play. Empieza con Brave (bloquea anuncios y rastreadores).
+- **Sin responsabilidad para Cocuy Labs (JC):** cada ficha dice que la app es de otra empresa, que Nonno no está afiliado ni recibe nada, que no controla lo que la app hace y que instalarla es decisión del familiar; va también en `TERMS.md`. Sin enlaces de referido. La app instalada espera la aprobación con el PIN como cualquier otra.
+

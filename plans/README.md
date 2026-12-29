@@ -36,3 +36,4 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 23 | [023](023-web-del-producto.md) | La sección de Nonno en cocuylabs.xyz: página principal, guía de uso, términos y privacidad | Distribución | POR HACER |
 | 24 | [025](025-hoy-noticias-y-aspecto-limpio.md) | La página «Hoy», «Noticias» (Brave sugerido) y el aspecto limpio del clásico | Inicio | HECHO EN CÓDIGO, sin publicar |
 | 25 | [026](026-instalar-una-app.md) | Instalar una app sin perderse: el botón, la ficha que se abre sola, el PIN igual | Familiar | POR HACER: el kit espera a JC |
+| 26 | [027](027-apps-recomendadas.md) | Apps recomendadas: una lista corta con su porqué y «Instalar», sin afiliación ni responsabilidad | Familiar | POR HACER |

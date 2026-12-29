@@ -19,7 +19,7 @@ Las etapas grandes tienen su plan en [`plans/`](../plans/README.md).
 
 **[Plan 024](../plans/024-primeras-instalaciones.md)** (JC, 2026-12-28): lo que hay en `main` sube a producción **en una sola versión**, no una por entrega. Después, la ficha, las capturas y los posts públicos. La meta son unas 30 instalaciones activas al 31 de marzo de 2027.
 
-## Ahora: pulir Nonno, en 23 entregas
+## Ahora: pulir Nonno, en 24 entregas
 
 Lo primero es pulir Nonno y hacerlo de verdad útil (`SCOPE.md` → Lo primero). Primero va el design system Tonal con el color principal configurable (plan 019, JC, 2026-12-24), para que todo lo que sigue nazca con el aspecto nuevo. Después, la base de integración (plan 018): el catálogo de funciones, «Así se ve» junto a cada interruptor y el guardia en CI, para que todo lo que sigue nazca integrado. Las tres entregas del teléfono las decidió JC el 2026-12-15; las otras 14 salen de las ideas del 2026-12-24, que JC hizo entrar todas, **con una UI bien integrada y fáciles de configurar** (regla 15, [`INTEGRATION.md`](INTEGRATION.md)). El orden va intercalado (JC, 2026-12-24): cada versión trae algo que la persona nota de inmediato. Del 008 en adelante, el orden es una propuesta.
 
@@ -50,6 +50,7 @@ Las entregas se hacen en `main` sin un AAB ni una versión de Play cada una: la 
 | 21 | Respaldo de la configuración | [017](../plans/017-respaldo.md) | |
 | 22 | La página «Hoy», «Noticias» y el aspecto limpio del clásico | [025](../plans/025-hoy-noticias-y-aspecto-limpio.md) | El papá de JC usa «Hoy» y «Noticias» sin ayuda |
 | 23 | Instalar una app sin perderse | [026](../plans/026-instalar-una-app.md) | JC instala y permite una app sin buscar nada |
+| 24 | Apps recomendadas | [027](../plans/027-apps-recomendadas.md) | JC instala Brave desde la lista sin buscarla |
 
 ## Antes de cada entrega
 
