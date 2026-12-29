@@ -40,11 +40,12 @@ def nanp(raw):
 
 
 def get(params, key, retries=8):
-    url = API + "?" + urllib.parse.urlencode({**params, "api_key": key})
+    # The key goes in a header, so it never shows in a URL or a log.
+    url = API + "?" + urllib.parse.urlencode(params)
     wait = 60
     for _ in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nonno-build"}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nonno-build", "X-Api-Key": key}), timeout=60) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500:
