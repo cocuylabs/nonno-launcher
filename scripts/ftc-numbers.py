@@ -58,7 +58,8 @@ def get(params, key, retries=8):
             after = e.headers.get("Retry-After") if e.headers else None
             if after and after.isdigit():
                 wait = max(wait, int(after))
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, OSError) as e:
+            # A reset or a timeout mid-answer (seen 2026-12-29) is the network, not a reason to stop.
             reason = type(e).__name__
         print(f"  waiting {wait}s ({reason})", file=sys.stderr, flush=True)
         time.sleep(wait)
@@ -121,6 +122,11 @@ def cmd_fetch(args):
         if result is None:
             print("time budget used; the rest waits for the next run", file=sys.stderr)
             return
+        if not result:
+            # Weekends come in Monday's file, and the API can lag the newest days: an empty day is asked again next
+            # run instead of being kept as «no reports» (seen 2026-12-29).
+            print(f"  {day}: nothing yet", file=sys.stderr, flush=True)
+            continue
         path.write_text(json.dumps(result, separators=(",", ":")))
     for old in cache.glob("*.json"):
         if old.stem < (today - dt.timedelta(days=args.days + 7)).isoformat():

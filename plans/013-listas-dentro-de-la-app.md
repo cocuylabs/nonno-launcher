@@ -93,3 +93,6 @@ Pasa `SCOPE.md` por la regla 2.
 **La clave** quedó en `~/.config/nonno/ftc-api-key` (2026-12-29), fuera del repo.
 
 **Falta:** la primera corrida del script; probar una llamada de un número de la lista en un teléfono con la región en EE. UU. (en el emulador ya avisó).
+
+**Primera corrida por la API (2026-12-29):** 21 días pedidos, solo 10 con datos (del 8 al 21 de diciembre). La API va al menos una semana atrás de los CSV de la página (el 22 de diciembre ya tiene archivo en la página y ninguna fila en la API), y los fines de semana vienen en el día hábil siguiente. Con eso la lista daba 2.017 números; se queda la de 6.088, armada de los CSV. El script ya no guarda un día vacío (lo vuelve a pedir) y reintenta una conexión cortada. Para la corrida mensual: correrla unos días después de terminar el mes, o volver a armarla desde los CSV con el navegador, que traen más días y más nuevos.
+
