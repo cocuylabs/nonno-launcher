@@ -91,7 +91,16 @@ internal class AppDirectory(
         return start(intent)
     }
 
-    fun launch(app: CarefulApp): Boolean {
+    /**
+     * After the warning, the app that was touched: [packageName] when it is known, so a Brave button opens Brave and
+     * not the phone's default browser.
+     */
+    fun launch(
+        app: CarefulApp,
+        packageName: String? = null,
+    ): Boolean {
+        val touched = packageName?.let { packageIntent(it) }
+        if (touched != null) return start(touched.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         val intent =
             when (app) {
                 CarefulApp.PLAY_STORE -> packageIntent(PLAY_STORE_PACKAGE)

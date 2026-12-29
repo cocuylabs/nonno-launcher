@@ -5,7 +5,11 @@ enum class CarefulApp { PLAY_STORE, FACEBOOK, BROWSER, FILES, SETTINGS }
 
 const val PLAY_STORE_PACKAGE = "com.android.vending"
 val FACEBOOK_PACKAGES = listOf("com.facebook.katana", "com.facebook.lite")
-val BROWSER_PACKAGES = listOf("com.android.chrome", "org.mozilla.firefox", "com.sec.android.app.sbrowser")
+
+// Brave too (plan 025: suggested for «Noticias»): without it a Brave button opened with no warning.
+val BROWSER_PACKAGES =
+    listOf("com.android.chrome", "org.mozilla.firefox", "com.sec.android.app.sbrowser", BRAVE_PACKAGE)
+const val BRAVE_PACKAGE = "com.brave.browser"
 val FILES_PACKAGES =
     listOf("com.google.android.apps.nbu.files", "com.google.android.documentsui", "com.android.documentsui")
 

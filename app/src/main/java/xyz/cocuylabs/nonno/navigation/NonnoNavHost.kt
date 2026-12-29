@@ -254,6 +254,7 @@ data object WhatNonnoKey : NavKey
 @Serializable
 data class CarefulKey(
     val app: String,
+    val packageName: String? = null,
 ) : NavKey
 
 @Composable
@@ -373,7 +374,7 @@ fun NonnoNavHost(container: AppContainer) {
                             onExtraApp = { packageName ->
                                 val kind = container.appDirectory.carefulKind(packageName)
                                 if (kind != null) {
-                                    backStack.add(CarefulKey(kind.name))
+                                    backStack.add(CarefulKey(kind.name, packageName))
                                 } else if (!container.appDirectory.launchPackage(packageName)) {
                                     viewModel.showMissing()
                                 }
@@ -957,7 +958,7 @@ fun NonnoNavHost(container: AppContainer) {
                             app = app,
                             failed = missing,
                             onBack = { backStack.removeLastOrNull() },
-                            onOpen = { missing = !container.appDirectory.launch(app) },
+                            onOpen = { missing = !container.appDirectory.launch(app, key.packageName) },
                         )
                     }
                 }
