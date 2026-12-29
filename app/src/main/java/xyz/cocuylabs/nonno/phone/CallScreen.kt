@@ -26,9 +26,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -42,11 +44,14 @@ import xyz.cocuylabs.nonno.family.HelperNumbers
 import xyz.cocuylabs.nonno.family.HomeRegion
 import xyz.cocuylabs.nonno.ui.CallButton
 import xyz.cocuylabs.nonno.ui.CallControl
+import xyz.cocuylabs.nonno.ui.CallFit
 import xyz.cocuylabs.nonno.ui.CallPerson
 import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
 import xyz.cocuylabs.nonno.ui.HoldCallButton
 import xyz.cocuylabs.nonno.ui.InfoNote
+import xyz.cocuylabs.nonno.ui.Note
+import xyz.cocuylabs.nonno.ui.NoteTone
 import xyz.cocuylabs.nonno.ui.WideButton
 import xyz.cocuylabs.nonno.ui.theme.LocalNonnoSurfaces
 import xyz.cocuylabs.nonno.ui.theme.NonnoType
@@ -95,7 +100,7 @@ private fun CallFrame(
     status: String,
     modifier: Modifier = Modifier,
     bottom: @Composable ColumnScope.() -> Unit,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.(drop: Int) -> Unit,
 ) {
     Column(
         modifier =
@@ -103,7 +108,7 @@ private fun CallFrame(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
                 .safeDrawingPadding()
-                .padding(horizontal = Space.lg, vertical = Space.md),
+                .padding(horizontal = Space.edge, vertical = Space.md),
         verticalArrangement = Arrangement.spacedBy(Space.md),
     ) {
         Text(
@@ -113,19 +118,44 @@ private fun CallFrame(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        // Centered while it fits; with large text it scrolls from the top instead of being cut.
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .heightIn(min = maxHeight),
-                verticalArrangement = Arrangement.spacedBy(Space.lg, Alignment.CenterVertically),
-                content = content,
-            )
-        }
+        FitByPriority(Modifier.weight(1f).fillMaxWidth(), content)
         Column(verticalArrangement = Arrangement.spacedBy(Space.lg), content = bottom)
+    }
+}
+
+/**
+ * The middle of the call screen, measured whole and then with less ([CallFit]) until it fits, and shown centered at
+ * the first that does. Only when even the least does not fit does it scroll, from the top, instead of being cut.
+ */
+@Composable
+private fun FitByPriority(
+    modifier: Modifier,
+    content: @Composable ColumnScope.(drop: Int) -> Unit,
+) {
+    SubcomposeLayout(modifier) { constraints ->
+        val loose = constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)
+        var drop = 0
+        while (drop < CallFit.MOST) {
+            val height =
+                subcompose("probe$drop") {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.lg)) { content(drop) }
+                }.sumOf { it.measure(loose).height }
+            if (height <= constraints.maxHeight) break
+            drop++
+        }
+        val shown = drop
+        val placeable =
+            subcompose("shown") {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .heightIn(min = constraints.maxHeight.toDp()),
+                    verticalArrangement = Arrangement.spacedBy(Space.lg, Alignment.CenterVertically),
+                ) { content(shown) }
+            }.first().measure(constraints.copy(minHeight = 0))
+        layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
     }
 }
 
@@ -169,15 +199,18 @@ private fun Ringing(
                 onDone = CallBook::decline,
             )
         },
-    ) {
-        CallPerson(name, detail)
-        riskNote(call)
+    ) { drop ->
+        CallPerson(name, detail, drop = drop)
+        riskNote(call, drop)
     }
 }
 
 /** The filter's warning, for a call that came in only; a hidden number gets its own sentence. */
 @Composable
-private fun riskNote(call: CallView): Boolean {
+private fun riskNote(
+    call: CallView,
+    drop: Int = 0,
+): Boolean {
     val risk =
         remember(call.number, call.incoming) {
             call.number?.takeIf { call.incoming }?.let {
@@ -190,18 +223,12 @@ private fun riskNote(call: CallView): Boolean {
             true
         }
 
-        risk != null && risk.warns && risk.level == RiskLevel.RED -> {
-            DangerNote(
-                stringResource(CallWarningNotifier.messageRes(risk)),
-                title = stringResource(CallWarningNotifier.titleRes(risk)),
-            )
-            true
-        }
-
         risk != null && risk.warns && risk.level != RiskLevel.GREEN -> {
-            DisclaimerNote(
-                stringResource(CallWarningNotifier.messageRes(risk)),
+            // Short of room, the title alone still says it (CallFit.TITLE_ONLY).
+            Note(
+                tone = if (risk.level == RiskLevel.RED) NoteTone.DANGER else NoteTone.WARN,
                 title = stringResource(CallWarningNotifier.titleRes(risk)),
+                body = stringResource(CallWarningNotifier.messageRes(risk)).takeIf { drop < CallFit.TITLE_ONLY },
             )
             true
         }
@@ -228,7 +255,7 @@ private fun InCall(
         bottom = {
             CallButton(stringResource(R.string.call_hang_up), R.drawable.ic_call_end, answer = false, CallBook::hangUp)
         },
-    ) {
+    ) { drop ->
         if (keypad) {
             Text(
                 name,
@@ -239,8 +266,8 @@ private fun InCall(
             )
             Keypad(onKey = CallBook::tone)
         } else {
-            CallPerson(name, detail)
-            val warned = riskNote(call)
+            CallPerson(name, detail, drop = drop)
+            val warned = riskNote(call, drop)
             if (!warned && !warnedAlready) DisclaimerNote(stringResource(R.string.call_no_codes))
         }
         Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
@@ -297,8 +324,10 @@ private fun Ended(
                     modifier = Modifier.fillMaxWidth(),
                 )
             },
-        ) {
-            if (call != null) CallPerson(name, lasted?.let { stringResource(R.string.call_lasted, it) } ?: detail)
+        ) { drop ->
+            if (call != null) {
+                CallPerson(name, lasted?.let { stringResource(R.string.call_lasted, it) } ?: detail, drop = drop)
+            }
         }
         return
     }
@@ -310,8 +339,8 @@ private fun Ended(
             CallButton(stringResource(R.string.call_again), R.drawable.ic_call_phone, answer = true, onRedial)
             WideButton(stringResource(R.string.call_back_home), onHome, filled = false)
         },
-    ) {
-        CallPerson(name, detail)
+    ) { drop ->
+        CallPerson(name, detail, drop = drop)
         InfoNote(
             explanation = stringResource(if (failed) R.string.call_failed_body else R.string.call_not_answered_body),
         )

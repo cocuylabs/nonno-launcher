@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import kotlinx.coroutines.delay
 import xyz.cocuylabs.nonno.NonnoApp
+import xyz.cocuylabs.nonno.ui.theme.CALL_MAX_FONT_SCALE
 import xyz.cocuylabs.nonno.ui.theme.NonnoThemeFrom
 
 /**
@@ -41,7 +42,7 @@ class CallActivity : ComponentActivity() {
                     if (now == null || (now.phase == CallPhase.ENDED && now.end == CallEnd.NORMAL)) finish()
                 }
             }
-            NonnoThemeFrom(container.familySettings) {
+            NonnoThemeFrom(container.familySettings, maxFontScale = CALL_MAX_FONT_SCALE) {
                 CallScreen(
                     call,
                     onRedial = { if (!CallBook.redial(this)) finish() },

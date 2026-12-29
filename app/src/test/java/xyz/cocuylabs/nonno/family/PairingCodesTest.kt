@@ -114,6 +114,8 @@ class HelperNumbersTest {
         // A call dialed locally comes without its country code: it is read in the phone's region.
         assertEquals("+56 9 6123 4567", HelperNumbers.display("961234567", "CL"))
         assertEquals("+1 650 253 0000", HelperNumbers.display("6502530000", "US"))
+        // A UK number that arrived without its «+» is not a US number: it is shown as it came.
+        assertEquals("442079460958", HelperNumbers.display("442079460958", "US"))
     }
 
     @Test

@@ -220,6 +220,7 @@ internal fun CallPerson(
     name: String,
     detail: String?,
     modifier: Modifier = Modifier,
+    drop: Int = 0,
 ) {
     val surfaces = LocalNonnoSurfaces.current
     Column(
@@ -227,24 +228,26 @@ internal fun CallPerson(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
-        Box(
-            Modifier
-                .size(Measure.callAvatar)
-                .background(surfaces.tone, CircleShape)
-                .clearAndSetSemantics {},
-            contentAlignment = Alignment.Center,
-        ) {
-            // A name shows its initial; a bare or hidden number shows the phone, never its first digit.
-            val initial = name.firstOrNull { it.isLetter() }
-            if (initial != null) {
-                Text(initial.uppercase(), style = NonnoType.title, color = surfaces.onTone)
-            } else {
-                Icon(
-                    painterResource(R.drawable.ic_call_phone),
-                    contentDescription = null,
-                    modifier = Modifier.size(Space.xxl),
-                    tint = surfaces.onTone,
-                )
+        if (drop < CallFit.NO_AVATAR) {
+            Box(
+                Modifier
+                    .size(Measure.callAvatar)
+                    .background(surfaces.tone, CircleShape)
+                    .clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                // A name shows its initial; a bare or hidden number shows the phone, never its first digit.
+                val initial = name.firstOrNull { it.isLetter() }
+                if (initial != null) {
+                    Text(initial.uppercase(), style = NonnoType.title, color = surfaces.onTone)
+                } else {
+                    Icon(
+                        painterResource(R.drawable.ic_call_phone),
+                        contentDescription = null,
+                        modifier = Modifier.size(Space.xxl),
+                        tint = surfaces.onTone,
+                    )
+                }
             }
         }
         Text(
@@ -254,7 +257,7 @@ internal fun CallPerson(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        if (detail != null) {
+        if (detail != null && drop < CallFit.NO_DETAIL) {
             Text(
                 detail,
                 style = NonnoType.body.copy(fontFeatureSettings = "tnum"),
@@ -317,3 +320,16 @@ private const val EDGE_ALPHA = 0.35f
 private const val FILL_ALPHA = 0.35f
 private const val HOLD_MILLIS = 600
 private const val RELEASE_MILLIS = 150
+
+/**
+ * What the call screen leaves out, in order, when its middle does not fit (JC, 2026-12-29): first the initial's
+ * circle (a phone mark for an unknown number), then the line under the name, then a warning's explanation, whose
+ * title still says it. The name, a warning's title, the hold hint and the buttons never go; only when those still do
+ * not fit does the middle scroll, because a senior may never find what is below.
+ */
+internal object CallFit {
+    const val NO_AVATAR = 1
+    const val NO_DETAIL = 2
+    const val TITLE_ONLY = 3
+    const val MOST = TITLE_ONLY
+}

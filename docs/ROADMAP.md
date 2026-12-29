@@ -62,6 +62,7 @@ No es una etapa: se repite en cada versión.
 
 - Avisar de números ocultos en la pantalla de llamada, con la app de teléfono (plan 003, Abierto).
 - Leer mensajes en capturas de pantalla (plan 007, Abierto).
+- **Evaluar los desplazamientos** (JC, 2026-12-29: «los scrolls pueden ser matadores para los adultos mayores»): recorrer cada pantalla de la persona con texto al 100 %, 150 % y 200 % en un teléfono chico (360 × 640) y anotar dónde hay que desplazar. Separar dónde es de verdad necesario (una lista que crece: apps, favoritos, fotos) de dónde se puede evitar: sacar por prioridad lo menos útil, como la pantalla de llamada (`CallFit`), menos texto, o partir la pantalla en dos pasos. Donde quede, que se note que hay más abajo. Las capturas de referencia cubren después esos tamaños.
 - Insignias en los íconos del inicio, para que el familiar y la persona vean que algo pide atención (por ejemplo, la pantalla de llamada que no se abrió sola). Idea de JC, 2026-12-29: primero el diseño en el kit.
 
 ## Nonno Pro (idea tentativa)

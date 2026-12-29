@@ -40,11 +40,18 @@ internal object HelperNumbers {
         region: String = DEFAULT_REGION,
     ): String {
         val util = PhoneNumberUtil.getInstance()
+        // A number that is not valid there is shown as it came: «+1» glued to a foreign number dialed without its
+        // «+» told the person it was a US number.
         return runCatching {
-            util.format(
-                util.parse(e164, region),
-                PhoneNumberUtil.PhoneNumberFormat.INTERNATIONAL,
-            )
+            val parsed = util.parse(e164, region)
+            if (util.isValidNumber(
+                    parsed,
+                )
+            ) {
+                util.format(parsed, PhoneNumberUtil.PhoneNumberFormat.INTERNATIONAL)
+            } else {
+                e164
+            }
         }.getOrDefault(e164)
             .replace('-', ' ')
     }

@@ -94,6 +94,7 @@ fun NonnoTheme(
 @Composable
 internal fun NonnoThemeFrom(
     settings: FamilySettings,
+    maxFontScale: Float = MAX_FONT_SCALE,
     content: @Composable () -> Unit,
 ) {
     val choice by settings.theme.collectAsState()
@@ -118,7 +119,7 @@ internal fun NonnoThemeFrom(
         LocalDensity provides
             Density(
                 density = density.density,
-                fontScale = cappedFontScale(density.fontScale, textSize.scale),
+                fontScale = cappedFontScale(density.fontScale, textSize.scale, maxFontScale),
             ),
     ) {
         NonnoTheme(darkTheme = dark, palette = palette, content = content)
