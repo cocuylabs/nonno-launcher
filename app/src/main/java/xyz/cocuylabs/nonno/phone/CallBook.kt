@@ -41,8 +41,10 @@ internal data class CallAudio(
 internal object CallBook {
     private val calls = mutableListOf<Call>()
 
-    // A call that arrived ringing is incoming; Android 9 and older do not say the direction otherwise.
-    private val incoming = mutableSetOf<Call>()
+    // A call that ever rang is incoming. Android 10 and later also say the direction; Android 9 does not. Seeing
+    // it only when Telecom handed the call over was not enough: on a Xiaomi a declined call read as one the person
+    // made, and the screen said «No contestaron» (2026-12-29).
+    private val rang = mutableSetOf<Call>()
     private val _current = MutableStateFlow<CallView?>(null)
     private val _audio = MutableStateFlow(CallAudio())
     private val _screenShown = MutableStateFlow(false)
@@ -85,7 +87,7 @@ internal object CallBook {
     fun add(call: Call) {
         if (call in calls) return
         calls += call
-        if (phaseOf(call) == CallPhase.RINGING) incoming += call
+        noteRinging(call)
         call.registerCallback(callback)
         refresh()
     }
@@ -94,7 +96,7 @@ internal object CallBook {
         val last = runCatching { view(call) }.getOrNull()
         call.unregisterCallback(callback)
         calls -= call
-        incoming -= call
+        rang -= call
         refresh()
         // Android forgets a call once it ends; the screen keeps the last one so it can say how it ended.
         if (_current.value == null && last != null) {
@@ -156,7 +158,18 @@ internal object CallBook {
     private fun shown(): Call? = ringing() ?: calls.lastOrNull { phaseOf(it) != CallPhase.ENDED } ?: calls.lastOrNull()
 
     private fun refresh() {
+        calls.forEach(::noteRinging)
         _current.value = shown()?.let { view(it) }
+    }
+
+    private fun noteRinging(call: Call) {
+        if (phaseOf(call) == CallPhase.RINGING) rang += call
+    }
+
+    private fun isIncoming(call: Call): Boolean {
+        if (call in rang) return true
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false
+        return runCatching { call.details.callDirection == Call.Details.DIRECTION_INCOMING }.getOrDefault(false)
     }
 
     private fun view(call: Call): CallView {
@@ -170,12 +183,12 @@ internal object CallBook {
             number = if (hidden) null else details.handle?.schemeSpecificPart,
             hidden = hidden,
             connectedAtMillis = details.connectTimeMillis,
-            incoming = call in incoming,
+            incoming = isIncoming(call),
             end =
                 if (phase == CallPhase.ENDED) {
                     CallEnds.of(
                         details.disconnectCause?.code ?: DisconnectCause.UNKNOWN,
-                        outgoing = call !in incoming,
+                        outgoing = !isIncoming(call),
                         connected = details.connectTimeMillis > 0L,
                     )
                 } else {
