@@ -37,3 +37,4 @@ El número es el orden en que se escribió el plan, no el orden de trabajo. El o
 | 24 | [025](025-hoy-noticias-y-aspecto-limpio.md) | La página «Hoy», «Noticias» (Brave sugerido) y el aspecto limpio del clásico | Inicio | HECHO EN CÓDIGO, sin publicar |
 | 25 | [026](026-instalar-una-app.md) | Instalar una app sin perderse: el botón, la ficha que se abre sola, el PIN igual | Familiar | POR HACER: el kit espera a JC |
 | 26 | [027](027-apps-recomendadas.md) | Apps recomendadas: una lista corta con su porqué y «Instalar», sin afiliación ni responsabilidad | Familiar | POR HACER |
+| 27 | [028](028-pasada-de-ux.md) | Una pasada por la UI con JC, pantalla por pantalla en un teléfono real (incluye los desplazamientos) | Todas | POR HACER |

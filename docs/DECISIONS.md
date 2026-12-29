@@ -1239,3 +1239,8 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Decisión:** una lista corta de apps que Nonno recomienda, armada a mano por JC y dentro del APK, cada una con para qué sirve, por qué (hechos con su fuente y fecha) y un botón a su ficha oficial en Google Play. Empieza con Brave (bloquea anuncios y rastreadores).
 - **Sin responsabilidad para Cocuy Labs (JC):** cada ficha dice que la app es de otra empresa, que Nonno no está afiliado ni recibe nada, que no controla lo que la app hace y que instalarla es decisión del familiar; va también en `TERMS.md`. Sin enlaces de referido. La app instalada espera la aprobación con el PIN como cualquier otra.
 
+## 2026-12-29 — Una pasada por la UI con JC (plan 028)
+
+- **Decisión:** JC y Claude recorren la UI pantalla por pantalla en un teléfono real, anotan cada problema en una tabla con su gravedad y lo arreglan por tandas (lo visual, por el kit). La evaluación de los desplazamientos, que estaba en el ROADMAP, entra en este plan.
+- **Razón (JC):** «vi muchas malas UX». Las capturas de referencia dibujan piezas sueltas y no vieron lo que JC encontró usando su Xiaomi.
+

@@ -19,7 +19,7 @@ Las etapas grandes tienen su plan en [`plans/`](../plans/README.md).
 
 **[Plan 024](../plans/024-primeras-instalaciones.md)** (JC, 2026-12-28): lo que hay en `main` sube a producción **en una sola versión**, no una por entrega. Después, la ficha, las capturas y los posts públicos. La meta son unas 30 instalaciones activas al 31 de marzo de 2027.
 
-## Ahora: pulir Nonno, en 24 entregas
+## Ahora: pulir Nonno, en 25 entregas
 
 Lo primero es pulir Nonno y hacerlo de verdad útil (`SCOPE.md` → Lo primero). Primero va el design system Tonal con el color principal configurable (plan 019, JC, 2026-12-24), para que todo lo que sigue nazca con el aspecto nuevo. Después, la base de integración (plan 018): el catálogo de funciones, «Así se ve» junto a cada interruptor y el guardia en CI, para que todo lo que sigue nazca integrado. Las tres entregas del teléfono las decidió JC el 2026-12-15; las otras 14 salen de las ideas del 2026-12-24, que JC hizo entrar todas, **con una UI bien integrada y fáciles de configurar** (regla 15, [`INTEGRATION.md`](INTEGRATION.md)). El orden va intercalado (JC, 2026-12-24): cada versión trae algo que la persona nota de inmediato. Del 008 en adelante, el orden es una propuesta.
 
@@ -51,6 +51,7 @@ Las entregas se hacen en `main` sin un AAB ni una versión de Play cada una: la 
 | 22 | La página «Hoy», «Noticias» y el aspecto limpio del clásico | [025](../plans/025-hoy-noticias-y-aspecto-limpio.md) | El papá de JC usa «Hoy» y «Noticias» sin ayuda |
 | 23 | Instalar una app sin perderse | [026](../plans/026-instalar-una-app.md) | JC instala y permite una app sin buscar nada |
 | 24 | Apps recomendadas | [027](../plans/027-apps-recomendadas.md) | JC instala Brave desde la lista sin buscarla |
+| 25 | Una pasada por la UI con JC (incluye los desplazamientos) | [028](../plans/028-pasada-de-ux.md) | JC usa el teléfono un día sin anotar nada nuevo |
 
 ## Antes de cada entrega
 
@@ -65,7 +66,6 @@ No es una etapa: se repite en cada versión.
 
 - Avisar de números ocultos en la pantalla de llamada, con la app de teléfono (plan 003, Abierto).
 - Leer mensajes en capturas de pantalla (plan 007, Abierto).
-- **Evaluar los desplazamientos** (JC, 2026-12-29: «los scrolls pueden ser matadores para los adultos mayores»): recorrer cada pantalla de la persona con texto al 100 %, 150 % y 200 % en un teléfono chico (360 × 640) y anotar dónde hay que desplazar. Separar dónde es de verdad necesario (una lista que crece: apps, favoritos, fotos) de dónde se puede evitar: sacar por prioridad lo menos útil, como la pantalla de llamada (`CallFit`), menos texto, o partir la pantalla en dos pasos. Donde quede, que se note que hay más abajo. Las capturas de referencia cubren después esos tamaños.
 - Insignias en los íconos del inicio, para que el familiar y la persona vean que algo pide atención (por ejemplo, la pantalla de llamada que no se abrió sola). Idea de JC, 2026-12-29: primero el diseño en el kit.
 
 ## Nonno Pro (idea tentativa)

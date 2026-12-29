@@ -142,7 +142,7 @@ JC: «los slides siempre han existido para evitar contestar accidentalmente». S
 
 **Cabe en una pantalla (JC, 2026-12-29):** la pantalla de llamada no desplaza. Si el medio no cabe, saca por orden el círculo con la inicial, la línea bajo el nombre y la explicación del aviso, cuyo título queda (`CallFit`); y su texto llega como mucho al 150 % (`CALL_MAX_FONT_SCALE`), porque ya empieza grande. En el emulador, con el texto del sistema al 200 %, una llamada con aviso entró entera. Un número que no es válido en la región del teléfono se muestra tal como llegó, sin «+1» delante.
 
-**Visto y pendiente:** el aviso del filtro de llamadas baja como banner y tapa «Te están llamando» arriba; con Nonno como app de teléfono, la pantalla ya muestra ese aviso.
+**Visto y pendiente:** el aviso del filtro de llamadas baja como banner y tapa «Te están llamando» arriba; con Nonno como app de teléfono, la pantalla ya muestra ese aviso. Entra en la pasada de UX (plan 028).
 
 **Corregido:** una llamada que entró y se rechazó con «Colgar» terminó diciendo «No contestaron» en el Xiaomi: Nonno la tomó por una que hizo la persona. Ahora una llamada es entrante si alguna vez sonó, o si Android 10 o más nuevo dice que es entrante. Comprobado en el Xiaomi bloqueado: la pantalla se abrió sola, «Colgar» mantenido rechazó la llamada y la pantalla dijo «La llamada terminó» y se cerró.
 
