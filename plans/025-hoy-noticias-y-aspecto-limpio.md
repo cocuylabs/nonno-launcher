@@ -1,6 +1,6 @@
 # Plan 025 — La página «Hoy», «Noticias» y el aspecto limpio del clásico
 
-**Estado: EN CURSO.** Diseño en el kit revisado por JC (2026-12-29). Hecho en código: los puntos de página nuevos y el «Aspecto limpio». Falta: la página «Hoy», «Noticias» y los botones del básico.
+**Estado: HECHO EN CÓDIGO** (2026-12-29), sin publicar. Falta: que el papá de JC lo pruebe, y un selector de la app de noticias para el familiar (hoy Nonno elige solo: Brave, si no el navegador).
 
 ## Por qué
 
@@ -56,3 +56,12 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre, para que la p
 
 - **Puntos de página** (`ClassicHome.PageDots`): rellenos de 8, juntos a 12, el activo una pastilla de 24 en el color del texto, los otros en el secundario. Una parte igual de la fila por página para tocar. Ya listos para el sol de «Hoy» (`todayFirst`).
 - **Aspecto limpio** (`CLEAN_LOOK`, Inicio y apariencia, apagado, solo con el clásico): `LocalCleanLook` alrededor del clásico; marcas de 52 (`Measure.iconClean`), nombres en `NonnoType.iconNameClean` (18), y el ajuste de palabras mide con ese estilo; la bandeja de los fijos sin fondo salvo al arrastrar. Visto en el emulador.
+
+## Resultado, segunda parte (2026-12-29)
+
+- **«Hoy» y «Noticias» son dos botones opcionales** (`HomeTiles.TODAY`, `HomeTiles.NEWS`), apagados, en Herramientas («Página Hoy», «Botón Noticias»), con «Así se ve». Un solo interruptor por cosa: en el clásico «Hoy» no es un ícono sino la primera página; en el básico es un botón que abre la misma página como pantalla (`TodayKey`).
+- **La página** (`home/TodayPage.kt`): «Noticias» arriba, el remedio que sigue hoy (`MedicineSchedule.laterToday`, con su prueba), la franja de fotos y la tarjeta de la semana. Cabe por prioridad con `ui/FitByPriority`, la misma pieza de la pantalla de llamada: sale primero la tarjeta, después las fotos.
+- **En el clásico** (`ClassicBoard`): «Hoy» es la página 0 del carrusel y todo lo de las páginas de íconos (soltar, agregar, quitar, el borde al arrastrar) sigue contando solo páginas de íconos, corridas en uno. Abre en la primera de íconos; el sol de «Hoy» va en lugar del primer punto. Sin menú de páginas sobre «Hoy».
+- **«Noticias»** abre, después del aviso del navegador, Brave si está y no espera al familiar, si no el navegador del teléfono (`AppDirectory.newsPackage`). De paso: Brave cuenta como navegador, y el aviso abre la app que se tocó, no el navegador predeterminado (`CarefulKey.packageName`).
+- **Visto en el emulador:** los dos botones en el básico, la pantalla «Hoy», el aviso del navegador al tocar «Noticias», y en el clásico la página a un deslizar a la derecha.
+

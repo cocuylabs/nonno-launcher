@@ -971,4 +971,14 @@
     <string name="clean_look_title">Clean look</string>
     <string name="clean_look_body">Icons and names at an ordinary size, with no tray behind the fixed row, like a common home screen. For someone who reads well. What protects does not change.</string>
     <string name="example_clean_look">If you turn this on, the icons get a little smaller and more fit on each screen.</string>
+    <string name="today_news">News</string>
+    <string name="today_news_opens">Opens %1$s</string>
+    <string name="today_news_none">Ask your helper for a news app</string>
+    <string name="today_dose_at">Today at %1$s</string>
+    <string name="today_photos">Family photos</string>
+    <string name="tile_news">News</string>
+    <string name="today_button_title">«Today» page</string>
+    <string name="today_button_body">On the classic home, a page to the left of the first one: news, the family photos, the card of the week and today\'s medicine. On the basic home, a «Today» button. With no internet: Nonno shows what it already has.</string>
+    <string name="news_button_title">«News» button</string>
+    <string name="news_button_body">Opens Brave when it is on the phone and allowed (it blocks ads, where feed scams come in), or else the phone\'s browser. The browser warning shows first.</string>
 </resources>

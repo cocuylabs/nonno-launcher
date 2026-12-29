@@ -647,12 +647,16 @@ internal fun OptionsScreen(
                             FeatureCatalog.STORAGE_BUTTON,
                             FeatureCatalog.TORCH_BUTTON,
                             FeatureCatalog.MAGNIFIER_BUTTON,
+                            FeatureCatalog.TODAY_BUTTON,
+                            FeatureCatalog.NEWS_BUTTON,
                             -> {
                                 val tile =
                                     when (feature.id) {
                                         FeatureCatalog.SOS_BUTTON -> HomeTiles.SOS
                                         FeatureCatalog.STORAGE_BUTTON -> HomeTiles.STORAGE
                                         FeatureCatalog.MAGNIFIER_BUTTON -> HomeTiles.MAGNIFIER
+                                        FeatureCatalog.TODAY_BUTTON -> HomeTiles.TODAY
+                                        FeatureCatalog.NEWS_BUTTON -> HomeTiles.NEWS
                                         else -> HomeTiles.TORCH
                                     }
                                 val shown = HomeTiles.isShown(homeTiles, tile)

@@ -78,7 +78,7 @@ internal fun medicineNotice(
 }
 
 @Composable
-private fun timeText(minute: Int): String {
+internal fun medicineTime(minute: Int): String {
     val locale = LocalConfiguration.current.locales[0]
     return LocalTime
         .of(
@@ -112,7 +112,7 @@ internal fun MedicinesScreen(
             OptionGroup {
                 Text(medicine.name, style = NonnoType.label)
                 Text(
-                    medicine.minutes.map { timeText(it) }.joinToString(" · ") + " — " + daysText(medicine.days),
+                    medicine.minutes.map { medicineTime(it) }.joinToString(" · ") + " — " + daysText(medicine.days),
                     style = NonnoType.help,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -159,7 +159,11 @@ internal fun MedicineAddScreen(
         Text(stringResource(R.string.medicines_when), style = NonnoType.label)
         OptionGroup {
             MEDICINE_HOURS.forEach { hour ->
-                SwitchRow(timeText(hour * 60), hour in hours, { on -> hours = if (on) hours + hour else hours - hour })
+                SwitchRow(
+                    medicineTime(hour * 60),
+                    hour in hours,
+                    { on -> hours = if (on) hours + hour else hours - hour },
+                )
             }
         }
         Text(stringResource(R.string.medicines_days), style = NonnoType.label)

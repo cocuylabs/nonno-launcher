@@ -146,7 +146,11 @@ internal fun ClassicBoard(
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) editState.value?.onPickPhoto?.invoke(uri)
         }
-    val pagerState = rememberPagerState { pages.size.coerceAtLeast(1) }
+    // Plan 025: with «Hoy» on, it is the pager's first page and every page of icons sits one further. Drops, new
+    // and removed pages and the edge flip all keep counting pages of icons only, so «Hoy» never takes an icon.
+    val today = LocalToday.current?.takeIf { it.page }
+    val offset = if (today != null) 1 else 0
+    val pagerState = rememberPagerState(initialPage = offset) { pages.size.coerceAtLeast(1) + offset }
     val scope = rememberCoroutineScope()
     val slots = remember { SnapshotStateMap<String, ClassicSlot>() }
     var pinnedZone by remember { mutableStateOf<ClassicSlot?>(null) }
@@ -172,7 +176,8 @@ internal fun ClassicBoard(
     var dragOffset by remember { mutableStateOf(Offset.Zero) }
     var origin by remember { mutableStateOf<ClassicSlot?>(null) }
     var finger by remember { mutableStateOf<Offset?>(null) }
-    val page = pagerState.currentPage
+    val onToday = today != null && pagerState.currentPage < offset
+    val page = (pagerState.currentPage - offset).coerceAtLeast(0)
     val showPinned = shownPinned.isNotEmpty() || draggingId != null
     val dragging = shownPages.flatten().plus(shownPinned).firstOrNull { it.id == draggingId }
     val pageState = rememberUpdatedState(page)
@@ -204,10 +209,10 @@ internal fun ClassicBoard(
 
     LaunchedEffect(shownPages.size, followNewPage) {
         if (followNewPage in shownPages.indices) {
-            pagerState.scrollToPage(followNewPage)
+            pagerState.scrollToPage(followNewPage + offset)
             followNewPage = -1
-        } else if (pagerState.currentPage > shownPages.lastIndex) {
-            pagerState.scrollToPage(shownPages.lastIndex.coerceAtLeast(0))
+        } else if (pagerState.currentPage > shownPages.lastIndex + offset) {
+            pagerState.scrollToPage(shownPages.lastIndex.coerceAtLeast(0) + offset)
         }
     }
 
@@ -260,7 +265,7 @@ internal fun ClassicBoard(
     }
 
     val gestures =
-        if (pageMenu) {
+        if (pageMenu || onToday) {
             Modifier
         } else {
             Modifier.pointerInput(locked) {
@@ -459,7 +464,7 @@ internal fun ClassicBoard(
                 val dotsSpace =
                     if (freezeDots) {
                         frozenDots
-                    } else if (shownPages.size > 1) {
+                    } else if (shownPages.size + offset > 1) {
                         MinTouchTarget
                     } else {
                         0.dp
@@ -475,7 +480,7 @@ internal fun ClassicBoard(
                             .onGloballyPositioned { workspace = it.boundsInRoot() }
                             .semantics {
                                 contentDescription = screenOf
-                                if (locked) return@semantics
+                                if (locked || onToday) return@semantics
                                 val actions = mutableListOf<CustomAccessibilityAction>()
                                 if (countState.value < HomeTiles.MAX_PAGES) {
                                     actions +=
@@ -494,10 +499,14 @@ internal fun ClassicBoard(
                                 customActions = actions
                             },
                 ) { index ->
+                    if (today != null && index < offset) {
+                        TodayPage(today, Modifier.fillMaxSize())
+                        return@HorizontalPager
+                    }
                     PageGrid(
                         edit = edit,
-                        cells = shownPages.getOrNull(index).orEmpty(),
-                        page = index,
+                        cells = shownPages.getOrNull(index - offset).orEmpty(),
+                        page = index - offset,
                         pageCount = shownPages.size,
                         pinnedCount = shownPinned.size,
                         pinLimit = dockPlaces,
@@ -513,10 +522,11 @@ internal fun ClassicBoard(
                     )
                 }
                 PageDots(
-                    count = shownPages.size,
-                    current = page,
+                    count = shownPages.size + offset,
+                    current = pagerState.currentPage,
                     onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
                     modifier = Modifier.align(Alignment.BottomCenter),
+                    todayFirst = today != null,
                 )
                 val dragged = draggingId
                 // Drawn over the bottom of the page, right above the fixed row. Putting them in the
@@ -892,7 +902,7 @@ private fun PageDots(
                 val color = if (on) scheme.onBackground else scheme.onSurfaceVariant
                 if (todayFirst && index == 0) {
                     Icon(
-                        painterResource(R.drawable.ic_today),
+                        painterResource(R.drawable.ic_tile_today),
                         contentDescription = null,
                         modifier = Modifier.size(Space.md),
                         tint = color,

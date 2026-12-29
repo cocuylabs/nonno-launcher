@@ -144,5 +144,10 @@ internal fun weeklyCardNotice(
         onClick = onOpen?.let { open -> { open(index) } },
     )
 
+/** Plan 025: the card's title, for the «Hoy» page. */
+@Composable
+internal fun weeklyCardTitle(index: Int): String =
+    stringResource(SCAM_CARDS[Math.floorMod(index, SCAM_CARDS.size)].first)
+
 @Composable
 internal fun thisWeeksCard(): Int = remember { WeeklyCard.index(LocalDate.now(), SCAM_CARDS.size) }

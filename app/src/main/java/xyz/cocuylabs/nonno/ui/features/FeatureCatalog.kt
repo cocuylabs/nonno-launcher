@@ -168,6 +168,8 @@ internal object FeatureCatalog {
     const val STORAGE_BUTTON = "storage_button"
     const val TORCH_BUTTON = "torch_button"
     const val MAGNIFIER_BUTTON = "magnifier_button"
+    const val TODAY_BUTTON = "today_button"
+    const val NEWS_BUTTON = "news_button"
     const val PHONE_APP = "phone_app"
     const val ALWAYS_RING = "always_ring"
     const val QUIET_LOG = "quiet_log"
@@ -559,6 +561,30 @@ internal object FeatureCatalog {
                 places = listOf(HomePlace.Tile(HomeTiles.MAGNIFIER)),
                 afterTrial = AfterTrial.FREE,
                 docName = "Botón Lupa",
+                defaultNote = "Oculto",
+            ),
+            Feature(
+                TODAY_BUTTON,
+                SettingsPage.TOOLS,
+                66,
+                FeatureControl.Switch(defaultOn = false, preview = { ToolTilePreview(HomeTiles.TODAY, it) }),
+                title = R.string.today_button_title,
+                explanation = R.string.today_button_body,
+                places = listOf(HomePlace.Tile(HomeTiles.TODAY)),
+                afterTrial = AfterTrial.FREE,
+                docName = "Página Hoy (en el Clásico, la primera página; en el Básico, un botón)",
+                defaultNote = "Oculta",
+            ),
+            Feature(
+                NEWS_BUTTON,
+                SettingsPage.TOOLS,
+                67,
+                FeatureControl.Switch(defaultOn = false, preview = { ToolTilePreview(HomeTiles.NEWS, it) }),
+                title = R.string.news_button_title,
+                explanation = R.string.news_button_body,
+                places = listOf(HomePlace.Tile(HomeTiles.NEWS)),
+                afterTrial = AfterTrial.FREE,
+                docName = "Botón Noticias",
                 defaultNote = "Oculto",
             ),
             Feature(

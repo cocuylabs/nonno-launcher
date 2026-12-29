@@ -56,6 +56,19 @@ internal object MedicineSchedule {
                 !now.isBefore(start) && now.isBefore(start.plusMinutes(SHOWN_MINUTES)) && dose.key !in taken
             }.sortedBy { at(it.date, it.minute, now.zone) }
 
+    /**
+     * Plan 025, the «Hoy» page: the next dose of today not marked taken, counting one still shown (due less than an
+     * hour ago). Null when today has nothing left.
+     */
+    fun laterToday(
+        medicines: List<Medicine>,
+        now: ZonedDateTime,
+        taken: Set<String>,
+    ): Dose? =
+        doses(medicines, now.toLocalDate())
+            .filter { it.key !in taken && now.isBefore(at(it.date, it.minute, now.zone).plusMinutes(SHOWN_MINUTES)) }
+            .minByOrNull { at(it.date, it.minute, now.zone) }
+
     /** The next time any reminder starts, strictly after [now], for the one alarm Nonno keeps. */
     fun next(
         medicines: List<Medicine>,

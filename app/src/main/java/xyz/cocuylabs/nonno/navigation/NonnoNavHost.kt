@@ -89,18 +89,24 @@ import xyz.cocuylabs.nonno.home.HomeTilesScreen
 import xyz.cocuylabs.nonno.home.HomeViewModel
 import xyz.cocuylabs.nonno.home.PhotoScreen
 import xyz.cocuylabs.nonno.home.PhotosEditScreen
+import xyz.cocuylabs.nonno.home.TodayActions
+import xyz.cocuylabs.nonno.home.TodayContent
+import xyz.cocuylabs.nonno.home.TodayScreen
 import xyz.cocuylabs.nonno.home.accessNotice
 import xyz.cocuylabs.nonno.home.dangerAppNotice
 import xyz.cocuylabs.nonno.home.riskyCallNotice
 import xyz.cocuylabs.nonno.medicine.MedicineAddScreen
+import xyz.cocuylabs.nonno.medicine.MedicineSchedule
 import xyz.cocuylabs.nonno.medicine.MedicinesScreen
 import xyz.cocuylabs.nonno.medicine.medicineNotice
+import xyz.cocuylabs.nonno.medicine.medicineTime
 import xyz.cocuylabs.nonno.medicine.rememberMinute
 import xyz.cocuylabs.nonno.remote.ChangeSendScreen
 import xyz.cocuylabs.nonno.scam.ScamCardScreen
 import xyz.cocuylabs.nonno.scam.ScamCheckScreen
 import xyz.cocuylabs.nonno.scam.thisWeeksCard
 import xyz.cocuylabs.nonno.scam.weeklyCardNotice
+import xyz.cocuylabs.nonno.scam.weeklyCardTitle
 import xyz.cocuylabs.nonno.setup.SetupScreen
 
 @Serializable
@@ -161,6 +167,10 @@ data object SosKey : NavKey
 
 @Serializable
 data object PhotoKey : NavKey
+
+/** Plan 025: the basic home's «Hoy» button opens the page as a screen. */
+@Serializable
+data object TodayKey : NavKey
 
 @Serializable
 data object SetupKey : NavKey
@@ -347,6 +357,7 @@ fun NonnoNavHost(container: AppContainer) {
                     val medicines by container.medicines.medicines.collectAsState()
                     val taken by container.medicines.taken.collectAsState()
                     val minute = rememberMinute()
+                    val todayActions = rememberToday(container, onOpen = { backStack.add(it) })
                     val resources = LocalResources.current
                     val checkIn by container.checkIn.state.collectAsState()
                     val dayPart by container.familySettings.dayPart.collectAsState()
@@ -386,6 +397,7 @@ fun NonnoNavHost(container: AppContainer) {
                             classicLayout = layout,
                             classicDragLocked = classicDragLocked,
                             cleanLook = cleanLook,
+                            today = todayActions,
                             noticeToggles = phoneNotices,
                             photoPlace = photoPlace,
                             onOpenPhoto = { backStack.add(PhotoKey) },
@@ -781,6 +793,14 @@ fun NonnoNavHost(container: AppContainer) {
                         },
                     )
                 }
+                entry<TodayKey> {
+                    val today = rememberToday(container, onOpen = { backStack.add(it) })
+                    if (today == null) {
+                        LaunchedEffect(Unit) { backStack.removeLastOrNull() }
+                    } else {
+                        TodayScreen(today, onBack = { backStack.removeLastOrNull() })
+                    }
+                }
                 entry<PhotoKey> {
                     PhotoScreen(container.homeBackground, onBack = { backStack.removeLastOrNull() })
                 }
@@ -963,6 +983,46 @@ fun NonnoNavHost(container: AppContainer) {
                     }
                 }
             },
+    )
+}
+
+/**
+ * Plan 025: «Hoy» and «Noticias», for the home and for the basic home's «Hoy» screen. Null when the helper shows
+ * neither. [onOpen] adds a screen: the news app after the browser warning, the photos, the card, «Hoy» itself.
+ */
+@Composable
+private fun rememberToday(
+    container: AppContainer,
+    onOpen: (NavKey) -> Unit,
+): TodayActions? {
+    val storedTiles by container.familySettings.homeTiles.collectAsState()
+    val todayShown = HomeTiles.isShown(storedTiles, HomeTiles.TODAY)
+    val newsShown = HomeTiles.isShown(storedTiles, HomeTiles.NEWS)
+    if (!todayShown && !newsShown) return null
+    val watch by container.quarantineStore.watch.collectAsState()
+    val background by container.homeBackground.photo.collectAsState()
+    val weeklyCard by container.familySettings.weeklyCard.collectAsState()
+    val medicines by container.medicines.medicines.collectAsState()
+    val taken by container.medicines.taken.collectAsState()
+    val minute = rememberMinute()
+    val newsPackage = remember(watch.pending) { container.appDirectory.newsPackage(watch.pending) }
+    val newsLabel = remember(newsPackage) { newsPackage?.let { container.appDirectory.describe(it)?.label } }
+    val nextDose = MedicineSchedule.laterToday(medicines, minute, taken)
+    val weekIndex = thisWeeksCard()
+    val content =
+        TodayContent(
+            newsApp = newsLabel,
+            dose = nextDose?.let { it.medicine.name to medicineTime(it.minute) },
+            photo = background,
+            weeklyCard = if (weeklyCard) weeklyCardTitle(weekIndex) else null,
+        )
+    return TodayActions(
+        content = content,
+        page = todayShown,
+        onNews = { newsPackage?.let { onOpen(CarefulKey(CarefulApp.BROWSER.name, it)) } },
+        onPhoto = { onOpen(PhotoKey) },
+        onWeeklyCard = { onOpen(ScamCardKey(weekIndex)) },
+        onOpen = { onOpen(TodayKey) },
     )
 }
 

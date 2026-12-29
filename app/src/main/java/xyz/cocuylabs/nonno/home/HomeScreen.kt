@@ -137,6 +137,7 @@ internal fun HomeScreen(
     classicLayout: StoredHomeTiles = StoredHomeTiles(),
     classicDragLocked: Boolean = false,
     cleanLook: Boolean = false,
+    today: TodayActions? = null,
     fixedLayout: FixedLayout = FixedLayout.LINE_4,
     pageLayout: Int = PageColumns.FOUR.count,
     onClassicDrop: (String, ClassicDrop) -> Unit = { _, _ -> },
@@ -166,7 +167,11 @@ internal fun HomeScreen(
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
-    CompositionLocalProvider(LocalDayPart provides dayPart, LocalCleanLook provides (classic && cleanLook)) {
+    CompositionLocalProvider(
+        LocalDayPart provides dayPart,
+        LocalCleanLook provides (classic && cleanLook),
+        LocalToday provides today,
+    ) {
         Box(modifier = modifier.fillMaxSize()) {
             HomeBackdrop(behind)
             if (classic) {
@@ -592,6 +597,8 @@ private fun ClassicColumn(
     val pages =
         layout.pages.map { page ->
             page.mapNotNull { id ->
+                // Plan 025: on the classic, «Hoy» is the first page (ClassicBoard), never an icon.
+                if (id == HomeTiles.TODAY) return@mapNotNull null
                 val tile = HomeTiles.toTile(id) ?: return@mapNotNull null
                 gridCell(
                     tile,
@@ -612,6 +619,7 @@ private fun ClassicColumn(
         }
     val pinned =
         layout.pinned.mapNotNull { id ->
+            if (id == HomeTiles.TODAY) return@mapNotNull null
             val tile = HomeTiles.toTile(id) ?: return@mapNotNull null
             gridCell(
                 tile,
@@ -796,6 +804,29 @@ private fun gridCell(
                 stringResource(if (on) R.string.tile_torch_on else R.string.tile_torch),
                 { Torch.toggle(context) },
                 TileMark.Drawn(R.drawable.ic_tile_torch),
+                TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.Today -> {
+            val today = LocalToday.current?.takeIf { it.page } ?: return null
+            HomeCell(
+                HomeTiles.TODAY,
+                stringResource(R.string.today_title),
+                today.onOpen,
+                TileMark.Drawn(R.drawable.ic_tile_today),
+                TileTone.NORMAL,
+            )
+        }
+
+        HomeTile.News -> {
+            val today = LocalToday.current ?: return null
+            if (today.content.newsApp == null) return null
+            HomeCell(
+                HomeTiles.NEWS,
+                stringResource(R.string.tile_news),
+                today.onNews,
+                TileMark.Drawn(R.drawable.ic_tile_news),
                 TileTone.NORMAL,
             )
         }
@@ -1271,6 +1302,14 @@ internal fun ToolTileSample(
 
                     HomeTiles.MAGNIFIER -> {
                         Triple(R.string.tile_magnifier, R.drawable.ic_tile_magnifier, TileTone.NORMAL)
+                    }
+
+                    HomeTiles.TODAY -> {
+                        Triple(R.string.today_title, R.drawable.ic_tile_today, TileTone.NORMAL)
+                    }
+
+                    HomeTiles.NEWS -> {
+                        Triple(R.string.tile_news, R.drawable.ic_tile_news, TileTone.NORMAL)
                     }
 
                     HomeTiles.FAVORITES -> {

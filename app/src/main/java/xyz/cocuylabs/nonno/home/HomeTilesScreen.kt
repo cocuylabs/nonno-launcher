@@ -467,6 +467,8 @@ private fun tileLabel(
             HomeTiles.SCAM_CHECK -> R.string.tile_scam_check
             HomeTiles.TORCH -> R.string.tile_torch
             HomeTiles.MAGNIFIER -> R.string.tile_magnifier
+            HomeTiles.TODAY -> R.string.today_title
+            HomeTiles.NEWS -> R.string.tile_news
             else -> null
         }
     if (builtin != null) return stringResource(builtin)

@@ -48,6 +48,7 @@ import xyz.cocuylabs.nonno.ui.CallFit
 import xyz.cocuylabs.nonno.ui.CallPerson
 import xyz.cocuylabs.nonno.ui.DangerNote
 import xyz.cocuylabs.nonno.ui.DisclaimerNote
+import xyz.cocuylabs.nonno.ui.FitByPriority
 import xyz.cocuylabs.nonno.ui.HoldCallButton
 import xyz.cocuylabs.nonno.ui.InfoNote
 import xyz.cocuylabs.nonno.ui.Note
@@ -118,44 +119,8 @@ private fun CallFrame(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        FitByPriority(Modifier.weight(1f).fillMaxWidth(), content)
+        FitByPriority(Modifier.weight(1f).fillMaxWidth(), most = CallFit.MOST, content = content)
         Column(verticalArrangement = Arrangement.spacedBy(Space.lg), content = bottom)
-    }
-}
-
-/**
- * The middle of the call screen, measured whole and then with less ([CallFit]) until it fits, and shown centered at
- * the first that does. Only when even the least does not fit does it scroll, from the top, instead of being cut.
- */
-@Composable
-private fun FitByPriority(
-    modifier: Modifier,
-    content: @Composable ColumnScope.(drop: Int) -> Unit,
-) {
-    SubcomposeLayout(modifier) { constraints ->
-        val loose = constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)
-        var drop = 0
-        while (drop < CallFit.MOST) {
-            val height =
-                subcompose("probe$drop") {
-                    Column(verticalArrangement = Arrangement.spacedBy(Space.lg)) { content(drop) }
-                }.sumOf { it.measure(loose).height }
-            if (height <= constraints.maxHeight) break
-            drop++
-        }
-        val shown = drop
-        val placeable =
-            subcompose("shown") {
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState())
-                            .heightIn(min = constraints.maxHeight.toDp()),
-                    verticalArrangement = Arrangement.spacedBy(Space.lg, Alignment.CenterVertically),
-                ) { content(shown) }
-            }.first().measure(constraints.copy(minHeight = 0))
-        layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
     }
 }
 

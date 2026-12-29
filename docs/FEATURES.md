@@ -69,6 +69,8 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | Herramientas | 50 | ¿Esto es una estafa? | Pantalla o lista | Botón `scam_check` | Siempre en Ayuda; el botón empieza oculto |
 | Herramientas | 60 | Botón Linterna | Interruptor, con «Así se ve» | Botón `torch` | Oculto |
 | Herramientas | 65 | Botón Lupa | Interruptor, con «Así se ve» | Botón `magnifier` | Oculto |
+| Herramientas | 66 | Página Hoy (en el Clásico, la primera página; en el Básico, un botón) | Interruptor, con «Así se ve» | Botón `today` | Oculta |
+| Herramientas | 67 | Botón Noticias | Interruptor, con «Así se ve» | Botón `news` | Oculto |
 | Herramientas | 70 | Medicamentos | Pantalla o lista | Dynamic Header `MEDICINE` | Sin recordatorios |
 | Herramientas | 80 | Aviso diario «estoy bien» | No, A las 9, A las 12, A las 18, A las 20, con «Así se ve» | Dynamic Header `CHECK_IN` | No |
 | Herramientas | 90 | Resumen semanal | Interruptor, con «Así se ve» | — | Apagado; usa el lugar del aviso diario |

@@ -983,4 +983,14 @@
     <string name="clean_look_title">Aspecto limpio</string>
     <string name="clean_look_body">Íconos y nombres de tamaño normal, sin bandeja detrás de los fijos, como un inicio común. Para quien lee bien. Lo que protege no cambia.</string>
     <string name="example_clean_look">Si activas esto, los íconos quedan un poco más chicos y caben más en cada pantalla.</string>
+    <string name="today_news">Noticias</string>
+    <string name="today_news_opens">Abre %1$s</string>
+    <string name="today_news_none">Pídele a tu familiar una app de noticias</string>
+    <string name="today_dose_at">Hoy a las %1$s</string>
+    <string name="today_photos">Fotos de la familia</string>
+    <string name="tile_news">Noticias</string>
+    <string name="today_button_title">Página «Hoy»</string>
+    <string name="today_button_body">En el inicio clásico, una página a la izquierda de la primera: noticias, las fotos de la familia, la tarjeta de la semana y el remedio del día. En el básico, un botón «Hoy». Sin internet: Nonno muestra lo que ya tiene.</string>
+    <string name="news_button_title">Botón «Noticias»</string>
+    <string name="news_button_body">Abre Brave si está en el teléfono y permitido (bloquea anuncios, por donde entran las estafas de un feed), o si no el navegador del teléfono. Antes sale el aviso del navegador.</string>
 </resources>

@@ -27,6 +27,30 @@ class MedicineScheduleTest {
     }
 
     @Test
+    fun theHoyPageShowsTheNextDoseOfToday() {
+        // Morning: the 8:00 one; while it is still shown (until 9:00), still it; then the 20:00 one; after, nothing.
+        assertEquals(
+            8 * 60,
+            MedicineSchedule.laterToday(listOf(pressure), time("2026-12-24", 7, 0), emptySet())?.minute,
+        )
+        assertEquals(
+            8 * 60,
+            MedicineSchedule.laterToday(listOf(pressure), time("2026-12-24", 8, 40), emptySet())?.minute,
+        )
+        assertEquals(
+            20 * 60,
+            MedicineSchedule.laterToday(listOf(pressure), time("2026-12-24", 9, 0), emptySet())?.minute,
+        )
+        assertNull(MedicineSchedule.laterToday(listOf(pressure), time("2026-12-24", 21, 0), emptySet()))
+        // Marked taken, the next one shows.
+        val morning = checkNotNull(MedicineSchedule.laterToday(listOf(pressure), time("2026-12-24", 8, 5), emptySet()))
+        assertEquals(
+            20 * 60,
+            MedicineSchedule.laterToday(listOf(pressure), time("2026-12-24", 8, 10), setOf(morning.key))?.minute,
+        )
+    }
+
+    @Test
     fun takenDosesDoNotShow() {
         val dose = MedicineSchedule.due(listOf(pressure), time("2026-12-24", 8, 5), emptySet()).single()
         assertEquals(emptyList(), MedicineSchedule.due(listOf(pressure), time("2026-12-24", 8, 10), setOf(dose.key)))

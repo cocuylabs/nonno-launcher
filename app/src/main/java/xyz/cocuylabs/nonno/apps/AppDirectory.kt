@@ -57,6 +57,16 @@ internal class AppDirectory(
             resolvedPackage(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)),
         )
 
+    /**
+     * Plan 025, what «Noticias» opens: Brave when it is here and not waiting for the helper, else the phone's own
+     * browser. Null when neither can open. A picker for the helper can come later.
+     */
+    fun newsPackage(pending: Set<String>): String? {
+        val installed = launchablePackages() ?: return null
+        return listOfNotNull(BRAVE_PACKAGE.takeIf { it in installed }, resolvedBrowserPackage())
+            .firstOrNull { it !in pending }
+    }
+
     fun carefulKind(packageName: String): CarefulApp? =
         when {
             packageName == PLAY_STORE_PACKAGE || packageName == "com.google.android.feedback" -> CarefulApp.PLAY_STORE
