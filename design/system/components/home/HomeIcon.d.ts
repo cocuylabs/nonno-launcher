@@ -17,6 +17,8 @@ export interface HomeIconProps {
   badge?: number;
   /** The same in words, added to the spoken name: «2 llamadas perdidas». */
   badgeLabel?: string;
+  /** Plan 025, «Aspecto limpio»: mark 52, name 18. */
+  clean?: boolean;
   onClick?: () => void;
   onPointerDown?: (e: React.PointerEvent) => void;
 }

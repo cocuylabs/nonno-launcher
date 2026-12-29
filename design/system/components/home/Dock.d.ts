@@ -5,5 +5,7 @@ export interface DockProps {
   columns?: 2 | 3 | 4;
   dragging?: boolean;
   onPhoto?: boolean;
+  /** Plan 025, «Aspecto limpio»: no tray. */
+  clean?: boolean;
 }
 export declare function Dock(props: DockProps): JSX.Element;

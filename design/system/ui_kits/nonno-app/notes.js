@@ -4,7 +4,7 @@ window.NONNO_NOTES = {
 'S-HOME-BASIC': {
   title: 'Inicio básico', who: 'Persona', shell: 'SH-HOME-BASIC',
   main: 'Abrir una app o una acción con un toque.',
-  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['internet', 'Sin internet'], ['protection', 'Sin filtro'], ['danger', 'App peligrosa'], ['risky', 'Después de una llamada'], ['access', 'Acceso especial'], ['storage', 'Casi lleno'], ['badges', 'Insignias'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
+  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['internet', 'Sin internet'], ['protection', 'Sin filtro'], ['danger', 'App peligrosa'], ['risky', 'Después de una llamada'], ['access', 'Acceso especial'], ['storage', 'Casi lleno'], ['badges', 'Insignias'], ['today', 'Hoy y Noticias'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
   pieces: [
     ['C-BACKDROP', 'queda', 'Crema, oscuro o foto local. Con foto, los botones ya son opacos: solo el reloj necesita pastilla.'],
     ['C-HEADER (Dynamic Header)', 'nueva', 'Arriba, de un solo alto: el reloj, o un aviso en su lugar. Con un aviso, la hora queda en una línea corta («10:42 · Jueves», arriba o al lado; JC elige) y el aviso muestra su frase y su botón. El reloj se acomoda escondido en la misma celda, así el Dynamic Header tiene siempre su alto y la grilla no se mueve. Solo con texto muy grande un aviso más alto que el reloj la hace crecer; nunca se corta el texto. Reemplaza a la banda del inicio.'],
@@ -24,10 +24,12 @@ window.NONNO_NOTES = {
 'S-HOME-CLASSIC': {
   title: 'Inicio clásico', who: 'Persona, y quien ordena los íconos', shell: 'SH-HOME-CLASSIC',
   main: 'Abrir una app con un toque. Mover íconos es del familiar.',
-  variants: [['rest', 'Quieto'], ['badges', 'Insignias'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['drag', 'Arrastrando'], ['hint', 'Primera vez sin bloqueo'], ['menu', 'Menú de páginas'], ['photo', 'Con foto'], ['empty', 'Página vacía']],
+  variants: [['rest', 'Quieto'], ['today', 'Página Hoy'], ['clean', 'Aspecto limpio'], ['clean-photo', 'Limpio con foto'], ['badges', 'Insignias'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['drag', 'Arrastrando'], ['hint', 'Primera vez sin bloqueo'], ['menu', 'Menú de páginas'], ['photo', 'Con foto'], ['empty', 'Página vacía']],
   pieces: [
     ['C-BACKDROP + C-HEADER', 'cambia', 'El Dynamic Header en tamaño medio (reloj de 56). Un aviso ocupa su lugar y la página no se achica: antes, un aviso bajo el reloj empujaba los últimos íconos (también Ayuda) fuera de la vista, y solo se veían desplazando (encontrado en un Xiaomi, 2026-12-28).'],
     ['C-ICON', 'queda', 'Marca de 64, nombre de 20 en hasta dos líneas, sin puntos suspensivos.'],
+    ['Página Hoy', 'nueva', 'Plan 025: la primera página a la izquierda, a un deslizar a la derecha o un toque en su punto, que lleva un sol en vez del punto. Primero «Noticias», que abre la app que eligió el familiar (Brave sugerido) después del aviso del navegador; luego el remedio del día, si hay, las fotos de la familia y la tarjeta de la semana. Cabe sin desplazar: si no alcanza, sale primero la tarjeta (también está en el Dynamic Header y en Ayuda) y después las fotos; «Noticias» y el remedio nunca salen. Sin internet: Nonno no muestra titulares. El Dynamic Header sigue arriba con sus avisos. Apagada de fábrica (JC, 2026-12-29).'],
+    ['Aspecto limpio', 'nueva', 'Plan 025, una opción del clásico: marcas de 52, nombres de 18, la bandeja de las fijas sin fondo. Lo que protege no cambia y los blancos de toque siguen en 56. Para quien se maneja bien y quiere un inicio que se vea como uno normal (JC, 2026-12-29).'],
     ['C-DOTS', 'queda', 'Encima de la zona fija. El activo más ancho. Cada punto es un blanco de 56.'],
     ['C-DOCK', 'cambia', 'Bandeja visible en reposo (tono contenedor, radio 24). Así no se confunde con la última fila. Al arrastrar, borde discontinuo; sin título.'],
     ['C-SLOT', 'queda', 'Discontinuo, del alto de la celda. Se tiñe cuando el dedo está encima.'],
@@ -37,7 +39,7 @@ window.NONNO_NOTES = {
     ['C-BADGE', 'nueva', 'Un número rojo en la esquina de un botón, nunca un punto suelto: un punto no le dice nada a quien no conoce la convención. Solo lo que Nonno sabe por sí mismo: en Teléfono, las llamadas que se perdieron con Nonno como app de teléfono (se va al abrir Teléfono, que arriba dice «Te llamaron»); en Ayuda, las cosas que esperan al familiar (una app nueva por aprobar, la pantalla de llamada que no se abrió sola, los permisos de MIUI). La de Ayuda se va cuando se resuelven, no al mirarlas. TalkBack lee «Teléfono, 2 llamadas perdidas». No reemplaza un aviso del Dynamic Header ni se suma a él (idea de JC, 2026-12-29).'],
   ],
   rules: ['El dedo es el punto donde cae el ícono.', 'La zona fija no se va al desplazar.', 'Al borde horizontal se cambia de página.', 'TalkBack: fijar, quitar, anterior, siguiente.', 'Bloqueo encendido: no se arrastra ni abre el menú; un toque abre.', 'Los nombres no se cortan.'],
-  flags: [],
+  flags: ['El aspecto limpio pone los nombres de los íconos en 18, debajo de los 20 mínimos para el texto de la regla 5 de producto. Es una opción del familiar, apagada; ¿18 o se queda en 20? Por confirmar.'],
 },
 'S-EDU': {
   title: 'Aviso antes de una app cuidadosa', who: 'Persona, cada vez', shell: 'SH-FORM',

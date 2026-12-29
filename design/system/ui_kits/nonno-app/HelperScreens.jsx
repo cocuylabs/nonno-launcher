@@ -89,6 +89,8 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
     </span>
   );
   const [silence, setSilence] = React.useState(false);
+  const [cleanLook, setCleanLook] = React.useState(false);
+  const [todayPage, setTodayPage] = React.useState(false);
   const [ftc, setFtc] = React.useState(true);
   const [dlv, setDlv] = React.useState('home');
   const tog = (k) => () => setV(v === k ? 'closed' : k);
@@ -105,6 +107,10 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.Choice value={mode} onChange={setMode} options={[{ value: 'basic', label: 'Básico', hint: 'Botones grandes' }, { value: 'classic', label: 'Clásico', hint: 'Íconos y páginas' }]} />
         <F.ValueRow title="Botones del inicio" value="9 botones · Ayuda visible" onClick={() => go('S-TILES')} />
         <F.SwitchRow title="Bloquear íconos del clásico" help="Encendido, los íconos se quedan donde están." checked={lock} onChange={setLock} />
+        {/* Plan 025: only with the classic home. */}
+        {mode === 'classic' && <F.SwitchRow title="Aspecto limpio" help="Íconos y letra de tamaño normal, sin bandeja, como un inicio común. Lo que protege no cambia." checked={cleanLook} onChange={setCleanLook} />}
+        {mode === 'classic' && <F.SwitchRow title="Página Hoy" help="Una página a la izquierda, a un deslizar a la derecha: noticias, fotos de la familia, la tarjeta de la semana y los remedios del día." checked={todayPage} onChange={setTodayPage} />}
+        <F.ValueRow title="Noticias" value="Brave · bloquea anuncios" onClick={() => say('Elige la app de noticias entre las permitidas.')} />
         <Label>Tamaño del texto</Label>
         <F.Choice value={size} onChange={setSize} options={[{ value: 'normal', label: 'Normal' }, { value: 'l', label: 'Grande' }, { value: 'xl', label: 'Más grande' }, { value: 'xxl', label: 'El más grande' }]} />
         <Label>Tema</Label>
