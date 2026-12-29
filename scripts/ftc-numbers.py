@@ -26,6 +26,8 @@ from pathlib import Path
 
 API = "https://api.ftc.gov/v0/dnc-complaints"
 PAGE = 50
+# The API also throttles per minute (HTTP 429 with most of the hourly quota left, 2026-12-29): one page a second.
+PACE_SECONDS = 1.0
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/res/raw/ftc_numbers.txt"
 
 
@@ -44,15 +46,20 @@ def get(params, key, retries=8):
     url = API + "?" + urllib.parse.urlencode(params)
     wait = 60
     for _ in range(retries):
+        time.sleep(PACE_SECONDS)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nonno-build", "X-Api-Key": key}), timeout=60) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500:
                 raise
-        except (urllib.error.URLError, TimeoutError):
-            pass
-        print(f"  waiting {wait}s (rate limit or network)", file=sys.stderr)
+            reason = f"HTTP {e.code}"
+            after = e.headers.get("Retry-After") if e.headers else None
+            if after and after.isdigit():
+                wait = max(wait, int(after))
+        except (urllib.error.URLError, TimeoutError) as e:
+            reason = type(e).__name__
+        print(f"  waiting {wait}s ({reason})", file=sys.stderr, flush=True)
         time.sleep(wait)
         wait = min(wait * 2, 3600)
     raise RuntimeError("the FTC API kept refusing")
@@ -80,6 +87,8 @@ def fetch_day(day, key, deadline):
         if len(rows) < PAGE:
             return {n: [c, sorted(s)] for n, (c, s) in counts.items()}
         offset += PAGE
+        if offset % (PAGE * 20) == 0:
+            print(f"  {day}: {offset} reports", file=sys.stderr, flush=True)
 
 
 KEY_FILE = Path.home() / ".config/nonno/ftc-api-key"
@@ -106,7 +115,7 @@ def cmd_fetch(args):
         path = cache / f"{day}.json"
         if path.exists():
             continue
-        print(f"fetching {day}", file=sys.stderr)
+        print(f"fetching {day}", file=sys.stderr, flush=True)
         result = fetch_day(day, key, deadline)
         if result is None:
             print("time budget used; the rest waits for the next run", file=sys.stderr)
@@ -150,7 +159,7 @@ def main():
     f = sub.add_parser("fetch")
     f.add_argument("--cache", default="build/ftc-cache")
     f.add_argument("--days", type=int, default=30)
-    f.add_argument("--budget-minutes", type=int, default=600)
+    f.add_argument("--budget-minutes", type=int, default=180)
     f.set_defaults(run=cmd_fetch)
     b = sub.add_parser("build")
     b.add_argument("--cache", default="build/ftc-cache")
