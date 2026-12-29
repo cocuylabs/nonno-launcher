@@ -265,6 +265,8 @@ data object WhatNonnoKey : NavKey
 data class CarefulKey(
     val app: String,
     val packageName: String? = null,
+    /** Plan 025, «Noticias»: open the browser on a new tab, where Brave keeps Brave News. */
+    val newTab: Boolean = false,
 ) : NavKey
 
 @Composable
@@ -978,7 +980,7 @@ fun NonnoNavHost(container: AppContainer) {
                             app = app,
                             failed = missing,
                             onBack = { backStack.removeLastOrNull() },
-                            onOpen = { missing = !container.appDirectory.launch(app, key.packageName) },
+                            onOpen = { missing = !container.appDirectory.launch(app, key.packageName, key.newTab) },
                         )
                     }
                 }
@@ -1019,7 +1021,7 @@ private fun rememberToday(
     return TodayActions(
         content = content,
         page = todayShown,
-        onNews = { newsPackage?.let { onOpen(CarefulKey(CarefulApp.BROWSER.name, it)) } },
+        onNews = { newsPackage?.let { onOpen(CarefulKey(CarefulApp.BROWSER.name, it, newTab = true)) } },
         onPhoto = { onOpen(PhotoKey) },
         onWeeklyCard = { onOpen(ScamCardKey(weekIndex)) },
         onOpen = { onOpen(TodayKey) },

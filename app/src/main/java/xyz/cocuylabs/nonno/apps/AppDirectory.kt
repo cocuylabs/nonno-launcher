@@ -4,6 +4,7 @@ import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.LauncherApps
 import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
@@ -108,7 +109,9 @@ internal class AppDirectory(
     fun launch(
         app: CarefulApp,
         packageName: String? = null,
+        newTab: Boolean = false,
     ): Boolean {
+        if (newTab && packageName != null && openNewTab(packageName)) return true
         val touched = packageName?.let { packageIntent(it) }
         if (touched != null) return start(touched.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         val intent =
@@ -201,9 +204,42 @@ internal class AppDirectory(
     private fun resolvedPackage(intent: Intent): String? =
         runCatching { intent.resolveActivity(context.packageManager)?.packageName }.getOrNull()
 
+    /**
+     * Plan 025: «Noticias» opens a browser on a new tab, where Brave keeps Brave News, through the browser's own
+     * «New tab» shortcut. Only the default launcher may start another app's shortcut, and Nonno is it; anything else
+     * (no such shortcut, not the launcher right now) is false and the app opens as usual.
+     */
+    private fun openNewTab(packageName: String): Boolean =
+        runCatching {
+            val launcher = context.getSystemService(LauncherApps::class.java) ?: return false
+            if (!launcher.hasShortcutHostPermission()) return false
+            val query =
+                LauncherApps
+                    .ShortcutQuery()
+                    .setPackage(packageName)
+                    .setQueryFlags(
+                        LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC,
+                    )
+            val shortcut =
+                launcher.getShortcuts(query, Process.myUserHandle())?.firstOrNull { info ->
+                    info.id.contains(NEW_TAB, ignoreCase = true) &&
+                        !info.id.contains(PRIVATE, ignoreCase = true) &&
+                        !info.id.contains(INCOGNITO, ignoreCase = true)
+                } ?: return false
+            launcher.startShortcut(shortcut, null, null)
+            true
+        }.getOrDefault(false)
+
     private fun start(intent: Intent): Boolean =
         runCatching {
             context.startActivity(intent)
             true
         }.getOrDefault(false)
+
+    private companion object {
+        // Chromium browsers call it «new-tab-shortcut» (Brave, Chrome); its private twin is left alone.
+        const val NEW_TAB = "new-tab"
+        const val PRIVATE = "private"
+        const val INCOGNITO = "incognito"
+    }
 }
