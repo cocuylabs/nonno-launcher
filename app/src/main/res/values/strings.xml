@@ -981,4 +981,9 @@
     <string name="today_button_body">On the classic home, a page to the left of the first one: news, the family photos, the card of the week and today\'s medicine. On the basic home, a «Today» button. With no internet: Nonno shows what it already has.</string>
     <string name="news_button_title">«News» button</string>
     <string name="news_button_body">Opens Brave when it is on the phone and allowed (it blocks ads, where feed scams come in), or else the phone\'s browser. The browser warning shows first.</string>
+    <string name="apps_allowed_title">%1$s is allowed</string>
+    <string name="apps_allowed_body">It is on the home screen now.</string>
+    <string name="apps_allowed_more">Other new apps are still waiting. Look at them one by one.</string>
+    <string name="apps_allowed_next">See the other apps</string>
+    <string name="apps_allowed_done">Done</string>
 </resources>

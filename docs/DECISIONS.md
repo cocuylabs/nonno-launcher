@@ -1229,3 +1229,8 @@ JC: «hazlos todos, configurables de cuál se muestra».
 - **Decisión:** arriba en Ajustes → Apps, «Instalar una app» abre Google Play directo, sin el aviso de la persona. Al volver a Nonno, la app recién instalada abre su ficha sola, con «Usarla para Noticias» si es un navegador o de noticias.
 - **El PIN se pide igual (JC):** la regla 9 no cambia. La ficha llega con el campo listo; una ventana sin PIN es lo que aprovecharía quien guía a la persona por teléfono.
 - **Razón (JC):** instalar Brave no fue intuitivo: Play escondido entre las apps cuidadosas, un aviso pensado para la persona y la aprobación en otro lugar.
+
+## 2026-12-29 — Después de permitir una app, una confirmación
+
+- **Corregido:** al permitir una app nueva, la ficha de la siguiente en espera aparecía en el mismo lugar, con el mismo botón. Sin ninguna señal de que la primera había quedado permitida, JC volvió a tocar y permitió otra app sin querer (en su Xiaomi). Ahora sale «Brave quedó permitida», «Ya está en el inicio» y «Listo» abajo, donde estaba «Permitir»; las otras apps en espera, con un botón aparte. El PIN seguía pidiéndose para cada app.
+

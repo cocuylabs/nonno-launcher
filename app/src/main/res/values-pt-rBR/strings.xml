@@ -993,4 +993,9 @@
     <string name="today_button_body">Na tela inicial clássica, uma página à esquerda da primeira: notícias, as fotos da família, o cartão da semana e o remédio do dia. Na básica, um botão «Hoje». Sem internet: o Nonno mostra o que já tem.</string>
     <string name="news_button_title">Botão «Notícias»</string>
     <string name="news_button_body">Abre o Brave se ele estiver no telefone e permitido (bloqueia anúncios, por onde entram os golpes de um feed), ou senão o navegador do telefone. Antes aparece o aviso do navegador.</string>
+    <string name="apps_allowed_title">%1$s foi permitido</string>
+    <string name="apps_allowed_body">Já está na tela inicial.</string>
+    <string name="apps_allowed_more">Outros apps novos ainda esperam. Veja um por um.</string>
+    <string name="apps_allowed_next">Ver os outros apps</string>
+    <string name="apps_allowed_done">Pronto</string>
 </resources>

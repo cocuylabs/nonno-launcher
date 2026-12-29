@@ -61,8 +61,24 @@ internal fun NewAppsScreen(
         if (pending.isEmpty()) NewAppNotifier.cancel(context)
     }
     var selected by remember { mutableStateOf<String?>(null) }
+    var allowed by remember { mutableStateOf<String?>(null) }
+    // After «Permitir», a confirmation, never the next app's card in the same place: on a Xiaomi a second tap on
+    // what looked like the same screen allowed another app (JC, 2026-12-29).
+    allowed?.let { label ->
+        AllowedConfirmation(
+            label = label,
+            more = pending.isNotEmpty(),
+            onMore = {
+                allowed = null
+                selected = null
+            },
+            onDone = onBack,
+            modifier = modifier,
+        )
+        return
+    }
     val current = selected?.takeIf { it in pending } ?: pending.singleOrNull()
-    if (current == null && pending.size > 1) {
+    if (current == null && pending.isNotEmpty()) {
         NonnoScreen(modifier, onBack = onBack) {
             ScreenHeader(stringResource(R.string.apps_list_title))
             Text(stringResource(R.string.apps_list_body), style = NonnoType.body)
@@ -85,6 +101,7 @@ internal fun NewAppsScreen(
         directory = directory,
         pinStore = pinStore,
         pairing = pairing,
+        onAllowed = { label -> allowed = label },
         onBack = {
             if (selected != null && pending.size > 1) selected = null else onBack()
         },
@@ -99,6 +116,7 @@ private fun NewAppDetail(
     directory: AppDirectory,
     pinStore: PinStore,
     pairing: PairingStore,
+    onAllowed: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier,
 ) {
@@ -159,6 +177,7 @@ private fun NewAppDetail(
             store.saveGate(fresh.succeeded())
             store.approve(packageName)
             NewAppNotifier.cancel(context)
+            onAllowed(label)
         } else {
             val failed = fresh.failed(System.currentTimeMillis())
             store.saveGate(failed)
@@ -264,6 +283,29 @@ private fun NewAppDetail(
                     enabled = allowEnabled,
                 )
             }
+        }
+    }
+}
+
+/** «Brave quedó permitida»: what happened, then «Listo» where «Permitir» was, so a second tap only closes. */
+@Composable
+private fun AllowedConfirmation(
+    label: String,
+    more: Boolean,
+    onMore: () -> Unit,
+    onDone: () -> Unit,
+    modifier: Modifier,
+) {
+    NonnoForm(
+        modifier = modifier,
+        onBack = onDone,
+        bottom = { WideButton(stringResource(R.string.apps_allowed_done), onClick = onDone) },
+    ) {
+        ScreenHeader(stringResource(R.string.apps_allowed_title, label))
+        Text(stringResource(R.string.apps_allowed_body), style = NonnoType.body)
+        if (more) {
+            InfoNote(explanation = stringResource(R.string.apps_allowed_more))
+            WideButton(stringResource(R.string.apps_allowed_next), onClick = onMore, filled = false)
         }
     }
 }

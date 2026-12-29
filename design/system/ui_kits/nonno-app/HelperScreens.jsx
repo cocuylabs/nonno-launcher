@@ -240,6 +240,17 @@ function NewAppScreen({ v, setV, back, go, say }) {
       </F.Screen>
     );
   }
+  if (v === 'allowed') {
+    // After «Permitir», never the next app's card in the same place: a second tap allowed another app on a Xiaomi.
+    return (
+      <F.Screen onBack={back} footer={<F.Button onClick={back}>Listo</F.Button>}>
+        <F.ScreenHeader>Brave quedó permitida</F.ScreenHeader>
+        <F.Body>Ya está en el inicio.</F.Body>
+        <F.Note tone="info">Hay otras apps nuevas esperando. Revísalas de una en una.</F.Note>
+        <F.Button variant="secondary" onClick={() => setV('list')}>Ver las otras apps</F.Button>
+      </F.Screen>
+    );
+  }
   if (v === 'installed') {
     // Plan 026: back from «Instalar una app», the new app's card opens by itself. The PIN still asks (rule 9, JC).
     return (
