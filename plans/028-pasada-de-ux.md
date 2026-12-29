@@ -23,6 +23,7 @@ Hoy, probando en su Xiaomi, JC encontró varios problemas que ninguna prueba ni 
 - **Prender un botón con la página llena**: al agregar «Noticias» a mano en el Xiaomi, quedó décimo en una página de 9 y no se veía. Revisar que «Mostrar en el inicio» desde Herramientas siempre lo deje en una página con lugar, y que nunca quede un ícono escondido por falta de espacio.
 - **El aviso del filtro de llamadas tapa «Te están llamando»** (plan 003, pendiente): con Nonno como app de teléfono, ese aviso sobra porque la pantalla ya lo muestra.
 - **Avisos largos**: el de la pantalla de llamada bloqueada (Ajustes → Llamadas) y otros que ocupan media pantalla; acortarlos según `VOICE.md`.
+- **Las pestañas de Brave se juntan**: cada «Noticias» abre una nueva. Ver si conviene reusar la última pestaña de inicio.
 - **El aviso del navegador cada vez**: con «Noticias» abre Brave a diario; ver si la persona se cansa de leerlo y qué se puede hacer sin quitar la protección.
 
 ## Ya arreglado hoy (2026-12-29), para no repetirlo

@@ -65,3 +65,5 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre, para que la p
 - **«Noticias»** abre, después del aviso del navegador, Brave si está y no espera al familiar, si no el navegador del teléfono (`AppDirectory.newsPackage`). De paso: Brave cuenta como navegador, y el aviso abre la app que se tocó, no el navegador predeterminado (`CarefulKey.packageName`).
 - **Visto en el emulador:** los dos botones en el básico, la pantalla «Hoy», el aviso del navegador al tocar «Noticias», y en el clásico la página a un deslizar a la derecha.
 
+**Probado en el Xiaomi (2026-12-29):** «Noticias» mostró el aviso del navegador y abrió Brave en una pestaña nueva, por su acceso directo «Nueva pestaña» (`LauncherApps.startShortcut`; desde la consola Android no lo deja, solo al launcher). Dos cosas para el familiar, de Brave y no de Nonno: la primera vez Brave muestra su bienvenida y pregunta si ser el navegador predeterminado, y Brave News viene apagado; se enciende en Brave → Configuración → Nueva pestaña. Cada «Noticias» abre una pestaña nueva, así que con el tiempo se juntan pestañas: revisar en la pasada de UX (plan 028).
+
