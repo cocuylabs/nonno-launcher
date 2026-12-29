@@ -73,6 +73,7 @@ import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.AppWarning
 import xyz.cocuylabs.nonno.apps.CarefulApp
+import xyz.cocuylabs.nonno.callscreening.ReportedNumbers
 import xyz.cocuylabs.nonno.checkin.CheckInRules
 import xyz.cocuylabs.nonno.checkin.CheckInState
 import xyz.cocuylabs.nonno.home.ClassicFit
@@ -148,6 +149,7 @@ internal fun OptionsScreen(
     onCheckCode: () -> Unit,
     onRemovePairing: () -> Unit,
     onToggleSilence: () -> Unit,
+    onReportedNumbers: (Boolean) -> Unit,
     onTheme: (ThemeChoice) -> Unit,
     onPalette: (NonnoPalette) -> Unit,
     onPhoneNotices: (PhoneNoticeToggles) -> Unit,
@@ -597,6 +599,15 @@ internal fun OptionsScreen(
                                 DisclaimerNote(stringResource(R.string.notice_calls))
                                 if (state.silenceRisky && state.deliveryStart != DeliveryStart.OFF) {
                                     Text(stringResource(R.string.silence_delivery_hint), style = NonnoType.help)
+                                }
+                            }
+
+                            FeatureCatalog.REPORTED_NUMBERS -> {
+                                // Only a phone in the US: elsewhere the FTC's list says nothing about who calls.
+                                if (ReportedNumbers.appliesTo(HomeRegion.current(LocalContext.current))) {
+                                    FeatureToggle(feature, if (state.reportedNumbers) 1 else 0) {
+                                        onReportedNumbers(it == 1)
+                                    }
                                 }
                             }
 

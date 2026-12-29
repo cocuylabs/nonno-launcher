@@ -99,7 +99,11 @@ internal object CallWarningNotifier {
                 .container.familySettings.silenceRisky.value
         }.getOrDefault(false)
 
+    // A number on the FTC list says who reported it, never that it is a scam (rule 11).
     fun titleRes(risk: CallRisk): Int =
+        if (RiskReason.SUSPECT_LIST in risk.reasons) R.string.call_title_reported else levelTitleRes(risk)
+
+    private fun levelTitleRes(risk: CallRisk): Int =
         when (risk.level) {
             RiskLevel.GREEN -> R.string.call_title_green
             RiskLevel.YELLOW -> R.string.call_title_yellow
@@ -117,6 +121,7 @@ internal object CallWarningNotifier {
 
     fun messageRes(risk: CallRisk): Int =
         when {
+            RiskReason.SUSPECT_LIST in risk.reasons -> R.string.call_warning_reported
             risk.level == RiskLevel.GREEN && RiskReason.MARKED_DELIVERY in risk.reasons -> R.string.call_warning_marked
             risk.level == RiskLevel.ORANGE -> R.string.call_warning_orange
             risk.level == RiskLevel.RED -> R.string.call_warning_red

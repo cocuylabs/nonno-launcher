@@ -962,4 +962,9 @@
     <string name="phone_app_blocked_title">The call screen did not open by itself</string>
     <string name="phone_app_blocked_body">On the last call, this phone did not let Nonno open its screen; the call could still be answered from the notification. Some brands ask for a permission of their own in the app\'s settings, such as «Show on Lock screen», «Background pop-ups» or «Autostart». If it does not get fixed, go back to the system phone app.</string>
     <string name="phone_app_blocked_open">Open Nonno\'s settings</string>
+    <string name="call_title_reported">Other people reported this number</string>
+    <string name="call_warning_reported">They reported it to the FTC for unwanted calls. Never give out keys or codes.</string>
+    <string name="reported_switch">Numbers reported in the US</string>
+    <string name="reported_body">Warns when a number that other people reported to the FTC for unwanted calls is calling. It only warns: the call rings as usual, even with «Silence risky calls» on. The list comes with Nonno and is renewed with each version.</string>
+    <string name="example_reported">If a number that people in Texas and Ohio reported calls, the warning says other people reported it.</string>
 </resources>

@@ -148,6 +148,7 @@ internal object FeatureCatalog {
     const val PHOTO_PLACE = "photo_place"
     const val PHOTO_LOCK = "photo_lock_screen"
     const val SILENCE_RISKY = "silence_risky"
+    const val REPORTED_NUMBERS = "reported_numbers"
     const val SILENCED_NUMBERS = "silenced_numbers"
     const val FAVORITES = "favorites"
     const val SCAM_CHECK = "scam_check"
@@ -438,6 +439,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Silenciar llamadas con señales de riesgo",
                 defaultNote = "Apagado",
+            ),
+            Feature(
+                REPORTED_NUMBERS,
+                SettingsPage.CALLS,
+                12,
+                FeatureControl.Switch(defaultOn = true, preview = { ReportedPreview(it) }),
+                title = R.string.reported_switch,
+                explanation = R.string.reported_body,
+                example = R.string.example_reported,
+                afterTrial = AfterTrial.FREE,
+                docName = "Números reportados en EE. UU.",
+                defaultNote = "Encendido, solo en un teléfono de EE. UU. (no aparece en otro país)",
             ),
             Feature(
                 SCAM_CHECK,

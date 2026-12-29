@@ -123,6 +123,18 @@ class CallRiskScorerTest {
     }
 
     @Test
+    fun theFtcListWarnsButNeverDecidesASilence() {
+        // Reported only: orange to warn, yellow for «Silenciar riesgo», so the call still rings (JC, 2026-12-29).
+        val reported = CallSignal("+12025550147", onSuspectList = true, time = day)
+        assertEquals(RiskLevel.ORANGE, scorer.score(reported).level)
+        assertEquals(RiskLevel.YELLOW, scorer.quietLevel(reported))
+        // With a signal of its own the call stays orange to silence, as without the list.
+        val repeated = reported.copy(repeatedNumber = true)
+        assertEquals(RiskLevel.RED, scorer.score(repeated).level)
+        assertEquals(RiskLevel.ORANGE, scorer.quietLevel(repeated))
+    }
+
+    @Test
     fun markedDeliveryLowersTheScore() {
         val risk = scorer.score(CallSignal("+13055550100", markedDelivery = true, time = day))
         assertEquals(RiskLevel.GREEN, risk.level)

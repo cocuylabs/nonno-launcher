@@ -974,4 +974,9 @@
     <string name="phone_app_blocked_title">La pantalla de llamada no se abrió sola</string>
     <string name="phone_app_blocked_body">En la última llamada, este teléfono no dejó que Nonno abriera su pantalla; se pudo contestar desde la notificación. Algunas marcas piden un permiso propio en los ajustes de la app, como «Mostrar en pantalla de bloqueo», «Ventanas emergentes en segundo plano» o «Inicio automático». Si no se arregla, vuelve al teléfono del sistema.</string>
     <string name="phone_app_blocked_open">Abrir los ajustes de Nonno</string>
+    <string name="call_title_reported">Otras personas reportaron este número</string>
+    <string name="call_warning_reported">Lo reportaron a la FTC por llamadas no deseadas. Nunca des claves ni códigos.</string>
+    <string name="reported_switch">Números reportados en EE. UU.</string>
+    <string name="reported_body">Avisa cuando llama un número que otras personas reportaron a la FTC por llamadas no deseadas. Solo avisa: la llamada suena igual, también con «Silenciar riesgo» encendido. La lista viene con Nonno y se renueva con cada versión.</string>
+    <string name="example_reported">Si llama un número que reportaron personas de Texas y Ohio, el aviso dice que otras personas lo reportaron.</string>
 </resources>

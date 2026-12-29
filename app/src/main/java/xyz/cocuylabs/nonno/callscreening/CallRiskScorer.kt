@@ -10,7 +10,7 @@ import java.time.LocalTime
  *
  * A score of 1 (night only) uses the yellow warning: orange starts at 2.
  * Failed verification and the suspect list stay at least orange, even inside a delivery window.
- * The suspect list itself is not shipped in this version.
+ * The suspect list is the FTC's ([ReportedNumbers]), only on a phone in the US.
  */
 class CallRiskScorer(
     private val homeCallingCode: String?,
@@ -71,6 +71,13 @@ class CallRiskScorer(
             }
         return CallRisk(level, reasons, points, warns = true)
     }
+
+    /**
+     * The level that decides whether «Silenciar riesgo» quiets the call: the same score without the FTC list. The
+     * FTC does not verify reports and a spoofed number can be a real pharmacy's, so the list only warns (JC,
+     * 2026-12-29).
+     */
+    fun quietLevel(signal: CallSignal): RiskLevel = score(signal.copy(onSuspectList = false)).level
 
     // An unknown home country must not turn every local call orange.
     private fun isForeign(raw: String): Boolean {

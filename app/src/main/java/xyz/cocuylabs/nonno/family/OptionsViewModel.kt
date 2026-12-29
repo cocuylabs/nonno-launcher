@@ -13,6 +13,7 @@ import xyz.cocuylabs.nonno.ui.theme.TextSize
 internal data class OptionsUiState(
     val record: PairingRecord?,
     val silenceRisky: Boolean,
+    val reportedNumbers: Boolean,
     val theme: ThemeChoice,
     val homeMode: HomeMode,
     val classicDragLocked: Boolean,
@@ -104,6 +105,11 @@ internal class OptionsViewModel(
         refresh()
     }
 
+    fun setReportedNumbers(enabled: Boolean) {
+        settings.setReportedNumbers(enabled)
+        refresh()
+    }
+
     fun addBan(
         e164: String,
         span: BanSpan,
@@ -152,6 +158,7 @@ internal class OptionsViewModel(
         OptionsUiState(
             record = pairing.record(),
             silenceRisky = settings.silenceRisky.value,
+            reportedNumbers = settings.reportedNumbers.value,
             theme = settings.theme.value,
             homeMode = settings.homeMode.value,
             classicDragLocked = settings.classicDragLocked.value,

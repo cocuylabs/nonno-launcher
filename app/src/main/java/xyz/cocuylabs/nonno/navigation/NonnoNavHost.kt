@@ -1081,6 +1081,7 @@ private fun OptionsRoute(
         onCheckCode = onCheckCode,
         onRemovePairing = onRemovePairing,
         onToggleSilence = viewModel::toggleSilence,
+        onReportedNumbers = viewModel::setReportedNumbers,
         onTheme = viewModel::setTheme,
         onPalette = viewModel::setPalette,
         onPhoneNotices = viewModel::setPhoneNotices,

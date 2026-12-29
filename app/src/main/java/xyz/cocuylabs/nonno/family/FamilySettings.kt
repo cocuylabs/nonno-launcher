@@ -34,6 +34,7 @@ class FamilySettings(
     private val banPrefs = BanPrefs(context)
     private val _theme = MutableStateFlow(readTheme())
     private val _silenceRisky = MutableStateFlow(prefs.getBoolean(KEY_SILENCE, false))
+    private val _reportedNumbers = MutableStateFlow(prefs.getBoolean(KEY_REPORTED_NUMBERS, true))
     private val _bans = MutableStateFlow(banPrefs.bans())
     private val _alwaysRing = MutableStateFlow(banPrefs.whitelist().toList().sorted())
     private val _quieted = MutableStateFlow(banPrefs.log())
@@ -59,6 +60,9 @@ class FamilySettings(
 
     val theme: StateFlow<ThemeChoice> = _theme.asStateFlow()
     val silenceRisky: StateFlow<Boolean> = _silenceRisky.asStateFlow()
+
+    /** Plan 013: warn about numbers reported to the FTC. On from the factory; only a phone in the US shows it. */
+    val reportedNumbers: StateFlow<Boolean> = _reportedNumbers.asStateFlow()
     val bans: StateFlow<List<NumberBan>> = _bans.asStateFlow()
     val alwaysRing: StateFlow<List<String>> = _alwaysRing.asStateFlow()
     val quieted: StateFlow<List<SilencedCall>> = _quieted.asStateFlow()
@@ -186,6 +190,11 @@ class FamilySettings(
     fun setSilenceRisky(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_SILENCE, enabled) }
         _silenceRisky.value = enabled
+    }
+
+    fun setReportedNumbers(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_REPORTED_NUMBERS, enabled) }
+        _reportedNumbers.value = enabled
     }
 
     fun setDeliveryStart(start: DeliveryStart) {
@@ -438,6 +447,7 @@ class FamilySettings(
     companion object {
         const val PREFS = "nonno_family"
         const val KEY_SILENCE = "silence_risky"
+        private const val KEY_REPORTED_NUMBERS = "reported_numbers"
         const val KEY_NUMBERS = "silenced_numbers" // read once, then stored as number_bans
         private const val KEY_THEME = "theme"
         private const val KEY_HOME_MODE = "home_mode"

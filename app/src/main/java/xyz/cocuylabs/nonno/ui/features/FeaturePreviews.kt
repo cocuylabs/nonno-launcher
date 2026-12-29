@@ -117,6 +117,16 @@ internal fun SilencePreview(on: Boolean) {
     )
 }
 
+/** On, a call from a reported number carries its own warning; off, the same call gets the usual one. */
+@Composable
+internal fun ReportedPreview(on: Boolean) {
+    Note(
+        tone = NoteTone.WARN,
+        title = stringResource(if (on) R.string.call_title_reported else R.string.call_title_yellow),
+        body = stringResource(if (on) R.string.call_warning_reported else R.string.call_warning_yellow),
+    )
+}
+
 @Composable
 internal fun DeliveryStartPreview(index: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {

@@ -48,6 +48,7 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | Inicio y apariencia | 97 | Ignorar toques repetidos | No, Medio segundo, Un segundo, con «Así se ve» | — | No |
 | Llamadas | 5 | Nonno como app de teléfono | Pantalla o lista | — | Apagado (la activa el familiar; Android pregunta) |
 | Llamadas | 10 | Silenciar llamadas con señales de riesgo | Interruptor, con «Así se ve» | — | Apagado |
+| Llamadas | 12 | Números reportados en EE. UU. | Interruptor, con «Así se ve» | — | Encendido, solo en un teléfono de EE. UU. (no aparece en otro país) |
 | Llamadas | 15 | Aviso: te llamó un número con señales de estafa | Interruptor, con «Así se ve» | Dynamic Header `RISKY_CALL` | Encendido |
 | Llamadas | 20 | Números silenciados y rechazados | Pantalla o lista | — | Vacía |
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |

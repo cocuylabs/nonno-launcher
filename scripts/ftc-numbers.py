@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Rebuild Nonno's list of numbers reported to the FTC (plan 013), with no dependencies.
+
+Two steps, because the FTC's API gives 50 reports a page and a month is about 250,000 reports:
+
+  fetch  Download the days missing from the cache and keep, per day, only each number's report count and the
+         states it was reported from. Nothing else of a report is kept (no city, no reporter's area code).
+  build  Write app/src/main/res/raw/ftc_numbers.txt from the last DAYS cached days: the numbers reported
+         MIN_REPORTS times or more from MIN_STATES states or more.
+
+The API key comes from FTC_API_KEY (an api.data.gov key; JC's, kept as a GitHub secret). The FTC does not verify
+reports, so Nonno only warns about these numbers and never silences them (DECISIONS.md, 2026-12-29).
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+API = "https://api.ftc.gov/v0/dnc-complaints"
+PAGE = 50
+OUT = Path(__file__).resolve().parent.parent / "app/src/main/res/raw/ftc_numbers.txt"
+
+
+def nanp(raw):
+    """The 10 digits of a North American number, or None. Same rule as ReportedNumbers.key in the app."""
+    digits = "".join(c for c in str(raw or "") if c.isdigit())
+    if len(digits) == 11 and digits[0] == "1":
+        digits = digits[1:]
+    if len(digits) != 10 or digits[0] < "2" or digits[3] < "2":
+        return None
+    return digits
+
+
+def get(params, key, retries=8):
+    url = API + "?" + urllib.parse.urlencode({**params, "api_key": key})
+    wait = 60
+    for _ in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nonno-build"}), timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        print(f"  waiting {wait}s (rate limit or network)", file=sys.stderr)
+        time.sleep(wait)
+        wait = min(wait * 2, 3600)
+    raise RuntimeError("the FTC API kept refusing")
+
+
+def fetch_day(day, key, deadline):
+    counts = {}
+    offset = 0
+    while True:
+        if time.time() > deadline:
+            return None
+        # The API wants the date in double quotes; without a date it mixes in broken rows.
+        page = get({"created_date": f'"{day}"', "items_per_page": PAGE, "offset": offset}, key)
+        rows = page.get("data") or []
+        for row in rows:
+            a = row.get("attributes") or {}
+            number = nanp(a.get("company-phone-number"))
+            if number is None:
+                continue
+            entry = counts.setdefault(number, [0, set()])
+            entry[0] += 1
+            state = (a.get("consumer-state") or "").strip()
+            if state:
+                entry[1].add(state)
+        if len(rows) < PAGE:
+            return {n: [c, sorted(s)] for n, (c, s) in counts.items()}
+        offset += PAGE
+
+
+def cmd_fetch(args):
+    key = os.environ.get("FTC_API_KEY")
+    if not key:
+        sys.exit("FTC_API_KEY is not set")
+    cache = Path(args.cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    deadline = time.time() + args.budget_minutes * 60
+    today = dt.date.today()
+    # Yesterday back: the FTC posts each weekday's file by about noon Eastern.
+    for back in range(1, args.days + 1):
+        day = (today - dt.timedelta(days=back)).isoformat()
+        path = cache / f"{day}.json"
+        if path.exists():
+            continue
+        print(f"fetching {day}", file=sys.stderr)
+        result = fetch_day(day, key, deadline)
+        if result is None:
+            print("time budget used; the rest waits for the next run", file=sys.stderr)
+            return
+        path.write_text(json.dumps(result, separators=(",", ":")))
+    for old in cache.glob("*.json"):
+        if old.stem < (today - dt.timedelta(days=args.days + 7)).isoformat():
+            old.unlink()
+
+
+def cmd_build(args):
+    cache = Path(args.cache)
+    days = sorted(cache.glob("*.json"))[-args.days:]
+    if len(days) < args.min_days:
+        sys.exit(f"only {len(days)} days cached; need {args.min_days}")
+    totals = {}
+    for path in days:
+        for number, (count, states) in json.loads(path.read_text()).items():
+            entry = totals.setdefault(number, [0, set()])
+            entry[0] += count
+            entry[1].update(states)
+    keep = sorted(n for n, (c, s) in totals.items() if c >= args.min_reports and len(s) >= args.min_states)
+    first, last = days[0].stem, days[-1].stem
+    with open(args.out, "w") as f:
+        f.write(
+            f"# Numbers reported to the FTC (Do Not Call reported calls data, ftc.gov/DNCData) {args.min_reports} or more"
+            f" times from {args.min_states} or more states.\n"
+        )
+        f.write(
+            f"# Unverified reports. From {first} to {last}, {len(days)} days. Rebuilt by scripts/ftc-numbers.py."
+            " Nonno only warns.\n"
+        )
+        for n in keep:
+            f.write(n + "\n")
+    print(f"{len(keep)} numbers from {len(totals)} reported, {first} to {last}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch")
+    f.add_argument("--cache", default="build/ftc-cache")
+    f.add_argument("--days", type=int, default=30)
+    f.add_argument("--budget-minutes", type=int, default=300)
+    f.set_defaults(run=cmd_fetch)
+    b = sub.add_parser("build")
+    b.add_argument("--cache", default="build/ftc-cache")
+    b.add_argument("--days", type=int, default=30)
+    b.add_argument("--min-days", type=int, default=15)
+    b.add_argument("--min-reports", type=int, default=3)
+    b.add_argument("--min-states", type=int, default=2)
+    b.add_argument("--out", default=str(OUT))
+    b.set_defaults(run=cmd_build)
+    args = p.parse_args()
+    args.run(args)
+
+
+if __name__ == "__main__":
+    main()

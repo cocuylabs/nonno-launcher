@@ -974,4 +974,9 @@
     <string name="phone_app_blocked_title">A tela de ligação não abriu sozinha</string>
     <string name="phone_app_blocked_body">Na última ligação, este telefone não deixou o Nonno abrir a tela dele; deu para atender pela notificação. Algumas marcas pedem uma permissão própria nas configurações do app, como «Mostrar na tela de bloqueio», «Janelas pop-up em segundo plano» ou «Início automático». Se não resolver, volte para o app de telefone do sistema.</string>
     <string name="phone_app_blocked_open">Abrir as configurações do Nonno</string>
+    <string name="call_title_reported">Outras pessoas denunciaram este número</string>
+    <string name="call_warning_reported">Denunciaram à FTC por ligações indesejadas. Nunca dê senhas nem códigos.</string>
+    <string name="reported_switch">Números denunciados nos EUA</string>
+    <string name="reported_body">Avisa quando liga um número que outras pessoas denunciaram à FTC por ligações indesejadas. Só avisa: a ligação toca igual, mesmo com «Silenciar risco» ligado. A lista vem com o Nonno e é renovada a cada versão.</string>
+    <string name="example_reported">Se liga um número que pessoas do Texas e de Ohio denunciaram, o aviso diz que outras pessoas o denunciaram.</string>
 </resources>

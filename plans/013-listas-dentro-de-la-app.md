@@ -80,4 +80,12 @@ Pasa `SCOPE.md` por la regla 2.
 
 **La lista de números (JC, 2026-12-29):** solo para teléfonos de EE. UU., sin internet, rearmada cada mes por la API de la FTC (decisión del 2026-12-29 en `DECISIONS.md`). Primera lista: 6.088 números (3 reportes o más, de 2 estados o más, del 2026-11-23 al 2026-12-22).
 
-**Falta:** el diseño del interruptor y del aviso en el kit (JC lo revisa), el código (la lista en `res/raw`, la búsqueda en `CallRiskScorer`, el interruptor en el catálogo), el script de la API y la tarea mensual, con la clave que saca JC.
+**Hecho en código (2026-12-29):**
+
+- `res/raw/ftc_numbers.txt`: la lista, un número por línea y ordenada, con su fuente arriba. `ReportedNumbers` la carga una vez y busca por búsqueda binaria; un número de Norteamérica se lee igual con o sin «+1». Cualquier error es «no reportado».
+- El filtro de llamadas marca `onSuspectList` solo en un teléfono de EE. UU. con el interruptor encendido. El aviso usa el puntaje completo (naranja como mínimo) y dice «Otras personas reportaron este número»; «Silenciar riesgo» decide con `CallRiskScorer.quietLevel`, el mismo puntaje sin la lista, así una llamada que es naranja solo por la lista suena.
+- `REPORTED_NUMBERS` en el catálogo (Llamadas, encendido de fábrica, con «Así se ve»); Opciones lo dibuja solo si la región del teléfono es EE. UU.
+- `scripts/ftc-numbers.py`, sin dependencias: `fetch` baja los días que faltan y guarda por día solo el número, sus reportes y los estados; `build` arma la lista de los últimos 30 días. Probado con una página real de la API y un caché de ejemplo.
+- Pruebas: `ReportedNumbersTest` (la lectura de un número, la región, la lista y la forma del archivo que va en el APK) y `CallRiskScorerTest` (la lista avisa pero no decide un silencio).
+
+**Falta:** la tarea de GitHub (todos los días `fetch`, una vez al mes `build` y un pedido de cambio para JC), que espera el okay de JC para `actions/cache`, y la clave `FTC_API_KEY`. Probar una llamada de un número de la lista en un teléfono con la región en EE. UU.

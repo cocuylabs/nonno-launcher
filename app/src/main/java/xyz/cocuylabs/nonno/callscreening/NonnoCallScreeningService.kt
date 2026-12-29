@@ -53,21 +53,21 @@ class NonnoCallScreeningService : CallScreeningService() {
                 val log = ScreenedCallLog(this)
                 val deliveryUntil = (application as NonnoApp).container.deliveryWindows.currentUntil(now)
                 val (repeated, cluster) = if (digits.isEmpty()) false to false else log.observe(digits, now)
-                val scoredRisk =
-                    CallRiskScorer(HomeRegion.callingCode(region)).score(
-                        CallSignal(
-                            number = number,
-                            verification = callDetails.verification(),
-                            markedDelivery = digits.isNotEmpty() && log.isMarkedDelivery(digits, now),
-                            deliveryWindowActive = deliveryUntil != 0L,
-                            repeatedNumber = repeated,
-                            prefixCluster = cluster,
-                            time = LocalTime.now(),
-                        ),
+                val signal =
+                    CallSignal(
+                        number = number,
+                        verification = callDetails.verification(),
+                        markedDelivery = digits.isNotEmpty() && log.isMarkedDelivery(digits, now),
+                        deliveryWindowActive = deliveryUntil != 0L,
+                        repeatedNumber = repeated,
+                        prefixCluster = cluster,
+                        onSuspectList = reported(number, region),
+                        time = LocalTime.now(),
                     )
-                scoredRisk to deliveryUntil
+                val scorer = CallRiskScorer(HomeRegion.callingCode(region))
+                Scored(scorer.score(signal), scorer.quietLevel(signal), deliveryUntil)
             }.getOrNull()
-        val scored = risk?.first
+        val scored = risk?.risk
         val ring = QuietChoice(CallQuiet.RING)
         // CRITICAL rules 5 and 6: a corrupt pref or a failed lookup must still answer, and ring.
         val choice =
@@ -77,7 +77,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                 runCatching {
                     decide(
                         BanPrefs(this),
-                        scored.level,
+                        risk.quietLevel,
                         digits,
                         System.currentTimeMillis(),
                         emergencyRegion,
@@ -93,23 +93,23 @@ class NonnoCallScreeningService : CallScreeningService() {
             if (saved.isFailure) Log.i(TAG, "quiet log was not saved")
         }
         val shown = risk ?: return
-        Log.i(TAG, "incoming call risk=${shown.first.level} score=${shown.first.score}")
+        Log.i(TAG, "incoming call risk=${shown.risk.level} score=${shown.risk.score}")
         // The phone already rings, so this lookup does not delay the call.
         val warn =
             runCatching {
                 val contact = choice.contact ?: ContactBook.lookup(this, digits)
                 warnsAbout(
-                    risk = shown.first,
+                    risk = shown.risk,
                     savedContact = contact is ContactMatch.Named,
                     whitelisted = BanPrefs(this).whitelist().any { HelperNumbers.sameDigits(it, digits) },
                     emergency = HelperNumbers.isEmergency(digits, emergencyRegion),
                 )
-            }.getOrDefault(shown.first.warns)
+            }.getOrDefault(shown.risk.warns)
         // As the phone app, Nonno also screens calls from contacts. Only a call it warns about is remembered, so the
         // call screen and the Dynamic Header never show a saved contact as a risk.
-        if (warn) LastScreened.put(digits, shown.first, System.currentTimeMillis())
+        if (warn) LastScreened.put(digits, shown.risk, System.currentTimeMillis())
         if (warn) {
-            val warned = runCatching { CallWarningNotifier.show(this, shown.first, digits, shown.second) }
+            val warned = runCatching { CallWarningNotifier.show(this, shown.risk, digits, shown.deliveryUntil) }
             if (warned.isFailure) Log.i(TAG, "call warning was not shown")
         }
         // Plan 015: counts for the weekly summary, after the phone already rings. Never the number.
@@ -118,7 +118,7 @@ class NonnoCallScreeningService : CallScreeningService() {
                 val known = (choice.contact ?: ContactBook.lookup(this, digits)) is ContactMatch.Named
                 (application as NonnoApp).container.checkIn.countCall(
                     known,
-                    shown.first.level,
+                    shown.risk.level,
                     choice.quiet != CallQuiet.RING,
                 )
             }
@@ -176,6 +176,24 @@ class NonnoCallScreeningService : CallScreeningService() {
             )
         return QuietChoice(quiet, match)
     }
+
+    /** Plan 013: the FTC list, on a phone in the US with its switch on. Any doubt is «not reported». */
+    private fun reported(
+        number: String?,
+        region: String?,
+    ): Boolean =
+        ReportedNumbers.appliesTo(region) &&
+            runCatching {
+                (application as NonnoApp)
+                    .container.familySettings.reportedNumbers.value
+            }.getOrDefault(false) &&
+            ReportedNumbers.isReported(this, number)
+
+    private class Scored(
+        val risk: CallRisk,
+        val quietLevel: RiskLevel,
+        val deliveryUntil: Long,
+    )
 
     private fun Call.Details.verification(): CallerVerification =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
