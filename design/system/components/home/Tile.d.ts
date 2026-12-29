@@ -17,6 +17,10 @@ export interface TileProps {
   src?: string;
   /** One 20 line under the name: "Hasta las 14:30". */
   status?: React.ReactNode;
+  /** C-BADGE count on the mark; hidden at 0. */
+  badge?: number;
+  /** The same in words, added to the spoken name: «2 llamadas perdidas». */
+  badgeLabel?: string;
   onClick?: () => void;
 }
 export declare function Tile(props: TileProps): JSX.Element;

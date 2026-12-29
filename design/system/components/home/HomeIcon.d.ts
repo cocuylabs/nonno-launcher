@@ -13,6 +13,10 @@ export interface HomeIconProps {
   lifted?: boolean;
   /** The empty origin left behind while dragging. */
   ghost?: boolean;
+  /** C-BADGE count on the mark; hidden at 0. */
+  badge?: number;
+  /** The same in words, added to the spoken name: «2 llamadas perdidas». */
+  badgeLabel?: string;
   onClick?: () => void;
   onPointerDown?: (e: React.PointerEvent) => void;
 }

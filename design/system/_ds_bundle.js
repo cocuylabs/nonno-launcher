@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"NonnoLauncherDesignSystem_71753f","components":[{"name":"BackButton","sourcePath":"components/actions/BackButton.jsx"},{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"HelpDoor","sourcePath":"components/actions/HelpDoor.jsx"},{"name":"AppMark","sourcePath":"components/core/AppMark.jsx"},{"name":"Glyph","sourcePath":"components/core/Glyph.jsx"},{"name":"Chip","sourcePath":"components/feedback/Chip.jsx"},{"name":"Note","sourcePath":"components/feedback/Note.jsx"},{"name":"Sheet","sourcePath":"components/feedback/Sheet.jsx"},{"name":"Choice","sourcePath":"components/forms/Choice.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"ListRow","sourcePath":"components/forms/ListRow.jsx"},{"name":"Section","sourcePath":"components/forms/Section.jsx"},{"name":"SwitchRow","sourcePath":"components/forms/SwitchRow.jsx"},{"name":"ValueRow","sourcePath":"components/forms/ValueRow.jsx"},{"name":"Backdrop","sourcePath":"components/home/Backdrop.jsx"},{"name":"Clock","sourcePath":"components/home/Clock.jsx"},{"name":"Dock","sourcePath":"components/home/Dock.jsx"},{"name":"HomeIcon","sourcePath":"components/home/HomeIcon.jsx"},{"name":"PageDots","sourcePath":"components/home/PageDots.jsx"},{"name":"Slot","sourcePath":"components/home/Slot.jsx"},{"name":"Tile","sourcePath":"components/home/Tile.jsx"},{"name":"Code","sourcePath":"components/pin/Code.jsx"},{"name":"Keypad","sourcePath":"components/pin/Keypad.jsx"},{"name":"PinMask","sourcePath":"components/pin/PinMask.jsx"},{"name":"QrBlock","sourcePath":"components/pin/QrBlock.jsx"},{"name":"Notification","sourcePath":"components/shells/Notification.jsx"},{"name":"Screen","sourcePath":"components/shells/Screen.jsx"},{"name":"Body","sourcePath":"components/text/Body.jsx"},{"name":"Help","sourcePath":"components/text/Help.jsx"},{"name":"ScreenHeader","sourcePath":"components/text/ScreenHeader.jsx"},{"name":"FeatureToggle","sourcePath":"components/forms/FeatureToggle.jsx"},{"name":"DynamicHeader","sourcePath":"components/home/DynamicHeader.jsx"}],"sourceHashes":{"components/core/Glyph.jsx":"ad8b7988d7b8","components/actions/BackButton.jsx":"ecb525ba1b1d","components/actions/Button.jsx":"adb075c22175","components/actions/HelpDoor.jsx":"2439712158a5","components/core/AppMark.jsx":"e067490a141d","components/feedback/Chip.jsx":"8e49183c72ca","components/feedback/Note.jsx":"f799086b8ea5","components/feedback/Sheet.jsx":"baea987092b2","components/forms/Choice.jsx":"88cf971baf88","components/forms/Field.jsx":"3d8f9b209a2c","components/forms/ListRow.jsx":"fd4f327f3a5b","components/forms/Section.jsx":"629b80b37a63","components/forms/SwitchRow.jsx":"22ef5111bde9","components/forms/ValueRow.jsx":"7cc8f8bc5289","components/home/Backdrop.jsx":"7b2c2f9621e4","components/home/Clock.jsx":"2aa6409620bf","components/home/Dock.jsx":"d592ed8a48ad","components/home/HomeIcon.jsx":"3ba09154a85e","components/home/PageDots.jsx":"5afb0601cc68","components/home/Slot.jsx":"da51a1c7b3d2","components/home/Tile.jsx":"b0228bdb30a5","components/pin/Code.jsx":"562e4ebc58fc","components/pin/Keypad.jsx":"c8b5edb17d23","components/pin/PinMask.jsx":"09670265d325","components/pin/QrBlock.jsx":"d8855e49c5a3","components/shells/Notification.jsx":"66d58b57d85d","components/shells/Screen.jsx":"8b325807a16d","components/text/Body.jsx":"215ce67ea2dc","components/text/Help.jsx":"44adab8559aa","components/text/ScreenHeader.jsx":"567dc4153e0f","components/forms/FeatureToggle.jsx":"78dc92091674","components/home/DynamicHeader.jsx":"a51f786adad5","ui_kits/nonno-app/HelperScreens.jsx":"c06f5fd86743","ui_kits/nonno-app/HomeScreens.jsx":"f3386a7505de","ui_kits/nonno-app/PersonScreens.jsx":"c6828dc26344","ui_kits/nonno-app/Shell.jsx":"9bb50068739a","ui_kits/nonno-app/ds-fallback.js":"7692e95773ce","ui_kits/nonno-app/notes.js":"039fa18d034b"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"NonnoLauncherDesignSystem_71753f","components":[{"name":"BackButton","sourcePath":"components/actions/BackButton.jsx"},{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"HelpDoor","sourcePath":"components/actions/HelpDoor.jsx"},{"name":"AppMark","sourcePath":"components/core/AppMark.jsx"},{"name":"Glyph","sourcePath":"components/core/Glyph.jsx"},{"name":"Chip","sourcePath":"components/feedback/Chip.jsx"},{"name":"Note","sourcePath":"components/feedback/Note.jsx"},{"name":"Sheet","sourcePath":"components/feedback/Sheet.jsx"},{"name":"Choice","sourcePath":"components/forms/Choice.jsx"},{"name":"Field","sourcePath":"components/forms/Field.jsx"},{"name":"ListRow","sourcePath":"components/forms/ListRow.jsx"},{"name":"Section","sourcePath":"components/forms/Section.jsx"},{"name":"SwitchRow","sourcePath":"components/forms/SwitchRow.jsx"},{"name":"ValueRow","sourcePath":"components/forms/ValueRow.jsx"},{"name":"Backdrop","sourcePath":"components/home/Backdrop.jsx"},{"name":"Clock","sourcePath":"components/home/Clock.jsx"},{"name":"Dock","sourcePath":"components/home/Dock.jsx"},{"name":"HomeIcon","sourcePath":"components/home/HomeIcon.jsx"},{"name":"PageDots","sourcePath":"components/home/PageDots.jsx"},{"name":"Slot","sourcePath":"components/home/Slot.jsx"},{"name":"Tile","sourcePath":"components/home/Tile.jsx"},{"name":"Code","sourcePath":"components/pin/Code.jsx"},{"name":"Keypad","sourcePath":"components/pin/Keypad.jsx"},{"name":"PinMask","sourcePath":"components/pin/PinMask.jsx"},{"name":"QrBlock","sourcePath":"components/pin/QrBlock.jsx"},{"name":"Notification","sourcePath":"components/shells/Notification.jsx"},{"name":"Screen","sourcePath":"components/shells/Screen.jsx"},{"name":"Body","sourcePath":"components/text/Body.jsx"},{"name":"Help","sourcePath":"components/text/Help.jsx"},{"name":"ScreenHeader","sourcePath":"components/text/ScreenHeader.jsx"},{"name":"FeatureToggle","sourcePath":"components/forms/FeatureToggle.jsx"},{"name":"DynamicHeader","sourcePath":"components/home/DynamicHeader.jsx"},{"name":"Badge","sourcePath":"components/feedback/Badge.jsx"}],"sourceHashes":{"components/core/Glyph.jsx":"ad8b7988d7b8","components/actions/BackButton.jsx":"ecb525ba1b1d","components/actions/Button.jsx":"adb075c22175","components/actions/HelpDoor.jsx":"2439712158a5","components/core/AppMark.jsx":"e067490a141d","components/feedback/Chip.jsx":"8e49183c72ca","components/feedback/Note.jsx":"f799086b8ea5","components/feedback/Sheet.jsx":"baea987092b2","components/forms/Choice.jsx":"88cf971baf88","components/forms/Field.jsx":"3d8f9b209a2c","components/forms/ListRow.jsx":"fd4f327f3a5b","components/forms/Section.jsx":"629b80b37a63","components/forms/SwitchRow.jsx":"22ef5111bde9","components/forms/ValueRow.jsx":"7cc8f8bc5289","components/home/Backdrop.jsx":"7b2c2f9621e4","components/home/Clock.jsx":"2aa6409620bf","components/home/Dock.jsx":"d592ed8a48ad","components/home/HomeIcon.jsx":"c1293ba13aac","components/home/PageDots.jsx":"5afb0601cc68","components/home/Slot.jsx":"da51a1c7b3d2","components/home/Tile.jsx":"7e4c76f5f0e1","components/pin/Code.jsx":"562e4ebc58fc","components/pin/Keypad.jsx":"c8b5edb17d23","components/pin/PinMask.jsx":"09670265d325","components/pin/QrBlock.jsx":"d8855e49c5a3","components/shells/Notification.jsx":"66d58b57d85d","components/shells/Screen.jsx":"8b325807a16d","components/text/Body.jsx":"215ce67ea2dc","components/text/Help.jsx":"44adab8559aa","components/text/ScreenHeader.jsx":"567dc4153e0f","components/forms/FeatureToggle.jsx":"78dc92091674","components/home/DynamicHeader.jsx":"a51f786adad5","components/feedback/Badge.jsx":"c157a3691fcd","ui_kits/nonno-app/HelperScreens.jsx":"c06f5fd86743","ui_kits/nonno-app/HomeScreens.jsx":"36a2c938a595","ui_kits/nonno-app/PersonScreens.jsx":"c6828dc26344","ui_kits/nonno-app/Shell.jsx":"9bb50068739a","ui_kits/nonno-app/ds-fallback.js":"7692e95773ce","ui_kits/nonno-app/notes.js":"e4903a90e058"},"inlinedExternals":[],"unexposedExports":[]} */
 (() => {
 
 const __ds_ns = (window.NonnoLauncherDesignSystem_71753f = window.NonnoLauncherDesignSystem_71753f || {});
@@ -380,16 +380,17 @@ Object.assign(__ds_scope, { Dock });
 // components/home/HomeIcon.jsx
 try { (() => {
 const T = (r) => ({ fontFamily: "var(--nn-font)", fontSize: `var(--nn-${r}-size)`, lineHeight: `var(--nn-${r}-line)`, fontWeight: `var(--nn-${r}-weight)` });
-function HomeIcon({ label, glyph, letter, src, tone = "primary", size = 64, onPhoto = false, lifted = false, ghost = false, onClick, onPointerDown }) {
+function HomeIcon({ label, glyph, letter, src, tone = "primary", size = 64, onPhoto = false, lifted = false, ghost = false, badge = 0, badgeLabel, onClick, onPointerDown }) {
   return /* @__PURE__ */ React.createElement(
     "button",
     {
       type: "button",
       onClick,
       onPointerDown,
+      "aria-label": badge > 0 && badgeLabel ? label + ", " + badgeLabel : void 0,
       style: { minHeight: "var(--nn-touch)", width: "100%", padding: "4px 0", background: "transparent", border: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, cursor: "pointer", color: "var(--nn-fg)", opacity: ghost ? 0.25 : 1, transform: lifted ? "scale(1.08) translateY(-4px)" : "none", filter: lifted ? "drop-shadow(0 8px 12px rgba(20,33,61,.28))" : "none", transition: "transform var(--nn-dur) var(--nn-ease)", touchAction: "none", WebkitTapHighlightColor: "transparent" }
     },
-    /* @__PURE__ */ React.createElement(__ds_scope.AppMark, { glyph, letter: letter || label, src, size, round: true, tone: glyph && tone !== "quiet" && tone !== "plain" ? tone : void 0, outlined: !glyph || tone === "quiet" || tone === "plain" }),
+    /* @__PURE__ */ React.createElement("span", { style: { position: "relative", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(__ds_scope.AppMark, { glyph, letter: letter || label, src, size, round: true, tone: glyph && tone !== "quiet" && tone !== "plain" ? tone : void 0, outlined: !glyph || tone === "quiet" || tone === "plain" }), /* @__PURE__ */ React.createElement(__ds_scope.Badge, { count: badge, style: { position: "absolute", top: -4, right: -10 } })),
     /* @__PURE__ */ React.createElement("span", { style: { ...T("iconname"), textAlign: "center", hyphens: "none", wordBreak: "keep-all", overflowWrap: "normal", ...onPhoto ? { background: "var(--nn-bg)", borderRadius: "var(--nn-radius-label)", padding: "2px 6px" } : {} } }, label)
   );
 }
@@ -431,7 +432,8 @@ function usePress() {
   const [p, setP] = React.useState(false);
   return [p, { onPointerDown: () => setP(true), onPointerUp: () => setP(false), onPointerLeave: () => setP(false), onPointerCancel: () => setP(false) }];
 }
-function Tile({ label, tone = "primary", size = "half", glyph, letter, src, status, onClick }) {
+function Tile({ label, tone = "primary", size = "half", glyph, letter, src, status, badge = 0, badgeLabel, onClick }) {
+  const spoken = badge > 0 && badgeLabel ? label + ", " + badgeLabel : void 0;
   const [pressed, press] = usePress();
   const quiet = tone === "quiet";
   const look = {
@@ -451,10 +453,12 @@ function Tile({ label, tone = "primary", size = "half", glyph, letter, src, stat
         type: "button",
         onClick,
         ...press,
+        "aria-label": spoken,
         style: { gridColumn: "1 / -1", width: "100%", minHeight: "var(--nn-quiet-row)", borderRadius: "var(--nn-radius-row)", background: look.bg, color: look.fg, border: "2px solid " + look.edge, padding: "8px 16px", display: "flex", alignItems: "center", gap: 16, cursor: "pointer", textAlign: "left", boxShadow: pressLayer, transition: "box-shadow var(--nn-dur-fast) var(--nn-ease)", WebkitTapHighlightColor: "transparent" }
       },
       quiet ? /* @__PURE__ */ React.createElement("span", { style: { color: "var(--nn-accent)", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: glyph || "help", size: 28 })) : /* @__PURE__ */ React.createElement(__ds_scope.AppMark, { glyph, letter: letter || label, src, size: 40, round: true, tone: look.mark }),
       /* @__PURE__ */ React.createElement("span", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 } }, /* @__PURE__ */ React.createElement("span", { style: { ...T("button"), fontWeight: 600, hyphens: "none", overflowWrap: "normal", wordBreak: "keep-all" } }, label), status && /* @__PURE__ */ React.createElement("span", { style: { ...T("help"), color: "var(--nn-fg-secondary)" } }, status)),
+      /* @__PURE__ */ React.createElement(__ds_scope.Badge, { count: badge }),
       /* @__PURE__ */ React.createElement("span", { style: { color: "var(--nn-fg-secondary)", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "chevron-right", size: 24 }))
     );
   }
@@ -464,9 +468,10 @@ function Tile({ label, tone = "primary", size = "half", glyph, letter, src, stat
       type: "button",
       onClick,
       ...press,
+      "aria-label": spoken,
       style: { gridColumn: row ? "1 / -1" : void 0, minHeight: row ? 96 : "var(--nn-tile-min)", width: "100%", borderRadius: "var(--nn-radius-tile)", background: look.bg, color: look.fg, border: "2px solid " + look.edge, padding: 16, display: "flex", flexDirection: row ? "row" : "column", alignItems: "center", justifyContent: row ? "flex-start" : "center", gap: row ? 16 : 12, cursor: "pointer", textAlign: row ? "left" : "center", boxShadow: pressLayer, transition: "box-shadow var(--nn-dur-fast) var(--nn-ease)", WebkitTapHighlightColor: "transparent" }
     },
-    /* @__PURE__ */ React.createElement(__ds_scope.AppMark, { glyph, letter: letter || label, src, size: 48, round: true, tone: look.mark }),
+    /* @__PURE__ */ React.createElement("span", { style: { position: "relative", display: "inline-flex" } }, /* @__PURE__ */ React.createElement(__ds_scope.AppMark, { glyph, letter: letter || label, src, size: 48, round: true, tone: look.mark }), /* @__PURE__ */ React.createElement(__ds_scope.Badge, { count: badge, style: { position: "absolute", top: -8, right: -14 } })),
     /* @__PURE__ */ React.createElement("span", { style: { display: "flex", flexDirection: "column", gap: 2, minWidth: 0 } }, /* @__PURE__ */ React.createElement("span", { style: { ...T("button"), hyphens: "none", overflowWrap: "normal", wordBreak: "keep-all", textWrap: "balance" } }, label), status && /* @__PURE__ */ React.createElement("span", { style: { ...T("help"), fontWeight: 600 } }, status))
   );
 }
@@ -632,6 +637,22 @@ function DynamicHeader({ time = "10:42", weekday = "Jueves", date = "24 de dicie
 Object.assign(__ds_scope, { DynamicHeader });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/home/DynamicHeader.jsx", error: String((e && e.message) || e) }); }
 
+// components/feedback/Badge.jsx
+try { (() => {
+function Badge({ count, style }) {
+  if (!count || count < 1) return null;
+  return /* @__PURE__ */ React.createElement(
+    "span",
+    {
+      "aria-hidden": "true",
+      style: { minWidth: 30, height: 30, padding: "0 8px", boxSizing: "border-box", borderRadius: 15, background: "var(--nn-fill-danger)", color: "var(--nn-on-danger)", boxShadow: "0 0 0 3px var(--nn-bg)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--nn-font)", fontWeight: 700, fontSize: 18, lineHeight: 1, fontVariantNumeric: "tabular-nums", flex: "none", ...style }
+    },
+    count > 9 ? "9+" : count
+  );
+}
+Object.assign(__ds_scope, { Badge });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/feedback/Badge.jsx", error: String((e && e.message) || e) }); }
+
 // ui_kits/nonno-app/HelperScreens.jsx
 try { (() => {
 const NNf = window.NonnoLauncherDesignSystem_71753f;
@@ -783,18 +804,18 @@ const headerNotice = (v, go, say) => {
   return n && { title: n.title, action: n.action, onAction: () => n.to ? go(n.to) : say(n.say) };
 };
 function HomeBasic({ v, go, say, setV }) {
-  const photo = v === "photo", delivery = v === "delivery", nohelp = v === "nohelp";
+  const photo = v === "photo", delivery = v === "delivery", nohelp = v === "nohelp", badges = v === "badges";
   const sys = (n) => () => say("Abre " + n + " del tel\xE9fono.");
-  return /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0 } }, /* @__PURE__ */ React.createElement(Backdrop, { placeholder: photo }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", padding: "8px 16px 0", gap: 12 } }, /* @__PURE__ */ React.createElement(DynamicHeader, { onPhoto: photo, time: "10:42", weekday: "Jueves", date: "24 de diciembre", notice: headerNotice(v, go, say), timeAt: String(v).endsWith("-side") ? "side" : "top" }), /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: 16, paddingBottom: 16 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))", gap: 12 } }, /* @__PURE__ */ React.createElement(Tile, { label: "Tel\xE9fono", glyph: "phone", tone: "action", onClick: sys("Tel\xE9fono") }), /* @__PURE__ */ React.createElement(Tile, { label: "Mensajes", glyph: "messages", onClick: sys("Mensajes") }), /* @__PURE__ */ React.createElement(Tile, { label: "C\xE1mara", glyph: "camera", onClick: sys("C\xE1mara") }), /* @__PURE__ */ React.createElement(Tile, { label: "Fotos", glyph: "photos", onClick: sys("Fotos") }), /* @__PURE__ */ React.createElement(Tile, { label: "Familia", glyph: "family", onClick: () => go("S-FAMILY") }), /* @__PURE__ */ React.createElement(Tile, { label: "Necesito ayuda", tone: "danger", glyph: "sos", onClick: () => go("S-SOS") }), /* @__PURE__ */ React.createElement(Tile, { label: "WhatsApp", onClick: sys("WhatsApp") }), /* @__PURE__ */ React.createElement(Tile, { label: "Play Store", glyph: "store", onClick: () => go("S-EDU", "play") })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } }, /* @__PURE__ */ React.createElement(Tile, { label: delivery ? "Entrega hasta las 14:30" : "Espero una entrega", tone: "quiet", glyph: "delivery", size: "row", onClick: () => go("S-DELIVERY", delivery ? "open" : void 0) }), /* @__PURE__ */ React.createElement(Tile, { label: "Espacio del tel\xE9fono", tone: "quiet", glyph: "storage", size: "row", onClick: () => go("S-STORAGE") }), nohelp ? /* @__PURE__ */ React.createElement(HelpDoor, { onClick: () => go("S-PIN", "enter") }) : /* @__PURE__ */ React.createElement(Tile, { label: "Ayuda", tone: "quiet", glyph: "help", size: "row", onClick: () => go("S-PIN", "enter") })))), v === "missing" && /* @__PURE__ */ React.createElement(Sheet, { kind: "dialog", title: "No se encontr\xF3 la app", closeLabel: "Aceptar", closeOnScrim: false, onClose: () => setV("normal") }, "Este tel\xE9fono todav\xEDa no tiene una app para esto. P\xEDdele ayuda a tu familiar."));
+  return /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0 } }, /* @__PURE__ */ React.createElement(Backdrop, { placeholder: photo }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", padding: "8px 16px 0", gap: 12 } }, /* @__PURE__ */ React.createElement(DynamicHeader, { onPhoto: photo, time: "10:42", weekday: "Jueves", date: "24 de diciembre", notice: headerNotice(v, go, say), timeAt: String(v).endsWith("-side") ? "side" : "top" }), /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: 16, paddingBottom: 16 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))", gap: 12 } }, /* @__PURE__ */ React.createElement(Tile, { label: "Tel\xE9fono", glyph: "phone", tone: "action", badge: badges ? 2 : 0, badgeLabel: "2 llamadas perdidas", onClick: badges ? () => say("Abre Tel\xE9fono: arriba dice \xABTe llamaron\xBB con las 2 llamadas, y la insignia se va.") : sys("Tel\xE9fono") }), /* @__PURE__ */ React.createElement(Tile, { label: "Mensajes", glyph: "messages", onClick: sys("Mensajes") }), /* @__PURE__ */ React.createElement(Tile, { label: "C\xE1mara", glyph: "camera", onClick: sys("C\xE1mara") }), /* @__PURE__ */ React.createElement(Tile, { label: "Fotos", glyph: "photos", onClick: sys("Fotos") }), /* @__PURE__ */ React.createElement(Tile, { label: "Familia", glyph: "family", onClick: () => go("S-FAMILY") }), /* @__PURE__ */ React.createElement(Tile, { label: "Necesito ayuda", tone: "danger", glyph: "sos", onClick: () => go("S-SOS") }), /* @__PURE__ */ React.createElement(Tile, { label: "WhatsApp", onClick: sys("WhatsApp") }), /* @__PURE__ */ React.createElement(Tile, { label: "Play Store", glyph: "store", onClick: () => go("S-EDU", "play") })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } }, /* @__PURE__ */ React.createElement(Tile, { label: delivery ? "Entrega hasta las 14:30" : "Espero una entrega", tone: "quiet", glyph: "delivery", size: "row", onClick: () => go("S-DELIVERY", delivery ? "open" : void 0) }), /* @__PURE__ */ React.createElement(Tile, { label: "Espacio del tel\xE9fono", tone: "quiet", glyph: "storage", size: "row", onClick: () => go("S-STORAGE") }), nohelp ? /* @__PURE__ */ React.createElement(HelpDoor, { onClick: () => go("S-PIN", "enter") }) : /* @__PURE__ */ React.createElement(Tile, { label: "Ayuda", tone: "quiet", glyph: "help", size: "row", badge: badges ? 1 : 0, badgeLabel: "1 cosa para tu familiar", onClick: () => go("S-PIN", "enter") })))), v === "missing" && /* @__PURE__ */ React.createElement(Sheet, { kind: "dialog", title: "No se encontr\xF3 la app", closeLabel: "Aceptar", closeOnScrim: false, onClose: () => setV("normal") }, "Este tel\xE9fono todav\xEDa no tiene una app para esto. P\xEDdele ayuda a tu familiar."));
 }
 const CLASSIC_PAGES = [
   [{ l: "Mensajes", g: "messages" }, { l: "C\xE1mara", g: "camera" }, { l: "Fotos", g: "photos" }, { l: "Familia", g: "family" }, { l: "WhatsApp" }, { l: "Play Store", g: "store", edu: "play" }, { l: "Espacio del tel\xE9fono", g: "storage", to: "S-STORAGE" }, { l: "Espero una entrega", g: "delivery", tone: "warning", to: "S-DELIVERY" }],
   [{ l: "Facebook", edu: "facebook" }, { l: "Calculadora", g: "calculator" }]
 ];
-const CLASSIC_DOCK = [{ l: "Tel\xE9fono", g: "phone", tone: "action" }, { l: "Necesito ayuda", g: "sos", tone: "danger", to: "S-SOS" }, { l: "Ayuda", g: "help", tone: "quiet", to: "S-PIN", tv: "enter" }];
+const CLASSIC_DOCK = [{ l: "Tel\xE9fono", g: "phone", tone: "action", b: 2, bl: "2 llamadas perdidas" }, { l: "Necesito ayuda", g: "sos", tone: "danger", to: "S-SOS" }, { l: "Ayuda", g: "help", tone: "quiet", to: "S-PIN", tv: "enter", b: 1, bl: "1 cosa para tu familiar" }];
 function HomeClassic({ v, go, say, setV, forceSheet }) {
   const [page, setPage] = React.useState(0);
-  const photo = v === "photo", drag = v === "drag", hint = v === "hint", empty = v === "empty";
+  const photo = v === "photo", drag = v === "drag", hint = v === "hint", empty = v === "empty", badges = v === "badges";
   const sheet = forceSheet || (v === "menu" ? "menu" : null);
   const pages = empty ? [CLASSIC_PAGES[0], []] : CLASSIC_PAGES;
   const p = Math.min(empty ? 1 : page, pages.length - 1);
@@ -815,7 +836,7 @@ function HomeClassic({ v, go, say, setV, forceSheet }) {
     const dx = e.clientX - ((_a = sx.current) != null ? _a : e.clientX);
     if (Math.abs(dx) > 50) setPage((x) => Math.max(0, Math.min(pages.length - 1, x + (dx < 0 ? 1 : -1))));
   };
-  const icon = (c, i, extra = {}) => /* @__PURE__ */ React.createElement(HomeIcon, { key: c.l + i, label: c.l, glyph: c.g, tone: c.tone || "primary", onPhoto: photo, onClick: open(c), ...extra });
+  const icon = (c, i, extra = {}) => /* @__PURE__ */ React.createElement(HomeIcon, { key: c.l + i, label: c.l, glyph: c.g, tone: c.tone || "primary", onPhoto: photo, badge: badges ? c.b || 0 : 0, badgeLabel: c.bl, onClick: open(c), ...extra });
   return /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0 } }, /* @__PURE__ */ React.createElement(Backdrop, { placeholder: photo }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", padding: "8px 16px 12px", gap: 8 } }, /* @__PURE__ */ React.createElement(DynamicHeader, { onPhoto: photo, size: "medium", time: "10:42", weekday: "Jueves", date: "24 de diciembre", notice: headerNotice(v, go, say), timeAt: String(v).endsWith("-side") ? "side" : "top" }), /* @__PURE__ */ React.createElement(
     "div",
     {
@@ -1013,7 +1034,7 @@ window.NONNO_NOTES = {
     who: "Persona",
     shell: "SH-HOME-BASIC",
     main: "Abrir una app o una acci\xF3n con un toque.",
-    variants: [["normal", "Sin foto"], ["photo", "Con foto"], ["silent", "Aviso: hora arriba"], ["silent-side", "Aviso: hora al lado"], ["internet", "Sin internet"], ["protection", "Sin filtro"], ["danger", "App peligrosa"], ["risky", "Despu\xE9s de una llamada"], ["access", "Acceso especial"], ["storage", "Casi lleno"], ["delivery", "Entrega abierta"], ["nohelp", "Ayuda oculta"], ["missing", "App ausente"]],
+    variants: [["normal", "Sin foto"], ["photo", "Con foto"], ["silent", "Aviso: hora arriba"], ["silent-side", "Aviso: hora al lado"], ["internet", "Sin internet"], ["protection", "Sin filtro"], ["danger", "App peligrosa"], ["risky", "Despu\xE9s de una llamada"], ["access", "Acceso especial"], ["storage", "Casi lleno"], ["badges", "Insignias"], ["delivery", "Entrega abierta"], ["nohelp", "Ayuda oculta"], ["missing", "App ausente"]],
     pieces: [
       ["C-BACKDROP", "queda", "Crema, oscuro o foto local. Con foto, los botones ya son opacos: solo el reloj necesita pastilla."],
       ["C-HEADER (Dynamic Header)", "nueva", "Arriba, de un solo alto: el reloj, o un aviso en su lugar. Con un aviso, la hora queda en una l\xEDnea corta (\xAB10:42 \xB7 Jueves\xBB, arriba o al lado; JC elige) y el aviso muestra su frase y su bot\xF3n. El reloj se acomoda escondido en la misma celda, as\xED el Dynamic Header tiene siempre su alto y la grilla no se mueve. Solo con texto muy grande un aviso m\xE1s alto que el reloj la hace crecer; nunca se corta el texto. Reemplaza a la banda del inicio."],
@@ -1024,17 +1045,18 @@ window.NONNO_NOTES = {
       ["Banda del inicio", "funde", "Entra en el Dynamic Header: un aviso a la vez, el de mayor prioridad (HeaderSlot), en el lugar del reloj."],
       ["Avisos nuevos", "nueva", "Del inventario del 2026-12-28, cada uno con su interruptor: Nonno no puede avisar de las llamadas, app peligrosa instalada, despu\xE9s de una llamada con se\xF1ales de estafa, una app puede ver el tel\xE9fono (antes una pantalla entera al abrir) y tel\xE9fono casi lleno."],
       ["C-HELPDOOR", "cambia", "Dibujado igual que una fila tranquila, para que no parezca un error."],
+      ["C-BADGE", "nueva", "Un n\xFAmero rojo en la esquina de un bot\xF3n, nunca un punto suelto: un punto no le dice nada a quien no conoce la convenci\xF3n. Solo lo que Nonno sabe por s\xED mismo: en Tel\xE9fono, las llamadas que se perdieron con Nonno como app de tel\xE9fono (se va al abrir Tel\xE9fono, que arriba dice \xABTe llamaron\xBB); en Ayuda, las cosas que esperan al familiar (una app nueva por aprobar, la pantalla de llamada que no se abri\xF3 sola, los permisos de MIUI). La de Ayuda se va cuando se resuelven, no al mirarlas. TalkBack lee \xABTel\xE9fono, 2 llamadas perdidas\xBB. No reemplaza un aviso del Dynamic Header ni se suma a \xE9l (idea de JC, 2026-12-29)."],
       ["C-DIALOG", "funde", "Pasa a la pieza \xFAnica de SH-OVERLAY (di\xE1logo centrado, bot\xF3n Aceptar)."]
     ],
     rules: ["No hay arrastre. Un toque abre.", "Sin Volver ni gesto escondido.", "Atr\xE1s del sistema no sale de Nonno.", "El bot\xF3n de inicio del tel\xE9fono vuelve a esta grilla.", "Si Ayuda no est\xE1, queda C-HELPDOOR.", "Fuente al 200 %: nombres enteros, se desplaza."],
-    flags: ["Las filas tranquilas fijan un grupo por tipo de bot\xF3n. Hoy el familiar ordena todo libremente; con esta idea ordena dentro de cada grupo. Toca \xABEl familiar reordena en Opciones\xBB: por confirmar."]
+    flags: ["Insignias de otras apps (WhatsApp, Mensajes sin leer) pedir\xEDan que Nonno lea las notificaciones, un acceso especial nuevo: por confirmar. Sin \xE9l, solo Tel\xE9fono y Ayuda.", "Las filas tranquilas fijan un grupo por tipo de bot\xF3n. Hoy el familiar ordena todo libremente; con esta idea ordena dentro de cada grupo. Toca \xABEl familiar reordena en Opciones\xBB: por confirmar."]
   },
   "S-HOME-CLASSIC": {
     title: "Inicio cl\xE1sico",
     who: "Persona, y quien ordena los \xEDconos",
     shell: "SH-HOME-CLASSIC",
     main: "Abrir una app con un toque. Mover \xEDconos es del familiar.",
-    variants: [["rest", "Quieto"], ["silent", "Aviso: hora arriba"], ["silent-side", "Aviso: hora al lado"], ["drag", "Arrastrando"], ["hint", "Primera vez sin bloqueo"], ["menu", "Men\xFA de p\xE1ginas"], ["photo", "Con foto"], ["empty", "P\xE1gina vac\xEDa"]],
+    variants: [["rest", "Quieto"], ["badges", "Insignias"], ["silent", "Aviso: hora arriba"], ["silent-side", "Aviso: hora al lado"], ["drag", "Arrastrando"], ["hint", "Primera vez sin bloqueo"], ["menu", "Men\xFA de p\xE1ginas"], ["photo", "Con foto"], ["empty", "P\xE1gina vac\xEDa"]],
     pieces: [
       ["C-BACKDROP + C-HEADER", "cambia", "El Dynamic Header en tama\xF1o medio (reloj de 56). Un aviso ocupa su lugar y la p\xE1gina no se achica: antes, un aviso bajo el reloj empujaba los \xFAltimos \xEDconos (tambi\xE9n Ayuda) fuera de la vista, y solo se ve\xEDan desplazando (encontrado en un Xiaomi, 2026-12-28)."],
       ["C-ICON", "queda", "Marca de 64, nombre de 20 en hasta dos l\xEDneas, sin puntos suspensivos."],
@@ -1043,7 +1065,8 @@ window.NONNO_NOTES = {
       ["C-SLOT", "queda", "Discontinuo, del alto de la celda. Se ti\xF1e cuando el dedo est\xE1 encima."],
       ["Pista de mover", "nueva", "Una sola vez, cuando el familiar apaga el bloqueo: una l\xEDnea sobre los puntos \xABMant\xE9n pulsado un \xEDcono para moverlo\xBB. Desaparece con el primer movimiento. No es texto permanente."],
       ["C-PAGEMENU", "funde", "Es la misma hoja que C-DIALOG (SH-OVERLAY). Tocar fuera cierra."],
-      ["C-HELPDOOR", "queda", "Si Ayuda no est\xE1, debajo de la zona fija."]
+      ["C-HELPDOOR", "queda", "Si Ayuda no est\xE1, debajo de la zona fija."],
+      ["C-BADGE", "nueva", "Un n\xFAmero rojo en la esquina de un bot\xF3n, nunca un punto suelto: un punto no le dice nada a quien no conoce la convenci\xF3n. Solo lo que Nonno sabe por s\xED mismo: en Tel\xE9fono, las llamadas que se perdieron con Nonno como app de tel\xE9fono (se va al abrir Tel\xE9fono, que arriba dice \xABTe llamaron\xBB); en Ayuda, las cosas que esperan al familiar (una app nueva por aprobar, la pantalla de llamada que no se abri\xF3 sola, los permisos de MIUI). La de Ayuda se va cuando se resuelven, no al mirarlas. TalkBack lee \xABTel\xE9fono, 2 llamadas perdidas\xBB. No reemplaza un aviso del Dynamic Header ni se suma a \xE9l (idea de JC, 2026-12-29)."]
     ],
     rules: ["El dedo es el punto donde cae el \xEDcono.", "La zona fija no se va al desplazar.", "Al borde horizontal se cambia de p\xE1gina.", "TalkBack: fijar, quitar, anterior, siguiente.", "Bloqueo encendido: no se arrastra ni abre el men\xFA; un toque abre.", "Los nombres no se cortan."],
     flags: []
@@ -1416,5 +1439,7 @@ __ds_ns.ScreenHeader = __ds_scope.ScreenHeader;
 __ds_ns.FeatureToggle = __ds_scope.FeatureToggle;
 
 __ds_ns.DynamicHeader = __ds_scope.DynamicHeader;
+
+__ds_ns.Badge = __ds_scope.Badge;
 
 })();

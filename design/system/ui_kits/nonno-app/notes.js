@@ -4,7 +4,7 @@ window.NONNO_NOTES = {
 'S-HOME-BASIC': {
   title: 'Inicio básico', who: 'Persona', shell: 'SH-HOME-BASIC',
   main: 'Abrir una app o una acción con un toque.',
-  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['internet', 'Sin internet'], ['protection', 'Sin filtro'], ['danger', 'App peligrosa'], ['risky', 'Después de una llamada'], ['access', 'Acceso especial'], ['storage', 'Casi lleno'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
+  variants: [['normal', 'Sin foto'], ['photo', 'Con foto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['internet', 'Sin internet'], ['protection', 'Sin filtro'], ['danger', 'App peligrosa'], ['risky', 'Después de una llamada'], ['access', 'Acceso especial'], ['storage', 'Casi lleno'], ['badges', 'Insignias'], ['delivery', 'Entrega abierta'], ['nohelp', 'Ayuda oculta'], ['missing', 'App ausente']],
   pieces: [
     ['C-BACKDROP', 'queda', 'Crema, oscuro o foto local. Con foto, los botones ya son opacos: solo el reloj necesita pastilla.'],
     ['C-HEADER (Dynamic Header)', 'nueva', 'Arriba, de un solo alto: el reloj, o un aviso en su lugar. Con un aviso, la hora queda en una línea corta («10:42 · Jueves», arriba o al lado; JC elige) y el aviso muestra su frase y su botón. El reloj se acomoda escondido en la misma celda, así el Dynamic Header tiene siempre su alto y la grilla no se mueve. Solo con texto muy grande un aviso más alto que el reloj la hace crecer; nunca se corta el texto. Reemplaza a la banda del inicio.'],
@@ -15,15 +15,16 @@ window.NONNO_NOTES = {
     ['Banda del inicio', 'funde', 'Entra en el Dynamic Header: un aviso a la vez, el de mayor prioridad (HeaderSlot), en el lugar del reloj.'],
     ['Avisos nuevos', 'nueva', 'Del inventario del 2026-12-28, cada uno con su interruptor: Nonno no puede avisar de las llamadas, app peligrosa instalada, después de una llamada con señales de estafa, una app puede ver el teléfono (antes una pantalla entera al abrir) y teléfono casi lleno.'],
     ['C-HELPDOOR', 'cambia', 'Dibujado igual que una fila tranquila, para que no parezca un error.'],
+    ['C-BADGE', 'nueva', 'Un número rojo en la esquina de un botón, nunca un punto suelto: un punto no le dice nada a quien no conoce la convención. Solo lo que Nonno sabe por sí mismo: en Teléfono, las llamadas que se perdieron con Nonno como app de teléfono (se va al abrir Teléfono, que arriba dice «Te llamaron»); en Ayuda, las cosas que esperan al familiar (una app nueva por aprobar, la pantalla de llamada que no se abrió sola, los permisos de MIUI). La de Ayuda se va cuando se resuelven, no al mirarlas. TalkBack lee «Teléfono, 2 llamadas perdidas». No reemplaza un aviso del Dynamic Header ni se suma a él (idea de JC, 2026-12-29).'],
     ['C-DIALOG', 'funde', 'Pasa a la pieza única de SH-OVERLAY (diálogo centrado, botón Aceptar).'],
   ],
   rules: ['No hay arrastre. Un toque abre.', 'Sin Volver ni gesto escondido.', 'Atrás del sistema no sale de Nonno.', 'El botón de inicio del teléfono vuelve a esta grilla.', 'Si Ayuda no está, queda C-HELPDOOR.', 'Fuente al 200 %: nombres enteros, se desplaza.'],
-  flags: ['Las filas tranquilas fijan un grupo por tipo de botón. Hoy el familiar ordena todo libremente; con esta idea ordena dentro de cada grupo. Toca «El familiar reordena en Opciones»: por confirmar.'],
+  flags: ['Insignias de otras apps (WhatsApp, Mensajes sin leer) pedirían que Nonno lea las notificaciones, un acceso especial nuevo: por confirmar. Sin él, solo Teléfono y Ayuda.', 'Las filas tranquilas fijan un grupo por tipo de botón. Hoy el familiar ordena todo libremente; con esta idea ordena dentro de cada grupo. Toca «El familiar reordena en Opciones»: por confirmar.'],
 },
 'S-HOME-CLASSIC': {
   title: 'Inicio clásico', who: 'Persona, y quien ordena los íconos', shell: 'SH-HOME-CLASSIC',
   main: 'Abrir una app con un toque. Mover íconos es del familiar.',
-  variants: [['rest', 'Quieto'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['drag', 'Arrastrando'], ['hint', 'Primera vez sin bloqueo'], ['menu', 'Menú de páginas'], ['photo', 'Con foto'], ['empty', 'Página vacía']],
+  variants: [['rest', 'Quieto'], ['badges', 'Insignias'], ['silent', 'Aviso: hora arriba'], ['silent-side', 'Aviso: hora al lado'], ['drag', 'Arrastrando'], ['hint', 'Primera vez sin bloqueo'], ['menu', 'Menú de páginas'], ['photo', 'Con foto'], ['empty', 'Página vacía']],
   pieces: [
     ['C-BACKDROP + C-HEADER', 'cambia', 'El Dynamic Header en tamaño medio (reloj de 56). Un aviso ocupa su lugar y la página no se achica: antes, un aviso bajo el reloj empujaba los últimos íconos (también Ayuda) fuera de la vista, y solo se veían desplazando (encontrado en un Xiaomi, 2026-12-28).'],
     ['C-ICON', 'queda', 'Marca de 64, nombre de 20 en hasta dos líneas, sin puntos suspensivos.'],
@@ -33,6 +34,7 @@ window.NONNO_NOTES = {
     ['Pista de mover', 'nueva', 'Una sola vez, cuando el familiar apaga el bloqueo: una línea sobre los puntos «Mantén pulsado un ícono para moverlo». Desaparece con el primer movimiento. No es texto permanente.'],
     ['C-PAGEMENU', 'funde', 'Es la misma hoja que C-DIALOG (SH-OVERLAY). Tocar fuera cierra.'],
     ['C-HELPDOOR', 'queda', 'Si Ayuda no está, debajo de la zona fija.'],
+    ['C-BADGE', 'nueva', 'Un número rojo en la esquina de un botón, nunca un punto suelto: un punto no le dice nada a quien no conoce la convención. Solo lo que Nonno sabe por sí mismo: en Teléfono, las llamadas que se perdieron con Nonno como app de teléfono (se va al abrir Teléfono, que arriba dice «Te llamaron»); en Ayuda, las cosas que esperan al familiar (una app nueva por aprobar, la pantalla de llamada que no se abrió sola, los permisos de MIUI). La de Ayuda se va cuando se resuelven, no al mirarlas. TalkBack lee «Teléfono, 2 llamadas perdidas». No reemplaza un aviso del Dynamic Header ni se suma a él (idea de JC, 2026-12-29).'],
   ],
   rules: ['El dedo es el punto donde cae el ícono.', 'La zona fija no se va al desplazar.', 'Al borde horizontal se cambia de página.', 'TalkBack: fijar, quitar, anterior, siguiente.', 'Bloqueo encendido: no se arrastra ni abre el menú; un toque abre.', 'Los nombres no se cortan.'],
   flags: [],

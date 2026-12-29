@@ -17,7 +17,7 @@ const headerNotice = (v, go, say) => {
 };
 
 function HomeBasic({ v, go, say, setV }) {
-  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp';
+  const photo = v === 'photo', delivery = v === 'delivery', nohelp = v === 'nohelp', badges = v === 'badges';
   const sys = (n) => () => say('Abre ' + n + ' del teléfono.');
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
@@ -27,7 +27,7 @@ function HomeBasic({ v, go, say, setV }) {
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16, paddingBottom: 16 }}>
           {/* Like visibleColumns() in GridColumns.kt: two per row while the longest name fits, else one. */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, max(calc((100% - 12px) / 2), calc(40px + 116px * var(--nn-text-scale)))), 1fr))', gap: 12 }}>
-            <Tile label="Teléfono" glyph="phone" tone="action" onClick={sys('Teléfono')} />
+            <Tile label="Teléfono" glyph="phone" tone="action" badge={badges ? 2 : 0} badgeLabel="2 llamadas perdidas" onClick={badges ? () => say('Abre Teléfono: arriba dice «Te llamaron» con las 2 llamadas, y la insignia se va.') : sys('Teléfono')} />
             <Tile label="Mensajes" glyph="messages" onClick={sys('Mensajes')} />
             <Tile label="Cámara" glyph="camera" onClick={sys('Cámara')} />
             <Tile label="Fotos" glyph="photos" onClick={sys('Fotos')} />
@@ -39,7 +39,7 @@ function HomeBasic({ v, go, say, setV }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <Tile label={delivery ? 'Entrega hasta las 14:30' : 'Espero una entrega'} tone="quiet" glyph="delivery" size="row" onClick={() => go('S-DELIVERY', delivery ? 'open' : undefined)} />
             <Tile label="Espacio del teléfono" tone="quiet" glyph="storage" size="row" onClick={() => go('S-STORAGE')} />
-            {nohelp ? <HelpDoor onClick={() => go('S-PIN', 'enter')} /> : <Tile label="Ayuda" tone="quiet" glyph="help" size="row" onClick={() => go('S-PIN', 'enter')} />}
+            {nohelp ? <HelpDoor onClick={() => go('S-PIN', 'enter')} /> : <Tile label="Ayuda" tone="quiet" glyph="help" size="row" badge={badges ? 1 : 0} badgeLabel="1 cosa para tu familiar" onClick={() => go('S-PIN', 'enter')} />}
           </div>
         </div>
       </div>
@@ -52,11 +52,11 @@ const CLASSIC_PAGES = [
   [{ l: 'Mensajes', g: 'messages' }, { l: 'Cámara', g: 'camera' }, { l: 'Fotos', g: 'photos' }, { l: 'Familia', g: 'family' }, { l: 'WhatsApp' }, { l: 'Play Store', g: 'store', edu: 'play' }, { l: 'Espacio del teléfono', g: 'storage', to: 'S-STORAGE' }, { l: 'Espero una entrega', g: 'delivery', tone: 'warning', to: 'S-DELIVERY' }],
   [{ l: 'Facebook', edu: 'facebook' }, { l: 'Calculadora', g: 'calculator' }],
 ];
-const CLASSIC_DOCK = [{ l: 'Teléfono', g: 'phone', tone: 'action' }, { l: 'Necesito ayuda', g: 'sos', tone: 'danger', to: 'S-SOS' }, { l: 'Ayuda', g: 'help', tone: 'quiet', to: 'S-PIN', tv: 'enter' }];
+const CLASSIC_DOCK = [{ l: 'Teléfono', g: 'phone', tone: 'action', b: 2, bl: '2 llamadas perdidas' }, { l: 'Necesito ayuda', g: 'sos', tone: 'danger', to: 'S-SOS' }, { l: 'Ayuda', g: 'help', tone: 'quiet', to: 'S-PIN', tv: 'enter', b: 1, bl: '1 cosa para tu familiar' }];
 
 function HomeClassic({ v, go, say, setV, forceSheet }) {
   const [page, setPage] = React.useState(0);
-  const photo = v === 'photo', drag = v === 'drag', hint = v === 'hint', empty = v === 'empty';
+  const photo = v === 'photo', drag = v === 'drag', hint = v === 'hint', empty = v === 'empty', badges = v === 'badges';
   const sheet = forceSheet || (v === 'menu' ? 'menu' : null);
   const pages = empty ? [CLASSIC_PAGES[0], []] : CLASSIC_PAGES;
   const p = Math.min(empty ? 1 : page, pages.length - 1);
@@ -69,7 +69,7 @@ function HomeClassic({ v, go, say, setV, forceSheet }) {
   const hold = React.useRef(null), sx = React.useRef(null);
   const down = (e) => { sx.current = e.clientX; if (e.target === e.currentTarget) hold.current = setTimeout(() => setV('menu'), 550); };
   const up = (e) => { clearTimeout(hold.current); const dx = e.clientX - (sx.current ?? e.clientX); if (Math.abs(dx) > 50) setPage((x) => Math.max(0, Math.min(pages.length - 1, x + (dx < 0 ? 1 : -1)))); };
-  const icon = (c, i, extra = {}) => <HomeIcon key={c.l + i} label={c.l} glyph={c.g} tone={c.tone || 'primary'} onPhoto={photo} onClick={open(c)} {...extra} />;
+  const icon = (c, i, extra = {}) => <HomeIcon key={c.l + i} label={c.l} glyph={c.g} tone={c.tone || 'primary'} onPhoto={photo} badge={badges ? c.b || 0 : 0} badgeLabel={c.bl} onClick={open(c)} {...extra} />;
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <Backdrop placeholder={photo} />
