@@ -244,6 +244,7 @@ window.NONNO_NOTES = {
   pieces: [
     ['SH-CALL', 'nueva', 'Una columna que llena la pantalla: el estado arriba en una línea, la persona en el medio, las acciones fijas abajo. Antes quedaba un vacío grande entre el nombre y los botones (visto en un Xiaomi, 2026-12-28).'],
     ['Persona', 'nueva', 'Círculo con la inicial, el nombre grande (36) y el número debajo. Con número oculto, «Número oculto».'],
+    ['Cabe por prioridad', 'nueva', 'Si el medio no cabe, la pantalla saca primero el círculo con la inicial (un «?» con un número desconocido) después la línea bajo el número y después la explicación del aviso (su título ya lo dice). El número, el título del aviso, la frase de mantener apretado y los botones nunca salen; solo si eso tampoco cabe el medio se desplaza, porque una persona mayor puede no encontrar lo que queda abajo (JC). Mide en cada tamaño, sin casos por pantalla (JC, 2026-12-29).'],
     ['Contestar y Colgar', 'cambia', 'Verde y rojo profundos con letra crema en los dos temas, alto 96, con su ícono, separados por 24. En el tema oscuro los pasteles parecían apagados.'],
     ['Controles', 'cambia', 'Tres filas a lo ancho, iguales: el ícono, qué es y cómo está ahora, dicho en positivo: Altavoz · Apagado/Encendido, Mi voz · Se oye/No se oye (en rojo, con el micrófono tachado), Teclado · Mostrar/Ocultar. Antes, «Silenciar mi voz · Apagado» era una doble negación. El estado va siempre debajo del nombre, así las tres filas tienen la misma forma con cualquier palabra y tamaño de letra; las filas van con la persona en la zona que se desplaza y solo «Colgar» queda fijo abajo.'],
     ['Mantener apretado', 'nueva', 'Mientras suena, Contestar y Colgar actúan solo si se mantienen medio segundo: una barra crema se llena dentro del botón, y arriba dice «Mantén apretado medio segundo». Un toque rápido no hace nada. Con TalkBack, el doble toque actúa al instante. Los botones no responden en el primer medio segundo después de que la llamada enciende la pantalla. En llamada, Colgar sigue siendo un toque: ahí protege el sensor de proximidad, que apaga la pantalla al tapar la parte de arriba (JC, 2026-12-28; probado en un Xiaomi).'],
@@ -252,7 +253,7 @@ window.NONNO_NOTES = {
     ['Notificación', 'cambia', 'Con el teléfono en uso, la notificación que suena no tapa la pantalla de Nonno: cuando la pantalla está abierta, la notificación queda quieta.'],
   ],
   rules: ['Sin deslizar: mantener apretado mientras suena.', 'Colgar siempre a la vista, también con el teclado abierto.', 'El riesgo solo para llamadas entrantes y nunca para un contacto.', 'Telecom sigue sonando; Nonno solo dibuja.'],
-  flags: ['Con «Silenciar riesgo» encendido, una llamada en la lista de la FTC queda naranja y se silenciaría. La FTC no verifica los reportes: ¿se silencia también, o la lista solo avisa? Por confirmar.'],
+  flags: [],
 },
 'S-DIALER': {
   title: 'Marcar', who: 'Persona', shell: 'SH-SCREEN',

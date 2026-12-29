@@ -52,23 +52,43 @@ function Control({ glyph, label, state, on, alert = false, onClick }) {
   );
 }
 
-function Person({ name, detail, initial }) {
+// Fit by priority (JC, 2026-12-29): when the middle does not fit, the call screen drops the least useful piece first,
+// the initial's circle (a «?» for an unknown number), then the line under the number, then a warning's explanation (its
+// title still says it). The number, the warning's title, the hold hint and the buttons never go; only if those still do
+// not fit does the middle scroll, because a senior may never find what is below (JC).
+function Person({ name, detail, initial, drop = 0 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, textAlign: 'center' }}>
-      <div aria-hidden="true" style={{ width: 'calc(112px*var(--nn-scale-label))', height: 'calc(112px*var(--nn-scale-label))', borderRadius: '50%', background: 'var(--nn-tone-soft)', color: 'var(--nn-on-tone-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 calc(52px*var(--nn-scale-label))/1 var(--nn-font)' }}>{initial}</div>
+      {drop < 1 && <div aria-hidden="true" style={{ width: 'calc(112px*var(--nn-scale-label))', height: 'calc(112px*var(--nn-scale-label))', borderRadius: '50%', background: 'var(--nn-tone-soft)', color: 'var(--nn-on-tone-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 calc(52px*var(--nn-scale-label))/1 var(--nn-font)' }}>{initial}</div>}
       <span style={{ ...T('title'), fontSize: 'calc(36px*var(--nn-scale-title))', lineHeight: 1.15, color: 'var(--nn-fg)', overflowWrap: 'anywhere' }}>{name}</span>
-      {detail && <span style={{ ...T('body'), color: 'var(--nn-fg-secondary)', fontVariantNumeric: 'tabular-nums' }}>{detail}</span>}
+      {detail && drop < 2 && <span style={{ ...T('body'), color: 'var(--nn-fg-secondary)', fontVariantNumeric: 'tabular-nums' }}>{detail}</span>}
     </div>
   );
 }
 
+const MAX_DROP = 3;
 function CallFrame({ status, children, bottom }) {
+  const middle = React.useRef(null);
+  const [drop, setDrop] = React.useState(0);
+  // Measure, drop one piece, measure again. A new size starts over from everything.
+  React.useLayoutEffect(() => {
+    const el = middle.current;
+    if (el && drop < MAX_DROP && el.scrollHeight > el.clientHeight + 1) setDrop(drop + 1);
+  });
+  React.useEffect(() => {
+    const el = middle.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    let last = el.clientHeight;
+    const ro = new ResizeObserver(() => { if (el.clientHeight !== last) { last = el.clientHeight; setDrop(0); } });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'var(--nn-bg)', display: 'flex', flexDirection: 'column', padding: '24px 20px 16px', gap: 16 }}>
       <span style={{ ...T('label'), textAlign: 'center', color: 'var(--nn-accent)' }}>{status}</span>
       {/* Centered while it fits; with large text it scrolls from the top instead of cutting it off. */}
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ marginBlock: 'auto', display: 'flex', flexDirection: 'column', gap: 20 }}>{children}</div>
+      <div ref={middle} style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ marginBlock: 'auto', display: 'flex', flexDirection: 'column', gap: 20 }}>{typeof children === 'function' ? children(drop) : children}</div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>{bottom}</div>
     </div>
@@ -103,15 +123,17 @@ function CallScreen({ v, setV, say, home }) {
   if (v === 'ringing' || v === 'risk' || v === 'hidden' || v === 'reported') {
     const who = { ringing: ['Mamá', '+56 9 5555 0123', 'M'], risk: ['+44 20 7946 0958', 'Un número que no tienes guardado', '?'], hidden: ['Número oculto', null, '?'], reported: ['+1 202 555 0147', 'Un número que no tienes guardado', '?'] }[v];
     return (
-      <CallFrame status="Te están llamando"
+      <CallFrame key={v} status="Te están llamando"
         bottom={<><Help align="center">Mantén apretado medio segundo.</Help>
           <CallButton kind="answer" hold onClick={() => setV('active')}>Contestar</CallButton>
           <CallButton kind="hangup" hold onClick={() => setV('ended')}>Colgar</CallButton></>}>
-        <Person name={who[0]} detail={who[1]} initial={who[2]} />
-        {v === 'risk' && <Note tone="warn" title="Esta llamada tiene señales de estafa">Nunca des claves ni códigos.</Note>}
+        {(drop) => <>
+        <Person name={who[0]} detail={who[1]} initial={who[2]} drop={drop} />
+        {v === 'risk' && <Note tone="warn" title="Esta llamada tiene señales de estafa">{drop < 3 && 'Nunca des claves ni códigos.'}</Note>}
         {/* Only on a US phone with «Números reportados en EE. UU.» on: the FTC list says who reported, never that it is a scam. */}
-        {v === 'reported' && <Note tone="warn" title="Otras personas reportaron este número">Lo reportaron a la FTC por llamadas no deseadas. Nunca des claves ni códigos.</Note>}
+        {v === 'reported' && <Note tone="warn" title="Otras personas reportaron este número">{drop < 3 && 'Lo reportaron a la FTC por llamadas no deseadas. Nunca des claves ni códigos.'}</Note>}
         {v === 'hidden' && <Note tone="warn">Si pide dinero o claves, cuelga.</Note>}
+        </>}
       </CallFrame>
     );
   }
@@ -119,7 +141,7 @@ function CallScreen({ v, setV, say, home }) {
     const status = v === 'dialing' ? 'Llamando…' : 'En llamada · 3:05';
     return (
       // Only Colgar is fixed at the bottom; the controls scroll with the person at large text, so Colgar never leaves.
-      <CallFrame status={status} bottom={hangUp}>
+      <CallFrame key={v} status={status} bottom={hangUp}>
         {keypad
           ? <><span style={{ ...T('title'), textAlign: 'center', color: 'var(--nn-fg)' }}>Mamá</span><Keys onKey={(k) => say('Tono ' + k + '.')} /></>
           : <Person name="Mamá" detail="+56 9 5555 0123" initial="M" />}
@@ -129,7 +151,7 @@ function CallScreen({ v, setV, say, home }) {
   }
   if (v === 'failed') {
     return (
-      <CallFrame status="La llamada no salió"
+      <CallFrame key={v} status="La llamada no salió"
         bottom={<><CallButton kind="answer" onClick={() => setV('dialing')}>Volver a llamar</CallButton>
           <button type="button" onClick={home} style={{ ...T('button'), minHeight: 'var(--nn-touch)', borderRadius: 'var(--nn-radius-card)', border: '2px solid var(--nn-tone-edge)', background: 'transparent', color: 'var(--nn-on-tone-soft)', cursor: 'pointer' }}>Volver al inicio</button></>}>
         <Person name="Mamá" detail="+56 9 5555 0123" initial="M" />
@@ -138,7 +160,7 @@ function CallScreen({ v, setV, say, home }) {
     );
   }
   return (
-    <CallFrame status="La llamada terminó" bottom={<Help align="center">Se cierra sola en un momento.</Help>}>
+    <CallFrame key={v} status="La llamada terminó" bottom={<Help align="center">Se cierra sola en un momento.</Help>}>
       <Person name="Mamá" detail="Duró 3:05" initial="M" />
     </CallFrame>
   );
