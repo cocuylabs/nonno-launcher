@@ -992,4 +992,5 @@
     <string name="apps_allow_installed">Allow and put it on the home screen</string>
     <string name="apps_use_for_news">Use it for News</string>
     <string name="apps_use_for_news_body">The «News» card of «Today» opens this app.</string>
+    <string name="call_channel_quiet_name">Call warnings shown on Nonno\'s call screen</string>
 </resources>

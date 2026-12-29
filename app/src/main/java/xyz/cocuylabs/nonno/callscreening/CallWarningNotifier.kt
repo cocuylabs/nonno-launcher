@@ -15,9 +15,19 @@ import xyz.cocuylabs.nonno.NonnoApp
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.delivery.formatDeliveryTime
 import xyz.cocuylabs.nonno.family.FamilyAlertActivity
+import xyz.cocuylabs.nonno.phone.CallScreenWatch
+import xyz.cocuylabs.nonno.phone.DialerRole
+import xyz.cocuylabs.nonno.phone.XiaomiCallAccess
 
 internal object CallWarningNotifier {
     const val CHANNEL_ID = "call_warnings"
+
+    /**
+     * With Nonno as the phone app its call screen already shows the warning, and the heads-up banner covered «Te
+     * están llamando» (plan 003, seen on the emulator): the same warning then goes to the shade only, without a
+     * banner or a sound over the ringtone.
+     */
+    const val QUIET_CHANNEL_ID = "call_warnings_quiet"
     const val NOTIFICATION_ID = 1001
     const val EXTRA_DIGITS = "digits"
 
@@ -36,16 +46,22 @@ internal object CallWarningNotifier {
         }
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         ensureChannel(context)
+        // Only when Nonno's screen really opens: a phone that blocked it (CallScreenWatch) or a Xiaomi missing its
+        // two permissions shows the call only as a notification, and then the warning must still come down.
+        val onCallScreen =
+            runCatching {
+                DialerRole.held(context) && !CallScreenWatch.blocked(context) && !XiaomiCallAccess.missing(context)
+            }.getOrDefault(false)
         val message = message(context, risk, deliveryUntilMillis)
         val notification =
             NotificationCompat
-                .Builder(context, CHANNEL_ID)
+                .Builder(context, if (onCallScreen) QUIET_CHANNEL_ID else CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_nonno)
                 .setContentTitle(context.getString(titleRes(risk)))
                 .setSubText(context.getString(levelRes(risk.level)))
                 .setContentText(message)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(message))
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setPriority(if (onCallScreen) NotificationCompat.PRIORITY_LOW else NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setAutoCancel(true)
                 .apply {
@@ -171,6 +187,13 @@ internal object CallWarningNotifier {
                 NotificationManager.IMPORTANCE_HIGH,
             )
         manager.createNotificationChannel(channel)
+        manager.createNotificationChannel(
+            NotificationChannel(
+                QUIET_CHANNEL_ID,
+                context.getString(R.string.call_channel_quiet_name),
+                NotificationManager.IMPORTANCE_LOW,
+            ),
+        )
     }
 
     const val ACTION_DELIVERY = "xyz.cocuylabs.nonno.CALL_DELIVERY"

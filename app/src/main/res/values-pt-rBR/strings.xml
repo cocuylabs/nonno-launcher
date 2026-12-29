@@ -1004,4 +1004,5 @@
     <string name="apps_allow_installed">Permitir e colocar na tela inicial</string>
     <string name="apps_use_for_news">Usar para Notícias</string>
     <string name="apps_use_for_news_body">O cartão «Notícias» de «Hoje» abre este app.</string>
+    <string name="call_channel_quiet_name">Avisos de ligação que a tela do Nonno já mostra</string>
 </resources>
