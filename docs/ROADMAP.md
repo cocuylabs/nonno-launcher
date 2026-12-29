@@ -62,6 +62,7 @@ No es una etapa: se repite en cada versión.
 
 - Avisar de números ocultos en la pantalla de llamada, con la app de teléfono (plan 003, Abierto).
 - Leer mensajes en capturas de pantalla (plan 007, Abierto).
+- Insignias en los íconos del inicio, para que el familiar y la persona vean que algo pide atención (por ejemplo, la pantalla de llamada que no se abrió sola). Idea de JC, 2026-12-29: primero el diseño en el kit.
 
 ## Nonno Pro (idea tentativa)
 

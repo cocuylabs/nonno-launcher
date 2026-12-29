@@ -959,4 +959,7 @@
     <string name="phone_app_xiaomi_title">On a Xiaomi, one more step</string>
     <string name="phone_app_xiaomi_body">Without it, a call does not show by itself when the phone is locked or in another app. In «Other permissions», turn on «Show on Lock screen» and «Open new windows while running in the background».</string>
     <string name="phone_app_xiaomi_open">Open Nonno\'s permissions</string>
+    <string name="phone_app_blocked_title">The call screen did not open by itself</string>
+    <string name="phone_app_blocked_body">On the last call, this phone did not let Nonno open its screen; the call could still be answered from the notification. Some brands ask for a permission of their own in the app\'s settings, such as «Show on Lock screen», «Background pop-ups» or «Autostart». If it does not get fixed, go back to the system phone app.</string>
+    <string name="phone_app_blocked_open">Open Nonno\'s settings</string>
 </resources>

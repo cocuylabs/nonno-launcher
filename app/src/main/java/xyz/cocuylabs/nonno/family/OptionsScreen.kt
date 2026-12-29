@@ -82,6 +82,7 @@ import xyz.cocuylabs.nonno.home.PageColumns
 import xyz.cocuylabs.nonno.home.PhoneNoticeToggles
 import xyz.cocuylabs.nonno.home.PhotoPlace
 import xyz.cocuylabs.nonno.home.StoredHomeTiles
+import xyz.cocuylabs.nonno.phone.CallScreenWatch
 import xyz.cocuylabs.nonno.phone.DialerRole
 import xyz.cocuylabs.nonno.phone.XiaomiCallAccess
 import xyz.cocuylabs.nonno.remote.ReceivedChange
@@ -1034,6 +1035,7 @@ private fun PhoneAppSection() {
     val context = LocalContext.current
     var held by remember { mutableStateOf(DialerRole.held(context)) }
     var xiaomiMissing by remember { mutableStateOf(XiaomiCallAccess.missing(context)) }
+    var screenBlocked by remember { mutableStateOf(CallScreenWatch.blocked(context)) }
     var failed by remember { mutableStateOf(false) }
     val ask =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -1044,6 +1046,7 @@ private fun PhoneAppSection() {
     RefreshOnResume {
         held = DialerRole.held(context)
         xiaomiMissing = XiaomiCallAccess.missing(context)
+        screenBlocked = CallScreenWatch.blocked(context)
         DialerRole.sync(context)
     }
     Text(stringResource(R.string.phone_app_title), style = NonnoType.label)
@@ -1056,6 +1059,22 @@ private fun PhoneAppSection() {
                 explanation = stringResource(R.string.phone_app_xiaomi_body),
             )
             WideButton(stringResource(R.string.phone_app_xiaomi_open), { XiaomiCallAccess.open(context) })
+        } else if (screenBlocked) {
+            // Any phone: the last call rang without Nonno's screen. Its brand may want a permission of its own.
+            InfoNote(
+                title = stringResource(R.string.phone_app_blocked_title),
+                explanation = stringResource(R.string.phone_app_blocked_body),
+            )
+            WideButton(
+                stringResource(R.string.phone_app_blocked_open),
+                {
+                    if (XiaomiCallAccess.isXiaomi()) {
+                        XiaomiCallAccess.open(context)
+                    } else {
+                        context.openSafely(appDetails(context))
+                    }
+                },
+            )
         }
         WideButton(
             stringResource(R.string.phone_app_back),

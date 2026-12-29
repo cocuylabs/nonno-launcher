@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
@@ -54,6 +55,21 @@ class NonnoInCallService : InCallService() {
         // only a small banner for it.
         val opened = runCatching { startActivity(CallActivity.intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         if (opened.isFailure) Log.i(TAG, "call screen did not open: ${opened.exceptionOrNull()?.javaClass?.simpleName}")
+        if (CallBook.current.value?.phase == CallPhase.RINGING) watchScreen()
+    }
+
+    /** Some phones block the screen from opening by itself; the helper hears of it in Settings ([CallScreenWatch]). */
+    private fun watchScreen() {
+        scope.launch {
+            delay(CallScreenWatch.CHECK_AFTER_MILLIS)
+            val result =
+                CallScreenWatch.check(
+                    ringing = CallBook.current.value?.phase == CallPhase.RINGING,
+                    screenShown = CallBook.screenShown.value,
+                )
+            CallScreenWatch.record(this@NonnoInCallService, result)
+            if (result == ScreenCheck.BLOCKED) Log.i(TAG, "call screen blocked by this phone")
+        }
     }
 
     override fun onCallRemoved(call: Call) {

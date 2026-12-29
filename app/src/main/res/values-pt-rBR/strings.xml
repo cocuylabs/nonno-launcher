@@ -971,4 +971,7 @@
     <string name="phone_app_xiaomi_title">No Xiaomi, mais um passo</string>
     <string name="phone_app_xiaomi_body">Sem isso, a ligação não aparece sozinha com o telefone bloqueado ou em outro app. Em «Outras permissões», ative «Mostrar na tela de bloqueio» e «Abrir novas janelas enquanto executa em segundo plano».</string>
     <string name="phone_app_xiaomi_open">Abrir as permissões do Nonno</string>
+    <string name="phone_app_blocked_title">A tela de ligação não abriu sozinha</string>
+    <string name="phone_app_blocked_body">Na última ligação, este telefone não deixou o Nonno abrir a tela dele; deu para atender pela notificação. Algumas marcas pedem uma permissão própria nas configurações do app, como «Mostrar na tela de bloqueio», «Janelas pop-up em segundo plano» ou «Início automático». Se não resolver, volte para o app de telefone do sistema.</string>
+    <string name="phone_app_blocked_open">Abrir as configurações do Nonno</string>
 </resources>

@@ -971,4 +971,7 @@
     <string name="phone_app_xiaomi_title">En los Xiaomi, un paso más</string>
     <string name="phone_app_xiaomi_body">Sin esto, la llamada no aparece sola con el teléfono bloqueado o en otra app. En «Otros permisos», activa «Mostrar en pantalla de bloqueo» y «Abrir nuevas ventanas mientras se ejecuta en segundo plano».</string>
     <string name="phone_app_xiaomi_open">Abrir los permisos de Nonno</string>
+    <string name="phone_app_blocked_title">La pantalla de llamada no se abrió sola</string>
+    <string name="phone_app_blocked_body">En la última llamada, este teléfono no dejó que Nonno abriera su pantalla; se pudo contestar desde la notificación. Algunas marcas piden un permiso propio en los ajustes de la app, como «Mostrar en pantalla de bloqueo», «Ventanas emergentes en segundo plano» o «Inicio automático». Si no se arregla, vuelve al teléfono del sistema.</string>
+    <string name="phone_app_blocked_open">Abrir los ajustes de Nonno</string>
 </resources>
