@@ -7,12 +7,30 @@ const { Glyph, Note, Help } = NNc;
 const T = (r) => ({ fontFamily: 'var(--nn-font)', fontSize: `var(--nn-${r}-size)`, lineHeight: `var(--nn-${r}-line)`, fontWeight: `var(--nn-${r}-weight)` });
 const EDGE = '2px solid color-mix(in srgb, var(--nn-fg) 35%, transparent)';
 
-function CallButton({ kind, children, onClick }) {
+// While it rings, Contestar and Colgar answer only to a half-second hold, with a cream bar that fills inside the
+// button (CallPieces.HoldCallButton). Replaces the old swipe: a quick tap in a pocket or a bag does nothing.
+const HOLD_MS = 600;
+function CallButton({ kind, children, onClick, hold = false }) {
   const answer = kind === 'answer';
+  const [fill, setFill] = React.useState(0);
+  const timer = React.useRef(null);
+  const start = () => {
+    if (!hold) return;
+    const t0 = performance.now();
+    const step = () => {
+      const f = Math.min(1, (performance.now() - t0) / HOLD_MS);
+      setFill(f);
+      if (f >= 1) { setFill(0); onClick && onClick(); return; }
+      timer.current = requestAnimationFrame(step);
+    };
+    timer.current = requestAnimationFrame(step);
+  };
+  const stop = () => { cancelAnimationFrame(timer.current); setFill(0); };
   return (
-    <button type="button" onClick={onClick}
-      style={{ ...T('button'), fontSize: 'calc(28px*var(--nn-text-scale))', lineHeight: 1.15, width: '100%', minHeight: 96, borderRadius: 'var(--nn-radius-card)', border: EDGE, background: answer ? 'var(--nn-action)' : 'var(--nn-danger)', color: 'var(--nn-cream)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, cursor: 'pointer', padding: '12px 16px' }}>
-      <Glyph name={answer ? 'phone' : 'call-end'} size={36} />{children}
+    <button type="button" onClick={hold ? undefined : onClick} onPointerDown={start} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
+      style={{ ...T('button'), position: 'relative', overflow: 'hidden', fontSize: 'calc(28px*var(--nn-text-scale))', lineHeight: 1.15, width: '100%', minHeight: 96, borderRadius: 'var(--nn-radius-card)', border: EDGE, background: answer ? 'var(--nn-action)' : 'var(--nn-danger)', color: 'var(--nn-cream)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, cursor: 'pointer', padding: '12px 16px', touchAction: 'none' }}>
+      {hold && <span aria-hidden="true" style={{ position: 'absolute', inset: 0, width: (fill * 100) + '%', background: 'color-mix(in srgb, var(--nn-cream) 35%, transparent)' }} />}
+      <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 14 }}><Glyph name={answer ? 'phone' : 'call-end'} size={36} />{children}</span>
     </button>
   );
 }
@@ -86,7 +104,9 @@ function CallScreen({ v, setV, say, home }) {
     const who = { ringing: ['Mamá', '+56 9 5555 0123', 'M'], risk: ['+44 20 7946 0958', 'Un número que no tienes guardado', '?'], hidden: ['Número oculto', null, '?'] }[v];
     return (
       <CallFrame status="Te están llamando"
-        bottom={<><CallButton kind="answer" onClick={() => setV('active')}>Contestar</CallButton>{hangUp}</>}>
+        bottom={<><Help align="center">Mantén apretado medio segundo.</Help>
+          <CallButton kind="answer" hold onClick={() => setV('active')}>Contestar</CallButton>
+          <CallButton kind="hangup" hold onClick={() => setV('ended')}>Colgar</CallButton></>}>
         <Person name={who[0]} detail={who[1]} initial={who[2]} />
         {v === 'risk' && <Note tone="warn" title="Esta llamada tiene señales de estafa">Nunca des claves ni códigos.</Note>}
         {v === 'hidden' && <Note tone="warn">Si pide dinero o claves, cuelga.</Note>}

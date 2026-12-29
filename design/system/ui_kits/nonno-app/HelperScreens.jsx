@@ -98,6 +98,7 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.Help tone="default"><b>Para revisar</b></F.Help>
         <F.ValueRow title="TikTok espera" value="No está en el inicio" onClick={() => go('S-NEWAPP', 'card')} />
         <F.ValueRow title="Falta Contactos" value="Sin él no se silencia a nadie" onClick={() => setV('status')} />
+        {v === 'calls-blocked' && <F.ValueRow title="La pantalla de llamada no se abrió sola" value="Se contestó desde la notificación" onClick={() => setV('calls-blocked')} />}
       </div>
       <F.Section title="Inicio y apariencia" summary={'Básico · texto normal · ' + (PALS.find(([k]) => k === palette) || PALS[0])[1]} open={v === 'home'} onToggle={tog('home')}>
         <F.Choice value={mode} onChange={setMode} options={[{ value: 'basic', label: 'Básico', hint: 'Botones grandes' }, { value: 'classic', label: 'Clásico', hint: 'Íconos y páginas' }]} />
@@ -118,12 +119,21 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.Help>Play, Facebook, el navegador, Archivos y Ajustes muestran un aviso cada vez que se abren desde Nonno.</F.Help>
         <F.ValueRow title="Apps desconocidas" value="Abre el ajuste del teléfono" onClick={() => say('Abre el ajuste de orígenes desconocidos.')} />
       </F.Section>
-      <F.Section title="Llamadas" summary={silence ? 'Las llamadas de riesgo pueden quedar en silencio' : 'Las llamadas de riesgo siguen sonando'} open={v === 'calls'} onToggle={tog('calls')}>
+      <F.Section title="Llamadas" summary={silence ? 'Las llamadas de riesgo pueden quedar en silencio' : 'Las llamadas de riesgo siguen sonando'} open={v === 'calls' || v === 'calls-blocked'} onToggle={tog('calls')}>
         <F.SwitchRow title="Silenciar riesgo" help="Las llamadas naranja y rojas suenan sin sonido. No se rechazan." checked={silence} onChange={setSilence} />
         <F.Note tone="warn">Puede callar a un médico o a un repartidor. Los contactos, los que siempre suenan y las emergencias siguen sonando.</F.Note>
         <F.ValueRow title="Números para silenciar" value="2 números" onClick={() => go('S-SILENCE', 'list')} />
         <F.ValueRow title="Siempre suenan" value="1 número" onClick={() => go('S-SILENCE', 'list')} />
         <F.ValueRow title="Llamadas quietas" value="3 esta semana" onClick={() => go('S-SILENCE', 'list')} />
+        {v === 'calls-blocked' && <>
+          <Label>Nonno como app de teléfono</Label>
+          <F.Help tone="default">Nonno es la app de teléfono de este teléfono.</F.Help>
+          {/* Any brand: the last call rang without Nonno's screen (CallScreenWatch). On a Xiaomi missing its two MIUI
+              permissions, «En los Xiaomi, un paso más» shows here instead, with «Abrir los permisos de Nonno». */}
+          <F.Note tone="warn" title="La pantalla de llamada no se abrió sola">En la última llamada, este teléfono no dejó que Nonno abriera su pantalla; se pudo contestar desde la notificación. Algunas marcas piden un permiso propio en los ajustes de la app, como «Mostrar en pantalla de bloqueo», «Ventanas emergentes en segundo plano» o «Inicio automático». Si no se arregla, vuelve al teléfono del sistema.</F.Note>
+          <F.Button onClick={() => say('Abre los ajustes de Nonno en Android (en un Xiaomi, sus permisos de MIUI).')}>Abrir los ajustes de Nonno</F.Button>
+          <F.Button variant="secondary" onClick={() => say('Abre las apps predeterminadas de Android.')}>Volver al teléfono del sistema</F.Button>
+        </>}
       </F.Section>
       <F.Section title="Entrega" summary="Cualquiera la abre" open={v === 'delivery'} onToggle={tog('delivery')}>
         <F.Choice columns={1} value={dlv} onChange={setDlv} options={[{ value: 'home', label: 'Cualquiera la abre' }, { value: 'pin', label: 'Pedir el PIN' }, { value: 'off', label: 'Apagada' }]} />
