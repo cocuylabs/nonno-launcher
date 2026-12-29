@@ -17,6 +17,7 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre, para que la p
 | D3 | **«Noticias» abre la app de noticias que elige el familiar**, con Brave sugerido: bloquea anuncios y rastreadores, por donde entran las estafas de un feed, y su inicio trae su propio feed. Al abrirla sale el aviso del navegador que ya existe (apps cuidadosas) | JC, 2026-12-29 |
 | D4 | **En el inicio básico**, que no tiene páginas: «Hoy» y «Noticias» son dos botones opcionales | JC, 2026-12-29 |
 | D5 | **El aspecto limpio es una opción del clásico**, no un tercer modo: íconos y letra de tamaño normal, sin bandeja marcada, la foto de fondo protagonista. Lo que protege no cambia (avisos de llamadas, cuarentena de apps, Ayuda alcanzable) | JC, 2026-12-29 |
+| D7 | **En el aspecto limpio, los nombres de los íconos van en 18**, debajo de los 20 del texto (regla 5 de producto): es una opción del familiar, apagada de fábrica, para quien se maneja bien | JC, 2026-12-29 |
 | D6 | Todo apagado de fábrica y en Ajustes → Herramientas («Página Hoy», «Noticias» con su app) y Ajustes → Inicio y apariencia («Aspecto limpio», solo con el clásico) | `INTEGRATION.md` |
 
 ## Integración

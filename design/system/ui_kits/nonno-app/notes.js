@@ -29,7 +29,7 @@ window.NONNO_NOTES = {
     ['C-BACKDROP + C-HEADER', 'cambia', 'El Dynamic Header en tamaño medio (reloj de 56). Un aviso ocupa su lugar y la página no se achica: antes, un aviso bajo el reloj empujaba los últimos íconos (también Ayuda) fuera de la vista, y solo se veían desplazando (encontrado en un Xiaomi, 2026-12-28).'],
     ['C-ICON', 'queda', 'Marca de 64, nombre de 20 en hasta dos líneas, sin puntos suspensivos.'],
     ['Página Hoy', 'nueva', 'Plan 025: la primera página a la izquierda, a un deslizar a la derecha o un toque en su punto, que lleva un sol en vez del punto. Primero «Noticias», que abre la app que eligió el familiar (Brave sugerido) después del aviso del navegador; luego el remedio del día, si hay, las fotos de la familia y la tarjeta de la semana. Cabe sin desplazar: si no alcanza, sale primero la tarjeta (también está en el Dynamic Header y en Ayuda) y después las fotos; «Noticias» y el remedio nunca salen. Sin internet: Nonno no muestra titulares. El Dynamic Header sigue arriba con sus avisos. Apagada de fábrica (JC, 2026-12-29).'],
-    ['Aspecto limpio', 'nueva', 'Plan 025, una opción del clásico: marcas de 52, nombres de 18, la bandeja de las fijas sin fondo. Lo que protege no cambia y los blancos de toque siguen en 56. Para quien se maneja bien y quiere un inicio que se vea como uno normal (JC, 2026-12-29).'],
+    ['Aspecto limpio', 'nueva', 'Plan 025, una opción del clásico: marcas de 52, nombres de 18 (por debajo de los 20 del texto, porque es una opción del familiar, apagada; JC, 2026-12-29), la bandeja de las fijas sin fondo. Lo que protege no cambia y los blancos de toque siguen en 56. Para quien se maneja bien y quiere un inicio que se vea como uno normal (JC, 2026-12-29).'],
     ['C-DOTS', 'queda', 'Encima de la zona fija. El activo más ancho. Cada punto es un blanco de 56.'],
     ['C-DOCK', 'cambia', 'Bandeja visible en reposo (tono contenedor, radio 24). Así no se confunde con la última fila. Al arrastrar, borde discontinuo; sin título.'],
     ['C-SLOT', 'queda', 'Discontinuo, del alto de la celda. Se tiñe cuando el dedo está encima.'],
@@ -39,7 +39,7 @@ window.NONNO_NOTES = {
     ['C-BADGE', 'nueva', 'Un número rojo en la esquina de un botón, nunca un punto suelto: un punto no le dice nada a quien no conoce la convención. Solo lo que Nonno sabe por sí mismo: en Teléfono, las llamadas que se perdieron con Nonno como app de teléfono (se va al abrir Teléfono, que arriba dice «Te llamaron»); en Ayuda, las cosas que esperan al familiar (una app nueva por aprobar, la pantalla de llamada que no se abrió sola, los permisos de MIUI). La de Ayuda se va cuando se resuelven, no al mirarlas. TalkBack lee «Teléfono, 2 llamadas perdidas». No reemplaza un aviso del Dynamic Header ni se suma a él (idea de JC, 2026-12-29).'],
   ],
   rules: ['El dedo es el punto donde cae el ícono.', 'La zona fija no se va al desplazar.', 'Al borde horizontal se cambia de página.', 'TalkBack: fijar, quitar, anterior, siguiente.', 'Bloqueo encendido: no se arrastra ni abre el menú; un toque abre.', 'Los nombres no se cortan.'],
-  flags: ['El aspecto limpio pone los nombres de los íconos en 18, debajo de los 20 mínimos para el texto de la regla 5 de producto. Es una opción del familiar, apagada; ¿18 o se queda en 20? Por confirmar.'],
+  flags: [],
 },
 'S-EDU': {
   title: 'Aviso antes de una app cuidadosa', who: 'Persona, cada vez', shell: 'SH-FORM',
