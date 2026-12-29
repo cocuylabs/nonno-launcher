@@ -140,6 +140,7 @@ internal object FeatureCatalog {
     const val CLASSIC_LOCK = "classic_lock"
     const val CLASSIC_PAGE = "classic_page_layout"
     const val CLASSIC_FIXED = "classic_fixed_layout"
+    const val CLEAN_LOOK = "clean_look"
     const val HOME_TILES = "home_tiles"
     const val TEXT_SIZE = "text_size"
     const val THEME = "theme"
@@ -223,6 +224,18 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.LOCKED,
                 docName = "Bloquear íconos del Clásico",
                 defaultNote = "Encendido",
+            ),
+            Feature(
+                CLEAN_LOOK,
+                SettingsPage.HOME,
+                22,
+                FeatureControl.Switch(defaultOn = false, preview = { CleanLookPreview(it) }),
+                title = R.string.clean_look_title,
+                explanation = R.string.clean_look_body,
+                example = R.string.example_clean_look,
+                afterTrial = AfterTrial.LOCKED,
+                docName = "Aspecto limpio (solo el Clásico)",
+                defaultNote = "Apagado",
             ),
             Feature(
                 CLASSIC_PAGE,

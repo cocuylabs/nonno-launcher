@@ -194,6 +194,7 @@ internal fun OptionsScreen(
     onRemoveApp: (String) -> Unit,
     onHomeMode: (HomeMode) -> Unit,
     onClassicDragLocked: (Boolean) -> Unit,
+    onCleanLook: (Boolean) -> Unit,
     onFixedLayout: (FixedLayout) -> Unit,
     onPageLayout: (PageColumns) -> Unit,
     photoCount: Int,
@@ -408,6 +409,13 @@ internal fun OptionsScreen(
                                     feature,
                                     if (state.classicDragLocked) 1 else 0,
                                 ) { onClassicDragLocked(it == 1) }
+                            }
+
+                            FeatureCatalog.CLEAN_LOOK -> {
+                                // Plan 025: only the classic home has it.
+                                if (state.homeMode == HomeMode.CLASSIC) {
+                                    FeatureToggle(feature, if (state.cleanLook) 1 else 0) { onCleanLook(it == 1) }
+                                }
                             }
 
                             FeatureCatalog.CLASSIC_PAGE -> {

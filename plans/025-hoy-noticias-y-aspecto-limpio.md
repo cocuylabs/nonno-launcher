@@ -1,6 +1,6 @@
 # Plan 025 — La página «Hoy», «Noticias» y el aspecto limpio del clásico
 
-**Estado: POR HACER** (pedido por JC el 2026-12-29). Primero el diseño en el kit, que revisa JC; después el código.
+**Estado: EN CURSO.** Diseño en el kit revisado por JC (2026-12-29). Hecho en código: los puntos de página nuevos y el «Aspecto limpio». Falta: la página «Hoy», «Noticias» y los botones del básico.
 
 ## Por qué
 
@@ -51,3 +51,8 @@ Pasa `SCOPE.md` por la regla 1: un familiar lo pide por su nombre, para que la p
 - El papá de JC usa «Hoy» y «Noticias» sin ayuda, y vuelve al inicio solo.
 - Con el aspecto limpio, Ayuda sigue alcanzable y los avisos de llamada siguen saliendo.
 - Capturas de referencia del clásico con y sin «Hoy» y con el aspecto limpio, al 100 % y 200 %.
+
+## Resultado, primera parte (2026-12-29)
+
+- **Puntos de página** (`ClassicHome.PageDots`): rellenos de 8, juntos a 12, el activo una pastilla de 24 en el color del texto, los otros en el secundario. Una parte igual de la fila por página para tocar. Ya listos para el sol de «Hoy» (`todayFirst`).
+- **Aspecto limpio** (`CLEAN_LOOK`, Inicio y apariencia, apagado, solo con el clásico): `LocalCleanLook` alrededor del clásico; marcas de 52 (`Measure.iconClean`), nombres en `NonnoType.iconNameClean` (18), y el ajuste de palabras mide con ese estilo; la bandeja de los fijos sin fondo salvo al arrastrar. Visto en el emulador.

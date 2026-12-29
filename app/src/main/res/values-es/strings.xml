@@ -979,4 +979,8 @@
     <string name="reported_switch">Números reportados en EE. UU.</string>
     <string name="reported_body">Avisa cuando llama un número que otras personas reportaron a la FTC por llamadas no deseadas. Solo avisa: la llamada suena igual, también con «Silenciar riesgo» encendido. La lista viene con Nonno y se renueva con cada versión.</string>
     <string name="example_reported">Si llama un número que reportaron personas de Texas y Ohio, el aviso dice que otras personas lo reportaron.</string>
+    <string name="today_title">Hoy</string>
+    <string name="clean_look_title">Aspecto limpio</string>
+    <string name="clean_look_body">Íconos y nombres de tamaño normal, sin bandeja detrás de los fijos, como un inicio común. Para quien lee bien. Lo que protege no cambia.</string>
+    <string name="example_clean_look">Si activas esto, los íconos quedan un poco más chicos y caben más en cada pantalla.</string>
 </resources>

@@ -44,6 +44,7 @@ class FamilySettings(
 
     // Starts locked: removing or uninstalling from the home needs the helper to unlock it behind the PIN.
     private val _classicDragLocked = MutableStateFlow(prefs.getBoolean(KEY_CLASSIC_LOCK, true))
+    private val _cleanLook = MutableStateFlow(prefs.getBoolean(KEY_CLEAN_LOOK, false))
     private val _fixedLayout = MutableStateFlow(readFixedLayout())
     private var screenPinLimit: Int = FixedLayout.LINE_4.capacity
     private val _classicFit = MutableStateFlow<ClassicFit?>(null)
@@ -72,6 +73,9 @@ class FamilySettings(
 
     /** Off until the helper turns it on. While it is on, classic icons stay where they are. */
     val classicDragLocked: StateFlow<Boolean> = _classicDragLocked.asStateFlow()
+
+    /** Plan 025: the classic home's «Aspecto limpio». Off from the factory. */
+    val cleanLook: StateFlow<Boolean> = _cleanLook.asStateFlow()
     val fixedLayout: StateFlow<FixedLayout> = _fixedLayout.asStateFlow()
 
     /** Null until the classic home has been drawn once. */
@@ -166,6 +170,11 @@ class FamilySettings(
     fun setClassicDragLocked(locked: Boolean) {
         prefs.edit { putBoolean(KEY_CLASSIC_LOCK, locked) }
         _classicDragLocked.value = locked
+    }
+
+    fun setCleanLook(on: Boolean) {
+        prefs.edit { putBoolean(KEY_CLEAN_LOOK, on) }
+        _cleanLook.value = on
     }
 
     fun setTextSize(size: TextSize) {
@@ -459,6 +468,7 @@ class FamilySettings(
         private const val KEY_CLASSIC_PINNED = "classic_pinned"
         private const val KEY_CLASSIC_PAGE_OF = "classic_page_of"
         private const val KEY_CLASSIC_LOCK = "classic_drag_locked"
+        private const val KEY_CLEAN_LOOK = "clean_look"
         private const val KEY_FIXED_LAYOUT = "classic_fixed_layout"
         private const val KEY_PAGE_LAYOUT = "classic_page_layout"
         private const val KEY_TEXT_SIZE = "text_size"

@@ -28,6 +28,7 @@ import xyz.cocuylabs.nonno.checkin.summarySample
 import xyz.cocuylabs.nonno.clock.DayPart
 import xyz.cocuylabs.nonno.family.AccessApp
 import xyz.cocuylabs.nonno.family.AccessKind
+import xyz.cocuylabs.nonno.home.ClassicCleanSample
 import xyz.cocuylabs.nonno.home.ClassicIconsSample
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
@@ -72,6 +73,14 @@ internal fun ClassicLockPreview(on: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         ClassicIconsSample()
         PreviewCaption(stringResource(if (on) R.string.classic_lock_short else R.string.example_lock))
+    }
+}
+
+@Composable
+internal fun CleanLookPreview(on: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+        ClassicCleanSample(on)
+        if (on) PreviewCaption(stringResource(R.string.example_clean_look))
     }
 }
 

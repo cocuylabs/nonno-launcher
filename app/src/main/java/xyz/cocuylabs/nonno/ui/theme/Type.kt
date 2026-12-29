@@ -158,6 +158,21 @@ object NonnoType {
     val iconName: TextStyle
         @Composable @ReadOnlyComposable
         get() = type.labelMedium
+
+    /**
+     * The classic home's «Aspecto limpio» (plan 025): 18 instead of 20, the one place below the 20 floor, behind a
+     * switch the helper turns on for someone who reads well (JC, 2026-12-29).
+     */
+    val iconNameClean: TextStyle
+        @Composable @ReadOnlyComposable
+        get() =
+            type.labelMedium.let {
+                it.copy(
+                    fontSize = it.fontSize * CLEAN_NAME_SHARE,
+                    lineHeight =
+                        it.lineHeight * CLEAN_NAME_SHARE,
+                )
+            }
     val code: TextStyle
         @Composable @ReadOnlyComposable
         get() =
@@ -166,6 +181,7 @@ object NonnoType {
                 letterSpacing = 0.08.em,
             )
 
+    private const val CLEAN_NAME_SHARE = 0.9f
     private const val TABULAR = "tnum"
     private const val CLOCK_TRACKING = -0.03
 }

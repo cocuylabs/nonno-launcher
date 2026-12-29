@@ -40,6 +40,9 @@ object Measure {
     val key = 72.dp
     val icon = 64.dp
     val iconMin = 48.dp
+
+    /** The classic home's «Aspecto limpio» (plan 025): marks of 52, like an ordinary launcher. */
+    val iconClean = 52.dp
     val logoPlate = 48.dp
     val medal = 48.dp
     val tileMin = 132.dp

@@ -967,4 +967,8 @@
     <string name="reported_switch">Numbers reported in the US</string>
     <string name="reported_body">Warns when a number that other people reported to the FTC for unwanted calls is calling. It only warns: the call rings as usual, even with «Silence risky calls» on. The list comes with Nonno and is renewed with each version.</string>
     <string name="example_reported">If a number that people in Texas and Ohio reported calls, the warning says other people reported it.</string>
+    <string name="today_title">Today</string>
+    <string name="clean_look_title">Clean look</string>
+    <string name="clean_look_body">Icons and names at an ordinary size, with no tray behind the fixed row, like a common home screen. For someone who reads well. What protects does not change.</string>
+    <string name="example_clean_look">If you turn this on, the icons get a little smaller and more fit on each screen.</string>
 </resources>

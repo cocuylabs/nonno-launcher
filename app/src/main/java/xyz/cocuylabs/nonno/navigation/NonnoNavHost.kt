@@ -301,6 +301,7 @@ fun NonnoNavHost(container: AppContainer) {
                     val background by container.homeBackground.photo.collectAsState()
                     val homeMode by container.familySettings.homeMode.collectAsState()
                     val classicDragLocked by container.familySettings.classicDragLocked.collectAsState()
+                    val cleanLook by container.familySettings.cleanLook.collectAsState()
                     val fixedLayout by container.familySettings.fixedLayout.collectAsState()
                     val pageLayout by container.familySettings.pageLayout.collectAsState()
                     val phoneNotices by container.familySettings.phoneNotices.collectAsState()
@@ -383,6 +384,7 @@ fun NonnoNavHost(container: AppContainer) {
                             classic = homeMode == HomeMode.CLASSIC,
                             classicLayout = layout,
                             classicDragLocked = classicDragLocked,
+                            cleanLook = cleanLook,
                             noticeToggles = phoneNotices,
                             photoPlace = photoPlace,
                             onOpenPhoto = { backStack.add(PhotoKey) },
@@ -1145,6 +1147,7 @@ private fun OptionsRoute(
         onRemoveApp = { packageName -> container.appDirectory.uninstall(packageName) },
         onHomeMode = viewModel::setHomeMode,
         onClassicDragLocked = viewModel::setClassicDragLocked,
+        onCleanLook = viewModel::setCleanLook,
         onPageLayout = viewModel::setPageLayout,
         onFixedLayout = { layout ->
             val factory = container.appDirectory.factoryPackages()

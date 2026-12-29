@@ -34,6 +34,7 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | --- | --- | --- | --- | --- | --- | --- |
 | Inicio y apariencia | 10 | Modo del inicio | Básico, Clásico, con «Así se ve» | — | Básico |
 | Inicio y apariencia | 20 | Bloquear íconos del Clásico | Interruptor, con «Así se ve» | — | Encendido |
+| Inicio y apariencia | 22 | Aspecto limpio (solo el Clásico) | Interruptor, con «Así se ve» | — | Apagado |
 | Inicio y apariencia | 30 | Columnas de las pantallas del Clásico | Pantalla o lista | — | Las columnas que caben |
 | Inicio y apariencia | 40 | Fijas del Clásico | Pantalla o lista | — | Una línea de 4 |
 | Inicio y apariencia | 50 | Botones del inicio | Pantalla o lista | Botón `phone`, Botón `messages`, Botón `camera`, Botón `photos`, Botón `family`, Fila tranquila `help` | El orden de fábrica |

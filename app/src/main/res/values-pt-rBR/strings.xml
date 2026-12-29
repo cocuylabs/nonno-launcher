@@ -979,4 +979,8 @@
     <string name="reported_switch">Números denunciados nos EUA</string>
     <string name="reported_body">Avisa quando liga um número que outras pessoas denunciaram à FTC por ligações indesejadas. Só avisa: a ligação toca igual, mesmo com «Silenciar risco» ligado. A lista vem com o Nonno e é renovada a cada versão.</string>
     <string name="example_reported">Se liga um número que pessoas do Texas e de Ohio denunciaram, o aviso diz que outras pessoas o denunciaram.</string>
+    <string name="today_title">Hoje</string>
+    <string name="clean_look_title">Visual limpo</string>
+    <string name="clean_look_body">Ícones e nomes em tamanho normal, sem bandeja atrás dos fixos, como uma tela inicial comum. Para quem lê bem. O que protege não muda.</string>
+    <string name="example_clean_look">Se você liga isto, os ícones ficam um pouco menores e cabem mais em cada tela.</string>
 </resources>

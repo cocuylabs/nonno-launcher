@@ -17,6 +17,7 @@ internal data class OptionsUiState(
     val theme: ThemeChoice,
     val homeMode: HomeMode,
     val classicDragLocked: Boolean,
+    val cleanLook: Boolean,
     val fixedLayout: FixedLayout,
     val pageLayout: PageColumns,
     val textSize: TextSize,
@@ -79,6 +80,11 @@ internal class OptionsViewModel(
 
     fun setClassicDragLocked(locked: Boolean) {
         settings.setClassicDragLocked(locked)
+        refresh()
+    }
+
+    fun setCleanLook(on: Boolean) {
+        settings.setCleanLook(on)
         refresh()
     }
 
@@ -162,6 +168,7 @@ internal class OptionsViewModel(
             theme = settings.theme.value,
             homeMode = settings.homeMode.value,
             classicDragLocked = settings.classicDragLocked.value,
+            cleanLook = settings.cleanLook.value,
             fixedLayout = settings.fixedLayout.value,
             pageLayout = settings.pageLayout.value,
             textSize = settings.textSize.value,

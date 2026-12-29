@@ -40,6 +40,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -54,6 +55,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -76,6 +78,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -108,6 +111,12 @@ import xyz.cocuylabs.nonno.ui.theme.StrokeSelected
 import xyz.cocuylabs.nonno.ui.theme.asPhotoPlate
 import kotlin.math.roundToInt
 
+/**
+ * The classic home's «Aspecto limpio» (plan 025): marks of 52, names of 18, no tray behind the fixed row, like an
+ * ordinary launcher. Provided once around the board, read by every icon and by the word-width measure.
+ */
+internal val LocalCleanLook = staticCompositionLocalOf { false }
+
 @Composable
 internal fun ClassicBoard(
     pages: List<List<HomeCell>>,
@@ -127,6 +136,7 @@ internal fun ClassicBoard(
 ) {
     // Only an unlocked home can remove, uninstall, or change the photo. The lock lives behind the PIN.
     val edit = editActions.takeIf { !locked }
+    val clean = LocalCleanLook.current
     val editState = rememberUpdatedState(edit)
     var removeZone by remember { mutableStateOf<Rect?>(null) }
     var uninstallZone by remember { mutableStateOf<Rect?>(null) }
@@ -541,10 +551,13 @@ internal fun ClassicBoard(
                             .fillMaxWidth()
                             .heightIn(min = MinTouchTarget)
                             .background(
-                                if (onPhoto) {
-                                    MaterialTheme.colorScheme.background.asPhotoPlate()
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceVariant
+                                when {
+                                    // The clean look has no tray; a dragged icon still shows where it can land.
+                                    clean && draggingId == null -> Color.Transparent
+
+                                    onPhoto -> MaterialTheme.colorScheme.background.asPhotoPlate()
+
+                                    else -> MaterialTheme.colorScheme.surfaceVariant
                                 },
                                 RoundedCornerShape(Radius.card),
                             ).then(
@@ -834,41 +847,64 @@ private fun PageGrid(
     }
 }
 
+/**
+ * Thin filled dots drawn close together, like an ordinary launcher's (JC, 2026-12-29: outlined and 56 apart looked
+ * rough). What is touched is not the dot: the row splits into one equal share per page, far wider than 56, so a tap
+ * left of center goes to the page on the left. With «Hoy» (plan 025) its sun takes the first dot's place.
+ */
 @Composable
 private fun PageDots(
     count: Int,
     current: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    todayFirst: Boolean = false,
 ) {
     if (count <= 1) return
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        repeat(count) { index ->
-            val label = stringResource(R.string.classic_screen, index + 1)
-            val on = index == current
-            Box(
-                modifier =
-                    Modifier
-                        .size(MinTouchTarget)
-                        .semantics {
-                            contentDescription = label
-                            selected = on
-                        }.clickable { onSelect(index) },
-                contentAlignment = Alignment.Center,
-            ) {
+    Box(modifier.fillMaxWidth().height(MinTouchTarget)) {
+        Row(Modifier.fillMaxSize()) {
+            repeat(count) { index ->
+                val label =
+                    if (todayFirst && index == 0) {
+                        stringResource(R.string.today_title)
+                    } else {
+                        stringResource(R.string.classic_screen, index + 1)
+                    }
                 Box(
                     Modifier
-                        .height(Space.sm)
-                        .width(if (on) Space.xl else Space.sm)
-                        .background(
-                            if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                            CircleShape,
-                        ),
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .semantics {
+                            contentDescription = label
+                            selected = index == current
+                        }.clickable { onSelect(index) },
                 )
+            }
+        }
+        Row(
+            modifier = Modifier.align(Alignment.Center).clearAndSetSemantics {},
+            horizontalArrangement = Arrangement.spacedBy(Space.sm),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            repeat(count) { index ->
+                val on = index == current
+                val scheme = MaterialTheme.colorScheme
+                val color = if (on) scheme.onBackground else scheme.onSurfaceVariant
+                if (todayFirst && index == 0) {
+                    Icon(
+                        painterResource(R.drawable.ic_today),
+                        contentDescription = null,
+                        modifier = Modifier.size(Space.md),
+                        tint = color,
+                    )
+                } else {
+                    Box(
+                        Modifier
+                            .height(Space.xs)
+                            .width(if (on) Space.lg else Space.xs)
+                            .background(color, CircleShape),
+                    )
+                }
             }
         }
     }
@@ -1016,7 +1052,7 @@ private fun MovableIcon(
 private fun rememberLabelWordWidth(): (String) -> Float {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val style = NonnoType.iconName
+    val style = if (LocalCleanLook.current) NonnoType.iconNameClean else NonnoType.iconName
     return remember(measurer, density, style) {
         val cache = HashMap<String, Float>()
         val measure: (String) -> Float = { word ->

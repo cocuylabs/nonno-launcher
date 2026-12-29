@@ -136,6 +136,7 @@ internal fun HomeScreen(
     classic: Boolean = false,
     classicLayout: StoredHomeTiles = StoredHomeTiles(),
     classicDragLocked: Boolean = false,
+    cleanLook: Boolean = false,
     fixedLayout: FixedLayout = FixedLayout.LINE_4,
     pageLayout: Int = PageColumns.FOUR.count,
     onClassicDrop: (String, ClassicDrop) -> Unit = { _, _ -> },
@@ -165,7 +166,7 @@ internal fun HomeScreen(
     val place = if (classic) photoPlace.inClassic() else photoPlace
     val behind = background.takeIf { place == PhotoPlace.BACKGROUND }
     val photo = background?.takeIf { place != PhotoPlace.BACKGROUND }
-    CompositionLocalProvider(LocalDayPart provides dayPart) {
+    CompositionLocalProvider(LocalDayPart provides dayPart, LocalCleanLook provides (classic && cleanLook)) {
         Box(modifier = modifier.fillMaxSize()) {
             HomeBackdrop(behind)
             if (classic) {
@@ -987,7 +988,8 @@ internal fun ClassicCell(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
     ) {
-        ClassicMark(cell, iconSize)
+        val clean = LocalCleanLook.current
+        ClassicMark(cell, if (clean) minOf(iconSize, Measure.iconClean) else iconSize)
         Spacer(Modifier.height(Space.xxs))
         Text(
             cell.label,
@@ -1002,7 +1004,7 @@ internal fun ClassicCell(
                     Modifier
                 },
             style =
-                NonnoType.iconName.copy(
+                (if (clean) NonnoType.iconNameClean else NonnoType.iconName).copy(
                     hyphens = Hyphens.None,
                     lineBreak = unbrokenWords,
                 ),
@@ -1301,6 +1303,12 @@ internal fun HomeQuietRowSample(
         sampleCell(HomeTiles.STORAGE, labelRes, markRes, TileTone.QUIET).copy(weight = TileWeight.ROW),
         modifier.fillMaxWidth(),
     )
+}
+
+/** «Aspecto limpio» (plan 025): the same three icons, clean when it is on. */
+@Composable
+internal fun ClassicCleanSample(on: Boolean) {
+    CompositionLocalProvider(LocalCleanLook provides on) { ClassicIconsSample() }
 }
 
 /** Three real classic icons with fixed sample data, for «Así se ve». */
