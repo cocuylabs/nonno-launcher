@@ -88,7 +88,7 @@ Pasa `SCOPE.md` por la regla 2.
 - `scripts/ftc-numbers.py`, sin dependencias: `fetch` baja los días que faltan y guarda por día solo el número, sus reportes y los estados; `build` arma la lista de los últimos 30 días. Probado con una página real de la API y un caché de ejemplo.
 - Pruebas: `ReportedNumbersTest` (la lectura de un número, la región, la lista y la forma del archivo que va en el APK) y `CallRiskScorerTest` (la lista avisa pero no decide un silencio).
 
-**Sin GitHub (JC, 2026-12-29):** el script corre en el Mac de JC una vez al mes, antes de publicar (`PUBLISHING.md`). `fetch` retoma donde quedó. Un mes son unas 5.000 páginas, y la clave de JC tiene un límite de 20.000 consultas (visto en la respuesta, 2026-12-29), así que una corrida tarda menos de una hora. El caché queda en `build/ftc-cache`, fuera del repo.
+**Sin GitHub (JC, 2026-12-29):** el script corre en el Mac de JC una vez al mes, antes de publicar (`PUBLISHING.md`). `fetch` retoma donde quedó. Un mes son unas 5.000 páginas. La respuesta dice que la clave tiene 20.000 consultas por hora, pero la API corta cerca de las 1.000 y después pide esperar hasta una hora; por eso el script va a una página cada 3,6 segundos y una corrida tarda unas 4 horas, de fondo (2026-12-29). El caché queda en `build/ftc-cache`, fuera del repo.
 
 **La clave** quedó en `~/.config/nonno/ftc-api-key` (2026-12-29), fuera del repo.
 

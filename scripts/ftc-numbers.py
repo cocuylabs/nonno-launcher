@@ -26,8 +26,9 @@ from pathlib import Path
 
 API = "https://api.ftc.gov/v0/dnc-complaints"
 PAGE = 50
-# The API also throttles per minute (HTTP 429 with most of the hourly quota left, 2026-12-29): one page a second.
-PACE_SECONDS = 1.0
+# The key's header says 20,000 an hour, but the API answers HTTP 429 near 1,000 an hour and then asks to wait up
+# to an hour (2026-12-29). One page every 3.6 seconds stays under it: a month is about four hours, in the background.
+PACE_SECONDS = 3.6
 OUT = Path(__file__).resolve().parent.parent / "app/src/main/res/raw/ftc_numbers.txt"
 
 
@@ -159,7 +160,7 @@ def main():
     f = sub.add_parser("fetch")
     f.add_argument("--cache", default="build/ftc-cache")
     f.add_argument("--days", type=int, default=30)
-    f.add_argument("--budget-minutes", type=int, default=180)
+    f.add_argument("--budget-minutes", type=int, default=360)
     f.set_defaults(run=cmd_fetch)
     b = sub.add_parser("build")
     b.add_argument("--cache", default="build/ftc-cache")
