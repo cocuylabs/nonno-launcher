@@ -44,12 +44,13 @@ window.NONNO_NOTES = {
 'S-EDU': {
   title: 'Aviso antes de una app cuidadosa', who: 'Persona, cada vez', shell: 'SH-FORM',
   main: 'Leer una frase y abrir la app.',
-  variants: [['play', 'Play Store'], ['facebook', 'Facebook'], ['browser', 'Navegador'], ['files', 'Archivos'], ['settings', 'Ajustes'], ['missing', 'La app no está']],
+  variants: [['play', 'Play Store'], ['facebook', 'Facebook'], ['browser', 'Navegador'], ['files', 'Archivos'], ['settings', 'Ajustes'], ['bank', 'El banco en una llamada'], ['missing', 'La app no está']],
   pieces: [
     ['C-BACK', 'queda', 'Arriba, fijo.'],
     ['C-HEADER', 'cambia', '«Vas a abrir» en 20 encima, y el nombre de la app como título. La persona sabe dónde está antes de leer el aviso.'],
     ['C-NOTE-WARN', 'cambia', 'Tamaño grande (22). Primera frase en negrita, la lección. Segunda, qué hacer. Este es el patrón para todos los avisos de la persona.'],
     ['C-BUTTON-PRIMARY', 'cambia', '«Abrir Play Store», con el nombre. Fijo abajo (SH-FORM) para que no se pierda con fuente grande y el aviso quede antes en la lectura.'],
+    ['Pausa del banco', 'nueva', 'Plan 008: durante una llamada con un número que no está guardado, abrir una app del banco desde Nonno muestra «Estás en una llamada con un número que no tienes guardado» y que el banco nunca pide abrir la app en una llamada. «Volver al inicio» enseguida; «Abrir Mi Banco» recién a los 15 segundos. Nunca bloquea; abierto desde otro lado, Nonno no lo frena (los textos lo dicen).'],
     ['Error', 'cambia', 'Si la app no está: C-NOTE de peligro con «Este teléfono no tiene esa app» y el botón pasa a «Volver al inicio», en vez de un Abrir que no hace nada.'],
   ],
   rules: ['No bloquea.', 'No pide PIN.', 'No dice que Nonno impide la instalación.', 'Se muestra cada vez. No hay «no volver a mostrar».'],
@@ -246,7 +247,7 @@ window.NONNO_NOTES = {
 'S-CALL': {
   title: 'Llamada', who: 'Persona, con Nonno como app de teléfono (plan 003)', shell: 'SH-CALL (nueva)',
   main: 'Contestar o colgar con un toque; en llamada, colgar siempre a la vista.',
-  variants: [['ringing', 'Suena: contacto'], ['risk', 'Suena: señales de estafa'], ['reported', 'Suena: reportado a la FTC'], ['hidden', 'Suena: número oculto'], ['dialing', 'Llamando'], ['active', 'En llamada'], ['keypad', 'Con teclado'], ['failed', 'No salió'], ['ended', 'Terminó']],
+  variants: [['ringing', 'Suena: contacto'], ['risk', 'Suena: señales de estafa'], ['reported', 'Suena: reportado a la FTC'], ['hidden', 'Suena: número oculto'], ['dialing', 'Llamando'], ['active', 'En llamada'], ['keypad', 'Con teclado'], ['failed', 'No salió'], ['ended', 'Terminó'], ['ask', 'Pregunta al colgar'], ['ask-yes', 'Respondió que sí']],
   pieces: [
     ['SH-CALL', 'nueva', 'Una columna que llena la pantalla: el estado arriba en una línea, la persona en el medio, las acciones fijas abajo. Antes quedaba un vacío grande entre el nombre y los botones (visto en un Xiaomi, 2026-12-28).'],
     ['Persona', 'nueva', 'Círculo con la inicial, el nombre grande (36) y el número debajo. Con número oculto, «Número oculto».'],
@@ -255,6 +256,7 @@ window.NONNO_NOTES = {
     ['Controles', 'cambia', 'Tres filas a lo ancho, iguales: el ícono, qué es y cómo está ahora, dicho en positivo: Altavoz · Apagado/Encendido, Mi voz · Se oye/No se oye (en rojo, con el micrófono tachado), Teclado · Mostrar/Ocultar. Antes, «Silenciar mi voz · Apagado» era una doble negación. El estado va siempre debajo del nombre, así las tres filas tienen la misma forma con cualquier palabra y tamaño de letra; las filas van con la persona en la zona que se desplaza y solo «Colgar» queda fijo abajo.'],
     ['Mantener apretado', 'nueva', 'Mientras suena, Contestar y Colgar actúan solo si se mantienen medio segundo: una barra crema se llena dentro del botón, y arriba dice «Mantén apretado medio segundo». Un toque rápido no hace nada. Con TalkBack, el doble toque actúa al instante. Los botones no responden en el primer medio segundo después de que la llamada enciende la pantalla. En llamada, Colgar sigue siendo un toque: ahí protege el sensor de proximidad, que apaga la pantalla al tapar la parte de arriba (JC, 2026-12-28; probado en un Xiaomi).'],
     ['Reportado a la FTC', 'nueva', 'En un teléfono de EE. UU., si el número está en la lista de la FTC: «Otras personas reportaron este número», que lo reportaron por llamadas no deseadas y «Nunca des claves ni códigos». Dice quién lo reportó, nunca que es una estafa (regla 11). La llamada suena igual. Un contacto nunca lleva este aviso.'],
+    ['Pregunta al colgar', 'nueva', 'Plan 008: después de más de un minuto con un número que no está guardado (ni familiar, ni favorito, ni «Siempre suena»), la pantalla no se cierra sola: «¿Te pidieron claves, códigos, dinero o tarjetas de regalo?», «Sí» (rojo) y «No». «Sí» lleva a «No es tu culpa. Avisa ahora», que el banco puede bloquear una clave o un código, y «Llamar a mi familiar» o «Escribir a mi familiar». «No» vuelve al inicio.'],
     ['No salió', 'nueva', 'Si la llamada no sale, la pantalla no se cierra sola: dice «La llamada no salió», que puede ser la señal o el saldo, y ofrece «Volver a llamar» y «Volver al inicio».'],
     ['Notificación', 'cambia', 'Con el teléfono en uso, la notificación que suena no tapa la pantalla de Nonno: cuando la pantalla está abierta, la notificación queda quieta.'],
   ],

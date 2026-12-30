@@ -92,6 +92,8 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
   const [cleanLook, setCleanLook] = React.useState(false);
   const [todayPage, setTodayPage] = React.useState(false);
   const [ftc, setFtc] = React.useState(true);
+  const [askAfter, setAskAfter] = React.useState(true);
+  const [bankPause, setBankPause] = React.useState(true);
   const [dlv, setDlv] = React.useState('home');
   const tog = (k) => () => setV(v === k ? 'closed' : k);
   return (
@@ -127,6 +129,9 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.ValueRow title="Apps recomendadas" value="1 app, con por qué" onClick={() => go('S-NEWAPP', 'recommended')} />
         <F.ValueRow title="Apps nuevas" value="TikTok" status={<F.Chip state="waiting" />} onClick={() => go('S-NEWAPP', 'card')} />
         <F.ValueRow title="Apps del inicio" value="12 permitidas" onClick={() => go('S-ALLOWED')} />
+        {/* Plan 008: only from Nonno, and it never blocks. */}
+        <F.ValueRow title="Apps del banco" value="Mi Banco" onClick={() => go('S-ALLOWED')} />
+        <F.SwitchRow title="Pausa al abrir el banco durante una llamada" help="Si hay una llamada con un número que no está guardado, abrir el banco desde Nonno espera 15 segundos y avisa. Abierto desde otro lado, Nonno no lo frena." checked={bankPause} onChange={setBankPause} />
         <F.Help>Play, Facebook, el navegador, Archivos y Ajustes muestran un aviso cada vez que se abren desde Nonno.</F.Help>
         <F.ValueRow title="Apps desconocidas" value="Abre el ajuste del teléfono" onClick={() => say('Abre el ajuste de orígenes desconocidos.')} />
       </F.Section>
@@ -136,6 +141,8 @@ function OptionsScreen({ v, setV, back, go, say, palette, setPalette }) {
         <F.ValueRow title="Números para silenciar" value="2 números" onClick={() => go('S-SILENCE', 'list')} />
         <F.ValueRow title="Siempre suenan" value="1 número" onClick={() => go('S-SILENCE', 'list')} />
         <F.ValueRow title="Llamadas quietas" value="3 esta semana" onClick={() => go('S-SILENCE', 'list')} />
+        {/* Plan 008, with Nonno as the phone app. */}
+        <F.SwitchRow title="Preguntar al colgar con un desconocido" help="Después de más de un minuto con un número que no está guardado: «¿Te pidieron claves, códigos, dinero o tarjetas de regalo?»." checked={askAfter} onChange={setAskAfter} />
         {v === 'calls-us' && <F.SwitchRow title="Números reportados en EE. UU." help="Avisa cuando llama un número que otras personas reportaron a la FTC por llamadas no deseadas. Solo avisa: la llamada suena igual. La lista viene con Nonno y se renueva con cada versión." checked={ftc} onChange={setFtc} />}
         {v === 'calls-blocked' && <>
           <Label>Nonno como app de teléfono</Label>

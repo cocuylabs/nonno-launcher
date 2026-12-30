@@ -2,6 +2,22 @@ const NNp = window.NonnoLauncherDesignSystem_71753f;
 const P = { ...NNp };
 
 function EduScreen({ v, back, home, say }) {
+  // Plan 008: the bank's pause, the same screen with its own words, while a call with an unknown number goes on. It
+  // never blocks: «Volver al inicio» at once, «Abrir el banco» after 15 seconds.
+  const [left, setLeft] = React.useState(15);
+  React.useEffect(() => { if (v !== 'bank') return undefined; setLeft(15); const t = setInterval(() => setLeft((x) => Math.max(0, x - 1)), 1000); return () => clearInterval(t); }, [v]);
+  if (v === 'bank') {
+    return (
+      <P.Screen onBack={back} footer={<>
+        <P.Button variant="secondary" onClick={home}>Volver al inicio</P.Button>
+        {left === 0 ? <P.Button onClick={() => say('Abre la app del banco.')}>Abrir Mi Banco</P.Button> : <P.Help align="center">Puedes abrirla en {left} segundos.</P.Help>}
+      </>}>
+        <div style={{ height: 8 }} />
+        <P.ScreenHeader eyebrow="Vas a abrir">Mi Banco</P.ScreenHeader>
+        <P.Note tone="warn" size="large" title="Estás en una llamada con un número que no tienes guardado.">Tu banco nunca te pide abrir la app durante una llamada. Si alguien te lo pide, cuelga.</P.Note>
+      </P.Screen>
+    );
+  }
   const names = { play: 'Play Store', facebook: 'Facebook', browser: 'Navegador', files: 'Archivos', settings: 'Ajustes', missing: 'Play Store' };
   const name = names[v] || 'Play Store';
   const missing = v === 'missing';

@@ -10,7 +10,7 @@ const EDGE = '2px solid color-mix(in srgb, var(--nn-fg) 35%, transparent)';
 // While it rings, Contestar and Colgar answer only to a half-second hold, with a cream bar that fills inside the
 // button (CallPieces.HoldCallButton). Replaces the old swipe: a quick tap in a pocket or a bag does nothing.
 const HOLD_MS = 600;
-function CallButton({ kind, children, onClick, hold = false }) {
+function CallButton({ kind, children, onClick, hold = false, mark = true }) {
   const answer = kind === 'answer';
   const [fill, setFill] = React.useState(0);
   const timer = React.useRef(null);
@@ -30,7 +30,7 @@ function CallButton({ kind, children, onClick, hold = false }) {
     <button type="button" onClick={hold ? undefined : onClick} onPointerDown={start} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
       style={{ ...T('button'), position: 'relative', overflow: 'hidden', fontSize: 'calc(28px*var(--nn-text-scale))', lineHeight: 1.15, width: '100%', minHeight: 96, borderRadius: 'var(--nn-radius-card)', border: EDGE, background: answer ? 'var(--nn-action)' : 'var(--nn-danger)', color: 'var(--nn-cream)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, cursor: 'pointer', padding: '12px 16px', touchAction: 'none' }}>
       {hold && <span aria-hidden="true" style={{ position: 'absolute', inset: 0, width: (fill * 100) + '%', background: 'color-mix(in srgb, var(--nn-cream) 35%, transparent)' }} />}
-      <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 14 }}><Glyph name={answer ? 'phone' : 'call-end'} size={36} />{children}</span>
+      <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 14 }}>{mark && <Glyph name={answer ? 'phone' : 'call-end'} size={36} />}{children}</span>
     </button>
   );
 }
@@ -156,6 +156,28 @@ function CallScreen({ v, setV, say, home }) {
           <button type="button" onClick={home} style={{ ...T('button'), minHeight: 'var(--nn-touch)', borderRadius: 'var(--nn-radius-card)', border: '2px solid var(--nn-tone-edge)', background: 'transparent', color: 'var(--nn-on-tone-soft)', cursor: 'pointer' }}>Volver al inicio</button></>}>
         <Person name="Mamá" detail="+56 9 5555 0123" initial="M" />
         <Note tone="info">Puede ser la señal o el saldo del teléfono. Prueba otra vez en un momento.</Note>
+      </CallFrame>
+    );
+  }
+  if (v === 'ask') {
+    // Plan 008: after more than a minute with an unknown number, the screen asks before it closes.
+    return (
+      <CallFrame key={v} status="La llamada terminó"
+        bottom={<><CallButton kind="hangup" mark={false} onClick={() => setV('ask-yes')}>Sí</CallButton>
+          <button type="button" onClick={home} style={{ ...T('button'), minHeight: 96, borderRadius: 'var(--nn-radius-card)', border: EDGE, background: 'transparent', color: 'var(--nn-fg)', cursor: 'pointer' }}>No</button></>}>
+        {() => <>
+          <Person name="+1 202 555 0147" detail="Duró 4:12" initial="?" drop={1} />
+          <span style={{ ...T('title'), fontSize: 'calc(28px*var(--nn-scale-title))', lineHeight: 1.2, color: 'var(--nn-fg)', textAlign: 'center' }}>¿Te pidieron claves, códigos, dinero o tarjetas de regalo?</span>
+        </>}
+      </CallFrame>
+    );
+  }
+  if (v === 'ask-yes') {
+    return (
+      <CallFrame key={v} status="Llama a tu familiar"
+        bottom={<><CallButton kind="answer" onClick={() => say('Llama a tu familiar.')}>Llamar a mi familiar</CallButton>
+          <button type="button" onClick={() => say('Abre un mensaje para el familiar.')} style={{ ...T('button'), minHeight: 'var(--nn-touch)', borderRadius: 'var(--nn-radius-card)', border: '2px solid var(--nn-tone-edge)', background: 'transparent', color: 'var(--nn-on-tone-soft)', cursor: 'pointer' }}>Escribir a mi familiar</button></>}>
+        {() => <Note tone="warn" title="No es tu culpa. Avisa ahora.">Si diste una clave o un código, tu banco puede bloquearlo. Tu familiar te ayuda a llamarlo.</Note>}
       </CallFrame>
     );
   }

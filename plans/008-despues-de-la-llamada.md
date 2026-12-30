@@ -1,6 +1,6 @@
 # Plan 008 — Después de la llamada y la pausa del banco
 
-**Estado: POR HACER,** después del 003, del que depende (2026-12-25). Va después del plan 003, del que depende: necesita saber cuándo empieza y termina una llamada (`docs/ROADMAP.md`). Junta las ideas 4 (pregunta al colgar) y 5 (pausa al abrir el banco) del 2026-12-24.
+**Estado: EN CURSO** (2026-12-29): el diseño en el kit espera la revisión de JC (S-CALL «Pregunta al colgar» y «Respondió que sí», S-EDU «El banco en una llamada», y las filas en Opciones → Llamadas y Apps). Antes: POR HACER, después del 003 (2026-12-25). Va después del plan 003, del que depende: necesita saber cuándo empieza y termina una llamada (`docs/ROADMAP.md`). Junta las ideas 4 (pregunta al colgar) y 5 (pausa al abrir el banco) del 2026-12-24.
 
 ## Por qué
 
@@ -60,4 +60,4 @@ Pasa `SCOPE.md` por la regla 2.
 
 ## Abierto
 
-- La duración mínima para preguntar (propuesta: 1 minuto) y la espera de «Abrir igual» (propuesta: 15 segundos).
+- La duración mínima para preguntar (propuesta: 1 minuto) y la espera de «Abrir igual» (propuesta: 15 segundos). El kit usa las dos propuestas; JC confirma al revisarlo.
