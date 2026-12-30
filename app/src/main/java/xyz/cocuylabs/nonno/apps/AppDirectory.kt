@@ -70,6 +70,17 @@ internal class AppDirectory(
         return pickNews(chosen, installed, resolvedBrowserPackage(), pending)
     }
 
+    /** Plan 027: the app's official Play listing, no referral; Play's own page in a browser when Play is missing. */
+    fun openPlayListing(packageName: String): Boolean {
+        val play =
+            Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri()).setPackage(PLAY_STORE_PACKAGE)
+        val web = Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$packageName".toUri())
+        return start(play.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) || start(web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    fun isInstalled(packageName: String): Boolean =
+        runCatching { context.packageManager.getLaunchIntentForPackage(packageName) != null }.getOrDefault(false)
+
     /** Plan 026, «Usarla para Noticias»: a browser, or an app Android files under news. */
     fun isNewsCandidate(packageName: String): Boolean =
         runCatching {

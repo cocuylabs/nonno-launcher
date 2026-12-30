@@ -42,6 +42,7 @@ import xyz.cocuylabs.nonno.apps.FILES_PACKAGES
 import xyz.cocuylabs.nonno.apps.InstallSession
 import xyz.cocuylabs.nonno.apps.NewAppActivity
 import xyz.cocuylabs.nonno.apps.NewAppsScreen
+import xyz.cocuylabs.nonno.apps.RecommendedAppsScreen
 import xyz.cocuylabs.nonno.apps.StorageScreen
 import xyz.cocuylabs.nonno.backup.BackupScreen
 import xyz.cocuylabs.nonno.checkin.CheckInMessages
@@ -218,6 +219,9 @@ data class SendKey(
 
 @Serializable
 data object AllowedAppsKey : NavKey
+
+@Serializable
+data object RecommendedAppsKey : NavKey
 
 @Serializable
 data object HomeTilesKey : NavKey
@@ -574,6 +578,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onSendDelivery = { backStack.add(DeliverySendKey) },
                         onSendChange = { backStack.add(ChangeSendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
+                        onRecommended = { backStack.add(RecommendedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
                         onInstallApp = {
@@ -619,6 +624,7 @@ fun NonnoNavHost(container: AppContainer) {
                         onSendDelivery = { backStack.add(DeliverySendKey) },
                         onSendChange = { backStack.add(ChangeSendKey) },
                         onAllowed = { backStack.add(AllowedAppsKey) },
+                        onRecommended = { backStack.add(RecommendedAppsKey) },
                         onHomeTiles = { backStack.add(HomeTilesKey) },
                         onCareful = { app -> backStack.add(CarefulKey(app.name)) },
                         onInstallApp = {
@@ -860,6 +866,20 @@ fun NonnoNavHost(container: AppContainer) {
                     SendMessageScreen(
                         pairing = container.pairingStore,
                         body = key.body,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<RecommendedAppsKey> {
+                    RecommendedAppsScreen(
+                        installed = container.appDirectory::isInstalled,
+                        onInstall = { packageName ->
+                            // Like «Instalar una app»: on return, what arrived opens its card, still asking for the PIN.
+                            InstallSession.start(
+                                container.quarantineStore.watch.value.pending,
+                                System.currentTimeMillis(),
+                            )
+                            if (!container.appDirectory.openPlayListing(packageName)) InstallSession.end()
+                        },
                         onBack = { backStack.removeLastOrNull() },
                     )
                 }
@@ -1122,6 +1142,7 @@ private fun OptionsRoute(
     onSendDelivery: () -> Unit,
     onSendChange: () -> Unit,
     onAllowed: () -> Unit,
+    onRecommended: () -> Unit,
     onHomeTiles: () -> Unit,
     onCareful: (CarefulApp) -> Unit,
     onInstallApp: () -> Unit,
@@ -1236,6 +1257,7 @@ private fun OptionsRoute(
             viewModel.rememberSection(OptionsViewModel.SECTION_APPS)
             onAllowed()
         },
+        onRecommended = onRecommended,
         onHomeTiles = {
             viewModel.rememberSection(OptionsViewModel.SECTION_HOME)
             onHomeTiles()

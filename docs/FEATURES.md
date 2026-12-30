@@ -55,6 +55,7 @@ Una sola a la vez; gana la de número menor (`HeaderSlot`).
 | Llamadas | 30 | Siempre suenan | Pantalla o lista | — | Vacía |
 | Llamadas | 40 | Llamadas silenciadas y rechazadas | Pantalla o lista | — | — |
 | Apps | 5 | Instalar una app | Pantalla o lista | — | Abre Google Play; lo que se instala espera al familiar con el PIN |
+| Apps | 7 | Apps recomendadas | Pantalla o lista | — | Una lista corta con su porqué; Nonno no está afiliado |
 | Apps | 10 | Apps nuevas | Pantalla o lista | — | Fuera del inicio hasta que el familiar la permite |
 | Apps | 15 | Aviso: se instaló una app peligrosa | Interruptor, con «Así se ve» | Dynamic Header `DANGER_APP` | Encendido |
 | Apps | 20 | Apps permitidas | Pantalla o lista | — | Las de fábrica |

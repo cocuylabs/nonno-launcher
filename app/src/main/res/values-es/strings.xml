@@ -1005,4 +1005,13 @@
     <string name="apps_use_for_news">Usarla para Noticias</string>
     <string name="apps_use_for_news_body">La tarjeta «Noticias» de «Hoy» abre esta app.</string>
     <string name="call_channel_quiet_name">Avisos de llamada que ya muestra la pantalla de Nonno</string>
+    <string name="rec_title">Apps recomendadas</string>
+    <string name="rec_settings_body">Una lista corta que Nonno recomienda, cada una con su porqué. Instalarla es tu decisión.</string>
+    <string name="rec_why_title">Por qué la recomienda Nonno</string>
+    <string name="rec_disclaimer">%1$s es de %2$s. Nonno no está afiliado ni recibe nada por recomendarla, y no controla lo que la app hace ni sus cambios. Instalarla es tu decisión.</string>
+    <string name="rec_install">Instalar desde Google Play</string>
+    <string name="rec_installed">Ya está en este teléfono</string>
+    <string name="rec_news_link">Instalar Brave (recomendada)</string>
+    <string name="rec_brave_purpose">Para leer noticias e internet</string>
+    <string name="rec_brave_why">Bloquea de fábrica los anuncios y rastreadores de terceros, y por esos anuncios entran muchas estafas (falsos «tu teléfono tiene un virus», premios). No bloquea los anuncios del propio sitio. Su página de inicio puede mostrar noticias (Brave News), que se encienden en sus ajustes.</string>
 </resources>

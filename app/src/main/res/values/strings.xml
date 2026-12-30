@@ -993,4 +993,15 @@
     <string name="apps_use_for_news">Use it for News</string>
     <string name="apps_use_for_news_body">The «News» card of «Today» opens this app.</string>
     <string name="call_channel_quiet_name">Call warnings shown on Nonno\'s call screen</string>
+    <string name="rec_title">Recommended apps</string>
+    <string name="rec_settings_body">A short list Nonno recommends, each with why. Installing one is your decision.</string>
+    <string name="rec_why_title">Why Nonno recommends it</string>
+    <string name="rec_disclaimer">%1$s is made by %2$s. Nonno is not affiliated and gets nothing for recommending it, and does not control what the app does or how it changes. Installing it is your decision.</string>
+    <string name="rec_install">Install from Google Play</string>
+    <string name="rec_installed">Already on this phone</string>
+    <string name="rec_news_link">Install Brave (recommended)</string>
+    <string name="rec_brave_purpose">For news and the internet</string>
+    <string name="rec_brave_why">It blocks third-party ads and trackers out of the box, and many scams come in through those ads (a fake «your phone has a virus», prizes). It does not block a site\'s own ads. Its start page can show news (Brave News), turned on in its settings.</string>
+    <string name="rec_brave_name" translatable="false">Brave</string>
+    <string name="rec_brave_maker" translatable="false">Brave Software</string>
 </resources>

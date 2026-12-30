@@ -902,3 +902,4 @@ JC pidió revisar el texto (sin nombrar WhatsApp; foco EE. UU.).
 - `install_app_title` / `install_app_body`: Instalar una app / Se abre Google Play. Lo que instales espera a que lo permitas.
 - `apps_installed_title`, `apps_allow_installed`, `apps_use_for_news` / `_body`: Instalaste %1$s / Permitir y ponerla en el inicio / Usarla para Noticias / La tarjeta «Noticias» de «Hoy» abre esta app.
 - `apps_allowed_title` / `_body` / `_more` / `_next` / `_done`: %1$s quedó permitida / Ya está en el inicio. / Hay otras apps nuevas esperando. Revísalas de una en una. / Ver las otras apps / Listo
+- `rec_*` (plan 027, aprobado por JC el 2026-12-29): Apps recomendadas / Por qué la recomienda Nonno / {App} es de {empresa}. Nonno no está afiliado ni recibe nada por recomendarla, y no controla lo que la app hace ni sus cambios. Instalarla es tu decisión. / Instalar desde Google Play / Ya está en este teléfono / Instalar Brave (recomendada) / el porqué de Brave.

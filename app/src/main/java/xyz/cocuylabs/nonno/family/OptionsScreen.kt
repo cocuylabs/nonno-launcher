@@ -72,6 +72,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import xyz.cocuylabs.nonno.BuildConfig
 import xyz.cocuylabs.nonno.R
 import xyz.cocuylabs.nonno.apps.AppWarning
+import xyz.cocuylabs.nonno.apps.BRAVE_PACKAGE
 import xyz.cocuylabs.nonno.apps.CarefulApp
 import xyz.cocuylabs.nonno.callscreening.ReportedNumbers
 import xyz.cocuylabs.nonno.checkin.CheckInRules
@@ -188,6 +189,7 @@ internal fun OptionsScreen(
     onAlwaysRing: () -> Unit,
     onQuieted: () -> Unit,
     onAllowed: () -> Unit,
+    onRecommended: () -> Unit,
     onHomeTiles: () -> Unit,
     pendingApps: List<Pair<String, String>>,
     onApproveApp: (String) -> Unit,
@@ -662,6 +664,22 @@ internal fun OptionsScreen(
                                     }
                                 val shown = HomeTiles.isShown(homeTiles, tile)
                                 FeatureToggle(feature, if (shown) 1 else 0) { onShowTile(tile, it == 1) }
+                                if (feature.id == FeatureCatalog.NEWS_BUTTON) {
+                                    // Plan 027: without Brave, the way to it, with its reason, from the list.
+                                    val context = LocalContext.current
+                                    val braveHere =
+                                        remember {
+                                            runCatching {
+                                                context.packageManager.getLaunchIntentForPackage(BRAVE_PACKAGE) != null
+                                            }.getOrDefault(false)
+                                        }
+                                    if (!braveHere) {
+                                        ActionRow(
+                                            stringResource(R.string.rec_news_link),
+                                            go(OptionsViewModel.SECTION_TOOLS, onRecommended),
+                                        )
+                                    }
+                                }
                             }
 
                             FeatureCatalog.FAVORITES -> {
@@ -729,6 +747,14 @@ internal fun OptionsScreen(
                                 // already passed the PIN, so the person's warning would only be in the way.
                                 WideButton(stringResource(R.string.install_app_title), onClick = onInstallApp)
                                 Text(stringResource(R.string.install_app_body), style = NonnoType.help)
+                            }
+
+                            FeatureCatalog.RECOMMENDED_APPS -> {
+                                ActionRow(
+                                    stringResource(R.string.rec_title),
+                                    go(OptionsViewModel.SECTION_APPS, onRecommended),
+                                )
+                                Text(stringResource(R.string.rec_settings_body), style = NonnoType.help)
                             }
 
                             FeatureCatalog.NEW_APPS -> {

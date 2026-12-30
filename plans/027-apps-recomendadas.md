@@ -1,6 +1,6 @@
 # Plan 027 — Apps recomendadas
 
-**Estado: POR HACER** (pedido por JC el 2026-12-29). Hecho: la lista con sus fuentes (`docs/APPS-RECOMENDADAS.md`) y el diseño en el kit (S-NEWAPP, «Apps recomendadas»). Esperan a JC: el kit y el texto del aviso; después el código.
+**Estado: HECHO EN CÓDIGO** (2026-12-29), sin publicar. JC aprobó el kit y el texto del aviso. Falta: la línea de `TERMS.md` en las páginas de cocuylabs.xyz en español y portugués (plan 023), y probarlo en el Xiaomi.
 
 ## Por qué
 
@@ -54,3 +54,11 @@ Pasa `SCOPE.md` por las reglas 1 (el familiar lo pediría) y 2 (le quita un ries
 - JC instala Brave desde la lista sin buscarla en Play.
 - Cada ficha dice por qué, de quién es la app y que Nonno no está afiliado.
 - Ninguna ficha dice «segura».
+
+## Resultado (2026-12-29)
+
+- `apps/RecommendedApps.kt`: la lista (Brave), con nombre y empresa sin traducir y su para qué y su porqué en los tres idiomas. `RecommendedAppsTest` revisa que cada app tenga su entrada con fuentes en `docs/APPS-RECOMENDADAS.md` y que ningún porqué diga «segura», en ningún idioma.
+- `RecommendedAppsScreen` (Ajustes → Apps → «Apps recomendadas», `RECOMMENDED_APPS`): cada ficha con su marca, para qué, «Por qué la recomienda Nonno», el aviso sin afiliación y «Instalar desde Google Play» (o «Ya está en este teléfono»). El botón abre la ficha oficial de Play (`AppDirectory.openPlayListing`, sin referidos; la web de Play si no hay Play) y empieza una `InstallSession`: al volver, la app llega a su ficha de aprobación, con el PIN.
+- Herramientas → «Botón Noticias»: sin Brave, «Instalar Brave (recomendada)» lleva a la lista.
+- `TERMS.md`: una línea sobre las apps recomendadas.
+

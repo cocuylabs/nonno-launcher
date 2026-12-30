@@ -17,6 +17,7 @@ Nonno is a home screen (launcher) for Android. It shows large buttons, keeps new
 - It does not read text messages, WhatsApp, Facebook, or what other apps show. Calls that hide their number never reach Nonno.
 - It cannot stop an app from being installed, and it cannot close other apps.
 - If the helper turns on silencing, a call you wanted can also ring in silence. Nonno never rejects a call.
+- Its **recommended apps** are other companies' apps. Cocuy Labs is not affiliated with them, gets nothing for recommending them, and does not control what they do or how they change; each recommendation says why, with facts that can change. Installing one is your decision.
 
 ## Your part
 

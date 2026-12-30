@@ -19,6 +19,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import xyz.cocuylabs.nonno.R
+import xyz.cocuylabs.nonno.apps.RecommendedAppsScreen
 import xyz.cocuylabs.nonno.home.HomeQuietRowSample
 import xyz.cocuylabs.nonno.home.HomeTilesSample
 import xyz.cocuylabs.nonno.ui.FeatureToggle
@@ -55,6 +56,16 @@ class CatalogScreenshotTest {
                     }
                 }
             }
+    }
+
+    @Test
+    fun recommendedApps() {
+        // Plan 027: the reason, whose app it is and the no-affiliation line, as the helper reads them.
+        variants { name, dark, scale ->
+            capture("recommended_apps_$name", dark, scale) {
+                RecommendedAppsScreen(installed = { false }, onInstall = {}, onBack = {})
+            }
+        }
     }
 
     @Test

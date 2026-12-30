@@ -151,6 +151,7 @@ internal object FeatureCatalog {
     const val SILENCE_RISKY = "silence_risky"
     const val REPORTED_NUMBERS = "reported_numbers"
     const val INSTALL_APP = "install_app"
+    const val RECOMMENDED_APPS = "recommended_apps"
     const val SILENCED_NUMBERS = "silenced_numbers"
     const val FAVORITES = "favorites"
     const val SCAM_CHECK = "scam_check"
@@ -680,6 +681,17 @@ internal object FeatureCatalog {
                 afterTrial = AfterTrial.FREE,
                 docName = "Instalar una app",
                 defaultNote = "Abre Google Play; lo que se instala espera al familiar con el PIN",
+            ),
+            Feature(
+                RECOMMENDED_APPS,
+                SettingsPage.APPS,
+                7,
+                FeatureControl.Screen,
+                title = null,
+                explanation = R.string.rec_settings_body,
+                afterTrial = AfterTrial.FREE,
+                docName = "Apps recomendadas",
+                defaultNote = "Una lista corta con su porqué; Nonno no está afiliado",
             ),
             Feature(
                 NEW_APPS,
