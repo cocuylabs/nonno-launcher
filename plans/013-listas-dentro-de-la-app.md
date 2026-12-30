@@ -96,3 +96,5 @@ Pasa `SCOPE.md` por la regla 2.
 
 **Primera corrida por la API (2026-12-29):** 21 días pedidos, solo 10 con datos (del 8 al 21 de diciembre). La API va al menos una semana atrás de los CSV de la página (el 22 de diciembre ya tiene archivo en la página y ninguna fila en la API), y los fines de semana vienen en el día hábil siguiente. Con eso la lista daba 2.017 números; se queda la de 6.088, armada de los CSV. El script ya no guarda un día vacío (lo vuelve a pedir) y reintenta una conexión cortada. Para la corrida mensual: correrla unos días después de terminar el mes, o volver a armarla desde los CSV con el navegador, que traen más días y más nuevos.
 
+**El camino mensual (JC, 2026-12-29): los CSV.** `scripts/ftc-browser.js` corre en la página de la FTC en Chrome y baja la lista armada; `scripts/ftc-numbers.py import` la revisa y la escribe en la app (probado: los mismos 6.088 números). La API queda de respaldo.
+

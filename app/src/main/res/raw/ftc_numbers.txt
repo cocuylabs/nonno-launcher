@@ -1,5 +1,5 @@
-# Numbers reported to the FTC (Do Not Call reported calls data, ftc.gov/DNCData) 3 or more times from 2 or more states.
-# Unverified reports. From 2026-11-23 to 2026-12-22, 22 daily files. Rebuilt by scripts/ftc-numbers.py. Nonno only warns.
+# Numbers reported to the FTC 3 or more times from 2 or more states. FTC Do Not Call reported calls (ftc.gov/DNCData), 2026-11-23 to 2026-12-22, 22 daily files.
+# Unverified reports. Read in the browser by scripts/ftc-browser.js, written by scripts/ftc-numbers.py import. Nonno only warns.
 2012554299
 2022866591
 2023243000

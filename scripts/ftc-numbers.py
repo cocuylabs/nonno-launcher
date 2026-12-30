@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Rebuild Nonno's list of numbers reported to the FTC (plan 013), with no dependencies.
 
+The main path (JC, 2026-12-29) is the CSV files on the FTC's page, read in the browser by scripts/ftc-browser.js:
+
+  import FILE  Check the file that script downloads and write it as the app's list.
+
+The API (fetch, build) is the fallback: it lags the page by a week or more and slows to about 1,000 pages an hour.
+
 Two steps, because the FTC's API gives 50 reports a page and a month is about 250,000 reports:
 
   fetch  Download the days missing from the cache and keep, per day, only each number's report count and the
@@ -160,6 +166,22 @@ def cmd_build(args):
     print(f"{len(keep)} numbers from {len(totals)} reported, {first} to {last}")
 
 
+def cmd_import(args):
+    """The browser's file: «# …» header lines, then number,reports,states. Only well-formed numbers go in."""
+    lines = Path(args.file).read_text().splitlines()
+    header = next((l for l in lines if l.startswith("#")), "")
+    numbers = sorted({n for n in (nanp(l.split(",")[0]) for l in lines if l[:1].isdigit()) if n})
+    if len(numbers) < args.min_numbers:
+        sys.exit(f"only {len(numbers)} numbers; refusing to replace the list (need {args.min_numbers})")
+    source = header.lstrip("# ").split(". Unverified")[0] if header else "the FTC page"
+    with open(args.out, "w") as f:
+        f.write(f"# Numbers reported to the FTC 3 or more times from 2 or more states. {source}.\n")
+        f.write("# Unverified reports. Read in the browser by scripts/ftc-browser.js, written by scripts/ftc-numbers.py import. Nonno only warns.\n")
+        for n in numbers:
+            f.write(n + "\n")
+    print(f"{len(numbers)} numbers written to {args.out}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -176,6 +198,11 @@ def main():
     b.add_argument("--min-states", type=int, default=2)
     b.add_argument("--out", default=str(OUT))
     b.set_defaults(run=cmd_build)
+    i = sub.add_parser("import")
+    i.add_argument("file")
+    i.add_argument("--min-numbers", type=int, default=500)
+    i.add_argument("--out", default=str(OUT))
+    i.set_defaults(run=cmd_import)
     args = p.parse_args()
     args.run(args)
 

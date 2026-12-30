@@ -1243,4 +1243,4 @@ JC: «hazlos todos, configurables de cuál se muestra».
 
 - **Decisión:** JC y Claude recorren la UI pantalla por pantalla en un teléfono real, anotan cada problema en una tabla con su gravedad y lo arreglan por tandas (lo visual, por el kit). La evaluación de los desplazamientos, que estaba en el ROADMAP, entra en este plan.
 - **Razón (JC):** «vi muchas malas UX». Las capturas de referencia dibujan piezas sueltas y no vieron lo que JC encontró usando su Xiaomi.
-
+- **Los CSV, no la API (JC, 2026-12-29):** la lista mensual se arma desde los CSV de la página de la FTC, leídos en Chrome (`scripts/ftc-browser.js`) y escritos con `scripts/ftc-numbers.py import`. La API iba una semana atrás (dio 10 días con datos de 21) y frenaba cerca de 1.000 páginas por hora; queda de respaldo.
