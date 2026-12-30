@@ -7,7 +7,7 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 ## Ahora
 
 - **Google Play:** 0.3.0 (`versionCode` 3) en producción desde el 2026-12-14, «Nonno: Easy Phone for Seniors», US$2,39 en EE. UU., 177 países, publicación automática. Las capturas nuevas y la descripción de 0.3.0 se mandaron a revisión el 2026-12-15. Según los docs; no verificado en Play Console desde entonces.
-- **Repo:** `main` con 0.4.0 a 0.29.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0; no se sube a Play (JC, 2026-12-28). Un PR de Dependabot abierto (#3, el wrapper de Gradle).
+- **Repo:** `main` con 0.4.0 a 0.29.0 en código (ninguna publicada en Play). Etiquetas `v0.1.0` y `v0.3.1` (0.2.0 y 0.3.0 no tienen). La rama `release/0.3.1` lleva solo la corrección de `sameDigits` sobre 0.3.0; no se sube a Play (JC, 2026-12-28). Sin PR de Dependabot abiertos (2026-12-29).
 - **Build (2026-12-29):** guardia de UI, spotless, pruebas, capturas, lint y los APK de release de los dos sabores pasan sobre `main`. 308 pruebas, 140 capturas de referencia.
 - **Comisión:** tramo del 15 % activo desde el 2026-12-13 (grupo «Cocuy Labs SpA»).
 - **Legal:** sin abogado (JC, 2026-12-14). `PRIVACY.md` y `TERMS.md` publicados en cocuylabs.xyz en los tres idiomas.
@@ -71,7 +71,6 @@ Este archivo existe para que una sesión que arranca en frío sepa qué está pu
 | Legibilidad de las placas de la foto al 85 % | JC | Sin constancia de prueba |
 | `LABEL_EM = 0.51f` | JC decide | `GridColumns.kt` |
 | `uploads/` en el historial de `c1efbde` | JC decide | Solo en el historial, no en el árbol |
-| Dependabot #3, el wrapper de Gradle 9.9.4 (#4 a #6 aplicados en `c240de5`, 2026-12-29) | Claude | Sin probar: bajarlo ocupa espacio y el disco estaba justo |
 | Etiquetas `v0.2.0` y `v0.3.0` | Claude, con okay de JC para subirlas | Ver [`PUBLISHING.md`](PUBLISHING.md) |
 | Confirmar en Play Console el nombre exacto de la métrica de instalaciones activas | JC | [`SCOPE.md`](SCOPE.md) → Métrica principal |
 
